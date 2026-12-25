@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this treatise, formal Lean 4 proofs, verification software package, or datasets, please cite this release as below."
 title: "Vortoid Plenum Field Theory: An Illustrated Two-Track Treatise (First Edition)"
-version: "1.0.0"
+version: "4.0"
 date-released: "2026-12-24"
-license: MIT
+license: CC-BY-4.0
 url: "https://zenodo.org/records/24484797"
 repository-code: "https://github.com/Mozado-Labs/Vortoid-Plenum-Field-Theory"
 authors:
@@ -13,15 +13,24 @@ authors:
     email: josh@mozado.com
 keywords:
   - vortoid plenum field theory
+  - effective field theory
   - teleparallel gravity
+  - emergent gravity
+  - modified gravity
   - discrete exterior calculus
-  - skyrmion topological solitons
+  - topological solitons
+  - skyrmions
+  - kalb-ramond field
+  - dirac-kahler fermions
+  - simplicial regge calculus
   - lorentz invariance violation
-  - dirac spinors
-  - lean 4 formal verification
   - pati-salam unification
   - composite higgs
   - neutrino mass and mixing
+  - neutron stars
+  - gravitational wave echoes
   - baryogenesis
-  - dark energy and modified gravity
+  - dark energy
+  - lattice gauge theory
+  - lean 4 formal verification
 repository-artifact: "VPFT_Illustrated_Treatise.pdf"
