@@ -81,4 +81,4 @@ Vortoid-Plenum-Field-Theory/
 
 ## License & Citation
 
-Released under the [MIT License](LICENSE). See [CITATION.cff](CITATION.cff) and [.zenodo.json](.zenodo.json) for archival citation metadata (flagship preprint: **VPFT Illustrated Two-Track Treatise**, Zenodo record [24484797](https://zenodo.org/records/24484797); canonical compiled PDFs live in `VPFT_Drive_Data/manuscript_pdfs/`).
+Released under the [MIT License](LICENSE) (treatise text: CC BY 4.0). See [CITATION.cff](CITATION.cff) and [.zenodo.json](.zenodo.json) for archival citation metadata (flagship preprint: **VPFT Illustrated Two-Track Treatise**, Zenodo v4.0 DOI [10.5281/zenodo.25618618](https://zenodo.org/records/25618618) · all versions [10.5281/zenodo.20875276](https://doi.org/10.5281/zenodo.20875276); canonical compiled PDFs live in `VPFT_Drive_Data/manuscript_pdfs/`).

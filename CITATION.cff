@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this treatise, formal Lean 4 proofs, verification software package, or datasets, please cite this release as below."
-title: "Vortoid Plenum Field Theory: An Illustrated Two-Track Treatise (First Edition)"
+title: "Vortoid Plenum Field Theory (VPFT): From Cellular Vortex Geometry to Quantum Matter, Spacetime, and the Cosmos"
 version: "4.0"
-date-released: "2026-12-24"
+date-released: "2026-12-25"
+doi: "10.5281/zenodo.25618618"
 license: CC-BY-4.0
-url: "https://zenodo.org/records/24484797"
+url: "https://doi.org/10.5281/zenodo.20875276"
 repository-code: "https://github.com/Mozado-Labs/Vortoid-Plenum-Field-Theory"
 authors:
   - family-names: Adelberg
@@ -20,9 +21,7 @@ keywords:
   - discrete exterior calculus
   - topological solitons
   - skyrmions
-  - kalb-ramond field
   - dirac-kahler fermions
-  - simplicial regge calculus
   - lorentz invariance violation
   - pati-salam unification
   - composite higgs

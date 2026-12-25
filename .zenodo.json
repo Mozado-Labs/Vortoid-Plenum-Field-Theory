@@ -1,10 +1,10 @@
 {
-  "title": "Vortoid Plenum Field Theory (VPFT): An Illustrated Two-Track Treatise Across 61 Orders of Magnitude (First Edition)",
+  "title": "Vortoid Plenum Field Theory (VPFT): From Cellular Vortex Geometry to Quantum Matter, Spacetime, and the Cosmos",
   "upload_type": "publication",
   "publication_type": "preprint",
   "description": "<p>Vortoid Plenum Field Theory (VPFT) is a unified theoretical framework proposing that three-dimensional space is filled by an incompressible, frictionless fluid continuum arranged in a periodic lattice of four-facet vortex cells (<em>Vortoids</em>). With no empty background stage and no free dimensionless tuning parameters, the theory derives how matter, light, gravity, and cosmic history emerge from a single underlying geometry&mdash;leaving only one human choice of measurement units (SI scale).</p><p>This <strong>First Edition Illustrated Two-Track Treatise</strong> (392 pages) presents the complete theory in two paired parts: a self-contained physical narrative with a plain-language prologue, scale and particle atlases, 14 main chapters, and vector figures, paired one-to-one with 15 analytical proof and concordance appendices (Appendices A&ndash;O).</p><p><strong>Core areas covered:</strong></p><ul><li><strong>Foundations &amp; Quantum Structure:</strong> A single fluid-plenum substrate with zero background vacuum energy, operational reconstruction of complex quantum mechanics, and standard consistency laws of quantum field theory and relativity.</li><li><strong>Crystal Geometry &amp; Strong Force:</strong> Selection of the zero-slip tetrahedral Voronoi lattice, wave homogenization, confining color flux tubes, topological baryons, and quarkonium/hadron spectroscopy.</li><li><strong>Emergent Gravity &amp; Compact Objects:</strong> Equivalence to General Relativity via teleparallel coframe geometry, horizon thermodynamics and nonsingular bounce cores, stretched-horizon gravitational-wave echoes, and neutron-star structure.</li><li><strong>Electromagnetism, Flavor &amp; Unification:</strong> Zero-flat-band discrete Maxwell electrodynamics, relativistic fermions, chiral Pati&ndash;Salam unification, composite Higgs physics, neutrino masses and mixing, and nuclear shell structure.</li><li><strong>Cosmology &amp; Dark Sector:</strong> A curved cosmological bounce, inflationary perturbations, baryogenesis from axial torsion and kinetic freeze-in, frustrated four-form dark energy, and galactic/cluster modified gravity.</li></ul><p><strong>Verification &amp; Honest Boundaries:</strong> Every claim is backed by an open, reproducible companion archive at <a href=\"https://github.com/Mozado-Labs/Vortoid-Plenum-Field-Theory\">github.com/Mozado-Labs/Vortoid-Plenum-Field-Theory</a> comprising 466 dependency-graph nodes (416 active in this volume), 154 machine-checked Lean 4 theorems (zero <code>sorry</code>), 256 automated test suites, and 13 GPU simulation manifests. The treatise explicitly separates derived predictions from the one SI unit convention, three queued multi-node supercomputer refinements, five unsolved continuum-limit pure-mathematics problems, and ten falsifiable 2026&ndash;2035 experimental tests.</p>",
   "version": "4.0",
-  "publication_date": "2026-12-24",
+  "publication_date": "2026-12-25",
   "creators": [
     {
       "name": "Adelberg, Joshua",
@@ -23,9 +23,7 @@
     "Discrete Exterior Calculus",
     "Topological Solitons",
     "Skyrmions",
-    "Kalb-Ramond Field",
     "Dirac-Kähler Fermions",
-    "Simplicial Regge Calculus",
     "Lorentz Invariance Violation",
     "Pati-Salam Unification",
     "Composite Higgs",
@@ -44,9 +42,9 @@
       "scheme": "url"
     },
     {
-      "identifier": "https://zenodo.org/records/24484797",
+      "identifier": "10.5281/zenodo.24484797",
       "relation": "isNewVersionOf",
-      "scheme": "url"
+      "scheme": "doi"
     }
   ]
 }
