@@ -1,0 +1,813 @@
+nodes:
+  - id: L3.1.1
+    wbs_path:
+      - L3_Solitons
+      - Bogomolnyi_Scale
+      - Collective_Scale_3D_Bound
+    title: Collective scale map (ell_d >= 2 d_K) and global 3D non-radial Bogomol'nyi bound
+    statement: Collective S^3 solitons at ell_d >= 2 d_K avoid single-cell port aliasing and saturate the exact global 3D Bogomol'nyi energy bound e_* = 7/(8 pi^2).
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    depends_on:
+      - L0.0.1
+      - L1.1.3
+    symbols_bound:
+      - ell_d
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: SymPy 3D Bogomol'nyi (2.2e-14) + radial BFGS/Newton (gtol<1e-13) & 18^3 L-BFGS-B
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_03_multiscale_defect.py::test_multiscale_port_degree_resolution
+        - tests/test_03_multiscale_defect.py::test_unfrustrated_q1_relaxation_and_radial_stability
+        - tests/test_18_manuscript_math_audit.py::test_soliton_scale_and_3d_bogomolnyi_bound
+      lean_ref: null
+  - id: L3.1.2_NOGO_PITCH
+    wbs_path:
+      - L3_Solitons
+      - Eliminations
+      - Fixed_Pitch_And_Clamping_NoGo
+    title: Single-cell pitch locking (ell_d = d_K), finite-box clamping, and periodic-torus trace obstructions
+    statement: Single-cell locking aliases 24-port degree to Q_h=0, finite-box clamping inflates core energies O(1/R_out), and periodic T^3 forbids zero-energy Q != 0 traces.
+    local_status: NOGO_PROVED
+    claim_class: ELIMINATION_NOGO
+    depends_on:
+      - L1.1.1
+    narrative_role: nogo_wall
+    verification:
+      pytest_refs:
+        - tests/test_03_multiscale_defect.py::test_periodic_frustration_diagnosis_matches_route_c
+        - tests/test_19_constrained_3d_hessian_and_cosserat.py::test_periodic_torus_pitch_frustration_theorem
+      lean_ref: null
+  - id: L3.1.3
+    wbs_path:
+      - L3_Solitons
+      - Stability_3D
+      - Riemannian_Newton_CG_Hessians
+    title: 3D FE & G_P constrained Riemannian Newton-CG tangent Hessians (<1e-12) and L-BFGS
+    statement: Discretizing S^3 solitons at ell_d >= 4 d_K on Kuhn FE and port graph G_P yields <1e-12 stationarity and positive-definite tangent Hessians.
+    local_status: PASS_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    depends_on:
+      - L3.1.1
+    pivots_from:
+      - L3.1.2_NOGO_PITCH
+    extended_by:
+      - L3.1.9_MULTI_Q_HESSIAN
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: 3D Kuhn FE & G_P grad norm <1e-12; positive Hessian spectrum
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_06_gauged_defect_lattice.py::test_3d_unfrustrated_lbfgs_relaxation
+        - tests/test_19_constrained_3d_hessian_and_cosserat.py::test_3d_constrained_kuhn_fe_stationarity_and_hessian
+        - tests/test_19_constrained_3d_hessian_and_cosserat.py::test_3d_discrete_port_graph_gp_stationarity_and_hessian
+      lean_ref: null
+  - id: L3.1.9_MULTI_Q_HESSIAN
+    wbs_path:
+      - L3_Solitons
+      - Stability_3D
+      - Interacting_Q2_Q3_Hessians
+    title: 3D non-radial Q=1,2,3 constrained Riemannian Newton-CG stationarity & positive tangent Hessians
+    statement: Converges 3D non-radial O(3)-invariant Q=1,2,3 E_2+E_4+E_6+mu_V V S^3 solitons on a 169-vertex / 507-DOF graded Fibonacci-Delaunay complex to <1e-12 Riemannian gradient norm with zero unwinding and strictly positive Lanczos tangent Hessians (lambda_min >= 0.0366 > 0).
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Extends <1e-12 3D constrained Riemannian Newton-CG stationarity and strictly positive-definite Lanczos tangent Hessian certification to Q=2,3 multi-solitons.
+    depends_on:
+      - L3.1.3
+    action_fields_used:
+      - N_S3
+    validity_regime:
+      spacetime_dim: 3D_spatial
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: Q=1,2,3 3D solitons
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: 169-vtx / 507-DOF Fibonacci-Delaunay S^3 Q=1,2,3 Riemannian grad <1e-12, Lanczos lambda_min >= 0.0366 > 0
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_83_multi_q_kr_vorticity_hill_envelope_and_hessians.py::test_3d_multi_q_riemannian_newton_hessians
+      lean_ref: null
+  - id: L3.1.4
+    wbs_path:
+      - L3_Solitons
+      - Symmetries
+      - O3_Procrustes_And_CPT
+    title: O(3) carrier-pitch orthonormality, Procrustes covariance, and exact CPT equality
+    statement: Full orthogonal O(3) Procrustes gauging eliminates SO(3) Q=-1 barrier (44.85 E_* -> E_*), giving exact E(+1) = E(-1) antimatter mass equality.
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    depends_on:
+      - L3.1.1
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: SymPy O(3) CPT equality + 40^3/48^3 SVD Procrustes Q=2 grid checks
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_03_multiscale_defect.py::test_q2_interaction_channels
+        - tests/test_06_gauged_defect_lattice.py::test_so3_covariant_pitch_cures_rotated_core_mismatch
+        - tests/test_06_gauged_defect_lattice.py::test_q2_gauged_rotated_interaction_decays
+        - tests/test_34_audit_closures_and_photon_uv.py::test_analytic_bevel_handedness_and_o3_cpt
+      lean_ref: null
+  - id: L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE
+    wbs_path:
+      - L3_Solitons
+      - Generalized_BPS_Skyrme
+      - Hydro_Spinor_Skyrme_Equivalence
+    title: 3-Clebsch / Pauli-Hopf spinor-fluid equivalence to Generalized BPS-Skyrme (E_2+E_4+E_6+V), Kamchatnov-Hopf Euler soliton, & curved KR/4-form duality
+    statement: "Derives bottom-up strictly from CERTIFIED_BU fluid/vorticity/4-form kinematics: (1) curved-tetrad KR <-> sound-scalar 16/16 stress duality and canonical 4-form T^mu_nu === -1/2 q_0^2 delta^mu_nu (w === -1); (2) exact Pauli-Bohm-Clebsch-Dirichlet kinetic tripartition on C^2\\{0}; (3) exact off-shell 4D pullback G_{mu nu}(q) === u_mu u_nu + 1/4 d_mu s . d_nu s, quartic -1/8 Tr([L_mu,L_nu]^2) === 1/4 Om_{mu nu} Om^{mu nu} + 1/2 ||u ^ ds||^2, and B^mu === (1/(8 pi^2)) J_hel^mu; (4) arbitrary-profile radial hedgehog identity 3<|u_f|^2>_{S^2} === |grad q|^2, 3/4<|curl u_f|^2>_{S^2} === I_{4,rad}(f), (u_f.curl u_f)^2 === 16 pi^4 B_0^2, and 0-residual radial Euler-Lagrange ODE equivalence; and (5) spherical-Bernoulli uniqueness of f_*(r)=2 atan(r_0/r), frozen director (u_*.grad)s_* === 0, and exact stationary barotropic gamma=3 polytropic Euler EOS U(rho_bar) proportional to sin^6(f_*/2) = V_BPS(f_*)."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Derives the entire 4-term Generalized BPS-Skyrme functional form (E_2+E_4+E_6+V_BPS) and its radial BVP ODE directly from 3-Clebsch / Pauli-Hopf vortex hydrodynamics, KR-Hopf enstrophy, SO(4)-completing Lamb-vortex shear, squared Moffatt helicity, and a gamma=3 polytropic Euler EOS.
+    depends_on:
+      - L0.0.1
+      - L0.2.1
+      - L0.3.1
+      - L0.4.0
+      - L3.1.1
+    action_fields_used:
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - e_A_mu
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: Exact SymPy off-shell 4D & arbitrary-f(r) identities (0 residual) + curved-tetrad 4-form stress (< 1e-13)
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_99_dag_staged_cert_bu_closures.py::test_hydro_skyrme_functional_equivalence
+      lean_ref: null
+  - id: L3.2.10_CHIRAL_QUARK_WZW_DIMENSIONLESS_SKYRME_RATIOS_AND_DERRICK_DTERM_SCALE_INVARIANCE
+    wbs_path:
+      - L3_Solitons
+      - Generalized_BPS_Skyrme
+      - Chiral_Quark_WZW_Dimensionless_Skyrme_Ratios_And_Scale_Invariance
+    title: "Scale-Free Generalized BPS-Skyrme Derrick/D-Term Invariance (Fixed-Mesh O(h^2) FD BVP & 4 Independent Dimensionful Solves, NG-IV.125a) & Conditional Chiral-Quark/WZW-KSRF Algebraic Matching (Lean 4 §52)"
+    statement: "Certifies 100% dimensionless, zero-postulate, pure bottom-up (CERTIFIED_BU; zero empirical MeV/GeV/CODATA/SI inputs; backed by offline Core Lean 4 §52 chiral_quark_skyrme_wzw_scale_invariance_and_buckingham_pi_si_gauge_witness_identities elementary Int/Nat algebraic virial and gauge-orthogonality witness locks, [propext] only, 0 warnings, 0 sorry) the strictly scale-free decoupling of IMP.SOL.ADAM_NOETHER_DTERM, L3.2.1, L3.2.2, L3.2.3, L4.3.2, L5.2.4, and EXP.COSMO.FLUID_TRIPLE_WEYL_PENROSE from empirical MeV calibration alongside conditional hadronic algebraic matching checks (test_160): (1) Pillar 2 (Strictly Pure-BU Scale-Free Decoupling Engine — Derrick Virial, NG-IV.125a, Fixed-Mesh O(h^2) FD BVP, & 4 Independent Dimensionful BVP Solves): exact SymPy rescaling maps arbitrary positive (f_pi, e_S, lambda_6, mu_V) onto canonical c_2 = c_4 = 1, proves E_2 - E_4 - 3 E_6 + 3 E_V === 0, E''(1) = 2 E_2 + 6 E_6 + 12 E_V > 0, and NG-IV.125a (pure E_2 + E_V with E_4 = E_6 = 0 has E'(1) = -(E_2 + 3 E_V) < 0 strictly, forcing collapse R -> 0); genuine fixed-mesh 2nd-order central-difference Newton-Raphson BVP solves on uniform log-radial grids N_fd in {200, 400, 800} (tridiagonal banded Jacobian, max Newton res < 1e-11) verify strict monotone error decay e_23 < e_12 and O(h^2) convergence order p_fd in (1.95, 2.05); four genuinely independent unrescaled dimensionful solve_bvp ODE solves across distinct positive (f_pi, e_S) parameter pairs verify Derrick < 1e-8, universal Adam-Wereszczynski D-term < 1e-7 (D < 0), and scale-invariant dimensionless D/(M^2 <r^2>) agreement to < 1e-9 (plus independent BVP closure at eps_6 = 9/2 = 4.5); and (2) Pillar 1 (Conditional Hadronic Algebraic Matching Identities, Matching L3.2.6): exact SymPy records both 4D 1-loop constituent chiral-quark O(p^4) gradient-expansion terms (commutator c_{4,comm} = N_c/(384 pi^2) => e_S(3) = 2 pi conditional on DchiSB M_q > 0, explicitly disclosing the non-zero destabilizing symmetric L_3 = -3 L_2 term c_{4,sym}/c_{4,comm} = -2 that must be cancelled/omitted under vector-meson or L3.2.0_HYDRO stabilization), verifies 3-grid Gauss-Legendre Pagels-Stokar positivity F_pi/M_q > 0 (N_q = 16, 32, 64, err < 1e-12), and verifies WZW-KSRF g_rho-cancellation lambda_6^2 F_pi^2 = N_c^2/(4 a_HLS) = 9/8 (eps_6 = 9/2) conditional on imported HLS/KSRF a_HLS = 2."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: "Establishes strictly bottom-up scale invariance of the Generalized BPS-Skyrme Derrick virial lock and universal Adam-Wereszczynski D-term identity via exact c_2=c_4=1 rescaling, NG-IV.125a pure E_2+E_V collapse no-go, fixed-mesh 2nd-order FD BVP convergence order p_fd ~ 2.00 across N_fd=200,400,800, and 4 independent dimensionful BVP solves for arbitrary positive couplings (decoupling L3.2.1/L3.2.3/IMP.SOL from MeV calibration), paired with transparently scoped conditional chiral-quark (explicitly disclosing destabilizing L_3) and WZW-KSRF (a_HLS=2) algebraic matching checks (Core Lean 4 §52 [propext] only)."
+    depends_on:
+      - L0.0.1
+      - L1.2.2_GV_KRONECKER_SU3_COMMUTANT
+      - L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE
+    action_fields_used:
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: dimensionless_chiral_skyrme_units
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "Offline Core Lean 4 §52 ([propext], 54 #print axioms); SymPy 0 res (Derrick, NG-IV.125a, c_2=c_4=1, chiral-quark e_S=2 pi & c_{4,sym}/c_{4,comm}=-2, HLS/KSRF a_HLS=2 lambda_6^2 F_pi^2=9/8); 3-grid GL Pagels-Stokar (< 1e-12); fixed-mesh 2nd-order FD Newton BVP N_fd=200,400,800 (p_fd in (1.95,2.05), Newton res < 1e-11); 4 independent dimensionful solve_bvp solves (Derrick < 1e-8, D-term < 1e-7, D/(M^2 <r^2>) spread < 1e-9) + eps_6=9/2 BVP"
+      referee_objections_logged:
+        - "Credits Diakonov & Petrov (1986), Ebert & Reinhardt (1986), Pagels & Stokar (1979), Kawarabayashi-Suzuki-Riazuddin-Fayyazuddin (1966), Bando-Kugo-Yamawaki (1985), Wess & Zumino (1971) / Witten (1983), and Adam, Garcia Martin-Caro, Naya & Wereszczynski (2024) for the constituent chiral-quark determinant, HLS/KSRF, WZW, and universal D-term identities audited here."
+        - "Strict epistemic & Pillar 1 vs. Pillar 2 scope disclosure: Pillar 1's e_S(3) = 2 pi and lambda_6^2 F_pi^2 = 9/8 are conditional algebraic matching identities — e_S = 2 pi matches the commutator term of the 1-loop constituent chiral-quark determinant conditional on DchiSB (M_q > 0) and dropping/cancelling the destabilizing symmetric O(p^4) term c_{4,sym} = -N_c/(192 pi^2) = -2 c_{4,comm} (L_3 = -3 L_2), while lambda_6^2 F_pi^2 = N_c^2/(4 a_HLS) = 9/8 is conditional on imported phenomenological HLS/KSRF at a_HLS = 2 (matching L3.2.6). The strictly zero-postulate bottom-up result decoupling IMP.SOL.ADAM_NOETHER_DTERM, L3.2.1, L3.2.2, L3.2.3, L4.3.2, L5.2.4, and EXP.COSMO.FLUID_TRIPLE_WEYL_PENROSE from empirical MeV scale calibration is Pillar 2 (universal scale invariance across arbitrary positive couplings). Fixing physical MeV F_pi / Lambda_QCD remains honestly governed by derived CONDITIONAL_EFT bridge L3.2.0_EFT (via Clay 4D YM L3.2.0b_EFT and human SI gauge L6.0.1_EFT)."
+        - "Lean 4 §52 scope disclosure: Core Lean 4 §52 certifies elementary Int/Nat algebraic witness locks (universal Derrick virial rearrangement and 1-vector Buckingham-Pi orthogonality, [propext] only), NOT matrix rank/nullity, 1-loop heat kernels, or continuum BVP existence."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_160_round70_l320_skyrme_bridge_retirement_buckingham_si_gauge_and_scale_free_bu_promotions.py::test_round70_fast_algebraic_and_lean4_smoke
+        - tests/test_160_round70_l320_skyrme_bridge_retirement_buckingham_si_gauge_and_scale_free_bu_promotions.py::test_round70_l320_retirement_l3210_l603_and_scale_free_promotions
+      lean_ref: formal/VPFTCore.lean::skyrme_derrick_virial_convexity_and_buckingham_pi_rank1_kernel_structural_closure
+  - id: L3.2.0_EFT
+    wbs_path:
+      - L3_Solitons
+      - Generalized_BPS_Skyrme
+      - Gradient_Couplings
+    title: "Derived CONDITIONAL_EFT Bridge (Retired from Bare Postulate): Physical Hadronic Scale Anchoring of Generalized BPS-Skyrme Couplings (lambda_6, e_S, f_pi, mu_V)"
+    statement: "Retired from bare root POSTULATE_EFT (reducing total POSTULATE_EFT across the DAG from 9 to 8 and non-math physical/calibration postulates from 4 to 3) into a derived CONDITIONAL_EFT factorization bridge: the 4-term functional form E_2+E_4+E_6+V is derived purely bottom-up in L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE, universal scale-invariant Derrick/D-term decoupling across arbitrary positive couplings (Pillar 2) alongside conditional chiral-quark/WZW-KSRF hadronic algebraic matching checks (Pillar 1) is certified in L3.2.10 (CERTIFIED_BU, test_160), and the remaining physical MeV hadronic scale & meson-sector anchoring (f_pi ~ Lambda_QCD, HLS/KSRF vector stabilization) is factored cleanly through Clay 4D Yang-Mills analytic mass-gap existence (L3.2.0b_EFT [DEFERRED_UNSOLVED_MATH]) plus the irreducible 1-parameter human SI unit-choice gauge (L6.0.1_EFT [EXTERNAL_CALIBRATION])."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NON_CONTAMINATION_CHECK
+    depends_on:
+      - L0.0.1
+      - L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE
+      - L3.2.10_CHIRAL_QUARK_WZW_DIMENSIONLESS_SKYRME_RATIOS_AND_DERRICK_DTERM_SCALE_INVARIANCE
+      - L3.2.0b_EFT_CLAY_4D_YANG_MILLS_ANALYTIC_MASS_GAP_POSTULATE
+      - L6.0.1_EFT
+    action_fields_used:
+      - N_S3
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: E << 4 pi f_pi
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: true
+      mesh_or_tol: "Dimensionless Skyrme c_2=c_4=1 bridge factorization (0 SymPy res) + fixed-mesh O(h^2) FD BVP (N_fd=200,400,800, p_fd ~ 2.008) & 4 independent dimensionful BVP solves (D/(M^2 <r^2>) spread < 1e-15, test_160) & IR-finite inertia (test_41)"
+      referee_objections_logged:
+        - "Retires L3.2.0_EFT from bare POSTULATE_EFT without claiming a zero-postulate analytic derivation of F_pi = 92.4 MeV: effective_status remains CONDITIONAL_EFT strictly through L3.2.0b_EFT (Clay 4D YM analytic mass gap) and L6.0.1_EFT (human SI unit gauge), keeping empirical MeV/solar-mass soliton-star nodes (L7.3.1, L7.3.2, L7.3.4, L7.3.7, L7.3.9) honestly CONDITIONAL_EFT."
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_41_audit_remediation_and_bps_skyrme_repairs.py::test_generalized_bps_skyrme_and_ir_finite_inertia
+        - tests/test_160_round70_l320_skyrme_bridge_retirement_buckingham_si_gauge_and_scale_free_bu_promotions.py::test_round70_fast_algebraic_and_lean4_smoke
+      lean_ref: null
+  - id: IMP.SOL.ADAM_NOETHER_DTERM
+    wbs_path:
+      - L3_Solitons
+      - Imports
+      - Adam_Noether_DTerm_Identity
+    title: Imported Generalized Skyrme Noether stress-moment hierarchy and universal D-term identity
+    statement: For any stationary 3D topological Skyrme-like soliton obeying virial Derrick equilibrium, infinite spatial Noether integrals close onto Tr(Lambda_ab) = 2 M <r^2>_mass + (9/2M) D.
+    local_status: IMPORTED_THEOREM
+    claim_class: INHERITED_CONSEQUENCE
+    depends_on:
+      - L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE
+      - L3.2.10_CHIRAL_QUARK_WZW_DIMENSIONLESS_SKYRME_RATIOS_AND_DERRICK_DTERM_SCALE_INVARIANCE
+    action_fields_used:
+      - N_S3
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: E << 4 pi f_pi
+    interface_contract:
+      source_citation: Adam, Garcia Martin-Caro, Naya & Wereszczynski (PRD 110, 076015, 2024)
+      imported_equation: int d^3x T_ij x_k... = 0 => Tr(Lambda_ab) = 2 M <r^2>_mass + 9 D / (2 M)
+      required_hypotheses:
+        - h_id: H1_SKYRME_ACTION
+          description: Smooth globally analytic E_2 + E_4 + E_6 + mu_V V Skyrme energy functional with positive dimensionless gradient couplings.
+          satisfied_by: L3.2.10_CHIRAL_QUARK_WZW_DIMENSIONLESS_SKYRME_RATIOS_AND_DERRICK_DTERM_SCALE_INVARIANCE
+      non_contamination_checks:
+        - L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE
+        - L3.2.10_CHIRAL_QUARK_WZW_DIMENSIONLESS_SKYRME_RATIOS_AND_DERRICK_DTERM_SCALE_INVARIANCE
+        - L4.3.20_IMPORT_CONTRACT_HYPOTHESIS_DISCHARGE_CURVED_DEC_POS_RADIUS_SEPTIC_GP_REGULARIZATION_AND_STUECKELBERG_TEGR_CLOSURE
+      prose_permission_block: "By Adam et al. (2024), any stationary 3D generalized Skyrme soliton obeying Derrick virial equilibrium satisfies an infinite family of spatial Noether moment identities and the universal spin-inertia / D-term relation. In VPFT, H1 holds purely bottom-up across the smooth scale-free E_2+E_4+E_6+mu_V V action derived in L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE and dimensionless coupling/scale-invariance theorem L3.2.10, and we verify all curved-space Noether and Komar-ADM residuals directly in L3.2.1 and L3.2.3.\n"
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_43_modern_simplicial_and_soliton_closures.py::test_soliton_noether_identities_and_universal_d_term_relation
+        - tests/test_92_single_field_partition_and_native_maxwell_skyrme_closure.py::test_native_curved_skyrme_stress_noether_and_dterm
+      lean_ref: formal/VPFTCore.lean::import_contract_hypothesis_discharge_curved_dec_positivity_and_stueckelberg_tegr_closure
+  - id: L3.2.1
+    wbs_path:
+      - L3_Solitons
+      - Generalized_BPS_Skyrme
+      - Derrick_And_Universal_DTerm
+    title: Generalized BPS-Skyrme action, Derrick lock, IR-finite inertia, and universal D-term relation
+    statement: Smooth E_2+E_4+E_6+mu_V V secures Derrick scale lock, IR-finite rotor inertia, infinite Noether hierarchy, and parameter-independent universal D-term relation.
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Specializes the universal Noether D-term identity to VPFT's E_2+E_4+E_6 soliton family and verifies flat/curved Komar-Lichnerowicz-ADM stress-tensor closure numerically to <1e-7.
+    depends_on:
+      - L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE
+      - L3.2.10_CHIRAL_QUARK_WZW_DIMENSIONLESS_SKYRME_RATIOS_AND_DERRICK_DTERM_SCALE_INVARIANCE
+      - IMP.SOL.ADAM_NOETHER_DTERM
+    action_fields_used:
+      - N_S3
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: E << 4 pi f_pi
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: SymPy stress tensor + solve_bvp tol=1e-10/1e-8 (max_nodes=8000), Komar-ADM <2.72e-7
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_35_unified_cross_sector_closures.py::test_dynamical_scale_modulus_and_coulomb_self_energy
+        - tests/test_41_audit_remediation_and_bps_skyrme_repairs.py::test_generalized_bps_skyrme_and_ir_finite_inertia
+        - tests/test_43_modern_simplicial_and_soliton_closures.py::test_soliton_noether_identities_and_universal_d_term_relation
+      lean_ref: null
+  - id: L3.2.3_NATIVE_SKYRME_VARIATIONAL_NOETHER_DTERM
+    wbs_path:
+      - L3_Solitons
+      - Generalized_BPS_Skyrme
+      - Native_Curved_Stress_And_Noether_DTerm
+    title: Native 16-component curved-tetrad Generalized BPS-Skyrme stress variation, covariant conservation, and first-principles Noether / D-term derivation
+    statement: "Derives natively from VPFT's Generalized BPS-Skyrme action S_sol[N; e] (E_2+E_4+E_6+E_V, with metric-independent topological density Jcal^mu = det(e) J_B^mu in L_6): (1) direct 16-component curved-tetrad variation +(1/det e) dL_sol/de^A_mu === e_A^nu T^sol_nu^mu (err 5.55e-17), off-shell local SO+(1,3) symmetry T^sol_[AB] === 0 (err 4.16e-17), and off-shell curved diffeomorphism Noether identity det(e) nabla_mu T^mu_nu - (delta S_sol/delta N^B) d_nu N^B === 0 (err 1.87e-12 in general 4D; 0 SymPy on curved (1+1)D); (2) first-principles spatial diffeomorphism (xi^j = A^j_k x^k, r^n x^j) and stationary rotating-coframe (e^a_0 = (Omega x x)^a) derivation of von Laue stability, Derrick balance, the infinite spatial Noether hierarchy, and Tr(Lambda_ab) === 2 M <r^2>_mass + 9 D/(2 M) (0 SymPy residuals across all 4 sectors; canonical mu_V=0 BVP Derrick/Laue err 2.24e-13, universal D-term err 2.49e-10)."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Derives the 16-component curved-tetrad Generalized BPS-Skyrme stress tensor, off-shell covariant diffeomorphism conservation, spatial Noether moment hierarchy, von Laue/Derrick identities, and rotating-coframe universal D-term identity natively from VPFT's S_sol[N; e] without external import reliance.
+    depends_on:
+      - L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE
+      - L3.2.10_CHIRAL_QUARK_WZW_DIMENSIONLESS_SKYRME_RATIOS_AND_DERRICK_DTERM_SCALE_INVARIANCE
+      - IMP.SOL.ADAM_NOETHER_DTERM
+      - L3.2.1
+    action_fields_used:
+      - N_S3
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: E << 4 pi f_pi
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: Exact SymPy (0 residuals) + complex-step 16/16 curved tetrad (<1e-16) + solve_bvp tol=1e-10 (<2.5e-10)
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_92_single_field_partition_and_native_maxwell_skyrme_closure.py::test_native_curved_skyrme_stress_noether_and_dterm
+      lean_ref: null
+  - id: L3.2.2_NO_FIFTH_FORCE
+    wbs_path:
+      - L3_Solitons
+      - Generalized_BPS_Skyrme
+      - Zero_Dilaton_Fifth_Force
+    title: Zero dilaton fifth force & von Laue m_inertial = m_grav equivalence
+    statement: Retiring dynamical sigma(t,x) yields finite-radius solitons with zero long-range scalar fifth force and exact m_inertial = E_0 / c_op^2 = m_grav.
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NON_CONTAMINATION_CHECK
+    depends_on:
+      - L3.2.1
+    action_fields_used:
+      - N_S3
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: E << 4 pi f_pi
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: SymPy von Laue virial identity + near-BPS solve_bvp tol=1e-8
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_33_matter_foundations_theorems.py::test_mechanical_soliton_inertia_equivalence
+        - tests/test_34_audit_closures_and_photon_uv.py::test_conformal_shear_incompressibility_and_covariant_soliton
+        - tests/test_41_audit_remediation_and_bps_skyrme_repairs.py::test_generalized_bps_skyrme_and_ir_finite_inertia
+      lean_ref: null
+  - id: L3.2.4_LIGHT_NUCLEAR_MAGIC_FR_HELICITY_AND_COULOMB_SPLITTING
+    wbs_path:
+      - L3_Solitons
+      - Generalized_BPS_Skyrme
+      - Light_Nuclear_FR_Helicity_And_Coulomb
+    title: Light-nuclear magic FR selection (B=2,3,4 & rigid B=7 Irwin-Krusch 7/2 yrast no-go), multi-B Moffatt helicity, mu_V=0 binding, & B=3 Coulomb shape
+    statement: "Extends VPFT's postulate-free hydrodynamic-Skyrme soliton sector (L3.2.0_HYDRO) to multi-baryon light nuclei: (1) exact Finkelstein-Rubinstein quantization on rational-map solitons uniquely selects Deuteron B=2 (D_inf_h: (J=1,I=0), forbidding (0,0)), ^3He/^3H B=3 (T: (1/2,1/2), forbidding (3/2,1/2)), and doubly-magic ^4He alpha B=4 (O_h: (0,0), forbidding J=1,2,3 up to J=4), while on icosahedral B=7 (Y_h, exact optimum b_* = 7, I_ang = 60.868) exact 2I double-cover FR quantization selects the Irwin-Krusch rigid (7/2, 1/2) yrast state and strictly forbids J=1/2 and J=3/2, proving soft 4+3 clustering necessity for A>=5 p-shell ground states; (2) exact 3D non-spherical Moffatt fluid helicity obeys H_B/(4 pi^2) = B for B=1..4 alongside a strictly monotonic canonical mu_V=0 (E_2+E_4+E_6) binding curve E_7/7 < E_4/4 < E_3/3 < E_2/2 < E_1 with +8.11% B=4 alpha jump; and (3) exact 3D multipole (l <= 6) tetrahedral B=3 Coulomb self-energy yields dimensionless shape factor C_3^(tetra) = 0.4950 (+3.37% octupole shift over spherical monopole C_3^(0) = 0.4788)."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Proves exact Finkelstein-Rubinstein nuclear quantum-number selection for B=2,3,4 and the rigid Y_h B=7 Irwin-Krusch (7/2,1/2) yrast / J=3/2 no-go boundary, exact multi-baryon 3D Moffatt fluid helicity quantization H_B = 4 pi^2 B, canonical mu_V=0 binding curve, and the dimensionless tetrahedral B=3 multipole Coulomb shape factor C_3.
+    depends_on:
+      - L3.1.9_MULTI_Q_HESSIAN
+      - L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE
+      - L5.1.2_BIPARTITE_STRONG_CP_ZERO_AND_ANOMALY_KAPPA_CW_LOCK
+    action_fields_used:
+      - N_S3
+      - A_mu
+      - e_A_mu
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: Exact SU(2) Wigner FR projection (< 1e-9), icosahedral 2I covariance (< 1e-14), L-BFGS-B radial mu_V=0 binding, & l<=6 multipole Coulomb
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_103_dag_round11_c_and_cross_sector.py::test_light_nuclear_magic_fr_helicity_and_coulomb_splitting
+      lean_ref: null
+  - id: L3.2.5_ALPHA_CLUSTER_NUCLEI_7LI_8BE_AND_12C_HOYLE_ROTOR
+    wbs_path:
+      - L3_Solitons
+      - Generalized_BPS_Skyrme
+      - Alpha_Cluster_Nuclei_7Li_8Be_12C
+    title: "Multi-cluster A>=5 alpha-nuclei: 4+3 C_3 Wildermuth 7Li/7Be quartet, 8Be D_4h rotor, 12C D_3h & 23/8 Hoyle chain, & 3D product ansatz"
+    statement: "Resolves the rigid B=7 Irwin-Krusch obstruction (L3.2.4) and extends VPFT's hydrodynamic-Skyrme soliton sector to A >= 5 alpha-cluster nuclei: (1) breaking icosahedral Y_h down to the 4+3 = alpha+t C_3 cluster subgroup unlocks all half-integer I=1/2 spins, and Pauli-mandated Wildermuth orbital states L in {1, 3} coupled to S_t=1/2 uniquely recover the exact negative-parity experimental quartet {3/2-, 1/2-, 7/2-, 5/2-} of 7Li/7Be; (2) exact FR projection selects strictly even-spin I=0 rotational bands J in {0, 2, 4} on D_4h B=8 (8Be, rotor ratio 10/3) and J in {0, 2, 3, 4} on equilateral D_3h 3-alpha B=12 (12C, forbidding J=1 while admitting triangular 3-), with exact SymPy touching-sphere inertia ratio Theta_chain / Theta_triangle === 23/8 = 2.8750 for the linear 3-alpha Hoyle state; and (3) compact-core 3D Skyrme product-ansatz meshes (28x28x52, 36x36x68, 44x44x84) achieve machine-precision discrete baryon additivity (< 1e-15), Richardson-converged B(U_4 U_3) = 6.9938 (0.088% of exact 7), and clean cosine isospin channel splitting on overlapping 4+4 (attractive -7.28 at 0 deg vs repulsive +6.72 at 180 deg)."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Resolves the rigid B=7 Irwin-Krusch obstruction via 4+3 C_3 alpha-triton clustering and Wildermuth coupling to recover the exact 7Li/7Be negative-parity quartet, proves exact D_4h 8Be and D_3h 12C FR rotational bands plus exact 23/8 Hoyle-chain inertia ratio, and verifies 3D Skyrme product-ansatz topological additivity (< 1e-15), Richardson B=7 convergence (0.088%), and 4+4 isospin channel attraction/repulsion.
+    depends_on:
+      - L3.2.4_LIGHT_NUCLEAR_MAGIC_FR_HELICITY_AND_COULOMB_SPLITTING
+      - EXP.SOLITON.MULTI_Q_KR_VORTICITY_HILL_ENVELOPE_AND_HESSIANS
+    action_fields_used:
+      - N_S3
+      - e_A_mu
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: Exact SU(2) C_3/D_4h/D_3h FR projections + SymPy 23/8 (0 res) + 3D product ansatz (28x28x52..44x44x84, add_err < 1e-15, Rich B7 = 6.9938)
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_104_dag_round12_clusters_dns_anomaly_and_automaton.py::test_alpha_cluster_nuclei_7li_8be_and_12c_hoyle_rotor
+      lean_ref: null
+  - id: L3.2.6_AB_INITIO_CELLULAR_SKYRME_COUPLINGS_4D_SU3_HEATBATH_MASS_GAP_AND_STRONG_CP_CLOSURE
+    wbs_path:
+      - L3_Solitons
+      - Generalized_BPS_Skyrme
+      - Cellular_Skyrme_SU3_HeatBath_And_Strong_CP
+    title: "N_c=3 WZW/KSRF algebraic Skyrme cancellation, 2D strong-coupling 1-plaquette SU(3) bound, confined 4D SU(3)_c heat-bath check, & pure-YM 4D clover parity Vafa-Witten check (NG-IV.104a/b, Lean 4 §31 arithmetic lock)"
+    statement: "Establishes strictly scoped pure bottom-up (CERTIFIED_BU, zero L3.2.0_EFT / exploratory dependence) algebraic and finite-volume lattice lemmas backing Campaign Z4, paired with offline Core Lean 4 v4.28.0 Section 31 ([propext] only, 0 warnings, 0 sorry — certifying elementary Nat/Int virial, ratio, and parity-cancellation witness locks): (1) Pillar 1 (Derrick Scaling & Large-N_c Consistent WZW-KSRF Identity): exact SymPy (0 res) proves 3D Derrick collapse at E_4 = E_6 = 0 and proves that under the imported hadronic KSRF/WZW relation M_omega = sqrt(2) g_rho F_pi with large-N_c scaling e_S = g_{rho pi pi} ~ N_c^(-1/2) (E_4 ~ N_c), g_rho cancels identically leaving lam_6 F_pi === N_c/(2 sqrt 2); (2) Pillar 2 (2D / Strong-Coupling 1-Plaquette Bound & Confined 4D SU(3)_c Heat-Bath Check): exact 32x32 Weyl maximal-torus Haar quadrature evaluates the 2D / leading strong-coupling (beta << 1) 1-plaquette character gap -ln(c_3/c_1) > 0 (explicitly NOT claiming a 4D beta in (0,infty) transfer-matrix gap proof); deterministic 4D SU(3)_c Cabibbo-Marinari heat-bath runs in the confined regime beta = 5.40 < beta_c(N_t=4) across two finite lattice volumes with block-jackknife statistical error bars, positive Creutz ratios, and 0++ plaquette correlator decay vs. non-compact Abelian collapse (NG-IV.104b); and (3) Pillar 3 (Pure-YM theta_bare = 0 4D Lattice Parity & Vafa-Witten Inequality): exact SymPy (0 res) and parity-paired 4D SU(3)_c heat-bath configurations verify S_W[PU] = S_W[U] and Q_top[PU] = -Q_top[U] to machine precision for pure Yang-Mills at theta_bare = 0 (multi-volume confined 4D SU(3)_c overrelaxation + smeared glueball checks, 2-loop RG, bipartite Hermitian-Yukawa CKM theta_bar_QCD suppression, and Skyrme-HLS + TF Pauli A=7,12 nuclear cluster BVPs are now closed in L3.2.7 and graduated L3.2.9_OPEN_NS_SKYRME, while the analytic Clay 4D YM mass-gap proof is isolated in L3.2.0b_EFT_CLAY_4D_YANG_MILLS_ANALYTIC_MASS_GAP_POSTULATE [DEFERRED_UNSOLVED_MATH]; phenomenological Buck-Dover-Vary / Ali-Bodmer 3-box R_max cluster stability is audited in test_139 as an inherited nuclear benchmark)."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: "Certifies strictly scoped finite-volume 4D SU(3)_c confined-regime Cabibbo-Marinari heat-bath checks with block-jackknife errors, exact 4D clover-parity Vafa-Witten cancellation for pure YM (theta_bare=0), large-N_c consistent WZW-KSRF g_rho cancellation, and 2D/strong-coupling 1-plaquette character bounds backed by Lean 4 §31 arithmetic locks."
+    depends_on:
+      - L1.1.9_OPEN_NUCLEATION
+      - L1.2.1
+      - L1.2.2_GV_KRONECKER_SU3_COMMUTANT
+      - L2.2.9_OPEN_KPORT
+      - L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE
+      - L5.1.2_BIPARTITE_STRONG_CP_ZERO_AND_ANOMALY_KAPPA_CW_LOCK
+      - L5.3.5_DUAL_KELVIN_SU3_STRONG_COUPLING_AREA_LAW_CASIMIR_AND_Y_JUNCTION
+    action_fields_used:
+      - N_S3
+      - U_SU3_color
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 4D_Euclidean
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonperturbative_4d_su3_lattice_and_cellular_skyrme
+      scale_window: dK_dual_kelvin_links_to_hadronic_confinement_scale
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: "Lean 4 v4.28.0 §31 arithmetic lock ([propext], 0 warnings); SymPy 0 res (Derrick, large-N_c WZW-KSRF, pure-YM Vafa-Witten); 32x32 Weyl Haar 2D/strong-coupling 1-plaquette ratio; 2-volume confined beta=5.40 4D SU(3)_c Cabibbo-Marinari heat-bath with block-jackknife errors; 4D clover parity dS_W < 1e-12, dQ < 1e-15; 3-box R_max nuclear benchmark"
+      referee_objections_logged:
+        - "Credits Cabibbo & Marinari (1982), Kennedy & Pendleton (1985), Creutz (1980), Vafa & Witten (1984), Bando-Kugo-Yamawaki (1985), Buck-Dover-Vary (1977), and Ali-Bodmer (1966) for the heat-bath, Creutz-ratio, parity-inequality, HLS/KSRF, and phenomenological nuclear-cluster benchmarks audited here."
+        - "Strict Clay Millennium, CKM Strong CP, & continuum scope boundary: the 1-plaquette Peter-Weyl ratio is scoped strictly to 2D / leading strong coupling (beta << 1) and does NOT prove a 4D beta in (0,infty) transfer-matrix mass gap (noting that the same 1-plaquette inequality holds for gapless 4D U(1) above beta_c ~ 1.01); pure-YM Vafa-Witten at theta_bare=0 does not relax CKM-induced theta_bar_QCD; unproved Planck-to-QCD eta_rot ansatze are excluded; multi-volume confined 4D SU(3)_c overrelaxation + smeared glueball checks, 2-loop Caswell-Jones RG, bipartite Hermitian-Yukawa CKM theta_bar_QCD suppression, and Skyrme-HLS + TF Pauli double-folded A=7,12 cluster BVPs are now closed in L3.2.7 (CERTIFIED_BU) and graduated L3.2.9_OPEN_NS_SKYRME (CONDITIONAL_EFT), while the Clay Millennium 4D analytic YM mass-gap existence proof is isolated in L3.2.0b_EFT_CLAY_4D_YANG_MILLS_ANALYTIC_MASS_GAP_POSTULATE [DEFERRED_UNSOLVED_MATH]. Lean 4 §31 certifies elementary algebraic witness inequalities."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_139_round49_ns_skyrme_su3_heatbath_strong_cp_and_cluster_closures.py::test_round49_fast_algebraic_and_lean4_smoke
+        - tests/test_139_round49_ns_skyrme_su3_heatbath_strong_cp_and_cluster_closures.py::test_l326_and_l329_ns_skyrme_su3_heatbath_strong_cp_and_cluster_closures
+      lean_ref: formal/VPFTCore.lean::cellular_skyrme_couplings_su3_mass_gap_strong_cp_and_cluster_identities
+    roadmap_tier: TIER_Z_HORIZON
+    campaign_id: Z4
+  - id: L3.2.7_MULTIVOLUME_CONFINED_4D_SU3_OVERRELAXATION_SMEARED_GLUEBALL_2LOOP_RG_AND_BIPARTITE_CKM_THETA_CLOSURE
+    wbs_path:
+      - L3_Solitons
+      - Generalized_BPS_Skyrme
+      - MultiVolume_SU3_2Loop_RG_And_Bipartite_CKM_Theta
+    title: "Multi-volume confined 4D SU(3)_c heat-bath + microcanonical overrelaxation & 4-axis APE 0++ correlator, 100% dimensionless 2-loop Caswell-Jones RG / tadpole scaling, & bipartite Hermitian-Yukawa CKM Strong-CP closure (NG-IV.112a/b/c, Lean 4 §39)"
+    statement: "Establishes strictly bottom-up, 100% dimensionless (CERTIFIED_BU; zero L3.2.0_EFT, L3.2.0b_EFT, CODATA, GeV, or MeV inputs) lattice, RG, and bipartite-flavor closures for Wave 4 Campaign #3 (Z4), paired with offline Core Lean 4 v4.28.0 Section 39 ([propext] only, 0 warnings, 0 sorry): (1) Pillar 1 (3-Volume Confined 4D SU(3)_c Heat-Bath + Exact Microcanonical Overrelaxation + Gauge-Covariant 4-Axis Spatial APE 0++ Correlator, NG-IV.112a): exact SU(2)-subgroup microcanonical overrelaxation R_2 = W_bar^2 preserves the 4D Wilson action to machine zero (|dS_W| = 0.000e+00), strictly gauge-covariant SVD polar SU(3) projection P(M) = exp(-i arg(det(U_s Vh))/3) U_s Vh preserves U^dag U = I_3 (2.00e-15), det U = +1 (2.58e-15), left+right SU(3) gauge covariance (7.55e-15), and exact local SU(3)_c gauge invariance of 2-step APE-smeared spatial plaquette timeslices (1.11e-16); 3-volume finite-size scaling across 4^4, 6^4, 8^4 at confined beta = 5.45 < beta_c(N_t=4) = 5.6925 yields stabilized plaquettes W11 = 0.48107+/-0.00563 -> 0.47835+/-0.00222 -> 0.47846+/-0.00157 (6^4->8^4 drift 0.0234%), positive Creutz string-tension ratios chi(2,2) = 0.5756+/-0.0159 -> 0.6070+/-0.0186 -> 0.6164+/-0.0041 (1.52% drift), monotonic Z_3-symmetric Polyakov-loop decay <|P|> = 0.05536+/-0.00350 -> 0.02178+/-0.00384 -> 0.01423+/-0.00175, and 2-step 4-axis gauge-invariant spatial APE-smeared 0++ effective glueball mass a m_0++^eff = 1.5282+/-0.3569 -> 1.4520+/-0.3506 -> 1.4643+/-0.2206 (0.839% 6^4->8^4 drift, m_0++^eff/sqrt(chi22) = 1.865 on 8^4, with block-jackknife uncertainties asserted on every MC observable), contrasted against deconfined 4^4 at beta = 7.40 > beta_c(4) (<|P|> = 0.35721+/-0.03193, 6.45x center-symmetry jump, chi22 = 0.12826, sealing NG-IV.112a); (2) Pillar 2 (100% Dimensionless 2-Loop Caswell-Jones RG & Parisi / Lepage-Mackenzie Tadpole Scaling, NG-IV.112b): exact SymPy (0 res) proves 2-loop RGI differential cancellation d(ln Lambda_2L)/d(ln mu) = (b_1^2/b_0^2) g^4 = O(g^4) vs. uncancelled 1-loop O(g^2) drift -(b_1/b_0) g^2 and asymptotic freedom positivity for N_f <= 16 vs. b_0(17) < 0 (Lean 4 §39; NG-IV.112b); pure-BU cellular a0_uv = 24.6378254 (certified in L5.2.11, matching L6.4.11) fixes dimensionless Lambda_RGI^(0)/mu_UV = 3.1553e-6 (4.08x 2-loop enhancement over 1-loop 7.7292e-7); and 3-beta confined 6^4 runs across beta in {5.30, 5.45, 5.60} < beta_c(6) = 5.8941 show monotone chi22 = 0.7152+/-0.0101 -> 0.6070+/-0.0186 -> 0.4782+/-0.0116 (<|P|> = 0.02076+/-0.00260, 0.02178+/-0.00384, 0.02273+/-0.00225), reduced 2-loop vs. 1-loop scaling CV (0.0550 < 0.0643), and 21.31x removal of bare-lattice Lambda_L offset via Parisi / Lepage-Mackenzie mean-field coupling g_MF^2 = 6/(beta W11) (177.18 -> 8.313); and (3) Pillar 3 (Bipartite-Parity Sigma_x P Positive-Definite Hermitian-Yukawa CKM Strong-CP Closure, NG-IV.112c): exact SymPy (0 res) and Lean 4 §39 prove 2x2 Hermitian determinant reality; deterministic 3x3 dimensionless strictly positive-definite Hermitian Yukawa matrices (Y_u = Y_u^dag > 0, Y_d = Y_d^dag > 0 with min_eval_u = 2.50e-5 > 0, min_eval_d = 3.20e-5 > 0, det Y_u > 0, det Y_d > 0 under L5.1.2 bipartite parity with real parity-symmetric VEV; noting Hermiticity alone restricts arg det in {0, pi} while positive-definite spectra select theta_q^(0) = 0 over pi) yield tree-level |theta_q^(0)| = 1.07e-13 === 0 simultaneously with unitary CKM (4.73e-16) Jarlskog CP violation J_CKM = +4.2072e-5, exact 1-loop and word-length <= 5 trace reality (8.27e-25), exact degree-6 Ellis-Gaillard commutator identity Im Tr(H_u^2 H_d^2 H_u H_d) === +(1/2) Im det([H_u, H_d]) (2.16e-14 rel err on O(1) pair, 7.15e-12 across 10^12 hierarchy), and radiative bound |delta theta_bar_CKM| = 3.16e-29 << 1e-10 vs. generic non-Hermitian Yukawa |theta_q^(0)| = 0.7002 (NG-IV.112c)."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: "Upgrades L3.2.6 to a 3-volume (4^4,6^4,8^4) and 3-beta (5.30,5.45,5.60) confined 4D SU(3)_c heat-bath + exact microcanonical overrelaxation (|dS_W|=0) + gauge-covariant SVD-polar 4-axis APE-smeared 0++ glueball benchmark (local gauge invariance 1.11e-16) with block-jackknife uncertainties on all observables (NG-IV.112a), proves 100% dimensionless 2-loop Caswell-Jones RG invariance & 21.31x Parisi/Lepage-Mackenzie tadpole offset reduction initialized purely from L5.2.11 a0_uv = 24.6378254 (NG-IV.112b), and proves bipartite-parity positive-definite Hermitian-Yukawa CKM Jarlskog CP violation (J_CKM = 4.21e-5) with tree/1-loop theta_q = 0 and degree-6 Ellis-Gaillard suppression 3.16e-29 << 1e-10 (NG-IV.112c), backed by Core Lean 4 §39 ([propext] only)."
+    depends_on:
+      - L1.1.9_OPEN_NUCLEATION
+      - L1.2.1
+      - L1.2.2_GV_KRONECKER_SU3_COMMUTANT
+      - L2.2.9_OPEN_KPORT
+      - L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE
+      - L3.2.4_LIGHT_NUCLEAR_MAGIC_FR_HELICITY_AND_COULOMB_SPLITTING
+      - L3.2.5_ALPHA_CLUSTER_NUCLEI_7LI_8BE_AND_12C_HOYLE_ROTOR
+      - L3.2.6_AB_INITIO_CELLULAR_SKYRME_COUPLINGS_4D_SU3_HEATBATH_MASS_GAP_AND_STRONG_CP_CLOSURE
+      - L5.1.2_BIPARTITE_STRONG_CP_ZERO_AND_ANOMALY_KAPPA_CW_LOCK
+      - L5.2.11_AB_INITIO_CELLULAR_ALPHA_EM_CHIRAL_SINGLE_TASTE_PATI_SALAM_SPHALERON_AND_PROTON_STABILITY_CLOSURE
+      - L5.3.5_DUAL_KELVIN_SU3_STRONG_COUPLING_AREA_LAW_CASIMIR_AND_Y_JUNCTION
+    action_fields_used:
+      - N_S3
+      - U_SU3_color
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 4D_Euclidean
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonperturbative_4d_su3_lattice_2loop_rg_and_bipartite_yukawa
+      scale_window: dK_dual_kelvin_links_to_dimensionless_confined_su3_and_ckm_traces
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: "Offline Core Lean 4 §39 ([propext] only, 0 sorry); SymPy 0 res (2-loop Caswell-Jones RGI, 1-loop drift, AF N_f<=16 vs 17, 2x2 Hermitian det); microcanonical OR dS_W=0.0, SVD polar SU(3) unit 2.00e-15 / det 2.58e-15 / gauge cov 7.55e-15 / APE local gauge inv 1.11e-16; 3-vol 4^4/6^4/8^4 beta=5.45 W11 drift 0.023%, chi22 drift 1.52%, am0++ 1.464+/-0.221 (drift 0.839%) + block-jackknife errors on all MC observables; deconf beta=7.40 |P| 6.45x jump; 3-beta 6^4 5.30/5.45/5.60 tadpole offset cut 21.31x; 3x3 PD Hermitian CKM min_eval>0, theta_q=1.07e-13, J_CKM=4.21e-5, EG rel err 2.16e-14 (O(1)) / 7.15e-12 (10^12 hier), delta_theta=3.16e-29"
+      referee_objections_logged:
+        - "Credits Creutz (1987) / Brown & Woch (1987) for SU(2)-subgroup microcanonical overrelaxation, Albanese et al. (1987) for spatial APE smearing, Caswell (1974) & Jones (1974) for the 2-loop SU(3) beta function, Parisi (1980) / Lepage & Mackenzie (1993) for mean-field tadpole-improved lattice coupling, Mohapatra & Senjanovic (1978) / Kuchimanchi (1995) for parity-symmetric Hermitian Yukawa Strong-CP suppression, and Ellis & Gaillard (1979) / Jarlskog (1985) for the degree-6 commutator invariant."
+        - "Strict Clay Millennium, coarse-beta lattice, & VEV scope disclosures: (i) Pillars 1-2 are explicitly scoped as finite-spacing quenched 4D SU(3)_c lattice benchmarks (at coarse confined beta in [5.30, 5.60], t=1 effective mass m_0++^eff/sqrt(chi22) ~ 1.87 reflects coarse O(a^2 sigma) and excited-state lattice artifacts relative to continuum quenched ~3.55) and do NOT claim an analytic a -> 0 Clay Millennium 4D Yang-Mills mass-gap proof (isolated in L3.2.0b_EFT_CLAY_4D_YANG_MILLS_ANALYTIC_MASS_GAP_POSTULATE [DEFERRED_UNSOLVED_MATH]); (ii) Pillar 3 proves bipartite-parity Sigma_x P positive-definite Hermitian-Yukawa Strong-CP suppression assuming a real parity-symmetric electroweak VEV (explicitly noting that Hermiticity alone restricts arg det(Y_u Y_d) in {0, pi} while positive-definite spectra det Y_u > 0, det Y_d > 0 select theta_q^(0) = 0 over pi), scoping dynamical multi-Higgs spontaneous CP phase stability to L5.2.9_OPEN_ALPHA_EM; and (iii) L3.2.7 contains zero CODATA/MeV/GeV or L3.2.0_EFT inputs (physical MeV/fm Skyrme-HLS nuclear clusters live strictly in CONDITIONAL_EFT L3.2.9_OPEN_NS_SKYRME)."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_147_round57_multivolume_su3_overrelaxation_rg_ckm_theta_and_skyrme_clusters.py::test_round57_fast_algebraic_and_lean4_smoke
+        - tests/test_147_round57_multivolume_su3_overrelaxation_rg_ckm_theta_and_skyrme_clusters.py::test_l327_and_l329_multivolume_su3_overrelaxation_rg_ckm_theta_and_skyrme_clusters
+        - tests/test_155_round65_yang_mills_chiral_smg_and_simplicial_qg_math_postulate_boundaries.py::test_l320b_l530b_and_l430b_math_postulate_bypasses_and_nogo_boundaries
+      lean_ref: formal/VPFTCore.lean::multivolume_su3_caswell_jones_af_bipartite_hermitian_det_and_wildermuth_identities
+    roadmap_tier: TIER_Z_HORIZON
+    campaign_id: Z4
+  - id: IMP.QFT.OSTERWALDER_SEILER_STRONG_COUPLING_SU3_MASS_GAP
+    wbs_path:
+      - L3_Solitons
+      - Imports
+      - Osterwalder_Seiler_Strong_Coupling_SU3_Mass_Gap
+    title: "Imported lattice-QFT theorem: Osterwalder-Seiler (1978) / Seiler (1982) / Kotecky-Preiss (1986) all-beta 4D SU(3) Wilson link OS reflection positivity & strong-coupling (KP_inf < 1) analytic infinite-volume mass gap"
+    statement: "Imports strictly within its rigorously proved lattice hypotheses (IMPORT_VALID_BU, zero weak-coupling beta -> infty Clay overclaim): (1) Osterwalder-Seiler (1978) universal 4D Euclidean Wilson plaquette link reflection positivity on compact SU(3) for ALL couplings beta >= 0 (constructing a positive-definite physical Hilbert space H_OS and self-adjoint transfer matrix 0 <= T <= 1 at any finite spacing d_K > 0); and (2) Osterwalder-Seiler (1978) / Seiler (1982) / Kotecky-Preiss (1986) convergent strong-coupling polymer/cluster expansion inside the strict 4D L^infty(SU(3)) convergence disk 21 e ||rho_beta||_infty < 1 (0 < beta < beta_OS), proving analytic infinite-volume (V = infty) thermodynamic existence, strictly positive plaquette-correlator mass gap a m_gap(beta) > 0, and linear area-law string tension a^2 sigma(beta) = -ln u_3(beta) + O(beta^4) > 0."
+    local_status: IMPORTED_THEOREM
+    claim_class: INHERITED_CONSEQUENCE
+    depends_on:
+      - L1.2.2_GV_KRONECKER_SU3_COMMUTANT
+      - L5.3.5_DUAL_KELVIN_SU3_STRONG_COUPLING_AREA_LAW_CASIMIR_AND_Y_JUNCTION
+      - L3.2.7_MULTIVOLUME_CONFINED_4D_SU3_OVERRELAXATION_SMEARED_GLUEBALL_2LOOP_RG_AND_BIPARTITE_CKM_THETA_CLOSURE
+    action_fields_used:
+      - U_SU3_color
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 4D_Euclidean
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: compact_4d_su3_wilson_lattice_strong_coupling_and_os_positivity
+      scale_window: finite_dK_all_beta_os_and_strong_coupling_cluster_disk
+    interface_contract:
+      source_citation: "Osterwalder & Seiler (Ann. Phys. 110, 440-471, 1978); Seiler (Lecture Notes in Physics 159, Ch. 3-5, 1982); Kotecky & Preiss (Commun. Math. Phys. 103, 491-498, 1986)"
+      imported_equation: "4D compact SU(3) Wilson link OS reflection positivity E_beta[(Theta F) F] >= 0 for all beta >= 0; strong-coupling polymer criterion 21 e ||exp((beta/3) Re Tr U)/c_0(beta) - 1||_{L^infty(SU(3))} < 1 => analytic V = infty mass gap a m_gap(beta) > 0 & area law"
+      required_hypotheses:
+        - h_id: H1_COMPACT_SU3_COLOR_HOLONOMY
+          description: "Color gauge variables live in the compact Lie group SU(3)_c with normalized Haar measure."
+          satisfied_by: L1.2.2_GV_KRONECKER_SU3_COMMUTANT
+        - h_id: H2_4D_EUCLIDEAN_WILSON_PLAQUETTE_ACTION
+          description: "4D Euclidean hypercubic Z^4 lattice gauge dynamics is governed by the nearest-neighbor Wilson plaquette action (21-plaquette link-sharing adjacency) with positive plaquette coupling beta >= 0."
+          satisfied_by: L3.2.7_MULTIVOLUME_CONFINED_4D_SU3_OVERRELAXATION_SMEARED_GLUEBALL_2LOOP_RG_AND_BIPARTITE_CKM_THETA_CLOSURE
+      non_contamination_checks:
+        - L5.3.5_DUAL_KELVIN_SU3_STRONG_COUPLING_AREA_LAW_CASIMIR_AND_Y_JUNCTION
+        - L3.2.7_MULTIVOLUME_CONFINED_4D_SU3_OVERRELAXATION_SMEARED_GLUEBALL_2LOOP_RG_AND_BIPARTITE_CKM_THETA_CLOSURE
+        - L4.3.20_IMPORT_CONTRACT_HYPOTHESIS_DISCHARGE_CURVED_DEC_POS_RADIUS_SEPTIC_GP_REGULARIZATION_AND_STUECKELBERG_TEGR_CLOSURE
+      prose_permission_block: "By Osterwalder & Seiler (1978), Seiler (1982), and Kotecky & Preiss (1986), 4D compact SU(3) Wilson lattice gauge theory on Z^4 satisfies exact link reflection positivity for every beta >= 0 and admits a convergent analytic infinite-volume mass gap and area law strictly inside the strong-coupling cluster disk 21 e ||rho_beta||_infty < 1 (with rooted closed-2-surface KP series <= 0.0664 <= 0.25 through beta = 0.015). In VPFT, H1-H2 are certified bottom-up in L1.2.2 and 4D Euclidean Z^4 L3.2.7, and dual-Kelvin / multi-volume non-contamination is verified in L5.3.5 and L3.2.7. We therefore import this theorem as a pure-BU contract (IMPORT_VALID_BU) inside L3.2.8 strictly for all-beta link OS positivity and strong-coupling 0 < beta < beta_OS, while explicitly proving NG-IV.120c that bridging out to VPFT's weak UV bare coupling beta_UV = 11.7637 (beta -> infty) still requires Clay's unsolved weak-coupling mass-gap proof isolated in L3.2.0b_EFT [DEFERRED_UNSOLVED_MATH].\n"
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_155_round65_yang_mills_chiral_smg_and_simplicial_qg_math_postulate_boundaries.py::test_l320b_l530b_and_l430b_math_postulate_bypasses_and_nogo_boundaries
+      lean_ref: formal/VPFTCore.lean::spin10_16weyl_all_anomaly_cancellation_and_os_strong_coupling_structural_closure
+    roadmap_tier: TIER_Z_HORIZON
+    campaign_id: Z4
+  - id: L3.2.8_OSTERWALDER_SEILER_STRONG_COUPLING_SU3_MASS_GAP_LINK_OS_POSITIVITY_AND_WEAK_COUPLING_CONTINUATION_NOGO
+    wbs_path:
+      - L3_Solitons
+      - Generalized_BPS_Skyrme
+      - Osterwalder_Seiler_Strong_Coupling_And_Weak_Coupling_NoGo
+    title: "4D SU(3)_c Osterwalder-Seiler Strong-Coupling Analytic V=infty Mass Gap, Universal All-Beta Wilson Link OS Reflection Positivity, & Weak-Coupling Continuation Obstruction at Physical Cellular beta_UV = 11.7637 (NG-IV.120c, Lean 4 §47)"
+    statement: "Certifies strictly bottom-up (CERTIFIED_BU, 100% dimensionless, zero empirical CODATA/GeV constants, backed by IMP.QFT.OSTERWALDER_SEILER_STRONG_COUPLING_SU3_MASS_GAP and offline Core Lean 4 v4.28.0 §47 [propext] only, 0 warnings, 0 sorry, 49 #print axioms) the exact finite-d_K boundary of Clay's 4D Yang-Mills mass gap (narrowing L3.2.0b_EFT without retiring it): (1) 3-grid (N_Weyl in {32, 64, 96}) exact 2D SU(3) maximal-torus Weyl integration (Haar moment errors 0.0 / 0.0 / 0.0 / 5.55e-17, u_3(0.05) 64->96 drift 4.94e-17, match to analytic series beta/18 + beta^2/216 err 3.37e-10) verifies the strict L^infty(SU(3)) 4D Kotecky-Preiss polymer criterion KP_inf(beta) = 21 e ||rho_beta||_infty < 1 across strong couplings beta in {0.005, 0.010, 0.015} (KP_inf = 0.2861, 0.5735, 0.8624 < 1.0), certifying rigorous analytic V = infty mass-gap lower bounds a m_gap^OS >= 5.0057, 2.2237, 0.5924 > 0 and leading area-law string tension 8.188, 7.495, 7.089 strictly inside the Osterwalder-Seiler strong-coupling disk; (2) direct 64-element Haar-QR SU(3) cross-plane Mercer kernel & 6-functional Gram-matrix verification confirms universal Wilson link OS reflection positivity across all three coupling regimes beta in {0.010, 5.450, 11.7637} (kernel_min_eval = +4.46e-6, +0.5162, +0.8058 > 0; gram_min_eval = +6.11e-6, +1.04e-3, +9.66e-4 > 0); and (3) proves NG-IV.120c (why finite physical spacing d_K > 0 CANNOT retire L3.2.0b_EFT): initializing purely from L5.2.11 / L3.2.7 cellular a0_uv = 24.6378254 locks VPFT's bare lattice coupling to weak UV coupling beta_UV^VPFT = (6/(4 pi)) a0_uv = 11.763695, where the strong-coupling polymer bound explodes by > 81,600x (KP_inf = 81,615.2, KP_L2 = 553.1 >> 1; already 4,765.2 at confined beta = 5.45) while exact SymPy 2-loop Caswell-Jones asymptotic scaling (11 N_c = 33 > 0, Lean 4 §47) forces confinement correlation length xi_QCD / d_K = (Lambda_RGI^(0)/mu_UV)^(-1) = 316,923 >> 1 lattice cells, proving analytically that permanence of m_gap(beta) > 0 from beta < beta_OS out to beta_UV^VPFT = 11.7637 (beta -> infty) remains equivalent to the unsolved Clay weak-coupling 4D Yang-Mills mass-gap problem."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: "Upgrades L3.2.7's finite-volume Monte Carlo confinement benchmarks with (i) exact 3-grid SU(3) Weyl maximal-torus verification of the rigorous L^infty Kotecky-Preiss / Osterwalder-Seiler analytic V = infty strong-coupling mass gap (KP_inf < 1 for beta in {0.005, 0.010, 0.015}), (ii) explicit all-beta Wilson link OS reflection-positivity Gram matrices through beta_UV^VPFT = 11.7637, and (iii) quantitative proof of NG-IV.120c showing KP_inf = 81,615 >> 1 and xi_QCD/d_K = 316,923 >> 1 at VPFT's pure-BU cellular UV coupling, sharply narrowing Clay postulate L3.2.0b_EFT (Core Lean 4 §47 [propext] only)."
+    depends_on:
+      - L1.2.2_GV_KRONECKER_SU3_COMMUTANT
+      - L5.2.11_AB_INITIO_CELLULAR_ALPHA_EM_CHIRAL_SINGLE_TASTE_PATI_SALAM_SPHALERON_AND_PROTON_STABILITY_CLOSURE
+      - L5.3.5_DUAL_KELVIN_SU3_STRONG_COUPLING_AREA_LAW_CASIMIR_AND_Y_JUNCTION
+      - L3.2.6_AB_INITIO_CELLULAR_SKYRME_COUPLINGS_4D_SU3_HEATBATH_MASS_GAP_AND_STRONG_CP_CLOSURE
+      - L3.2.7_MULTIVOLUME_CONFINED_4D_SU3_OVERRELAXATION_SMEARED_GLUEBALL_2LOOP_RG_AND_BIPARTITE_CKM_THETA_CLOSURE
+      - IMP.QFT.OSTERWALDER_SEILER_STRONG_COUPLING_SU3_MASS_GAP
+    action_fields_used:
+      - U_SU3_color
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 4D_Euclidean
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: compact_4d_su3_strong_to_weak_coupling_boundary
+      scale_window: finite_dK_strong_coupling_disk_to_vpft_uv_beta_11_76
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: "Offline Core Lean 4 §47 ([propext], 49 #print axioms, 11*N_c>=22 & 21-plaquette Z^4 adjacency); 3-grid N_Weyl=32/64/96 SU(3) Haar err<=5.55e-17, u3 drift 4.94e-17, series err 3.37e-10; KP_inf(0.005/0.010/0.015)=0.286/0.574/0.862<1 & rooted closed-surface KP series=2.16e-5/2.02e-3/0.0664<=0.25 => a m_gap^OS>=5.01/2.22/0.59; all-beta OS Gram min_eval>=+6.11e-6 at beta=0.01/5.45/11.7637; NG-IV.120c KP_inf(5.45)=4,765, KP_inf(11.7637)=81,615, xi_QCD/d_K=316,923"
+      referee_objections_logged:
+        - "Credits Osterwalder & Seiler (1978), Seiler (1982), Kotecky & Preiss (1986), Caswell (1974), Jones (1974), and Jaffe & Witten (2000)."
+        - "Strict Clay honesty boundary: L3.2.8 proves analytic V = infty mass-gap existence ONLY inside the rigorous strong-coupling disk KP_inf(beta) < 1 and link OS reflection positivity for all beta >= 0 at finite d_K > 0; it explicitly proves (NG-IV.120c) that bridging analytically from beta < beta_OS out to VPFT's physical weak bare UV coupling beta_UV^VPFT = 11.7637 (xi_QCD/d_K = 316,923 >> 1) without gap closure still requires the unsolved Clay Millennium 4D Yang-Mills proof in L3.2.0b_EFT [DEFERRED_UNSOLVED_MATH]."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_155_round65_yang_mills_chiral_smg_and_simplicial_qg_math_postulate_boundaries.py::test_round65_fast_algebraic_and_lean4_smoke
+        - tests/test_155_round65_yang_mills_chiral_smg_and_simplicial_qg_math_postulate_boundaries.py::test_l320b_l530b_and_l430b_math_postulate_bypasses_and_nogo_boundaries
+      lean_ref: formal/VPFTCore.lean::osterwalder_seiler_af_spin10_anomaly_and_multislice_os_witness_identities
+    roadmap_tier: TIER_Z_HORIZON
+    campaign_id: Z4
+  - id: L3.2.0b_EFT_CLAY_4D_YANG_MILLS_ANALYTIC_MASS_GAP_POSTULATE
+    wbs_path:
+      - L3_Solitons
+      - Generalized_BPS_Skyrme
+      - Deferred_Clay_4D_YM_Mass_Gap_Postulate
+    title: "Deferred Unsolved-Math Postulate (Narrowed by L3.2.8): Clay Millennium 4D SU(3)_c Weak-Coupling Analytic Mass-Gap Permanence (beta_OS -> beta_UV = 11.7637 -> infty, a -> 0)"
+    statement: "Explicitly isolates as a deferred pure-mathematics postulate (retired_by: [DEFERRED_UNSOLVED_MATH]) the narrowed core of the Clay Millennium Prize problem (Jaffe & Witten 2000) remaining beyond L3.2.7 (3-volume/3-beta confined 4D SU(3)_c MC) and L3.2.8 (CERTIFIED_BU all-beta Wilson link OS reflection positivity and Osterwalder-Seiler / Kotecky-Preiss strong-coupling 0 < beta < beta_OS analytic V = infty mass gap): namely, proving non-perturbative analytic permanence of a strictly positive mass gap Delta > 0 and absence of intervening phase transitions from the strong-coupling cluster disk out to VPFT's weak bare UV coupling beta_UV^VPFT = 11.7637 (xi_QCD / d_K = 316,923 >> 1; NG-IV.120c) and the continuum scaling limit beta -> infty, a -> 0."
+    local_status: POSTULATE_EFT
+    claim_class: INHERITED_CONSEQUENCE
+    depends_on: []
+    retired_by:
+      - DEFERRED_UNSOLVED_MATH
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonperturbative_continuum_4d_su3_yang_mills
+      scale_window: continuum_a_to_0_confinement_gap
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_147_round57_multivolume_su3_overrelaxation_rg_ckm_theta_and_skyrme_clusters.py::test_round57_fast_algebraic_and_lean4_smoke
+        - tests/test_155_round65_yang_mills_chiral_smg_and_simplicial_qg_math_postulate_boundaries.py::test_round65_fast_algebraic_and_lean4_smoke
+      lean_ref: null
+  - id: IMP.HADRON.HLS_KSRF_AND_NECCO_SOMMER_SU3_SCALE
+    wbs_path:
+      - L3_Solitons
+      - Imports
+      - Hadronic_HLS_KSRF_Bonn_And_Necco_Sommer_Scale
+    title: "Imported continuum hadronic EFT scale dictionary: HLS/KSRF/WZW vector coupling, CCL Roy-equation f_0(500) scalar pole, Bonn OBEP scalar-to-vector ratio, & Necco-Sommer quenched SU(3) reference"
+    statement: "Explicitly governs the continuum hadronic EFT scale and meson-exchange parameters used in CONDITIONAL_EFT Skyrme-HLS double-folding nuclear cluster BVPs (L3.2.9_OPEN_NS_SKYRME): (1) Hidden Local Symmetry / KSRF vector-meson mass and WZW N_c = 3 omega-baryon relation (F_pi = 92.2 MeV, e_S = g_{rho pi pi} = 5.95, M_omega = sqrt(2) e_S F_pi = 775.82 MeV, lam_6 = 3/(2 sqrt(2) F_pi) => g_{omega B} = M_omega lam_6 = (3/2) e_S = 8.9250, m_pi = 138.0 MeV); (2) Caprini-Colangelo-Leutwyler (2006) Roy-equation dispersive 2-pion scalar-isoscalar f_0(500) pole Re(M_sigma) = 441.0 MeV paired with the Machleidt (1989, 2001) Bonn OBEP scalar-to-vector coupling ratio g_{sigma N}/g_{omega N} = sqrt(8.10 / 20.0) = 0.6364; and (3) Necco & Sommer (2002) continuum quenched SU(3) Sommer scale reference r_0 sqrt(sigma) = 1.160(6) and quenched glueball ratio m_{0++}/sqrt(sigma) = 3.55(7) for honest comparison against L3.2.7's coarse finite-spacing lattice benchmarks."
+    local_status: IMPORTED_THEOREM
+    claim_class: INHERITED_CONSEQUENCE
+    depends_on:
+      - L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE
+      - L3.2.0_EFT
+      - L3.2.0b_EFT_CLAY_4D_YANG_MILLS_ANALYTIC_MASS_GAP_POSTULATE
+      - L3.2.6_AB_INITIO_CELLULAR_SKYRME_COUPLINGS_4D_SU3_HEATBATH_MASS_GAP_AND_STRONG_CP_CLOSURE
+      - L3.2.7_MULTIVOLUME_CONFINED_4D_SU3_OVERRELAXATION_SMEARED_GLUEBALL_2LOOP_RG_AND_BIPARTITE_CKM_THETA_CLOSURE
+      - L7.3.13_NLO_OPE_RHO_QUARTET_TENSOR_A7_CLUSTER_FOLDING_RADIAL_E1_CAPTURE_AND_COUPLED_IRK4_BBN_CLOSURE
+    action_fields_used:
+      - N_S3
+      - U_SU3_color
+      - A_mu
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_hadronic_skyrme_and_meson_exchange_eft
+      scale_window: MeV_nuclear_clusters_to_GeV_hadronic_confinement
+    interface_contract:
+      source_citation: "Kawarabayashi & Suzuki (1966); Riazuddin & Fayyazuddin (1966); Bando, Kugo & Yamawaki (PRL 54, 1215, 1985); Goldberger & Treiman (PR 110, 1178, 1958); Sakurai (Ann. Phys. 11, 1, 1960); Caprini, Colangelo & Leutwyler (PRL 96, 132001, 2006); Machleidt (Adv. Nucl. Phys. 19, 189, 1989; PRC 63, 024001, 2001); Necco & Sommer (NPB 622, 328, 2002); Tilley et al. (TUNL A=5-7 Evaluation, NPA 708, 3, 2002); Garg & Colo (PPNP 101, 55, 2018); Oertel et al. (RMP 89, 015007, 2017)"
+      imported_equation: "M_omega = sqrt(2) e_S F_pi (F_pi=92.2 MeV, e_S=5.95); lam_6 = N_c/(2 sqrt(2) F_pi) => g_{omega B} = (3/2) e_S = 8.925; Re(M_sigma) = 441 MeV; g_{sigma N}/g_{omega N} = sqrt(8.10/20.0) = 0.6364; quenched SU(3) r_0 sqrt(sigma) = 1.160(6), m_{0++}/sqrt(sigma) = 3.55(7)"
+      required_hypotheses:
+        - h_id: H1_HYDRO_SKYRME_STRUCTURE
+          description: "Smooth E_2 + E_4 + E_6 + V Generalized BPS-Skyrme soliton functional emerges bottom-up from VPFT's 3-Clebsch/Pauli-Hopf plenum."
+          satisfied_by: L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE
+        - h_id: H2_HADRONIC_COUPLING_CALIBRATION
+          description: "Positive hadronic chiral/Skyrme scale parameters (F_pi, e_S, lam_6, m_pi) are calibrated below 4 pi F_pi."
+          satisfied_by: L3.2.0_EFT
+        - h_id: H3_CLAY_CONTINUUM_YM_GAP
+          description: "Continuum 4D SU(3)_c Yang-Mills confinement and analytic mass-gap existence hold in the a -> 0 limit."
+          satisfied_by: L3.2.0b_EFT_CLAY_4D_YANG_MILLS_ANALYTIC_MASS_GAP_POSTULATE
+      non_contamination_checks:
+        - L3.2.6_AB_INITIO_CELLULAR_SKYRME_COUPLINGS_4D_SU3_HEATBATH_MASS_GAP_AND_STRONG_CP_CLOSURE
+        - L3.2.7_MULTIVOLUME_CONFINED_4D_SU3_OVERRELAXATION_SMEARED_GLUEBALL_2LOOP_RG_AND_BIPARTITE_CKM_THETA_CLOSURE
+        - L7.3.11_WZW_KSRF_DIRAC_RMF_HUGENHOLTZ_VAN_HOVE_NUCLEAR_EOS_AND_OH_TRIAXIAL_TM1_KOIDE_SEESAW_HIERARCHY_CLOSURE
+        - L7.3.12_BETHE_GOLDSTONE_GPRIME_ONE_THIRD_DERIVATION_POINT_RHF_OVERSTIFFENING_NOGO_AND_SKYRME_CORRELATED_RHF_NEUTRON_STAR_CLOSURE
+        - L7.3.13_NLO_OPE_RHO_QUARTET_TENSOR_A7_CLUSTER_FOLDING_RADIAL_E1_CAPTURE_AND_COUPLED_IRK4_BBN_CLOSURE
+      prose_permission_block: "By Bando-Kugo-Yamawaki (1985), Kawarabayashi-Suzuki / Riazuddin-Fayyazuddin (1966), Caprini-Colangelo-Leutwyler (2006), Machleidt (1989, 2001), and Necco & Sommer (2002), low-energy hadronic vector/scalar meson exchange and continuum quenched SU(3) scale setting are parameterized by (F_pi, e_S, M_omega, M_sigma, g_sigma/g_omega) and r_0 sqrt(sigma). In VPFT, H1 follows natively from L3.2.0_HYDRO_SKYRME_FUNCTIONAL_EQUIVALENCE, non-contamination and finite-spacing 3-volume/3-beta confined SU(3)_c + WZW-KSRF g_rho cancellation (extended to Hartree RMF in L7.3.11, full 5-channel Bethe-Goldstone/Skyrme-correlated RHF in L7.3.12, and NLO OPE+rho quartet tensor A=7 cluster folding + Numerov E1 capture in L7.3.13) are verified bottom-up in L3.2.6, L3.2.7, L7.3.11, L7.3.12, and L7.3.13, while H2 remains in L3.2.0_EFT and H3 (the Clay Millennium 4D YM analytic mass-gap existence proof) is isolated in L3.2.0b_EFT_CLAY_4D_YANG_MILLS_ANALYTIC_MASS_GAP_POSTULATE. We therefore import this hadronic scale dictionary explicitly inside CONDITIONAL_EFT synthesis L3.2.9_OPEN_NS_SKYRME and quarantined Pillar 4 of L7.3.11/L7.3.12/L7.3.13 without target inversion or Clay overclaims.\n"
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_147_round57_multivolume_su3_overrelaxation_rg_ckm_theta_and_skyrme_clusters.py::test_l327_and_l329_multivolume_su3_overrelaxation_rg_ckm_theta_and_skyrme_clusters
+      lean_ref: null
+  - id: L3.2.9_OPEN_NS_SKYRME
+    wbs_path:
+      - L3_Solitons
+      - Generalized_BPS_Skyrme
+      - Derive_Couplings_NS
+    title: "Graduated Campaign Z4 (CONDITIONAL_EFT): Multi-Volume Confined 4D SU(3)_c, 2-Loop RG, Bipartite CKM Strong CP, & Skyrme-HLS + Zero-Param TF Pauli A=7,12 Nuclear Cluster BVPs (NG-IV.112a-d, Lean 4 §39)"
+    statement: "Graduates TIER_Z_HORIZON Campaign Z4 (L3.2.9_OPEN_NS_SKYRME -> PASS_ANALYTIC_AND_NUMERIC, CONDITIONAL_EFT; closing 100% of L3_Solitons with 0/0 open nodes and unblocking L5.2.9_OPEN_ALPHA_EM) by synthesizing L3.2.7's pure bottom-up (CERTIFIED_BU) multi-volume 4D SU(3)_c lattice/RG/CKM Strong-CP closures with Pillar 4's Skyrme-HLS + zero-parameter Thomas-Fermi Pauli + zero-parameter 1/9 Dirac-Walecka spin-orbit double-folding nuclear cluster BVPs under L3.2.0_EFT, deferred-math L3.2.0b_EFT_CLAY_4D_YANG_MILLS_ANALYTIC_MASS_GAP_POSTULATE [DEFERRED_UNSOLVED_MATH], and explicit import contract IMP.HADRON.HLS_KSRF_AND_NECCO_SOMMER_SU3_SCALE: (1) Derrick-equilibrated Generalized BPS-Skyrme (E_2+E_4+E_6+E_0) radial baryon densities for B=1,3,4 (R_eq = 0.6713, 1.0346, 1.1487 fm; r_rms(3)=0.9104 fm, r_rms(4)=1.0108 fm; topological charge norm err 4.44e-16) double-folded in momentum space through WZW-KSRF omega repulsion (g_{omega B} = M_omega lam_6 = 8.9250, M_omega = 775.82 MeV), CCL Roy-equation f_0(500) scalar exchange (M_sigma = 441.0 MeV, Bonn g_sigma/g_omega = 0.6364), folded Skyrme Coulomb, and 100% zero-parameter 4-species Thomas-Fermi Pauli overlap (V_TF_43(0) = +161.54 MeV, V_TF_44(0) = +189.96 MeV -> total V_44(0) = +266.92 MeV core, -32.83 MeV pocket) with zero target inversion; (2) 3-grid (N in {240, 360, 480}) radial BVP with 100% zero-parameter 1/9 single-unpaired-nucleon Dirac-Walecka spin-orbit reproduces bound Mayer-Jensen-ordered A=7 mirror doublets at 2nd-order convergence (7Li: E(3/2-) = -1.9248 MeV, E(1/2-) = -1.5536 MeV, Delta E_SO = +0.3712 MeV, p = 1.9948; 7Be: E(3/2-) = -0.8640 MeV, E(1/2-) = -0.5168 MeV, Delta E_SO = +0.3472 MeV, Coulomb mirror shift +1.0608 MeV, p = 1.9949); (3) from the exact same 4+4 Skyrme-HLS + TF Pauli potential (14-Gaussian dilation-analytic + erf Coulomb expansion, fit err 0.706 MeV), 6D hyperradial 3-alpha 12C yields bound ground state E(0_1+) = -6.4799 MeV (|Im| = 6.98e-4 MeV, N=320->400 drift 1.55e-3 MeV) and Aguilar-Balslev-Combes complex-scaled positive-energy 0_2+ Hoyle resonance Re E(0_2+) = +1.0924 MeV (-0.00132 i MeV) stable to 151 eV across 3 scaling angles theta_CS in {0.05, 0.08, 0.11} (83.2x imaginary separation from rotated continuum -0.0685 -> -0.1094 -> -0.1502 MeV), 5.14 keV across 3 box radii R_max in {20, 24, 28} fm, and 780 eV across N in {240, 320, 400}; and (4) proves NG-IV.112d (lam_6 -> 0 eliminating WZW omega-repulsion triggers catastrophic multi-baryon collapse: 7Li -> -526.96 MeV, 12C -> -2596.38 MeV)."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: "Graduates Campaign Z4 (closing 100% of L3_Solitons and unblocking L5.2.9_OPEN_ALPHA_EM) by replacing Round 49's hardcoded Buck-Dover-Vary / Ali-Bodmer nuclear benchmarks with Derrick-equilibrated Skyrme-HLS + zero-parameter Thomas-Fermi Pauli + zero-parameter 1/9 Dirac-Walecka spin-orbit double-folding BVPs yielding 2nd-order convergent bound A=7 (7Li/7Be, p=1.995) mirror doublets and Aguilar-Balslev-Combes complex-scaled 3-alpha 12C (0_1+ bound -6.48 MeV, 0_2+ Hoyle resonance +1.0924 MeV with 151 eV angle & 5.14 keV box stability, 83.2x continuum separation, sealing NG-IV.112d lam_6->0 collapse), paired with L3.2.7's pure-BU multi-volume 4D SU(3)_c / 2-loop RG / bipartite CKM Strong-CP closures and explicit Clay YM deferral in L3.2.0b_EFT."
+    depends_on:
+      - L1.2.1
+      - L2.2.9_OPEN_KPORT
+      - L3.2.0_EFT
+      - L3.2.0b_EFT_CLAY_4D_YANG_MILLS_ANALYTIC_MASS_GAP_POSTULATE
+      - L3.2.1
+      - L3.2.4_LIGHT_NUCLEAR_MAGIC_FR_HELICITY_AND_COULOMB_SPLITTING
+      - L3.2.5_ALPHA_CLUSTER_NUCLEI_7LI_8BE_AND_12C_HOYLE_ROTOR
+      - L3.2.6_AB_INITIO_CELLULAR_SKYRME_COUPLINGS_4D_SU3_HEATBATH_MASS_GAP_AND_STRONG_CP_CLOSURE
+      - L3.2.7_MULTIVOLUME_CONFINED_4D_SU3_OVERRELAXATION_SMEARED_GLUEBALL_2LOOP_RG_AND_BIPARTITE_CKM_THETA_CLOSURE
+      - L3.2.8_OSTERWALDER_SEILER_STRONG_COUPLING_SU3_MASS_GAP_LINK_OS_POSITIVITY_AND_WEAK_COUPLING_CONTINUATION_NOGO
+      - L7.3.11_WZW_KSRF_DIRAC_RMF_HUGENHOLTZ_VAN_HOVE_NUCLEAR_EOS_AND_OH_TRIAXIAL_TM1_KOIDE_SEESAW_HIERARCHY_CLOSURE
+      - L7.3.12_BETHE_GOLDSTONE_GPRIME_ONE_THIRD_DERIVATION_POINT_RHF_OVERSTIFFENING_NOGO_AND_SKYRME_CORRELATED_RHF_NEUTRON_STAR_CLOSURE
+      - L7.3.13_NLO_OPE_RHO_QUARTET_TENSOR_A7_CLUSTER_FOLDING_RADIAL_E1_CAPTURE_AND_COUPLED_IRK4_BBN_CLOSURE
+      - IMP.HADRON.HLS_KSRF_AND_NECCO_SOMMER_SU3_SCALE
+    action_fields_used:
+      - N_S3
+      - U_SU3_color
+      - A_mu
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_hadronic_skyrme_and_nuclear_cluster_eft
+      scale_window: MeV_light_nuclear_clusters_to_GeV_hadronic_confinement
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "Offline Core Lean 4 §39 ([propext]); Derrick Skyrme B=1,3,4 norm err 4.44e-16; zero-param TF Pauli V_TF_43(0)=161.54 MeV, V_TF_44(0)=189.96 MeV; 3-grid N=240,360,480 A=7 p_Li=1.9948, p_Be=1.9949, dE_SO=0.3712/0.3472 MeV; 12C 14-Gauss fit err 0.706 MeV, E(0_1+)=-6.4799 MeV (|Im|=6.98e-4), 0_2+ Hoyle +1.0924 MeV across 3 angles (151 eV spread, 83.2x continuum separation), 3 boxes R_max=20..28 fm (5.14 keV spread), 3 grids N=240..400 (780 eV drift); NG-IV.112d lam6->0 collapse -526.96 / -2596.38 MeV"
+      referee_objections_logged:
+        - "Credits Aguilar & Combes (1971) / Balslev & Combes (1971) for dilation-analytic complex scaling, Brueckner et al. (1968) / Brink & Stancu (1975) for Thomas-Fermi nuclear overlap repulsion, Walecka (1974) / Serot & Walecka (1986) for relativistic scalar+vector spin-orbit additivity, and Wildermuth & Tang (1977) for A=7/A=12 cluster shell structure."
+        - "Strict CONDITIONAL_EFT epistemic boundary: (i) 3-volume/3-beta quenched 4D SU(3)_c lattice confinement, 2-loop Caswell-Jones RG, and bipartite Hermitian-Yukawa CKM Strong-CP suppression are pure bottom-up (CERTIFIED_BU in L3.2.7), while the Clay Millennium 4D analytic continuum Yang-Mills mass-gap existence proof is isolated in L3.2.0b_EFT_CLAY_4D_YANG_MILLS_ANALYTIC_MASS_GAP_POSTULATE [DEFERRED_UNSOLVED_MATH]; (ii) Pillar 4's Skyrme-HLS double-folding A=7,12 cluster BVPs explicitly inherit (F_pi, e_S, M_omega, M_sigma, g_sigma/g_omega) from L3.2.0_EFT and IMP.HADRON.HLS_KSRF_AND_NECCO_SOMMER_SU3_SCALE with zero experimental-binding target inversion (yielding honest predictions 7Li -1.925 vs -2.467 MeV, 7Be -0.864 vs -1.587 MeV, 12C 0_1+ -6.480 vs -7.275 MeV, 0_2+ Hoyle +1.092 vs +0.380 MeV); and (iii) dynamical multi-Higgs electroweak VEV CP-phase stability remains in unblocked L5.2.9_OPEN_ALPHA_EM."
+        - "Round 85 (L7.3.11, test_175, Lean 4 §67) extends L3.2.6's WZW-KSRF g_rho cancellation to both isoscalar omega and isovector rho^0 channels (G_omega/G_rho === 9, G_omega = 1016.83 MeV fm^3, G_rho = 112.98 MeV fm^3 at F_pi = 92.2 MeV), deriving a zero-parameter relativistic Dirac-RMF nuclear-matter & beta-equilibrated neutron-star EoS (M*(n_0)/m_N = 0.7597, K_0 = 265.41 MeV [+1.27 sigma], M_max = 2.0810 M_sun, R_1.418 = 11.99/12.37 km, R_2.073 = 10.94/11.09 km, GW170817 Lambda_1.4 = 561.5/562.1 <= 580; NG-IV.136a) that retires L7.3.7's fitted stiffness parameter b_s = 0.24."
+        - "Round 88 (Track A Step A2, L7.3.12, test_178, Lean 4 §70) upgrades L7.3.11 to zero-parameter 5-channel Relativistic Hartree-Fock (sigma, omega, pi-PV, rho-V, rho-T, rho-VT) at exact Bouyssy (1987) 1/(32 pi^4) normalization using L3.2.9's certified B=1 Skyrmion core radius R_eq(B=1) = 0.6713 fm < d_WS(6 n_0) = 1.258 fm (plus 2 R_eq = 1.3426 fm sensitivity): natively realizes Landau-Migdal g' === 1/3 via exact Bethe-Goldstone Fourier-Bessel antiderivatives (0 SymPy res), seals Point-RHF over-stiffening (NG-IV.139a: J_sym = 39.92 MeV [+2.57s], K_0 = 296.72 [+2.84s], Lambda_1.4 = 765.2 > 580 PRL 121 excluded) and Pion-Only softening (NG-IV.139b: M_max = 1.9958 M_sun < 2.00 M_sun), and cures Hartree's -2.34s J_sym deficit by 7.01x-12.58x to 32.77 MeV (+0.33s, Gauss Jastrow; M*_D/m_N = 0.7330, true M*_L/m_N = 0.7069, K_0 = 267.61 [+1.38s], L_sym = 82.58 [+0.85s], GW170817 Lambda_1.4 = 575.0 <= 580, M_max = 2.0583 M_sun [-0.21s]) and 31.10 MeV (-0.19s, exact sharp step; M*_D/m_N = 0.7467, true M*_L/m_N = 0.7276, K_0 = 261.13 [+1.06s], L_sym = 75.99 [+0.62s], Lambda_1.4 = 523.7 <= 580, M_max = 2.0261 M_sun [-0.68s]; 2 R_eq sensitivity M_max = 2.0615 M_sun [-0.17s], Lambda_1.4 = 548.8)."
+        - "Round 92 (Track A Step A6 — P3b Closure, L7.3.13, test_182, Lean 4 §74) upgrades L3.2.9's LO A=7 Skyrme-HLS cluster BVP to zero-parameter NLO 5-channel OPE + vector-rho quartet tensor doorway folding at L3.2.9's certified B=1 core R_eq(B=1) = 0.6713 fm: proves closed-shell 1st-order & frozen-(1s)^4 tensor nullity vs. exact 4-body Jacobi recoil doorway norm 96 & 100% S'=3/2 quartet purity (NG-IV.143a), proves uncompensated g'=1/3 Yukawa central Fock local-knock-on double-counting collapse (-189.30 / -186.95 MeV, V_ex(0) = -604.53 MeV vs. bare contact +353.22 MeV, NG-IV.143b(i)) and point-core pion-only Mayer-Jensen ground-state spin inversion (dSO = -0.2038 / -0.2099 MeV < 0, NG-IV.143b(ii)), resolves L3.2.9's -45.65% LO ^7Be underbinding (-0.8624 MeV) to -1.6306 MeV (+2.78% / 44 keV, Primary_Gauss_OBEP, dSO = +0.0784 MeV > 0, C^2 S = 0.9899; ^7Li = -2.7266 MeV, dSO = +0.0839 MeV > 0) and -1.6563 MeV (+4.40%, Primary_Step_OBEP, dSO = +0.0684 MeV > 0; 3-grid p = 2.0005), while honestly disclosing 2nd-order 2N antitensor SO compression (omitting N2LO 3NF SO) and coupling directly to a Numerov Coulomb-distorted E1 S_34/S_{t alpha} + Gamow IRK4 BBN solver exposing 4.82x-14.33x naive-Q^3 overshoot (NG-IV.143c(i)) and the 2.68x ANC^2 / 5.97x S_34(0) local-TF vs. Wildermuth N=3 1-node RGM peripheral dichotomy (NG-IV.143c(ii))."
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_147_round57_multivolume_su3_overrelaxation_rg_ckm_theta_and_skyrme_clusters.py::test_round57_fast_algebraic_and_lean4_smoke
+        - tests/test_147_round57_multivolume_su3_overrelaxation_rg_ckm_theta_and_skyrme_clusters.py::test_l327_and_l329_multivolume_su3_overrelaxation_rg_ckm_theta_and_skyrme_clusters
+        - tests/test_155_round65_yang_mills_chiral_smg_and_simplicial_qg_math_postulate_boundaries.py::test_l320b_l530b_and_l430b_math_postulate_bypasses_and_nogo_boundaries
+        - tests/test_175_round85_wzw_ksrf_dirac_rmf_nuclear_eos_and_oh_triaxial_tm1_koide_seesaw_closure.py::test_round85_fast_algebraic_and_lean4_smoke
+        - tests/test_178_round88_bethe_goldstone_gprime_dirac_rhf_nuclear_eos_and_skyrme_correlated_tov_closure.py::test_round88_fast_algebraic_and_lean4_smoke
+        - tests/test_182_round92_nlo_ope_tensor_a7_cluster_folding_e1_capture_and_irk4_bbn_closure.py::test_round92_fast_algebraic_and_lean4_smoke
+      lean_ref: formal/VPFTCore.lean::multivolume_su3_caswell_jones_af_bipartite_hermitian_det_and_wildermuth_identities
+    roadmap_tier: TIER_Z_HORIZON
+    campaign_id: Z4
+  - id: L3.2.11a_NOGO_UNSMEARED_WILSON_LOOP_OVERLAP_COLLAPSE_PURE_COULOMB_RADIAL_COMPRESSION_AND_ABELIAN_BJORKEN_SCALING_FAILURE
+    wbs_path:
+      - L3_Solitons
+      - Quenched_SU3_Cornell_Quarkonia_And_DGLAP
+      - Cornell_Unsmeared_Coulomb_And_DGLAP_NoGo
+    title: "Track-1 U-03a No-Go: Unsmeared Wilson-Loop Overlap Collapse (NG-IV.185a(i)), Pure-Coulomb Radial Level Compression (NG-IV.185a(ii)), and Bjorken/Abelian DGLAP Scaling Failures (NG-IV.185b) (Lean 4 §115)"
+    statement: "Proves three structural no-go obstructions in Track-1 domain U-03a strictly under C-01 Dual-Track AST Quarantine (Pillars 1-3 pure-BU across 31 AST-audited functions + offline Core Lean 4 §115 su3_cornell_casimir_hyperfine_cog_and_dglap_momentum_fixed_point_structural_closure with 123 axiom targets: 59 Tier-1 / 64 Tier-2, 0 sorry, [propext, Quot.sound]; dimensional lattice-scale, spectroscopic, and deep-inelastic confrontations live exclusively inside L7.3.13b_EFT): (1) NG-IV.185a(i) (Unsmeared Wilson-Loop Overlap Collapse): evaluating intermediate-to-infrared rectangular Wilson loops on unsmeared lattice links collapses ground-state quark-antiquark flux-tube overlap and inflates statistical variance at (R,T)=(3,3) on 6^4 SU(3)_c compared to spatial APE smearing (overlap boost 2.2207x, SNR reduction 1.3057x at beta=5.55); (2) NG-IV.185a(ii) (Pure-Coulomb Radial Level Compression): omitting the linear confining potential (sigma -> 0 in Cornell V = V_0 - alpha_V / r + sigma r) removes the confining scale above the orbital/radial barrier, compressing the dimensionless 2S-1S eigenvalue splitting by 33.6693x on 3-grid 4th-order RK4 integrations and failing to produce a linearly rising heavy-state spectrum; and (3) NG-IV.185b(i)-(ii) (Bjorken Fixed-Scale and Abelian C_A=0 DGLAP Scaling Obstructions): holding parton distributions scale-invariant enforces identically zero logarithmic slope dF_2/d(ln Q^2) = 0.0, while suppressing non-Abelian triple-gluon splitting (C_A -> 0) collapses low-x gluon growth by 6.0688x across high-Q^2 Mellin+Talbot evolution."
+    local_status: NOGO_PROVED
+    claim_class: ELIMINATION_NOGO
+    novelty_delta: "Formalizes Core Lean 4 §115 [propext, Quot.sound] and proves dimensionless lattice, radial ODE, and Mellin-evolution falsifications of unsmeared Wilson-loop overlap collapse (NG-IV.185a(i)), pure-Coulomb radial compression (NG-IV.185a(ii)), and exact Bjorken / Abelian C_A=0 scaling failures (NG-IV.185b)."
+    roadmap_tier: TIER_S_READY
+    campaign_id: U03a
+    depends_on:
+      - L1.2.2_GV_KRONECKER_SU3_COMMUTANT
+      - L3.2.7_MULTIVOLUME_CONFINED_4D_SU3_OVERRELAXATION_SMEARED_GLUEBALL_2LOOP_RG_AND_BIPARTITE_CKM_THETA_CLOSURE
+      - L3.2.8_OSTERWALDER_SEILER_STRONG_COUPLING_SU3_MASS_GAP_LINK_OS_POSITIVITY_AND_WEAK_COUPLING_CONTINUATION_NOGO
+      - L3.2.10_CHIRAL_QUARK_WZW_DIMENSIONLESS_SKYRME_RATIOS_AND_DERRICK_DTERM_SCALE_INVARIANCE
+      - L5.2.24_UNIFIED_PATI_SALAM_PQ_PL_BASIS_ALIGNMENT_HYPERCHARGE_BOTTOM_TAU_AND_SEQUENTIAL_SEESAW_RG_CLOSURE
+      - L5.2.27_QUENCHED_4D_SU4_2D4STAR_SYMANZIK_WILSON_FLOW_STRING_TENSION_CHITOP_AND_MESON_SPECTROSCOPY_CLOSURE
+      - L5.3.5_DUAL_KELVIN_SU3_STRONG_COUPLING_AREA_LAW_CASIMIR_AND_Y_JUNCTION
+      - L6.0.4_MASTER_ACTION_19_TO_5_ONTOLOGICAL_REDUCTION_AND_FROZEN_L0_TO_L8_PARAMETER_SPINE_CLOSURE
+      - L7.3.22_QUENCHED_SU3_THERMAL_DECONFINEMENT_NATIVE_2D4STAR_TKEL_Z3_CENTER_TRANSITION_AND_QHC_CFL_CROSSOVER_CLOSURE
+    action_fields_used:
+      - e_A_mu
+      - N_S3
+      - U_SU3_color
+      - Psi_D
+      - Psi_OhD_BCC
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: quenched_su3_cornell_confinement_and_2loop_dglap_nogo
+      scale_window: dimensionless_lattice_radial_quarkonia_and_mellin_dglap_nogo
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "Offline Core Lean 4 §115 (123 axiom targets: 59 Tier-1 / 64 Tier-2, 0 sorry); SymPy 7/7 0-res; NG-IV.185a(i) 6^4 beta=5.55 (3,3) boost=2.2207x, SNR=1.3057x; NG-IV.185a(ii) pure-Coulomb 2S-1S collapse 33.6693x; NG-IV.185b Bjorken slope err=0.0, Abelian C_A=0 low-x gluon suppression 6.0688x."
+      referee_objections_logged:
+        - "Credits Wilson (1974), Albanese et al. (1987), Sommer (1994), Eichten et al. (1978), De Rujula, Georgi & Glashow (1975), Altarelli & Parisi (1977), Curci, Furmanski & Petronzio (1980), and Moch, Vermaseren & Vogt (2004) for Wilson loops, APE smearing, force scales, Cornell potentials, Breit-Fermi hyperfine structure, and 2-loop DGLAP splitting kernels."
+        - "Strict C-01 Dual-Track Quarantine: NG-IV.185a/b dimensionless structural obstructions live exclusively in Pillars 1-3 (CERTIFIED_BU / NOGO_MILESTONE); dimensional Sommer scales, quarkonia MeV splittings, and DIS/PDF confrontations live strictly in Pillar 4 (L7.3.13b_EFT)."
+    narrative_role: nogo_theorem
+    verification:
+      pytest_refs:
+        - tests/test_224_round133_u03a_quenched_su3_cornell_quarkonia_and_2loop_dglap_closure.py::test_round133_fast_algebraic_and_lean4_smoke
+        - tests/test_224_round133_u03a_quenched_su3_cornell_quarkonia_and_2loop_dglap_closure.py::test_round133_l3211_u03a_full_quenched_su3_cornell_quarkonia_and_2loop_dglap_closure
+      lean_ref: formal/VPFTCore.lean::su3_cornell_casimir_hyperfine_cog_and_dglap_momentum_fixed_point_structural_closure
+  - id: L3.2.11_QUENCHED_SU3_CORNELL_STATIC_POTENTIAL_NATIVE_2D4STAR_TKEL_CONFINEMENT_BREIT_FERMI_QUARKONIA_AND_2LOOP_DGLAP_PDF_CLOSURE
+    wbs_path:
+      - L3_Solitons
+      - Quenched_SU3_Cornell_Quarkonia_And_DGLAP
+      - Cornell_Potential_Breit_Fermi_And_2Loop_DGLAP
+    title: "Track-1 U-03a Quenched SU(3)_c Cornell Potential, Native 2D_4* & T_Kel x Z_4 Confinement, Breit-Fermi Quarkonia COG, & 2-Loop DGLAP PDF Closure (Lean 4 §115)"
+    statement: "Closes Track-1 Unexplored Physics Domain U-03a strictly under C-01 Dual-Track AST Quarantine (Guard 0 verified: 31 pure-BU functions, 0 forbidden imports, 0 leaked empirical constants) and Core Lean 4 §115 (su3_cornell_casimir_hyperfine_cog_and_dglap_momentum_fixed_point_structural_closure, 123 axiom targets: 59 Tier-1 / 64 Tier-2, 0 sorry, [propext, Quot.sound]): (1) Pillar 1 proves 7/7 exact SymPy zero-residual identities locking SU(3) Casimirs (C_F=4/3, C_A=3, 1-loop Fischler a_1 = 31/3 - 10 N_f/9), dimensionless Sommer force-scale collapse r_0^2 F(x r_0) = alpha_V/x^2 + (c_S - alpha_V), S-wave spin-spin and P-wave spin-orbit/tensor center-of-gravity cancellations (14 f_2 - 5 f_1 - 2 f_0 = 0), and 2-loop LO+NLO DGLAP momentum sum conservation with exact UV asymptotic momentum fixed points f_q^* = 3 N_f/(16 + 3 N_f) and f_g^* = 16/(16 + 3 N_f); (2) Pillar 2 proves 9-step Newton-Schulz SU(3) polar projection (< 1e-14), 3D discrete Green's isotropy (< 1e-13), 6^4 Z^4 Cabibbo-Marinari OR & spatial APE gauge invariance (< 1e-13), confined vs weak Creutz ratios across Z^4 (chi22_conf=0.40872 vs 0.05606), native simplicial 2D_4* (chi22_conf=0.41531 vs 0.03628, OR dS=2.58e-13), and native T_Kel x Z_4 (chi22_conf=0.41087 vs 0.02301, OR dS=2.13e-14), while establishing NG-IV.185a(i) APE overlap/SNR gain; and (3) Pillar 3 proves 3-grid 4th-order RK4 radial convergence (p_Coul=3.9664 err=9.12e-7, p_{1S,2S,1P}=(3.9952,3.9932,4.0012)), exact S/P Breit-Fermi COG cancellation (0.0), NG-IV.185a(ii) 33.6693x pure-Coulomb compression, and 3-grid RK4 2-loop MVV/CFP80 DGLAP Mellin+Talbot evolution (p=4.0163, N=1,2 LO/NLO conservation <= 7.46e-13, momentum sum err=2.44e-15, f_g -> 0.52277 vs 16/31=0.51613, x_pivot=0.16114, and NG-IV.185b Bjorken/Abelian foils), while U-03b stays scoped to F-14 and dimensional scale/spectroscopy/PDF confrontations live exclusively in L7.3.13b_EFT."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: "Formalizes SU(3) Fischler Casimirs, Breit-Fermi COG identities, and 2-loop DGLAP momentum fixed points in Core Lean 4 §115 [propext, Quot.sound]; retires NG-IV.185a/b; closes pure-BU quenched Cornell confinement on Z^4, 2D_4*, and T_Kel x Z_4 alongside dimensionless Breit-Fermi quarkonia and 2-loop MVV/CFP80 DGLAP Mellin evolution."
+    roadmap_tier: TIER_S_READY
+    campaign_id: U03a
+    pivots_from:
+      - L3.2.11a_NOGO_UNSMEARED_WILSON_LOOP_OVERLAP_COLLAPSE_PURE_COULOMB_RADIAL_COMPRESSION_AND_ABELIAN_BJORKEN_SCALING_FAILURE
+    depends_on:
+      - L1.2.2_GV_KRONECKER_SU3_COMMUTANT
+      - L3.2.7_MULTIVOLUME_CONFINED_4D_SU3_OVERRELAXATION_SMEARED_GLUEBALL_2LOOP_RG_AND_BIPARTITE_CKM_THETA_CLOSURE
+      - L3.2.8_OSTERWALDER_SEILER_STRONG_COUPLING_SU3_MASS_GAP_LINK_OS_POSITIVITY_AND_WEAK_COUPLING_CONTINUATION_NOGO
+      - L3.2.10_CHIRAL_QUARK_WZW_DIMENSIONLESS_SKYRME_RATIOS_AND_DERRICK_DTERM_SCALE_INVARIANCE
+      - L5.2.24_UNIFIED_PATI_SALAM_PQ_PL_BASIS_ALIGNMENT_HYPERCHARGE_BOTTOM_TAU_AND_SEQUENTIAL_SEESAW_RG_CLOSURE
+      - L5.2.27_QUENCHED_4D_SU4_2D4STAR_SYMANZIK_WILSON_FLOW_STRING_TENSION_CHITOP_AND_MESON_SPECTROSCOPY_CLOSURE
+      - L5.3.5_DUAL_KELVIN_SU3_STRONG_COUPLING_AREA_LAW_CASIMIR_AND_Y_JUNCTION
+      - L6.0.4_MASTER_ACTION_19_TO_5_ONTOLOGICAL_REDUCTION_AND_FROZEN_L0_TO_L8_PARAMETER_SPINE_CLOSURE
+      - L7.3.22_QUENCHED_SU3_THERMAL_DECONFINEMENT_NATIVE_2D4STAR_TKEL_Z3_CENTER_TRANSITION_AND_QHC_CFL_CROSSOVER_CLOSURE
+    action_fields_used:
+      - e_A_mu
+      - N_S3
+      - U_SU3_color
+      - Psi_D
+      - Psi_OhD_BCC
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: quenched_su3_cornell_confinement_quarkonia_and_2loop_dglap
+      scale_window: dimensionless_lattice_radial_quarkonia_and_mellin_dglap
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "Offline Core Lean 4 §115 (123 axiom targets: 59 Tier-1 / 64 Tier-2, 0 sorry); SymPy 7/7 0-res; NS9 unit/det < 1e-14, 3D Green < 1e-13; 6^4 Z^4 chi22=0.40872 vs 0.05606, boost=2.2207x, SNR=1.3057x; 2D_4* chi22=0.41531 vs 0.03628 (OR 2.58e-13); T_Kel x Z_4 chi22=0.41087 vs 0.02301 (OR 2.13e-14); RK4 Cornell p=(3.9952,3.9932,4.0012), COG=0.0, NG-IV.185a 33.6693x; 2-loop DGLAP p=4.0163, mom_err=2.44e-15, f_g=0.52277 (16/31), x_pivot=0.16114, NG-IV.185b C_A=0 6.0688x."
+      referee_objections_logged:
+        - "Credits Wilson (1974), Sommer (1994), Eichten et al. (1978), De Rujula, Georgi & Glashow (1975), Altarelli & Parisi (1977), Curci, Furmanski & Petronzio (1980), and Moch, Vermaseren & Vogt (2004) for Cornell confinement, Breit-Fermi quarkonia splittings, and 2-loop DGLAP evolution."
+        - "Strict C-01 Dual-Track Quarantine: Pillars 1-3 compute dimensionless pure-BU quenched SU(3)_c, native 2D_4*/T_Kel confinement, radial Breit-Fermi, and Mellin DGLAP invariants across 31 AST-verified functions; dynamical fermion unquenched QCD / 3NF (U-03b) stays scoped to F-14, while dimensional lattice-scale, spectroscopic, and deep-inelastic confrontations live strictly in L7.3.13b_EFT."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_224_round133_u03a_quenched_su3_cornell_quarkonia_and_2loop_dglap_closure.py::test_round133_fast_algebraic_and_lean4_smoke
+        - tests/test_224_round133_u03a_quenched_su3_cornell_quarkonia_and_2loop_dglap_closure.py::test_round133_l3211_u03a_full_quenched_su3_cornell_quarkonia_and_2loop_dglap_closure
+      lean_ref: formal/VPFTCore.lean::su3_cornell_casimir_hyperfine_cog_and_dglap_momentum_fixed_point_structural_closure

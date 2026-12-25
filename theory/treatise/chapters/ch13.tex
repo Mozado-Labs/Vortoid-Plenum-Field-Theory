@@ -1,0 +1,234 @@
+% =============================================================================
+% Treatise Chapter 13 -- Covariant Plenum Dielectric Screening From 10 AU
+%   to the Cosmic Web
+% Standalone 7-beat narrative (25 active DAG nodes; paired with Appendix M)
+% =============================================================================
+\chapter{Covariant Plenum Dielectric Screening From 10~AU to the Cosmic Web}\label{ch:13}
+
+\scalelocator{12}{25}{\hyperref[ch:06]{Ch.~6}, \hyperref[ch:12]{Ch.~12}}{How does one covariant, parameter-free dielectric operator pass Cassini, Gaia~DR3, SPARC, KiDS-1000, X-COP, BOSS/eBOSS, and MICROSCOPE simultaneously?}
+
+\noindent\textbf{Chapter Scope.} \hyperref[ch:12]{Chapter~12} propagated the microscopic plenum across the early universe, ending with isorotating $Q$-hopfion dark matter, Harvey--Turner baryogenesis, frustrated $\thetaFourF = \pi$ vacuum flux, and Kubo thermal cluster decoherence $\SKubo$. This chapter tests the late-time gravitational response of that crystallized plenum across fifteen decades in physical scale---from Solar-System ephemerides at $10\,\mathrm{AU}$ and Gaia~DR3 wide binaries at $15\,\mathrm{kAU}$, through galactic rotation curves, KiDS-1000 weak lensing, X-COP galaxy clusters, and the triaxial cosmic web, down to atomic-clock constancy and the weak equivalence principle---using \textbf{25 active nodes} (indexed in \hyperref[app:O]{Appendix~O}, with lean analytical proofs and the explicit cosmological import contract paired one-to-one in \hyperref[app:M]{Appendix~M}).
+
+\section{Plain-Language Mechanism: One Bandpass Crystal Across Fifteen Decades}
+
+Why does the plenum look indistinguishable from Newtonian gravity inside the Solar System, amplify gravity cleanly in the outskirts of spiral galaxies, turn off inside hot galaxy clusters, and suppress excess large-scale clustering across the cosmic web? Think of the crystallized plenum not as a single rigid spring or a particle halo, but as a \emph{layered polarizable dielectric} with three built-in geometric filter scales: the four-form coherence length $\lFourF$ ($\ell_1$), the Kibble--Zurek grain-wall scale $\ell_2$, and the Peebles Wigner--Seitz cell radius $\RWS$ that neutralizes tidal dipoles between neighboring galactic basins.
+
+At tiny Solar-System and wide-binary distances ($r \ll \lFourF$), two consecutive Helmholtz screening stages erase the constant, linear, and quadratic terms of the anomalous acceleration simultaneously, forcing a smooth cubic turn-on $\propto (r/\lFourF)^3$ that keeps Saturn's orbit and nearby wide binaries virtually Newtonian~\cite{bertotti2003cassini,banik2024gaia}. Across kiloparsec galactic disks ($\ell_2 \ll r \ll \RWS$), the bandpass filter opens to unit gain, reproducing the radial acceleration relation (RAR)~\cite{mcgaugh2016rar} and flat outer rotation curves with the derived scale $\gStar = c_* H_0 / 6$~\cite{bekenstein_milgrom1984,milgrom2010qumond}. Beyond $\RWS$ in the cosmic web, tidal dipole neutrality shuts off excess long-range boosting so that structure growth ($\fsigEight$ and $\sigmaEight$) remains consistent with redshift-space distortions and weak lensing~\cite{alam2021eboss,mistele2024kids,planck2018params}. Finally, inside hot galaxy clusters ($k_B T \gg k_B T_{\mathrm{crit}} = \valKTCritKeV{}\,\mathrm{keV}$), Kubo thermal agitation~\cite{kubo1957} decoheres the polarization response ($\SKubo \ll 1$) so the observed X-COP hydrostatic mass is carried by normal-phase $Q$-hopfions~\cite{eckert2019xcop}.
+
+\begin{vpftanalogy}[Analogy vs.\ Exact Law --- Three-Stage Acoustic Bandpass \& Rigid Crystal Clocks]
+Picture a concert-hall wall built from three nested acoustic baffles: sub-centimeter ripples bounce off as if the wall were infinitely stiff, mid-band notes pass freely into the chamber, and ultra-long building-wide pressure waves cancel between adjacent rooms. At the same time, every atomic ruler inside the hall is locked to integer lattice windings, so clocks tick identically anywhere in the room. \emph{Exact law:} the unified susceptibility multiplies the Kubo thermal factor $\SKubo$, the smooth seam-thaw gate $W_{\mathrm{thaw}}(a)$, and the baryon-sourced three-scale bandpass operator $\fMaster$ with Fourier kernel
+\[
+  K_{\mathrm{master}}(k) = \frac{(k\RWS)^2}{(1 + k^2 \ell_1^2)(1 + k^2 \ell_2^2)(1 + k^2 \RWS^2)},
+\]
+carrying zero regime switches and zero ad~hoc $10\,\mathrm{Mpc}$ global cutoff. Meanwhile, the scalar-free 33-variable Dirac--Bergmann tetrad enforces exactly $2$ propagating tensor modes and $0$ runaway dilatons, locking $\dot{\alpha}/\alpha = \dot{\mu}/\mu = \dot{G}/G = 0$ (up to a sub-Planckian Hubble ceiling) and preserving composition-independent free fall $\etaWEP \to 0$.
+\end{vpftanalogy}
+
+\section{Void Averaging, AQUAL Screening, \& Covariant Relative-Torsion Completion}
+
+Before testing the unified bandpass operator across data, we clear the structural foundation: Buchert backreaction vanishes on a periodic cell, naive local-$\mu(x)$ or single-tetrad gravitational completions hit sharp no-go walls, and a dynamical St\"uckelberg reference coframe restores exact diffeomorphism Bianchi identities with only two massless tensor degrees of freedom.
+
+\begin{vpfttheorem}{Theorem 13.1 --- Void Averaging, Quadratic EFE, \& Helmholtz Dielectric Action \hfill \badgePureBU}
+\begin{theorem}[Buchert Nullity, BEC/Local-$\mu$ No-Gos, \& Potential-Screened Crossover]\label{thm:ch13-buchert-void-averaging-aqual-efe-and-bec-screening}
+Across the non-contamination check \texttt{L8.1.4\_BUCHERT\_3D\_VOID\_AVERAGING\_SACHS\_FOCUSING\_NOGO\_AND\_RAYTRACING\_CONVERGENCE} (\texttt{NON\_CONTAMINATION\_CHECK}) and pure-BU closures \texttt{L8.1.10}, \texttt{L8.1.12}, \texttt{L8.1.13}, and \texttt{L8.1.15} (with Solar-System, Gaia, SPARC, KiDS-1000, and X-COP comparisons isolated in the SI-anchored empirical-confrontation layer):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Buchert Void-Averaging Nullity \& Halo Scale Separation} (\texttt{L8.1.4}, \texttt{L8.1.10}): On a periodic 3-torus $\mathbb{T}^3$, the Buchert kinematic backreaction~\cite{buchert2000} is a pure total divergence ($Q_{\mathbb{T}^3} \equiv 0$), and zero-$\Lambda$ strong-energy-condition Sachs focusing cannot mimic late-time acceleration (\textsc{NG-IV.47}). In purely dimensionless units, cored-condensate vs.\ cuspy halo AQUAL profiles exhibit strict scale separation with cubic inner-disk mass suppression.
+  \item \textbf{Quadratic EFE, 1~Mpc Lensing, \& Cluster Dichotomy} (\texttt{L8.1.12}): The derived dielectric function $\mu(e) = e/\sqrt{1+e^2}$ yields the quadratic $e^{-2}$ external-field-effect (EFE) asymptotic boost $\eta_\infty(e) = [(1+e^2)/e]\arctan(1/\sqrt{1+e^2})$, eliminating the severe wide-binary excess of linear-transition MOND foils (\textsc{NG-IV.134a})~\cite{banik2024gaia,chae2024gaia}. Galaxy-bound truncated halos overshoot the flat $1\,\mathrm{Mpc}$ KiDS-1000~\cite{mistele2024kids} lensing profile (\textsc{NG-IV.134b}), whereas decohered normal-phase $Q$-hopfions match prior-free hydrostatic masses across all 11 relaxed X-COP clusters~\cite{eckert2019xcop} (\textsc{NG-IV.134c}).
+  \item \textbf{Microscopic BEC/SIDM \& Oort-Saddle No-Gos} (\texttt{L8.1.13}, \texttt{L8.1.15}): Three microscopic obstructions rule out point-particle $Q$-hopfion BEC/SIDM (\textsc{NG-IV.137a}), adiabatic Jeans-vs.-CMB incompatibility (\textsc{NG-IV.137b}), and the exact $u_*/(\rho_{\mathrm{crit}} c^2) = 1/108$ local-pressure overlap (\textsc{NG-IV.137c}). At the Solar--Galactic Oort saddle point ($\nabla\Phi_0 = 0$, nonzero tidal Frobenius curvature), \emph{every} local algebraic $\mu(|\nabla\Phi|/\gStar)$ law fails simultaneously against Cassini $Q_2$~\cite{hees2014cassini,desmond2024efe} and the SPARC RAR~\cite{mcgaugh2016rar} (\textsc{NG-IV.140a}). Adding a conservative second-order Helmholtz coherence scale opens a clean four-decade window while logarithmic-potential Jeans trapping (\textsc{NG-IV.140b}) is closed by late non-adiabatic grain-wall dispersion.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch13-buchert-void-averaging-aqual-efe-and-bec-screening}{App.~M.1} \hfill
+\ghPy{src/pft5/dag_round18_love_echoes_and_void_cosmo_closures}\;\ghPy{src/pft5/dag_round66_postulate_retirement_native_bcc_tvor_matching_optical_uv_coarsening_and_halo_aqual}\;\ghPy{src/pft5/dag_round83_aqual_efe_wide_binaries_1mpc_weak_lensing_and_xcop_cluster_phase_dichotomy}\;\ghPy{src/pft5/dag_round86_qhopfion_bec_jeans_nogo_and_variational_potential_screened_dielectric_crossover}\;\ghPy{src/pft5/dag_round89_oort_saddle_helmholtz_coherence_dielectric_and_qhopfion_jeans_trapping_closure}\;\ghLean{4192}{\S48}\;\ghLean{5329}{\S65}\;\ghLean{5536}{\S68}\;\ghLean{5747}{\S71}
+\end{vpfttheorem}
+
+Next we elevate the static Helmholtz--QUMOND dielectric to full four-dimensional Lorentz-covariant form on expanding FLRW spacetime ($H \neq 0$), establishing both exact gravitational-wave luminality ($c_{\mathrm{GW}} = c$)~\cite{abbott2017gw170817,abbott2018gw170817} and exact two-DOF Hamiltonian consistency.
+
+\begin{vpfttheorem}{Theorem 13.2 --- Covariant Teleparallel Dielectric, St\"uckelberg Coframe, \& 2-DOF Closure \hfill \badgePureBU}
+\begin{theorem}[Relative-Torsion Zero-Slip Gravity, Coherence Selection, \& Dirac--Bergmann Rank]\label{thm:ch13-covariant-teleparallel-dielectric-stueckelberg-and-dirac-bergmann-two-dof}
+Across pure-BU closures \texttt{L8.1.14}, \texttt{L8.1.18}, \texttt{L8.1.19}, and \texttt{L8.1.21} together with the paired elimination no-go \texttt{L8.1.21a}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Covariant Lensing, GW Luminality, \& Single-Tetrad Obstruction} (\texttt{L8.1.14}, \texttt{L8.1.19}): On asymptotically flat halos, the locally $SO^+(1,3)$-covariant teleparallel dielectric yields zero gravitational slip ($\Phi = \Psi$) and luminal gravitational waves ($\delta^{(1)} T_{\mathrm{TEGR}} \equiv 0 \implies c_{\mathrm{GW}} = c$, matching GW170817~\cite{abbott2017gw170817,abbott2018gw170817}) with zero Einstein--Aether vector. Three naive relativistic completions fail (\textsc{NG-IV.138a}), and the exact $9/2$ IBP Solar-System quadrupole audit flags raw local AQUAL against Cassini (\textsc{NG-IV.138b}). On expanding FLRW ($H \neq 0$), pure-tensor torsion is Weyl-conformal invariant, so any single-tetrad $f(t^2)$ model forces $\gamma_{\mathrm{PPN}} = (1+\mu)/2 \to 1/2$ and $\Phi'_{\mathrm{lens}}/\Phi' = (3+\mu)/4 \to 3/4$ (\textsc{NG-IV.147a}), while the remnant-Lorentz kinetic matrix carries rank-0 strong coupling (\textsc{NG-IV.147b}). Introducing an auxiliary reference coframe $\coframeAux{a}{\mu}$ restores relative-torsion Weyl decoupling, zero slip, and $c_{\mathrm{GW}} = c$.
+  \item \textbf{Polycrystalline Coherence Audit \& Dynamical Hills Evaporation} (\texttt{L8.1.18}): Bicrystal Boussinesq ceilings ($\ell_{\mathrm{Bouss}} < \xiDom/(2\sqrt{3})$), cubic $O \subset SO(3)$ rank-2 pinning nullity, and coupled Legendre-dual non-coercivity eliminate naive microscopic origins (\textsc{NG-IV.146a}), selecting quartic four-form coherence $\lFourF$ ($\ell_1$) paired with grain-wall scale $\ell_2$ in sequential elliptic double-Helmholtz QUMOND. Self-gravitating dynamical Hills~\cite{hills1980} potential shallowing clears pre-existing galactic mini-halos while preserving groups and clusters (\textsc{NG-IV.146b}).
+  \item \textbf{St\"uckelberg Noether Identity \& 33-Variable Dirac--Bergmann 2-DOF Proof} (\texttt{L8.1.21}, \texttt{L8.1.21a}): Freezing a non-dynamical reference coframe $\coframeRef{a}{\mu}$ breaches covariant Bianchi conservation ($\nabla^\mu T_{\mu\nu} \neq 0$, \textsc{NG-IV.155a}), while an indefinite $(1,2)$ auxiliary kinetic sector injects a Boulware--Deser ghost pole (\textsc{NG-IV.155b}). Promoting $\coframeRef{a}{\mu}$ to a dynamical St\"uckelberg coframe parameterized by $\xiStueck$ restores exact Noether/Bianchi identities; alongside the $\valRThreeNVels{}$-velocity perturbative Hessian audit ($16$ tetrad + $17$ auxiliary), the full covariant system has $16 + 6 + 17 = 39$ configuration variables ($6$ St\"uckelberg coordinates), so Dirac--Bergmann counting yields $\valRThreePhaseTotal{} - 2(20) - 34 = \valRThreePhasePhys{}$ physical phase-space dimensions, i.e.\ exactly $\valRThreePhysDOF{}$ propagating massless tensor degrees of freedom.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch13-covariant-teleparallel-dielectric-stueckelberg-and-dirac-bergmann-two-dof}{App.~M.2} \hfill
+\ghPy{src/pft5/dag_round87_covariant_teleparallel_dielectric_lensing_gw_and_cassini_efe_quadrupole_audit}\;\ghPy{src/pft5/dag_round95_polycrystalline_4form_coherence_variational_audit_minihalo_evaporation_and_kids1000_efe_lensing_closure}\;\ghPy{src/pft5/dag_round96_covariant_flrw_teleparallel_relative_torsion_qumond_spin_dressing_and_strong_coupling_closure}\;\ghPy{src/pft5/dag_round103_cassini_gaia_nogo_thaw_qumond_s8_and_stueckelberg_dirac_bergmann}\;\ghLean{5594}{\S69}\;\ghLean{6172}{\S77}\;\ghLean{6287}{\S78}\;\ghLean{6712}{\S85}
+\end{vpfttheorem}
+
+\section{Double-Helmholtz Screening, Curved Ellipticity, \& BAO \texorpdfstring{$S_8^*$}{S8*}}
+
+Why did single-Helmholtz screening fail to satisfy Cassini and Gaia simultaneously? A single Yukawa kernel $1/(1+k^2\ell_1^2)$ leaves a non-vanishing origin force cusp $\Psi_1'(0^+) = +1/(2\ell_1^2) \neq 0$, trapping Solar-System quadrupole bounds and wide-binary boosts behind a Pareto wall (\textsc{NG-IV.154a}). Convolving two sequential Helmholtz stages removes the cusp completely, while Eisenstein--Hu BAO physics~\cite{eisenstein_hu1998} and Wigner--Seitz dipole neutrality regulate large-scale clustering without a single free parameter.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch13_fig05_bao_wigner_seitz_s8_isw_and_curved_ellipticity.pdf}
+  \caption{\textbf{Thaw-Gating, Zero-Parameter BAO Wigner--Seitz $S_8^*$, \& Dirac--Bergmann DOF Lock.} \emph{(a)}~Dimensionless linear growth amplitude $D(k)$ across 3-grid RK4 integration ($p = \valRThreePGrowth{}$): seam-thaw gating holds the $k=1$ mode at $\valRThreeGatedRatio{}\times$ baseline, whereas the ungated \textsc{NG-IV.154b} foil explodes to $\valRThreeUngatedRatio{}\times$. \emph{(b)}~SI-anchored Eisenstein--Hu~\cite{eisenstein_hu1998} BAO Wigner--Seitz clustering ($\rDrag = \valRSevenRDragMpc{}\,\mathrm{Mpc}$, $\RWS = \valRSevenRWSMpc{}\,\mathrm{Mpc}$) yields $S_8^* = \valRSevenSEightWS{}$, eliminating the untruncated \textsc{NG-IV.159b} overshoot ($\valRSevenSEightNoGo{}$). \emph{(c)}~Exact $\valRThreeNVels{}$-variable Dirac--Bergmann phase-space reduction ($\valRThreePhaseTotal{} \to \valRThreePhasePhys{}$ physical dimensions, $\valRThreePhysDOF{}$ tensor DOFs) alongside stable low-$\ell$ ISW response ($\valRSevenISWRelPct{}\%$, $\valRSevenISWCVSig{}$ s.d.\ CV pull).}
+  \label{fig:ch13-bao-ws}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 13.3 --- Double-Helmholtz Green Kernel, Curved Ellipticity, \& BAO Wigner--Seitz \texorpdfstring{$S_8^*$}{S8*} \hfill \badgePureBU}
+\begin{theorem}[Cusp-Free Two-Stage Screening, Thaw-Gated Growth, \& Low-$\ell$ ISW Stability]\label{thm:ch13-double-helmholtz-green-curved-ellipticity-bao-wigner-seitz-s8-and-isw}
+Across pure-BU closures \texttt{L8.1.20} and \texttt{L8.1.23} and their paired elimination no-gos \texttt{L8.1.20a} and \texttt{L8.1.23a} (with EH98 BAO, $S_8$, and ISW comparisons isolated in the SI-anchored empirical-confrontation layer):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Double-Helmholtz 3D Convolution \& Thaw-Gated Growth} (\texttt{L8.1.20}, \texttt{L8.1.20a}): Three-grid 3D finite-volume integration of the sequential double-Helmholtz operator converges at second order ($p = \valRThreePTwoHFV{}$), replacing the single-Yukawa origin cusp and Chae--Cassini Pareto wall (\textsc{NG-IV.154a}) with smooth $\mathcal{O}(r^3)$ inner suppression. Smooth seam-thaw gating converges at fourth order ($p = \valRThreePGrowth{}$), keeping dimensionless $k=1$ growth at $\valRThreeGatedRatio{}\times$ baseline versus the ungated \textsc{NG-IV.154b} blowup ($\valRThreeUngatedRatio{}\times$).
+  \item \textbf{Nonlinear Curved Ellipticity} (\texttt{L8.1.23}, \texttt{L8.1.23a}): Whereas raw AQUAL loses uniform ellipticity across saddle points (\textsc{NG-IV.159a}), the nonlinear curved-background Dirac--Bergmann triangular operator stays strictly elliptic across the sampled manifold with minimum elliptic determinant $\valRSevenMinEllDet{} > 0$.
+  \item \textbf{Zero-Parameter BAO Wigner--Seitz $S_8^*$ \& Low-$\ell$ ISW} (\texttt{L8.1.23}, \texttt{L8.1.23a}): Fourth-order RK4 growth ($p = \valRSevenPRKFour{}$) suppresses the untruncated \textsc{NG-IV.159b} overshoot ratio ($\valRSevenUntruncOver{}$), and 3-grid ISW quadrature converges at $p = \valRSevenPISWQuad{}$. In SI-anchored evaluation, the Eisenstein--Hu~\cite{eisenstein_hu1998} sound horizon $\rDrag = \valRSevenRDragMpc{}\,\mathrm{Mpc}$ and Wigner--Seitz radius $\RWS = \valRSevenRWSMpc{}\,\mathrm{Mpc}$ deliver $S_8^* = \valRSevenSEightWS{}$ (vs.\ untruncated $\valRSevenSEightNoGo{}$) with low-$\ell$ ($\ell=2$) ISW shift $\valRSevenISWRelPct{}\%$ ($\valRSevenISWCVSig{}$ s.d.\ cosmic-variance pull).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch13-double-helmholtz-green-curved-ellipticity-bao-wigner-seitz-s8-and-isw}{App.~M.3} \hfill
+\ghPy{src/pft5/dag_round103_cassini_gaia_nogo_thaw_qumond_s8_and_stueckelberg_dirac_bergmann}\;\ghPy{src/pft5/dag_round107_nonlinear_curved_dirac_bergmann_zero_param_bao_wigner_seitz_s8_and_low_l_isw}\;\ghLean{6712}{\S85}\;\ghLean{6912}{\S89}
+\end{vpfttheorem}
+
+\section{The Unified Three-Scale Master Dielectric Operator Across Six Regimes}
+
+At this point every ingredient snaps together into a single, branch-free equation containing zero regime switches and zero ad~hoc $10\,\mathrm{Mpc}$ large-scale cutoff.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch13_fig01_master_dielectric_bandpass_and_six_regime_ladder.pdf}
+  \caption{\textbf{Unified Three-Scale Master Dielectric Bandpass \& Six-Regime Confrontation.} \emph{(a)}~Exact real-space radial bandpass kernel $\fMaster(r)$ evaluated with the cancellation-free sum-rule remainder from $\lFourF = \ell_1 = \valMasterLonePc{}\,\mathrm{pc}$ and $\ell_2 = \valLtwoKZPc{}\,\mathrm{pc}$ out to $\RWS = \valRSevenRWSMpc{}\,\mathrm{Mpc}$, rising smoothly as $\mathcal{O}(r^3)$ past Cassini ($10\,\mathrm{AU}$) and Gaia ($15\,\mathrm{kAU}$), plateauing across SPARC disks ($2$--$30\,\mathrm{kpc}$), and rolling off at $\RWS$. \emph{(b)}~Unit-gain galactic disk response compared against the \textsc{NG-IV.162a} global $10\,\mathrm{Mpc}$ low-pass foil (suppression factor $\valMasterNGGalSupp{}$). \emph{(c)}~Standardized SI-anchored pulls across empirical regimes, all inside the $2$ s.d.\ band.}
+  \label{fig:ch13-master-bandpass}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 13.4 --- Unified Three-Scale Master Dielectric \& Six-Regime Closure \hfill \badgePureBU}
+\begin{theorem}[Zero-Switch Baryon-Sourced Bandpass Operator Across 10~AU to Cosmic Web]\label{thm:ch13-unified-three-scale-zero-parameter-master-dielectric-six-regime-closure}
+Across pure-BU closure \texttt{L8.1.24} and paired elimination no-go \texttt{L8.1.24a} (with all dimensional regime comparisons isolated in the SI-anchored empirical-confrontation layer):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Three-Scale Partial-Fraction Sum Rules \& 3D FV Convergence}: Defining the baryon-sourced susceptibility $\chi_{\mathrm{master}} = f_{b,\mathrm{src}}\,\chi_Q(y_b)\,\SKubo(w,\Theta_T)\,W_{\mathrm{thaw}}(a)\,\fMaster$, the partial-fraction weights $\{w_i\}_{i=1}^3$ over $(\ell_1, \ell_2, \RWS)$ satisfy both the infrared-dipole sum rule $\sum_{i=1}^3 w_i = 0$ and the origin-cusp sum rule $\sum_{i=1}^3 w_i / L_i^2 = 0$. The 3-grid 3D spherical finite-volume cascade converges at second order ($p = \valMasterPOrder{}$, finest relative error $\valMasterFineErr{}$), eliminating catastrophic cancellation at $r \ll \ell_1$.
+  \item \textbf{Elimination of Global $10\,\mathrm{Mpc}$ Low-Pass \& Total-Matter Overcounting} (\texttt{L8.1.24a}): Imposing a global $10\,\mathrm{Mpc}$ low-pass cutoff annihilates galactic disk response by $\valMasterNGGalSupp{}$ (\textsc{NG-IV.162a}), while sourcing the dielectric on total matter rather than baryons overcounts clustering and pushes $S_8^*$ above the observational window ($\valSEightTotalMatterNoGo{}$ vs.\ $\valSEightUnified{}$, \textsc{NG-IV.162b}).
+  \item \textbf{Six-Regime SI-Anchored Confrontation}: Using $\lFourF = \valMasterLonePc{}\,\mathrm{pc}$, $\ell_2 = \valLtwoKZPc{}\,\mathrm{pc}$, and $\gStar = \valMasterGStarSI{}\,\mathrm{m\,s^{-2}}$ with \emph{zero} branching:
+  (i)~\emph{Cassini} ($10\,\mathrm{AU}$): $\chi = \valMasterCassiniChi{}$, $\delta g = \valMasterCassiniDgSI{}\,\mathrm{m\,s^{-2}}$, $Q_2$ proxy $\valMasterQTwoProxy{}\times 10^{-27}\,\mathrm{s^{-2}}$ (Desmond--Hees~\cite{desmond2024efe} pull $\valMasterDHPull{}$ s.d.);
+  (ii)~\emph{Gaia~DR3} ($15\,\mathrm{kAU}$): $\chi = \valMasterGaiaChi{}$, $\delta v = \valMasterGaiaDvPct{}\%$ (Banik~\cite{banik2024gaia} pull $\valMasterBanikSig{}$ s.d.);
+  (iii)~\emph{SPARC}~\cite{mcgaugh2016rar} ($2, 10, 30\,\mathrm{kpc}$): $\fMaster = (\valMasterSparcTwo{}, \valMasterSparcTen{}, \valMasterSparcThirty{})$, $30\,\mathrm{kpc}$ deviation vs.\ MOND $\valMasterSparcDevPct{}\%$, BTFR shift $\valMasterBTFRRelPct{}\%$;
+  (iv)~\emph{X-COP Abell~1795}~\cite{eckert2019xcop}: $\SKubo = \valMasterSKuboCluster{}$;
+  (v)~\emph{LSS}: $S_8^* = \valSEightUnified{}$ (vs.\ total-matter $\valSEightTotalMatterNoGo{}$), BOSS/eBOSS~\cite{alam2021eboss} $\fsigEight$ $\chi^2/\mathrm{dof} = \valMasterFSigChiDof{}$ (max pull $\valMasterMaxBossPull{}$ s.d.).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch13-unified-three-scale-zero-parameter-master-dielectric-six-regime-closure}{App.~M.4} \hfill
+\ghPy{src/pft5/dag_round110_unified_three_scale_master_dielectric_operator_and_six_regime_closure}\;\ghLean{7175}{\S92}
+\end{vpfttheorem}
+
+\section{Non-Linear 3D Triaxial QUMOND Cosmic Web, Hills Evaporation, \& DF44}
+
+Linear perturbation theory cannot capture anisotropic tidal filaments, triaxial Wigner--Seitz neutralizing cells, or satellite infall hysteresis inside a galaxy cluster. Full IEEE-754 double-precision 3D particle-mesh QUMOND production runs ($256^3$ mesh, 12/12 verification gates passed) promote the three-scale dielectric operator into the fully nonlinear cosmic web.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch13_fig02_3d_f06_triaxial_qumond_nbody_and_boss_fsigma8.pdf}
+  \caption{\textbf{3D Triaxial Wigner--Seitz Cell, $256^3$ QUMOND N-Body $S_8^*$, \& BOSS/eBOSS $\fsigEight(z)$.} \emph{(a)}~3D rendering of the triaxial dipole-neutralizing Wigner--Seitz cell ($\RWS = \valRSevenRWSMpc{}\,\mathrm{Mpc}$) with axis ratios $1.0 : 0.82 : 0.68$. \emph{(b)}~Three-grid 3D PM convergence ($p = \valFSixPOrderPM{}$): calibrated $S_8^*$ across box-ratio ($\valFSixSEightVpftStar{}$), stitched nonlinear ($\valFSixSEightStitched{}$), and linear-RSD ($\valFSixSEightLinRSD{}$) estimates vs.\ the calibrated $\Lambda$CDM reference and untruncated total-matter \textsc{NG-IV.165a} foil ($\valFSixSEightNoGoStar{}$; raw-box $8\,h^{-1}\mathrm{Mpc}$ rms fluctuation $\valSEightNBody{}$ vs.\ foil $\valSEightNBodyNoGo{}$). \emph{(c)}~BOSS/eBOSS~\cite{alam2021eboss} redshift-space growth-rate amplitude $\fsigEight(z)$ yielding $\chi^2/\mathrm{dof} = \valFSixFSigChiDof{}$ (max pull $\valFSixMaxBossPull{}$ s.d.).}
+  \label{fig:ch13-f06-nbody}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch13_fig03_3d_f06_hills_evaporation_kids1000_efe_and_df44.pdf}
+  \caption{\textbf{3D Cosmic-Web EFE, Self-Consistent Hills Hierarchy, \& DF44 Coma Infall Hysteresis.} \emph{(a)}~3D quantile elevation surface of the cosmic-web external field at $R_{\mathrm{env}} = \valFSixREnvMpc{}\,\mathrm{Mpc}$, showing a $\valFSixClustIsoMed{}\times$ median cluster-to-isolated contrast ($\valFSixClustPninety{}\times$ cluster 90th percentile vs.\ isolated median), driving KiDS-1000~\cite{mistele2024kids} marginalized lensing fits $\chi^2/\mathrm{dof} = \valFSixKidsLTGChi{}$ (LTG) and $\valFSixKidsAllChi{}$ (all galaxies). \emph{(b)}~Live Verlet Hills~\cite{hills1980} evaporation hierarchy ($p = \valFSixPVerlet{}$) at $z=0$: DDO~154 ($\valFSixRetDDO{}\%$), NGC~3198 ($\valFSixRetNGCThree{}\%$), MW-$L^*$ ($\valFSixRetMW{}\%$), NGC~2841 ($\valFSixRetNGCTwoEight{}\%$), and cluster A1795 ($\valFSixRetCluster{}\%$), contrasted with the frozen-well \textsc{NG-IV.165b} foil ($\valFSixRetNGFrozen{}\%$). \emph{(c)}~DF44~\cite{van_dokkum2019df44} Coma-infall RK4 hysteresis ($p = \valFSixDFPRKFour{}$) between pericenter $\valFSixDFRPeri{}\,r_{200}$ and splashback $\valFSixDFRSplash{}\,r_{200}$, splitting infall ($\valFSixDFHystIn{}\,\mathrm{km/s}$) from outgoing ($\valFSixDFHystOut{}\,\mathrm{km/s}$) dispersion with velocity-dispersion hysteresis split $\valFSixDFHystDelta{}\,\mathrm{km/s}$.}
+  \label{fig:ch13-f06-hills-df44}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 13.5 --- Triaxial 3D QUMOND N-Body, Cosmic-Web EFE, Hills Hierarchy, \& DF44 \hfill \badgePureBU}
+\begin{theorem}[Nonlinear 3D Cosmic Web, Dynamic Hills Evaporation, \& Infall Hysteresis]\label{thm:ch13-f06-triaxial-3d-qumond-nbody-cosmic-web-efe-hills-and-df44}
+Across pure-BU closure \texttt{L8.1.25} and paired elimination no-go \texttt{L8.1.25a} (with 3D observational comparisons isolated in the SI-anchored empirical-confrontation layer):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Triaxial 3D Particle-Mesh QUMOND \& \texttt{NG-IV.165a}}: Exact cloud-in-cell mass conservation and Wigner--Seitz dipole neutrality drive 3D PM convergence at $p = \valFSixPOrderPM{}$. SI-anchored outputs yield calibrated $S_8^*$ of $\valFSixSEightVpftStar{}$ (box-ratio), $\valFSixSEightStitched{}$ (stitched nonlinear), and $\valFSixSEightLinRSD{}$ (linear-RSD)---with raw-box $8\,h^{-1}\mathrm{Mpc}$ rms fluctuation $\valSEightNBody{}$---and BOSS/eBOSS~\cite{alam2021eboss} $\fsigEight$ $\chi^2/\mathrm{dof} = \valFSixFSigChiDof{}$ (max pull $\valFSixMaxBossPull{}$ s.d.), excluding untruncated total-matter 3D QUMOND overclustering (calibrated $S_8^* = \valFSixSEightNoGoStar{}$, raw-box $8\,h^{-1}\mathrm{Mpc}$ rms fluctuation $\valSEightNBodyNoGo{}$, \textsc{NG-IV.165a}).
+  \item \textbf{Ab Initio Cosmic-Web EFE \& KiDS-1000 Weak Lensing}: Measured within $R_{\mathrm{env}} = \valFSixREnvMpc{}\,\mathrm{Mpc}$, the cosmic-web external field shifts by $\valFSixClustIsoMed{}\times$ median between clusters and isolated fields ($\valFSixClustPninety{}\times$ cluster 90th percentile over isolated median), yielding marginalized KiDS-1000~\cite{mistele2024kids} lensing $\chi^2/\mathrm{dof} = \valFSixKidsLTGChi{}$ (LTG) and $\valFSixKidsAllChi{}$ (all galaxies).
+  \item \textbf{Live Hills Hierarchy (\texttt{NG-IV.165b}) \& DF44 Coma Hysteresis}: Symplectic Verlet integration ($p = \valFSixPVerlet{}$) tracks bound $z=0$ retention across DDO~154 ($\valFSixRetDDO{}\%$), NGC~3198 ($\valFSixRetNGCThree{}\%$), MW-$L^*$ ($\valFSixRetMW{}\%$), NGC~2841 ($\valFSixRetNGCTwoEight{}\%$), and Abell~1795 ($\valFSixRetCluster{}\%$), whereas freezing the total-matter potential well falsely over-retains $\valFSixRetNGFrozen{}\%$ in NGC~2841 (\textsc{NG-IV.165b}). Along a Coma-like orbit (RK4 order $p = \valFSixDFPRKFour{}$, pericenter $\valFSixDFRPeri{}\,r_{200}$, splashback $\valFSixDFRSplash{}\,r_{200}$), the ultra-diffuse galaxy DF44~\cite{van_dokkum2019df44} transitions from Newtonian $\valFSixDFNewtKms{}\,\mathrm{km/s}$ and deep-core minimum $\valFSixDFCoreMin{}\,\mathrm{km/s}$ toward isolated $\valFSixDFIsoKms{}\,\mathrm{km/s}$, producing an observable velocity-dispersion hysteresis split of $\valFSixDFHystDelta{}\,\mathrm{km/s}$ at $1.8\,r_{200}$ ($\valFSixDFHystIn{}$ vs.\ $\valFSixDFHystOut{}\,\mathrm{km/s}$).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch13-f06-triaxial-3d-qumond-nbody-cosmic-web-efe-hills-and-df44}{App.~M.5} \hfill
+\ghPy{src/pft5/dag_round113_triaxial_3d_qumond_nbody_hills_efe_and_df44_hysteresis_closure}\;\ghLean{8121}{\S95}
+\end{vpfttheorem}
+
+\section{Forward 3D Gaia DR3 Wide-Binary MCMC \& DR4 Forecast}
+
+Wide-binary stars separated by $2$--$30\,\mathrm{kAU}$ probe the low-acceleration frontier directly inside the Milky Way. Rather than relying on projected summary statistics, we evaluate a full forward 3D Kepler--EFE, RUWE-censored hierarchical inner-triple, 2D Rice-convolved Poisson-mixture Bayesian MCMC likelihood on live Gaia~DR3 wide-binary catalogs~\cite{banik2024gaia,chae2024gaia}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch13_fig04_f11_gaia_dr3_wide_binary_mcmc_and_dr4_forecast.pdf}
+  \caption{\textbf{Forward 3D Gaia~DR3 Wide-Binary Hierarchical-Triple MCMC \& DR4 Forecast.} \emph{(a)}~Posterior gravity-boost parameter $\alphaGrav$ across primary WBT ($\valFElevenAlphaMean{} \pm \valFElevenAlphaStd{}$, $\hat{R} = \valFElevenRHatMax{}$, $f_{\mathrm{multi}} = \valFElevenFMulti{}$), fixed-cut ($\valFElevenFixedAlpha{} \pm \valFElevenFixedStd{}$), and Chae~$\mathrm{RUWE}<1.2$ ($\valFElevenChaeAlpha{} \pm \valFElevenChaeStd{}$) runs, compared to VPFT double-Helmholtz ($\alphaGrav \approx 0$), unscreened VPFT ($\valFElevenAlphaUnscr{}$), and Simple~QUMOND ($\alphaGrav = 1$). \emph{(b)}~Hierarchical-triple validation: zero-triple photocentre omission produces a spurious $\valFElevenZSpurNaive{}$ s.d.\ boost (\textsc{NG-IV.171b}), while full injection recovery removes bias ($\valFElevenZBiasInjZero{}$ s.d.). \emph{(c)}~Gaia~DR4 66-month forecast tightening $\mathrm{s.d.}(\alphaGrav)$ to $\valFElevenDRFourSig{}$ ($\valFElevenDRRatio{}\times$ sharper, unscreened-EFE $\mathrm{SNR} = \valFElevenDRFourSNR{}$ s.d.) alongside Simple~QUMOND's $\valGaiaSimpleQumondExclSigma{}$ s.d.\ exclusion ($\Delta\ln\mathcal{L} = +\valFElevenDeltaLL{}$).}
+  \label{fig:ch13-f11-gaia}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 13.6 --- Forward 3D Gaia DR3 Wide-Binary MCMC \& DR4 Discrimination \hfill \badgePureBU}
+\begin{theorem}[Kepler--EFE Projection, Hierarchical-Triple Identifiability, \& Simple-QUMOND Exclusion]\label{thm:ch13-f11-gaia-dr3-wide-binary-hierarchical-triple-mcmc-and-dr4-forecast}
+Across pure-BU closure \texttt{L8.1.27} and paired elimination no-go \texttt{L8.1.27a} (with Gaia~DR3 catalog posteriors isolated in the SI-anchored empirical-confrontation layer):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Double-Helmholtz Cubic Screening vs.\ Unscreened \& Simple QUMOND}: At $15\,\mathrm{kAU}$, double-Helmholtz suppression delivers $\mathcal{F}_{2\mathrm{H}} = \valFElevenFtwoH{}$ ($\delta v = \valFElevenDvTwoHPct{}\%$), virtually indistinguishable from Newton ($\alphaGrav = 0$). By contrast, unscreened VPFT predicts $\eta_{\mathrm{unscr}} = \valFElevenEtaUnscr{}$ ($\delta v = \valFElevenDvUnscrPct{}\%$, $\alphaGrav = \valFElevenAlphaUnscr{}$), and Simple~QUMOND predicts $\delta v = \valFElevenDvSimplePct{}\%$ ($\alphaGrav = 1$).
+  \item \textbf{Estimator \& Photocentre-Triple No-Gos} (\texttt{L8.1.27a}): Using an unprojected circular-orbit estimator injects a $\valFElevenCircBiasPct{}\%$ median bias (\textsc{NG-IV.171a}), while setting the unresolved inner-triple fraction to zero mimics a false $\valFElevenZSpurNaive{}$ s.d.\ gravity boost (\textsc{NG-IV.171b}). Restoring hierarchical-triple marginalization recovers injected $\alphaGrav = 0$ with residual bias $\valFElevenZBiasInjZero{}$ s.d.
+  \item \textbf{Gaia DR3 Posterior \& DR4 66-Month Forecast}: Joint 32-walker logit-space MCMC ($\hat{R}_{\max} = \valFElevenRHatMax{}$) returns primary WBT $\alphaGrav = \valFElevenAlphaMean{} \pm \valFElevenAlphaStd{}$ ($f_{\mathrm{multi}} = \valFElevenFMulti{}$), fixed-cut $\valFElevenFixedAlpha{} \pm \valFElevenFixedStd{}$, and Chae~$\mathrm{RUWE}<1.2$~\cite{chae2024gaia} $\valFElevenChaeAlpha{} \pm \valFElevenChaeStd{}$. Four-branch model selection excludes Simple~QUMOND at $\valGaiaSimpleQumondExclSigma{}$ s.d.\ ($\Delta\ln\mathcal{L} = +\valFElevenDeltaLL{}$), leaves double-Helmholtz VPFT ($\alphaGrav \approx 0$) consistent with the primary WBT posterior within $\valFElevenZTwoHPull{}$ s.d., and forecasts Gaia~DR4 $\mathrm{s.d.}(\alphaGrav) = \valFElevenDRFourSig{}$ ($\valFElevenDRRatio{}\times$ improvement; unscreened-EFE $\mathrm{SNR} = \valFElevenDRFourSNR{}$ s.d.).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch13-f11-gaia-dr3-wide-binary-hierarchical-triple-mcmc-and-dr4-forecast}{App.~M.6} \hfill
+\ghPy{src/pft5/dag_round119_f11_gaia_wide_binary_mcmc_and_colab_provenance}\;\ghLean{9441}{\S101}
+\end{vpfttheorem}
+
+\section{Fundamental-Constant Constancy \& MICROSCOPE Equivalence Principle}
+
+Even if a modified-gravity screening law passes every astrophysical test, a hidden scalar dilaton would betray itself immediately through drifting atomic clocks~\cite{lange2021ptb}, quasar spectra~\cite{murphy2022espresso}, lunar laser ranging~\cite{williams2004llr}, or composition-dependent free fall~\cite{touboul2022microscope,schlamminger2008eotwash}. Because the VPFT tetrad is strictly scalar-free, topological Buckingham-$\Pi$ locking holds $\alpha$, $\mu$, and $G$ strictly constant while Laue--Virial balance eliminates composition dependence.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch13_fig06_u15_fundamental_constant_constancy_and_microscope_wep.pdf}
+  \caption{\textbf{Fundamental-Constant Constancy, MICROSCOPE WEP Pulls, \& 35-Variable Hessian Lock.} \emph{(a)}~Nine representative standardized SI-anchored empirical pulls from the 12-probe concordance suite---atomic-clock (PTB~Yb$^+$~\cite{lange2021ptb}), Oklo, VLT~ESPRESSO quasar~\cite{murphy2022espresso}, Planck~CMB, Apollo~LLR~\cite{williams2004llr}, MICROSCOPE~\cite{touboul2022microscope}, and E\"ot-Wash Be--Ti~\cite{schlamminger2008eotwash} tests (all 12 bounded by $\max|\text{pull}| = \valUFifteenMaxPull{}$ s.d.). \emph{(b)}~VPFT compared against BSBM runaway-dilaton (\textsc{NG-IV.183a}, ESPRESSO $\valUFifteenBSBMQuasSig{}$ s.d.) and Damour--Donoghue / Brown--$\rho$ WEP foils (\textsc{NG-IV.183b}, MICROSCOPE $\valUFifteenDDFoilSig{}$ and $\valUFifteenBrownSig{}$ s.d.). \emph{(c)}~Numerical convergence orders and cubic near-zone slope ($\valUFifteenCubicSlope{}$) alongside the 35-variable Hessian audit (33 ADM+Lorentz+17-auxiliary variables plus 2 test-mass species): zero Lorentz/auxiliary kinetic ranks and $2$ physical tensor DOFs.}
+  \label{fig:ch13-u15-wep}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 13.7 --- Topological Buckingham-$\Pi$ Constancy \& MICROSCOPE WEP Closure \hfill \badgePureBU}
+\begin{theorem}[Scalar-Free Tetrad, Zero Constant Drift, \& Composite-Atom Laue--Virial WEP]\label{thm:ch13-u15-fundamental-constant-constancy-buckingham-lock-and-microscope-wep}
+Across pure-BU closure \texttt{L8.1.28} and paired elimination no-go \texttt{L8.1.28a} (with clock, Oklo, quasar, LLR, MICROSCOPE, and E\"ot-Wash bounds isolated in the SI-anchored empirical-confrontation layer):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{BSBM Runaway-Dilaton No-Go (\texttt{NG-IV.183a})}: Adjoining a Bekenstein--Sandvik--Barrow--Magueijo (BSBM) scalar dilaton~\cite{sandvik_barrow_magueijo2002} inflates the 33-variable physical phase space from $4$ to $6$ dimensions, driving cosmological drift $|\delta\alpha/\alpha| = \valUFifteenBSBMFoil{}$ (3-grid FLRW RK4 order $p = \valUFifteenPFLRW{}$), eccentric dual-clock modulation $\valUFifteenDualBSBM{}$ (IRK4 order $p = \valUFifteenPIRKFour{}$), and VLT~ESPRESSO~\cite{murphy2022espresso} exclusion at $\valUFifteenBSBMQuasSig{}$ s.d.
+  \item \textbf{Laue--Virial Composite-Atom WEP (\texttt{NG-IV.183b})}: Breaking radial Laue--Virial equilibrium via a Damour--Donoghue~\cite{damour_donoghue2010} electrostatic dilaton exploits the Pt/Ti Coulomb-fraction contrast, violating MICROSCOPE~\cite{touboul2022microscope} at $\valUFifteenDDFoilSig{}$ s.d.\ (Brown--$\rho$ foil: $\valUFifteenBrownSig{}$ s.d.). On VPFT's scalar-free tetrad, 3-grid composite-atom integration ($p = \valUFifteenPLaueTi{}$) yields null residual $\etaWEP = \valUFifteenEtaLaue{}$, with double-Helmholtz orbital PPN suppression $\valUFifteenPPNSupp{}$ and cubic near-zone slope $\valUFifteenCubicSlope{}$.
+  \item \textbf{Quarantined Empirical Concordance}: Sub-Planckian drift ceiling $|\dot{G}/G| \le \valUFifteenGdotYr{}\,\mathrm{yr}^{-1}$ and MICROSCOPE total uncertainty $\valUFifteenMicroSig{}$ yield standardized pulls of $\valUFifteenPullPTB{}$ (PTB~Yb$^+$~\cite{lange2021ptb}), $\valUFifteenPullOklo{}$ (Oklo $^{149}\mathrm{Sm}$), $\valUFifteenPullESPR{}$ (ESPRESSO~\cite{murphy2022espresso}), $\valUFifteenPullLLR{}$ (Apollo~LLR~\cite{williams2004llr}), $\valUFifteenPullMicro{}$ (MICROSCOPE~\cite{touboul2022microscope}), and $\valUFifteenPullEotW{}$ (E\"ot-Wash Be--Ti~\cite{schlamminger2008eotwash}), all bounded by $\max|\text{pull}| = \valUFifteenMaxPull{}$ s.d.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch13-u15-fundamental-constant-constancy-buckingham-lock-and-microscope-wep}{App.~M.7} \hfill
+\ghPy{src/pft5/dag_round131_u15_fundamental_constant_constancy_and_microscope_wep_closure}\;\ghLean{12138}{\S113}
+\end{vpfttheorem}
+
+\section{Governed Cosmological EFT Import Bridge \& Summary Table}
+
+Every physical-unit observational confrontation in this chapter rests on an explicitly governed import contract separating pure bottom-up dimensionless theorems from empirical background inputs.
+
+\begin{vpfttheorem}{Theorem 13.8 --- Governed Cosmological EFT Bridge \& 3D Void Synthesis \hfill \badgeGovEFT{IMP.COSMO}}
+\begin{theorem}[Explicit \texttt{IMP.COSMO} Contract, \texttt{L8.9.2}, \& \texttt{L8.1.19b\_EFT} Quarantine]\label{thm:ch13-governed-cosmological-eft-bridge-import-contract-and-3d-void-benchmark}
+Across the import-contract node \texttt{IMP.COSMO.PLANCK\_BACKGROUND\_BBN\_RATES\_AND\_SPARC\_BENCHMARKS} (\texttt{IMPORT\_VALID\_EFT} / \texttt{INHERITED\_CONSEQUENCE}) and the two conditional synthesis children \texttt{L8.9.2\_OPEN\_3D\_VOID\_COSMO} and \texttt{L8.1.19b\_EFT\_DIMENSIONAL\_COSMOLOGY\_GALACTIC\_QUMOND\_AND\_DARK\_SECTOR\_CONFRONTATION} (\texttt{CONDITIONAL\_EFT}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Three-Step Import Contract}: Empirical background anchors ($H_0 = 67.4\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $\Omega_b h^2 = 0.02237$, $\gStar = c_* H_0 / 6 = \valMasterGStarSI{}\,\mathrm{m\,s^{-2}}$), BBN reaction rates, and photometric SPARC/KiDS-1000/X-COP/DESI~DR2/ACT~DR6 profiles~\cite{planck2018params,desi2025dr2,louis2025actdr6} enter \emph{solely} through the explicit contract reproduced verbatim in \hyperref[proof:ch13-governed-cosmological-eft-bridge-import-contract-and-3d-void-benchmark]{Appendix~M.8}, never inside dimensionless bottom-up proofs.
+  \item \textbf{3D Void \& Quarantine Synthesis}: \texttt{L8.9.2\_OPEN\_3D\_VOID\_COSMO} assembles the forward two-vector $Q$-hopfion relic, coupled $A=7$ BBN, and quasi-static 3D AQUAL 12-point SPARC closure, while \texttt{L8.1.19b\_EFT} quarantines all dimensional cosmology, galactic/cluster QUMOND, constant-constancy, and WEP observational confrontations with zero target inversion.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch13-governed-cosmological-eft-bridge-import-contract-and-3d-void-benchmark}{App.~M.8} \hfill
+\ghPy{src/pft5/dag_round58_multipole_boltzmann_3d_pm_void_ab_initio_qhopfion_and_covariant_sparc}\;\ghLean{3417}{\S40}
+\end{vpfttheorem}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Unified Six-Regime Master Dielectric \& Fundamental-Constant Summary (Quarantined SI-anchored; zero regime switches, $\lFourF = \valMasterLonePc{}\,\mathrm{pc}$, $\ell_2 = \valLtwoKZPc{}\,\mathrm{pc}$, $\RWS = \valRSevenRWSMpc{}\,\mathrm{Mpc}$).}
+  \label{tab:ch13-six-regime}
+  \scriptsize\setlength{\tabcolsep}{2.2pt}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Regime / Probe & Key Observable & VPFT Output & External / Pull \\
+    \midrule
+    Cassini ($10\,\mathrm{AU}$) & $\delta g$ / $Q_2$ proxy & $\valMasterCassiniDgSI{}\,\mathrm{m\,s^{-2}}$ / $\valMasterQTwoProxy{}\times 10^{-27}\,\mathrm{s^{-2}}$ & DH24: $\valMasterDHPull{}$ s.d. \\
+    Gaia~DR3 ($15\,\mathrm{kAU}$) & $\alphaGrav$ (WBT MCMC) & $\valFElevenAlphaMean{} \pm \valFElevenAlphaStd{}$ & Simple QUMOND: $\valGaiaSimpleQumondExclSigma{}$ s.d. \\
+    SPARC ($2$--$30\,\mathrm{kpc}$) & $\fMaster(30\,\mathrm{kpc})$ / BTFR & $\valMasterSparcThirty{}$ / $\valMasterBTFRRelPct{}\%$ & vs.\ MOND: $\valMasterSparcDevPct{}\%$ \\
+    KiDS-1000 ($1\,\mathrm{Mpc}$) & Marginalized $\Delta\Sigma(R)$ & LTG $\chi^2/\mathrm{dof} = \valFSixKidsLTGChi{}$ & All gal.: $\valFSixKidsAllChi{}$ \\
+    X-COP (Abell~1795) & Kubo suppression $\SKubo$ & $\valMasterSKuboCluster{}$ & Decohered normal phase \\
+    LSS / BOSS-eBOSS & $S_8^*$ / $\fsigEight$ & $\valSEightUnified{}$ (3D: $\valFSixSEightStitched{}$) & $\chi^2/\mathrm{dof}=\valFSixFSigChiDof{}$ ($\valFSixMaxBossPull{}$ s.d.) \\
+    ISW ($\ell = 2$) & Low-$\ell$ shift & $\valRSevenISWRelPct{}\%$ & CV pull: $\valRSevenISWCVSig{}$ s.d. \\
+    Clocks / WEP & Max pull (12 probes) & $\etaWEP = \valUFifteenEtaLaue{}$ & $\max|\text{pull}| = \valUFifteenMaxPull{}$ s.d. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{vpftnogo}[Chapter 13 Consolidated Elimination Ledger (28 Verified Tags)]
+\textbf{AQUAL, BEC, Covariant, \& Oort-Saddle Walls:} \textsc{NG-IV.134a/b/c} (linear-EFE Gaia excess, 1~Mpc truncated-halo lensing overshoot, superfluid-vs.-normal cluster dichotomy); \textsc{NG-IV.137a/b/c} (point-particle BEC/SIDM, adiabatic Jeans-vs.-CMB, $1/108$ stiffness/local-pressure overlap); \textsc{NG-IV.138a/b} (three naive relativistic completions \& raw local Cassini $Q_2$); \textsc{NG-IV.140a/b} (9/9 local $\mu(x)$ Oort-saddle failure \& cold Jeans trapping); \textsc{NG-IV.146a/b} (bicrystal Boussinesq/cubic pinning ceilings \& mini-halo evaporation); \textsc{NG-IV.147a/b} (single-tetrad $\gamma_{\mathrm{PPN}}\!\to\!1/2$ slip breach \& remnant-Lorentz strong coupling).\\
+\textbf{Double-Helmholtz, St\"uckelberg, BAO, 3D Web, Gaia, \& WEP Walls:} \textsc{NG-IV.154a/b} (single-Yukawa origin cusp / Pareto wall \& ungated $S_8$ blowup); \textsc{NG-IV.155a/b} (frozen-$\coframeRef{a}{\mu}$ Bianchi breach \& $(1,2)$ Boulware--Deser ghost); \textsc{NG-IV.159a/b} (raw AQUAL saddle ellipticity loss \& untruncated $S_8$ overshoot); \textsc{NG-IV.162a/b} (global $10\,\mathrm{Mpc}$ low-pass galactic annihilation \& total-matter overcount); \textsc{NG-IV.165a/b} (untruncated total-matter 3D QUMOND overclustering \& frozen-well Hills over-retention); \textsc{NG-IV.171a/b} (circular wide-binary bias \& zero-triple spurious boost); \textsc{NG-IV.183a/b} (BSBM runaway dilaton \& Damour--Donoghue / Brown--$\rho$ MICROSCOPE WEP breach).
+\end{vpftnogo}
+
+\begin{vpftboundary}[Scope \& Honest Limitations Boundary]
+All observational comparisons (Cassini, Gaia~DR3, SPARC, KiDS-1000, X-COP, BOSS/eBOSS, DF44, PTB~Yb$^+$, Oklo, VLT~ESPRESSO, Apollo~LLR, MICROSCOPE, E\"ot-Wash) reside strictly inside the SI-anchored empirical-confrontation and the governed \texttt{CONDITIONAL\_EFT} bridge (\texttt{IMP.COSMO}, \texttt{L8.9.2}, \texttt{L8.1.19b\_EFT}). Notice two transparent subtleties: (i)~the mesoscopic coherence length $\lFourF$ evaluates slightly differently between the frozen six-regime analytical spine ($\valMasterLonePc{}\,\mathrm{pc}$) and the dynamical 3D N-body/wide-binary calibration spines depending on the local background density convention, and (ii)~the Gaia~DR3 primary posterior exhibits sensitivity to the $\mathrm{RUWE}$ selection cut ($\valFElevenAlphaMean{}$ vs.\ $\valFElevenChaeAlpha{}$), motivating the decisive Gaia~DR4 66-month test ($\mathrm{s.d.}(\alphaGrav) = \valFElevenDRFourSig{}$). No deferred continuum-limit pure-math postulate is claimed closed. The final chapter synthesizes the entire edifice, tracks remaining open frontiers, and closes the treatise.
+\end{vpftboundary}

@@ -1,0 +1,227 @@
+% =============================================================================
+% Appendix B — Complete Analytical Proofs for Chapter 2
+% Mirrors Definition 2.1 through Theorem 2.16 strictly 1:1
+% =============================================================================
+\chapter{Proofs \& Analytical Identities for Chapter~2}\label{app:B}
+
+\noindent\textbf{Paired Main-Text Chapter:} \hyperref[ch:02]{Chapter~2} (\emph{Operational Quantum Foundations \& the Prequantized Kelvin K\"ahler Dipole}) \hfill \textbf{Active Nodes:} 45
+
+\medskip
+\noindent This appendix furnishes self-contained analytical proofs, countermodel derivations, and algebraic identities for all sixteen formal statements of Chapter~2 (Definition~\ref{def:ch02-vpft0-master-axiom}, Propositions~\ref{prop:ch02-classical-simplex-and-3d-pde-nogo}, \ref{prop:ch02-noncomplex-noether-wick-weyl-nogo}, \ref{prop:ch02-monopole-multidipole-triad-nogo}, \ref{prop:ch02-rayleigh-jeans-csl-welch-nogo}, and Theorems~\ref{thm:ch02-five-slot-quantum-reconstruction}--\ref{thm:ch02-fp05-quantum-thermodynamics-landauer-eth}). Executable verification scripts, automated tests, and Core Lean~4 proof lines are linked individually inside \hyperref[app:O]{Appendix~O}.
+
+% -----------------------------------------------------------------------------
+\section{Five-Slot Functorial Axiom and Complex Unitary Reconstruction}\label{sec:appB-axioms}
+
+\label{proof:def-ch02-vpft0-master-axiom}
+\appproofheader{Structure of Definition~\ref{def:ch02-vpft0-master-axiom}}{L0.0.2}{\badgePureBU}{def:ch02-vpft0-master-axiom}
+
+\begin{proof}
+We verify that the five slots ($P1$)--($P4$) unpack directly from a normalized symmetric-monoidal reflection-positive functor $\FVPFT:\BordRP\to\StateRev$~\cite{atiyah1988tqft} with zero redundant entries:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Functoriality and reflection positivity ($P1$):} Monoidal composition maps gluing along a shared 3-boundary $\Sigma$ to operator composition $\FVPFT(M_2\circ_\Sigma M_1)=\FVPFT(M_2)\circ\FVPFT(M_1)$, while the reflection involution $M\mapsto\overline{M}$ induces the positive-semidefinite pairing $\langle\overline{M},M\rangle\ge 0$. Non-trivial two-unit interaction excludes decoupled tensor-factor theories.
+  \item \emph{Monoidal product and binary encoding ($P2$):} Disjoint union satisfies $\FVPFT(\Sigma_A\sqcup\Sigma_B) = \FVPFT(\Sigma_A)\otimes\FVPFT(\Sigma_B)$, giving multiplicative capacity $K_{AB}=K_A K_B$ and universal reversible embedding of any $1<K<\infty$ into $n$ elementary binary units $S_2$ ($2^n\ge K$) obeying No Simultaneous Encoding ($\dim F_+ = \dim F_- = 0$).
+  \item \emph{Boundary diffeomorphisms ($P3a$):} Connected volume-preserving diffeomorphisms $\SDiff_0(\mathbb{R}^3)$ act as reversible automorphisms $\AutZero(S_K)$ without superselection barriers, inducing dual action on effects via $(g^*\!e)(\omega) = e(g\omega)$.
+  \item \emph{Local tomography ($P3b$):} Separating joint states via product effects $\{e_a\otimes e_b\}$ is equivalent to $\dim\mathrm{span}(\mathcal{E}_A\otimes\mathcal{E}_B) = d(K_A)d(K_B) = d(K_A K_B)$.
+  \item \emph{Monoidal unit ($P4$):} Strong monoidal normalization enforces $\FVPFT(\emptyset) = \mathbb{R}_{\ge 0}\cdot 1$ (unit vacuum super-determinant, probability normalization $\sum_i e_i(\omega) = 1$).
+\end{enumerate}
+The five explicit countermodels summarized in Table~\ref{tab:ch02-5x5-matrix} demonstrate that omitting any single slot preserves the remaining four while violating the omitted slot, yielding the exact $5\times 5$ independence matrix in Figure~\ref{fig:ch02-five-slot}(b). \qedhere
+\end{proof}
+
+\label{proof:thm-ch02-five-slot-quantum-reconstruction}
+\appproofheader{Proof of Theorem~\ref{thm:ch02-five-slot-quantum-reconstruction}}{IMP.QM.GPT, L0.0.3, L0.0.4, L6.9.1, EXP.FORMAL.LEAN4}{\badgeImportBU}{thm:ch02-five-slot-quantum-reconstruction}
+
+\begin{proof}
+We combine the governed external classification theorems under verified hypotheses $H_1$--$H_3$ with direct finite-dimensional algebraic checks:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Derived self-duality and subspace equivalence:} Hypotheses $H_1$ ($P2$ and $P1$ interaction), $H_2$ ($P3a$ pure-state transitivity with $\AutZero^*$-covariant effects), and $H_3$ ($P3b$ local tomography) satisfy the exact preconditions of M\"uller--Ududec~\cite{muller2012prl} and Masanes--M\"uller--Augusiak--P\'erez-Garc\'ia~\cite{masanes2013pnas} (building on~\cite{masanes2011njp}). By these theorems, the positive cone $C_K = \mathbb{R}_{\ge 0} S_K$ is strongly self-dual ($C_K^* = C_K$ under the unique $\AutZero$-invariant inner product), homogeneous on its interior, obeys No-Restriction ($\mathcal{E}_K^{\mathrm{phys}} = \mathcal{E}_K^{\mathrm{max}}$), and satisfies arbitrary-rank subspace equivalence $F_M \cong S_M$ for every $1 \le M \le K$. Thus former postulate ($P3c$) is a theorem.
+  \item \emph{Unique selection of $\mathbb{C}$ among Euclidean Jordan algebras:} By the Koecher--Vinberg theorem, every finite-dimensional homogeneous self-dual cone is the cone of squares of a formally real Euclidean Jordan algebra. By the Jordan--von Neumann--Wigner classification~\cite{jvnw1934}, the simple factors are symmetric real matrices $H_K(\mathbb{R})$ ($d_{\mathbb{R}} = K(K+1)/2$), Hermitian complex matrices $H_K(\mathbb{C})$ ($d_{\mathbb{C}} = K^2$), Hermitian quaternionic matrices $H_K(\mathbb{H})$ ($d_{\mathbb{H}} = K(2K-1)$), spin factors $V_n$ ($d = n+1$), and $H_3(\mathbb{O})$ ($d = 27$). Testing Eq.~\eqref{eq:ch02-local-tomography} on $K_A = K_B = K$:
+  \[
+    \frac{d_{\mathbb{R}}(K^2)}{d_{\mathbb{R}}(K)^2} = \frac{2(K^2+1)}{(K+1)^2} > 1,
+    \qquad
+    \frac{d_{\mathbb{H}}(K^2)}{d_{\mathbb{H}}(K)^2} = \frac{2K^2-1}{(2K-1)^2} < 1,
+    \qquad
+    \frac{d_{\mathbb{C}}(K^2)}{d_{\mathbb{C}}(K)^2} = \frac{K^4}{(K^2)^2} \equiv 1,
+  \]
+  for all $K \ge 2$ (plotted in Figure~\ref{fig:ch02-bloch-chsh}(b)), while $H_3(\mathbb{O})$ admits no tensor product ($K=3$ only) and spin factors fail $d(K^2) = d(K)^2$ except at $K=2$, where $V_3 \cong H_2(\mathbb{C})$. Hence $S_K = \mathcal{D}(\mathbb{C}^K)$ uniquely, with $d_{\mathrm{Bloch}} = K^2 - 1$ ($=3$ for $K=2$).
+  \item \emph{Non-quantum cone foils:} On a 2D cross-section, the boxworld $L^\infty$ square $[-1,1]^2$ has dual cone equal to the $L^1$ diamond $\{(x,y):|x|+|y|\le 1\} \neq [-1,1]^2$; more generally, for any $L^p$ ball ($1 \le p \le \infty$), its dual is the $L^q$ ball with $p^{-1}+q^{-1}=1$, so self-duality holds if and only if $p = q = 2$ (Figure~\ref{fig:ch02-bloch-chsh}(a)).
+  \item \emph{Unitary lift, Born rule, and CHSH saturation:} Connected automorphisms of $\mathcal{D}(\mathbb{C}^K)$ are projective unitary maps $\mathrm{Ad}_U$, lifting via Wigner--Bargmann--Stone~\cite{wigner_bargmann_stone} to strongly continuous one-parameter unitary groups $U(t) = \exp(-itH/\hbar_0)$ ($H = H^\dagger$). For generalized POVM effects $0 \le E \le I$ satisfying $\sum_i E_i = I$, Busch's theorem~\cite{busch2003} yields the unique probability assignment $p(E|\rho) = \operatorname{Tr}(\rho E)$ even at $K=2$. On the two-qubit singlet $|\psi^-\rangle = \frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)$ with planar analyzers spaced by $\theta$, the correlation is $E(\theta) = -\cos\theta$, giving the CHSH combination $|S(\theta)| = |3\cos\theta - \cos 3\theta|$, maximized at $\theta = \pi/4$ where $|S(\pi/4)| = 2\sqrt{2} = \valChshTsirelson > 2$. Finally, for $n$ composed binary units, $\dim\mathfrak{su}(2^n) = 4^n - 1$ compared with separable product dimension $3n$ ($15$ vs.\ $6$ at $n=2$). \qedhere
+\end{enumerate}
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Classical No-Go Wall, 4D-RP CTP, and Fluid-Quantum Bridges}\label{sec:appB-bridges}
+
+\label{proof:prop-ch02-classical-simplex-and-3d-pde-nogo}
+\appproofheader{Proof of Proposition~\ref{prop:ch02-classical-simplex-and-3d-pde-nogo}}{L0.0.5a, L6.2.3--L6.2.10, L6.2.12, L6.2.14, L6.2.18}{\badgeNoGo{B2}}{prop:ch02-classical-simplex-and-3d-pde-nogo}
+
+\begin{proof}
+Each class of classical or 3D-PDE substitutes breaks at least one necessary theorem condition:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt]
+  \item \emph{Classical simplex and post-selection:} Every extreme point of the $(K-1)$-simplex $\Delta_{K-1}$ is a vertex $v_i$; any affine bijection preserves the $K$ vertices, so $\mathrm{Aut}(\Delta_{K-1}) \cong S_K$ is discrete ($\dim\AutZero = 0$), violating ($P3a$). In a two-sheeted evolution conditioned on an unaveraged future state $\omega_f$, perturbing a future setting changes the normalized conditional past marginal, enabling retrocausal signaling.
+  \item \emph{Local-hidden-variable, signaling, and fine-tuning walls:} By Bell's theorem and CHSH, any factorizable local model obeys $|S| \le 2 < 2\sqrt{2}$. Adding state-dependent nonlinearities to single-particle Schr\"odinger dynamics allows distinguishing non-orthogonal mixtures at spacelike separation (Gisin--Polchinski signaling). Any classical causal DAG reproducing Bell violations without statistical independence violation requires measure-zero parameter fine-tuning~\cite{wood_spekkens2015}.
+  \item \emph{3D fluid, gauge, and stochastic walls:} On classical 3D phase spaces, joint distributions are nonnegative and cannot generate Wigner negativity required for joint contextuality/Bell violation. Equilibrium classical charged currents obey Bohr--van Leeuwen cancellation ($\partial F/\partial B = 0$ by shifting canonical momentum $\mathbf{p}\to\mathbf{p}-q\mathbf{A}$). Classical diffusive/MSRJD Langevin relaxations and permutation automata lack complex off-diagonal phase interference; thermal optical guidance fails under Callen--Welton fluctuation--dissipation swamping; classical real-space $J$-conjugation introduces superselection sectors blocking ($P3a$). \qedhere
+\end{enumerate}
+\end{proof}
+
+\label{proof:thm-ch02-4drp-boundary-and-ctp-equivalence}
+\appproofheader{Proof of Theorem~\ref{thm:ch02-4drp-boundary-and-ctp-equivalence}}{L0.0.5, L6.2.19, L6.2.20}{\badgePureBU}{thm:ch02-4drp-boundary-and-ctp-equivalence}
+
+\begin{proof}
+Consider the closed-time-path (CTP) generating functional on $M_+ \cup_{\Sigma_f} M_-$ with forward field $\phi_+$ and backward field $\phi_-$ matched at the future turn-around slice $\Sigma_f$:
+\[
+  Z[J_+, J_-] = \int \mathcal{D}\phi_+\,\mathcal{D}\phi_-\,\delta[\phi_+|_{\Sigma_f} - \phi_-|_{\Sigma_f}]\,
+  e^{i(S[\phi_+,J_+] - S[\phi_-,J_-])/\hbar_0}\,\rho_0(\phi_+|_{\Sigma_i}, \phi_-|_{\Sigma_i}).
+\]
+Switching to Keldysh variables $\phi_c = \frac{1}{2}(\phi_+ + \phi_-)$ and $\phi_q = \phi_+ - \phi_-$ with $J_\Delta = J_+ - J_-$, setting $J_\Delta = 0$ makes the future boundary sum equal to $\operatorname{Tr}(U^\dagger U \rho_0) = \operatorname{Tr}(\rho_0) = 1$, enforcing causal retarded response $\delta\langle \phi_c(t)\rangle/\delta J_\Delta(t') = 0$ for $t' > t$ (zero retrocausal signaling). Parseval's identity on the two-sheeted amplitude inner product $\sum_k |\langle k|\psi\rangle|^2 = \|\psi\|^2$ fixes the probability exponent uniquely to $p = 2$. Finally, the $3\times 5$ $[M,L,T]$ exponent matrix of $\{\cstar, G, \hbar_0, d_K, \rho_0\}$ has non-vanishing $3\times 3$ minor in $(\cstar, \hbar_0, d_K)$, establishing exact rank $3$ and nullity $2$ (agreeing with Chapter~\ref{ch:01}'s Buckingham-$\Pi$ cascade). \qedhere
+\end{proof}
+
+\label{proof:thm-ch02-hopf-madelung-wallstrom-fisher}
+\appproofheader{Proof of Theorem~\ref{thm:ch02-hopf-madelung-wallstrom-fisher}}{L6.2.1, L6.2.2, L6.2.17}{\badgePureBU}{thm:ch02-hopf-madelung-wallstrom-fisher}
+
+\begin{proof}
+Parameterize a Pauli spinor $\Psi = \sqrt{\rho}\,\chi \in \mathbb{C}^2$ with $\chi = (\cos\frac{\vartheta}{2} e^{-i\varphi/2},\, \sin\frac{\vartheta}{2} e^{+i\varphi/2})^T e^{i\alpha_0}$. Defining the unit spin vector $\mathbf{s} = \chi^\dagger\sigmaPauli\chi = (\sin\vartheta\cos\varphi,\sin\vartheta\sin\varphi,\cos\vartheta)$ and Madelung velocity $\mathbf{v} = \frac{\hbar_0}{m}(\nabla\alpha_0 - \frac{1}{2}\cos\vartheta\,\nabla\varphi)$, the kinetic density separates identically as
+\[
+  \frac{\hbar_0^2}{2m}|\nabla\Psi|^2
+  = \frac{1}{2}m\rho|\mathbf{v}|^2 + \frac{\hbar_0^2}{8m}\frac{|\nabla\rho|^2}{\rho} + \frac{\hbar_0^2}{8m}\rho|\nabla\mathbf{s}|^2.
+\]
+The second term is exactly the Fisher information density $\frac{\hbar_0^2}{8m} I_F[\rho]$ (coefficient $1/8$); its variation gives the Bohm quantum potential $-\frac{\hbar_0^2}{2m}\frac{\nabla^2\sqrt{\rho}}{\sqrt{\rho}}$. Because $\Phi \in \mathbb{R}^4 \cong \mathbb{C}^2$ is globally single-valued, the vorticity satisfies the Mermin--Ho identity $(\nabla\times\mathbf{v})_i = \frac{\hbar_0}{4m}\epsilon_{ijk}\,\mathbf{s}\cdot(\partial_j\mathbf{s}\times\partial_k\mathbf{s})$ plus quantized $\mathrm{SU}(2)$ phase windings $\oint \mathbf{v}\cdot\dd\mathbf{l} = n\Gamma_0$ with $\Gamma_0 = 2\pi\hbar_0/m$, resolving Wallstrom's obstruction~\cite{wallstrom1994}. Equating the osmotic velocity $\mathbf{u}_{\mathrm{osm}} = \DVPFT\nabla\ln\rho$ kinetic energy $\frac{1}{2}m\rho|\mathbf{u}_{\mathrm{osm}}|^2$ to the Fisher term $\frac{\hbar_0^2}{8m}\rho|\nabla\ln\rho|^2$ yields $\DVPFT = \hbar_0/(2m) = \Gamma_0/(4\pi)$ identically. Taking the limit where $\nabla\mathbf{s}$ and Fisher pressure vanish recovers classical Takabayasi--Liouville hydrodynamics. \qedhere
+\end{proof}
+
+\label{proof:thm-ch02-kks-hoppe-arnold-helmholtz-hbar}
+\appproofheader{Proof of Theorem~\ref{thm:ch02-kks-hoppe-arnold-helmholtz-hbar}}{L6.2.11, L6.2.13, L6.2.15, L6.2.16, L6.2.21--L6.2.23}{\badgePureBU}{thm:ch02-kks-hoppe-arnold-helmholtz-hbar}
+
+\begin{proof}
+Under the Hoppe map from spherical harmonics $Y_{\ell m}$ ($\ell < K$) on $S^2$ to traceless Hermitian $K\times K$ matrices $T_{\ell m}\in i\mathfrak{su}(K)$, Poisson brackets map to scaled commutators $\{f,g\} \mapsto \frac{K}{2i}[F,G] + O(K^{-2})$ and surface integrals map to $\frac{4\pi}{K}\operatorname{Tr}$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Zero-Grassmann diagonal elimination:} Any mutually commuting diagonal tuple $[X_i,X_j]=0$ yields zero Yang--Mills/Hoppe commutator potential $-\operatorname{Tr}[X_i,X_j]^2 = 0$, decoupling classical trajectories while non-commuting matrix blocks generate finite confining tension without auxiliary Grassmann fields.
+  \item \emph{Arnold--Helmholtz reduction:} By Arnold's theorem~\cite{arnold1966}, ideal Euler flow is the geodesic flow on $\SDiff$ equipped with the right-invariant $L^2$ kinetic metric, whose Lie--Poisson equation is Helmholtz vorticity transport $\partial_t\bm{\omega} + [\mathbf{v},\bm{\omega}] = 0$.
+  \item \emph{Exact circulation action ratio:} Integrating the dimensionless spherical-vortex circulation action profile yields $\etaHbarCirc = \frac{8}{3\pi} = \valEtaHbarCirc$. Pairwise matrix rank counts confirm $\mathrm{pair}(3,4) = 48 < 64 = 4^3$ and $\mathrm{pair}(6,2) = 60 < 64 = 2^6$ (zero rectification error), and deforming the non-compact $\mathrm{GL}(4,\mathbb{R})/\mathrm{SO}^+(1,3)$ integration contour onto the steepest-descent Picard--Lefschetz thimble produces absolute exponential convergence of the oscillatory phase factor. \qedhere
+\end{enumerate}
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Downstream Unification and Kelvin K\"ahler Dipole Proofs}\label{sec:appB-unification}
+
+\label{proof:prop-ch02-noncomplex-noether-wick-weyl-nogo}
+\appproofheader{Proof of Proposition~\ref{prop:ch02-noncomplex-noether-wick-weyl-nogo}}{L0.0.7a}{\badgeNoGo{B1}}{prop:ch02-noncomplex-noether-wick-weyl-nogo}
+
+\begin{proof}
+(1) Let $H = H^T \in \mathrm{Sym}_K(\mathbb{R})$ be nonzero real-symmetric with eigenvalue $\lambda_{\max} > 0$. Unitary flow requires skew-Hermitian generator $G = -iH$, so $G^\dagger = -G$ and $\frac{\dd}{\dd t}\|\psi\|^2 = 0$. Under Wick rotation $t = -i\tau$, $e^{-iHt}$ becomes the Hermitian semigroup $e^{-H\tau}$ with bounded positive eigenvalues. For a real-symmetric generator $G = +S$ without $i$, the flow breaks orthogonality with Frobenius non-orthogonality defect $\|(e^{TS})^T e^{TS} - I_4\|_F = \valRealSymBlowup$, while its projection onto the orthogonal Lie algebra $\mathfrak{so}(K)$ vanishes identically ($\frac{1}{2}(S - S^T) \equiv 0$). (2) For the compact Lie group $\mathrm{SU}(N)$ acting on the fundamental representation of $\Gr(r, N)$ ($1 \le r \le N-1$), Kostant's Weyl-polytope linear-program optimum sets the operational distinguishability capacity to $\CapOp(\Gr(r,N)) = N/\min(r, N-r)$ (rational in general, e.g.\ $\CapOp(\Gr(2,5)) = 5/2$). For balanced multi-dipoles ($N=2M$, $r=M$), $\CapOp(\Gr(M,2M)) = 2$ for every $M \ge 1$, while the Pl\"ucker embedding dimension is $\binom{2M}{M} > 2$ for all $M \ge 2$. Similarly, for $A_2$ weight polytopes (triangles/hexagons) and $A_1\times A_1$ rectangles, proper facets contain at most $2$ mutually orthogonal extremal weights. \qedhere
+\end{proof}
+
+\label{proof:thm-ch02-three-principle-noether-wick-bwb}
+\appproofheader{Proof of Theorem~\ref{thm:ch02-three-principle-noether-wick-bwb}}{L0.0.7}{\badgePureBU}{thm:ch02-three-principle-noether-wick-bwb}
+
+\begin{proof}
+We establish both claims strictly downstream of Definition~\ref{def:ch02-vpft0-master-axiom}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Noether--Wick, Cartan--Killing, and bipartite chiral reduction:} Requiring a conserved Noether generator $G$ whose Lorentzian flow $e^{Gt} = e^{-iHt}$ continues under Wick rotation $t = -i\tau$ to a Hermitian positive-definite semigroup $e^{-H\tau}$ forces $G = -iH$ with $H = H^\dagger$ (complex structure $J$ with $J^2=-I$), eliminating real-symmetric generators by Proposition~\ref{prop:ch02-noncomplex-noether-wick-weyl-nogo}. The Bloch root-count equation admits the unique positive solution $d_{\mathrm{Bloch}} = 3$ ($\mathfrak{su}(2)$), with RK4 convergence order $p = \valNoetherWickRKFourOrder$. Matching the Cartan--Killing adjoint dimension against tensor-product states reproduces $d(K_A K_B) = d(K_A)d(K_B)$ ($P3b$). Requiring bipartite chiral pairing $\sigma_{\mathrm{vac}} = 0$ on empty-boundary sectors enforces unit normalization ($P4$).
+  \item \emph{Borel--Weil--Bott $\leftrightarrow$ Berezin--Toeplitz duality:} For the complex Grassmannian $\Gr(M,2M) = \mathrm{U}(2M)/(\mathrm{U}(M)\times\mathrm{U}(M))$, the $k$-th power of the Pl\"ucker determinant line bundle $\mathcal{L}^{\otimes k}$ has holomorphic global sections $H^0(\Gr(M,2M), \mathcal{L}^{\otimes k})$ forming an irreducible $\mathrm{SU}(2M)$-representation (Borel--Weil--Bott theorem). At $k=1$, the fundamental antisymmetric tensor $\Lambda^M\mathbb{C}^{2M}$ has dimension $\binom{2M}{M} \in \{2, 6, 20, \dots\}$ ($M=1,2,3$), whose $M=1$ singlet achieves $|S(\pi/4)| = 2\sqrt{2} = \valChshTsirelson$. Conversely, the Berezin--Toeplitz symbol map $f \mapsto T_f^{(k)} = \Pi_k f \Pi_k$ satisfies $\|T_f^{(k)} T_g^{(k)} - T_{fg}^{(k)}\| = O(k^{-1})$ and exact symmetric quadrature/expectation convergence at $O(k^{-2})$ for quadratic symbols ($p = \valBTSphereOrder$ on $S^2$ and $p = \valBTGrTwoFourOrder$ on $\Gr(2,4)$, Figure~\ref{fig:ch02-bwb-cp2}(a)). \qedhere
+\end{enumerate}
+\end{proof}
+
+\label{proof:prop-ch02-monopole-multidipole-triad-nogo}
+\appproofheader{Proof of Proposition~\ref{prop:ch02-monopole-multidipole-triad-nogo}}{L0.0.8a}{\badgeNoGo{B1}}{prop:ch02-monopole-multidipole-triad-nogo}
+
+\begin{proof}
+\emph{(1) Discrete Stokes obstruction:} On the closed cellular 3-complex $\TVor = (2,14,24,12)$ with $\chiEuler = 2 - 14 + 24 - 12 = 0$, the exact chain complex obeys $\dd_1\dd_0 = 0$ and $\dd_2\dd_1 = 0$. By discrete Stokes' theorem, the sum of oriented flux divergences over all closed 2-boundary facets vanishes identically: $\sum_{v\in V_0} (\dd_2^* F)(v) = \langle \mathbf{1}, \dd_2^* F\rangle = \langle \dd_2 \mathbf{1}, F\rangle = 0$. Hence any configuration of $K$ unit charges $\pm 1$ with odd $K$ satisfies $|Q_{\mathrm{net}}| = \bigl|\sum_{a=1}^K s_a\bigr| \ge 1 > 0$, contradicting Stokes balance. For balanced Grassmannians $\Gr(M,2M)$ ($M\ge 2$), $\CapOp = 2$ while $\binom{2M}{M} - 2 = 4, 18, 68 > 0$ (and the Cartan-rank mode excess is $K_{\mathrm{even}} - \CapOp = 2M - 2 = 2(M-1) = 2, 4, 6$ for $M=2,3,4$).
+
+\smallskip
+\noindent\emph{(2) Three-leg K\"ahler triad collapse:} On $S^2 \cong \CPone$ in spherical coordinates $(\theta,\phi)$, the Wu--Yang $\mathrm{U}(1)$ connection on the north/south hemispheres is $A_+ = \frac{k}{2}(1-\cos\theta)\,\dd\phi$ and $A_- = -\frac{k}{2}(1+\cos\theta)\,\dd\phi$, satisfying $A_+ - A_- = k\,\dd\phi$ along the equator ($\theta = \pi/2$, $\phi\in[0,2\pi)$) and yielding the transition function $g_{NS}(\phi) = e^{ik\phi}$. Single-valuedness demands $g_{NS}(2\pi) = e^{2\pi i k} = 1$, i.e.\ integer $k \in \mathbb{Z}$ ($c_1 = k$); at half-integer $k \in \{0.5, 1.5\}$, $|e^{2\pi i k} - 1| = |-1 - 1| = 2.0$ (Figure~\ref{fig:ch02-triad-collapse}(b)). Under Foil~1's indefinite metric ($\lambda_{\min} = \valFoilOneMinEig < 0$), negative-norm eigenstates grow exponentially under time evolution, inflating the Euclidean/state norm by $\valFoilOneBlowup\times$. Dropping integrability of $J$ violates $\nabla\omega = 0$, breaking symplectic preservation under Wick rotation. \qedhere
+\end{proof}
+
+\label{proof:thm-ch02-kelvin-kahler-dipole-equivalence}
+\appproofheader{Proof of Theorem~\ref{thm:ch02-kelvin-kahler-dipole-equivalence}}{L0.0.8}{\badgePureBU}{thm:ch02-kelvin-kahler-dipole-equivalence}
+
+\begin{proof}
+Combining Definition~\ref{def:ch02-vpft0-master-axiom}, Theorem~\ref{thm:ch02-three-principle-noether-wick-bwb}, and Proposition~\ref{prop:ch02-monopole-multidipole-triad-nogo}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Stokes' theorem on $\TVor$ requires zero net vortex charge (even $K=2M$), and zero-waste capacity matching $\binom{2M}{M} = \CapOp = 2$ has the unique positive integer solution $M = 1$, isolating $\Gr(1,2) \cong \CPone \cong S^2$ (the balanced Kelvin vortex dipole).
+  \item On $\CPone$ with Fubini--Study K\"ahler potential $K(z,\bar{z}) = \ln(1+|z|^2)$ (and analogously $\ln(1+|z_1|^2+|z_2|^2)$ on $\CPtwo$), the Hermitian metric $g_{a\bar{b}} = \partial_a\partial_{\bar{b}}K$, symplectic form $\omega = i g_{a\bar{b}}\,\dd z^a \wedge \dd\bar{z}^b$, and complex structure $J(\partial_a) = i\partial_a$ satisfy $\omega(X,Y) = g(JX,Y)$, $\dd\omega = 0$, and $\nabla J = 0$ identically.
+  \item The first Chern class evaluates to
+  \[
+    c_1(\mathcal{O}(k)) = \frac{k}{2\pi}\int_{\CPone} \omega_{\mathrm{FS}} = \frac{k}{2\pi}\int_0^{2\pi}\!\!\int_0^\infty \frac{2r\,\dd r\,\dd\phi}{(1+r^2)^2} = k,
+  \]
+  reproduced numerically at $O(h^2)$ ($p = \valWuYangChernOrder$, Figure~\ref{fig:ch02-bwb-cp2}(b)). Minimizing positive integer $k \ge 1$ sets $k = 1$, giving $\dim H^0(\CPone, \mathcal{O}(1)) = k + 1 = 2$, recovering $S_2$ with zero redundant modes. \qedhere
+\end{enumerate}
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Open-System GKSL Decoherence and Macroscopic Interferometry Proofs}\label{sec:appB-gksl}
+
+\label{proof:prop-ch02-rayleigh-jeans-csl-welch-nogo}
+\appproofheader{Proof of Proposition~\ref{prop:ch02-rayleigh-jeans-csl-welch-nogo}}{L6.2.24a}{\badgeNoGo{B2}}{prop:ch02-rayleigh-jeans-csl-welch-nogo}
+
+\begin{proof}
+(1) Across the 44 optical bands of the 52-cochain $\TVor$ Witten operator $L_{eo}(\mathbf{k})$ (22 conjugate positive singular-value pairs $\omega_b(\mathbf{k})$, $b = 5,\dots,26$, normalized in the $64$-dimensional doubled spectrum), the exact quantum thermal energy density relative to classical Rayleigh--Jeans equipartition $\rho_{\mathrm{RJ}} = \frac{44}{64}\,T_{\mathrm{BU}}$ is the Brillouin-zone average
+\[
+  \frac{\rho_{\mathrm{QM}}(T_{\mathrm{BU}})}{\rho_{\mathrm{RJ}}(T_{\mathrm{BU}})}
+  = \left[\frac{1}{N_{\mathbf{k}}}\sum_{\mathbf{k}}\sum_{b=5}^{26}
+    \frac{2\,\omega_b(\mathbf{k})\,e^{-\omega_b(\mathbf{k})/T_{\mathrm{BU}}}}
+         {64\bigl(1 - e^{-\omega_b(\mathbf{k})/T_{\mathrm{BU}}}\bigr)}\right]
+    \Big/\!\left(\frac{44}{64}\,T_{\mathrm{BU}}\right),
+\]
+which evaluates on the converged $n_k = 12$ BZ quadrature to $\valQMOverRJLowT$ at $T_{\mathrm{BU}}=0.02$ and $\valQMOverRJUltraLowT$ at $T_{\mathrm{BU}}=0.01$ (whereas a single mode at the $\Gamma$-point gap $\omega_{\mathrm{Witten}}=\sqrt{2/3}=\valTvorWittenGap$ gives the steeper single-mode factor $(\omega/T_{\mathrm{BU}})/(e^{\omega/T_{\mathrm{BU}}}-1)$, plotted for comparison in Figure~\ref{fig:ch02-gksl-44band}(b)). (2) For $M$ unit vectors in a Hilbert space of dimension $D < M$, the Welch lower bound guarantees maximum pairwise overlap $\max_{i\neq j}|\langle v_i|v_j\rangle| \ge \sqrt{\frac{M-D}{D(M-1)}}$. At $D = 606$ and $M = 1024$, the rank deficit is $1024 - 606 = \valMonoRankDeficit$ and the Welch floor is $\sqrt{418/(606\times 1023)} = \valWelchMuThousand > 0$. Since KDTLI carries mass $\valKDTLIMassAmu\,\mathrm{amu} = \valKDTLIOverSixOhSix\times 606$~\cite{fein2019kdtli}, no monolithic single-center encoding can house it without orthogonal collapse. (3) Flat white CSL noise omits the colored Lorentzian cutoff $\omega_c^2/(\omega^2+\omega_c^2)$, yielding excess heating and exceeding LISA Pathfinder's acceleration-noise power spectral density~\cite{armano2018lisa} by $\valAdlerLISAExcl\times$ at the Adler benchmark. \qedhere
+\end{proof}
+
+\label{proof:thm-ch02-open-system-gksl-interferometry}
+\appproofheader{Proof of Theorem~\ref{thm:ch02-open-system-gksl-interferometry}}{L6.2.24}{\badgePureBU}{thm:ch02-open-system-gksl-interferometry}
+
+\begin{proof}
+(1) \emph{CPTP GKSL master equation:} Spatial localization decoherence acts on the reduced center-of-mass density matrix $\rho(x,x';t)$ as
+\[
+  \partial_t \rho = -\frac{i}{\hbar_0}[H,\rho] - \GammaGKSL(x - x')\,\rho,
+  \qquad
+  \GammaGKSL(\Delta x) = \Lambda_{\mathrm{loc}}\bigl(1 - e^{-\Delta x^2/(2r_c^2)}\bigr),
+\]
+where $\Lambda_{\mathrm{loc}} \ge 0$ and the Gaussian localization kernel is positive-definite (Bochner's theorem), ensuring completely positive trace-preserving (CPTP) evolution in standard Lindblad form. Second-order Strang splitting $\mathcal{E}_{\Delta t} = e^{\frac{\Delta t}{2}\mathcal{D}} e^{\Delta t \mathcal{L}_H} e^{\frac{\Delta t}{2}\mathcal{D}}$ preserves $\operatorname{Tr}\rho = 1$ and $\rho = \rho^\dagger$ identically up to floating-point roundoff and yields global temporal error $O(\Delta t^2)$ (measured order $p = \valGKSLTalbotOrder$, Figure~\ref{fig:ch02-gksl-44band}(a)).
+
+\smallskip
+\noindent(2) \emph{44-band Witten gap on $\TVor$:} The combinatorial Hodge Laplacian $\Delta_{\mathrm{comb}} = \dd\dd^* + \dd^*\dd$ on the 52-cochain complex $C^\bullet(\TVor)$ satisfies $\dd^2 = 0$ identically, splitting $\mathbb{C}^{52}$ into $8$ harmonic modes ($\mathrm{Betti}=(1,3,3,1)$) and $44$ optical modes whose $\Gamma$-point singular-value (frequency) floor is $\omega_{\mathrm{Witten}} = \sqrt{2/3} = \valTvorWittenGap$ (i.e.\ $\Delta_{\mathrm{comb}}$ eigenvalue $2/3$; BZ-minimum frequency $\valTvorBZMinGap$). Quantum Bose--Einstein statistics suppress the 44-band BZ-averaged energy density $\rho_{\mathrm{QM}}/\rho_{\mathrm{RJ}}$ to $\valQMOverRJLowT$ ($T_{\mathrm{BU}}=0.02$) and $\valQMOverRJUltraLowT$ ($T_{\mathrm{BU}}=0.01$). Replacing white noise by a Lorentzian-filtered spectrum cuts integrated heating power by $\valHeatColOverWhite$ (Simpson quadrature order $p = \valSimpLorentzOrder$) and X-ray emission by $\valLorentzXRaySupp$.
+
+\smallskip
+\noindent(3) \emph{Modular clusters and interferometry confrontation:} Coupling $N$ distinct $S_2$ Skyrme centers via the tensorial GNS construction yields Hilbert dimension $2^N$ ($=4096$ for $N=12$) with zero Welch crowding ceiling, accommodating OTIMA ($\valOTIMAMassAmu\,\mathrm{amu}$) and KDTLI ($\valKDTLIMassAmu\,\mathrm{amu}$)~\cite{fein2019kdtli} with vanishing excess visibility loss ($V_{\mathrm{VPFT}}/V_{\mathrm{env}} = 1.000$). Comparing the residual gapped noise floor against LISA Pathfinder~\cite{armano2018lisa} yields a $\valLISAMarginOrders$-decade safety margin. Evaluating the standard Di\'osi--Penrose gravitational decoherence integral and GRW localization rate at MAQRO masses ($10^8$--$10^{10}\,\mathrm{amu}$)~\cite{kaltenbaek2023maqro} and QPPF gold nanoparticles ($R = \valQPPFAuRadiusNm\,\mathrm{nm}$) yields $V_{\mathrm{DP}}/V_{\mathrm{env}} = \valVDPQPPFRatio$ at QPPF Au and near-zero GRW visibility, establishing a falsifiable experimental separation against VPFT's $1.000$ prediction. \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Quantum Information, Path Integrals, Topological Phases, \& Thermodynamics Proofs}\label{sec:appB-fp-pillars}
+
+\label{proof:thm-ch02-fp02-kahler-quantum-info-qsl-holevo}
+\appproofheader{Proof of Theorem~\ref{thm:ch02-fp02-kahler-quantum-info-qsl-holevo}}{L6.2.25, L6.2.25a}{\badgePureBU}{thm:ch02-fp02-kahler-quantum-info-qsl-holevo}
+
+\begin{proof}
+(1) \emph{No-Cloning, No-Broadcasting, \& Tsirelson SOS:} If a unitary $U$ clones two pure states $|\psi\rangle, |\phi\rangle$ with overlap $c = \langle\psi|\phi\rangle$, inner-product preservation gives $c = \langle\psi|\phi\rangle\langle 0|0\rangle = \langle\psi|\phi\rangle^2 = c^2$, forcing $c \in \{0,1\}$. Projecting onto the symmetric $2$-qubit subspace yields the optimal Buzek--Hillery universal cloner fidelity $F = 5/6$. For non-commuting density matrices $\rho_0 = |0\rangle\langle 0|$ and $\rho_+ = |+\rangle\langle +|$, $\|[\rho_0,\rho_+]\|_F^2 = 1/2 > 0$, barring CPTP broadcasting. For any dichotomic Hermitian observables $A_0, A_1, B_0, B_1$ with $A_i^2 = B_j^2 = I$ and $[A_i, B_j] = 0$, the CHSH operator $B = A_0(B_0+B_1) + A_1(B_0-B_1)$ obeys Landau's exact identity $B^2 = 4I - [A_0,A_1][B_0,B_1]$ and sum-of-squares decomposition $2\sqrt{2}\,I - B \succeq 0$, certifying $|S_{\mathrm{CHSH}}| \le 2\sqrt{2}$ while excluding PR-box correlations ($S=4$, \textsc{NG-IV.193a}).
+
+\smallskip
+\noindent(2) \emph{QSL, SSA/DPI, \& Holevo:} On the Fubini--Study metric of $\CPone$, geodesic arc length $L = \arccos|\langle\psi_0|\psi_\tau\rangle|$ satisfies $\dot{L} \le \Delta E$ (Mandelstam--Tamm) and $\tau \ge L/(\langle E\rangle - E_0)$ (Margolus--Levitin). Positive semidefiniteness of $\langle (A - i\lambda B)^\dagger(A - i\lambda B)\rangle$ yields the Robertson--Schr\"odinger bound, while joint convexity of quantum relative entropy $D(\rho\|\sigma) = \operatorname{Tr}[\rho(\ln\rho - \ln\sigma)]$ implies DPI, SSA, CKW monogamy, and the Holevo capacity ceiling (excluding non-CPTP partial-transpose channels, \textsc{NG-IV.193b}). \qedhere
+\end{proof}
+
+\label{proof:thm-ch02-fp03-discrete-zt-path-integral-ctp-sd}
+\appproofheader{Proof of Theorem~\ref{thm:ch02-fp03-discrete-zt-path-integral-ctp-sd}}{L6.2.26, L6.2.26a}{\badgePureBU}{thm:ch02-fp03-discrete-zt-path-integral-ctp-sd}
+
+\begin{proof}
+(1) \emph{$\CPone$ coherent-state path integral \& Strang convergence:} Inserting the overcomplete resolution $\frac{2}{\pi}\int_{\CPone} |\Omega\rangle\langle\Omega|\,\omega_{\mathrm{FS}} = I$ across $N$ stroboscopic $\mathbb{Z}_T$ time steps $\varepsilon = T/N$ produces the geometric phase $\int A_\phi\,\dd\phi$ with $A_\phi = \sin^2(\theta/2)$ and quantum geometric tensor $Q_{\theta\phi} = \frac{i}{2}\omega_{\mathrm{FS}}$. Symmetric Strang splitting $e^{-i\varepsilon V/2}e^{-i\varepsilon T}e^{-i\varepsilon V/2}$ cancels $O(\varepsilon^2)$ BCH commutators, matches the discrete Gel'fand--Yaglom Chebyshev determinant, and converges to the exact real-time Mehler kernel.
+
+\smallskip
+\noindent(2) \emph{CTP causality, Schwinger--Dyson, \& no-gos:} Rotating doubled contour fields $(\phi_+, \phi_-)$ to $(\phi_r, \phi_a) = \bigl(\frac{1}{2}(\phi_++\phi_-),\, \phi_+-\phi_-\bigr)$ maps $\phi_+^4 - \phi_-^4 = 4\phi_r^3\phi_a + \phi_r\phi_a^3$, guaranteeing $Z[\phi_a=0] \equiv 1$; shifting slice variables $\phi_k \mapsto \phi_k + \delta\phi_k$ yields the exact Schwinger--Dyson hierarchy. Conversely, $C^1$ paths have vanishing quadratic variation ($\Delta x^2 = O(\varepsilon^2)$) and violate the Feynman--Hibbs commutator identity, explicit Euler stepping is non-unitary and blows up exponentially, omitting $(2\pi\varepsilon)^{-N/2}$ causes slice-measure divergence, and weighted post-selection violates CTP causality (\textsc{NG-IV.196a/b}). \qedhere
+\end{proof}
+
+\label{proof:thm-ch02-fp04-aharonov-bohm-berry-fhs-iqhe}
+\appproofheader{Proof of Theorem~\ref{thm:ch02-fp04-aharonov-bohm-berry-fhs-iqhe}}{L6.2.27, L6.2.27a}{\badgePureBU}{thm:ch02-fp04-aharonov-bohm-berry-fhs-iqhe}
+
+\begin{proof}
+(1) \emph{DEC holonomy \& Wu--Yang Chern lock:} On a punctured cellular annulus with exterior $\dd_1 A = 0$, nilpotency $\dd_1\dd_0 = 0$ leaves the loop holonomy $\exp(iq\oint A) = e^{iq\Phi}$ gauge-invariant and forces destructive interference $I(\pi/q) = 0$ (whereas classical Lorentz trajectories see $B_z = 0$ and predict $I_{\mathrm{cl}}(\pi) = 4$, \textsc{NG-IV.197a}). On $\CPone$, the Wu--Yang equatorial gluing $A_N - A_S = \dd\phi$ yields exact first Chern number $c_1 = \frac{1}{2\pi}\oint \dd\phi = +1$ (omitting the transition patch leaves a unit Dirac-string deficit).
+
+\smallskip
+\noindent(2) \emph{FHS lattice Chern \& IQHE:} Replacing unwrapped finite differences (which fail under random Bloch gauge phases) by gauge-invariant Fukui--Hatsugai--Suzuki link products $U_\mu(\mathbf{k}) = \langle u(\mathbf{k})|u(\mathbf{k}+\hat{\mu})\rangle / |\cdot|$ locks integer Chern numbers $C \in \{0,-1,+1\}$ on the QWZ lattice, matching the Kubo--TKNN Hall conductivity, Harper--Hofstadter St\v{r}eda slope, and Laughlin spectral flow, while time-reversal symmetry $H^*(-\mathbf{k}) = H(\mathbf{k})$ or gap-closing disorder forces $C = 0$ (\textsc{NG-IV.197b}). \qedhere
+\end{proof}
+
+\label{proof:thm-ch02-fp05-quantum-thermodynamics-landauer-eth}
+\appproofheader{Proof of Theorem~\ref{thm:ch02-fp05-quantum-thermodynamics-landauer-eth}}{L6.2.28, L6.2.28a}{\badgePureBU}{thm:ch02-fp05-quantum-thermodynamics-landauer-eth}
+
+\begin{proof}
+(1) \emph{TPM Jarzynski/Crooks, Landauer--Reeb--Wolf, \& Spohn:} For any unitary protocol $U$ starting from $\rho_0 = e^{-\beta H_0}/Z_0$, summing the two-point-measurement transition probabilities $P(m|n) = |\langle E'_m|U|E_n\rangle|^2$ weighted by $e^{-\beta(E'_m - E_n)}$ yields $\langle e^{-\beta W}\rangle = \operatorname{Tr}[e^{-\beta H_1}]/Z_0 = e^{-\beta\Delta F}$ identically, together with the Crooks ratio $P_F(W)/P_R(-W) = e^{\beta(W-\Delta F)}$. For a system coupled to a thermal bath $\rho_B$, unitarity of $U_{SB}$ gives the exact Reeb--Wolf identity $\beta\Delta Q - \Delta S = I(S':B') + D(\rho'_B\|\rho_B) \ge 0$, saturating Landauer's bound $\beta\Delta Q \ge \ln 2$ for 1-bit erasure. Under KMS detailed balance, GKSL Lindblad evolution satisfies Spohn's non-negativity $-\frac{\dd}{\dd t}D(\rho_t\|\rho_{\mathrm{th}}) \ge 0$.
+
+\smallskip
+\noindent(2) \emph{Passivity, Carnot, ETH, \& no-gos:} Passive Gibbs populations ordered monotonically with energy have zero extractable ergotropy, bounding quantum Otto efficiency by $\eta_{\mathrm{Carnot}} = 1 - T_c/T_h$. Non-integrable spectra obey Wigner--Dyson level repulsion and ETH diagonal-ensemble concentration, whereas breaking KMS detailed balance, attempting unitary erasure, exceeding Carnot efficiency, restoring integrability, or using classical Rayleigh--Jeans overcounting on the 44 optical $\TVor$ bands violates these identities (\textsc{NG-IV.200a/b}). \qedhere
+\end{proof}

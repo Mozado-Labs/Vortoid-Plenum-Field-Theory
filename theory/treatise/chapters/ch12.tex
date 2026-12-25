@@ -1,0 +1,282 @@
+% =============================================================================
+% Treatise Chapter 12 -- Curved FLRW, Bounce/Preheating, DM/Baryon Co-Genesis,
+%   & Frustrated theta_4F = pi Dark Energy
+% Standalone 7-beat narrative (26 active DAG nodes; paired with Appendix L)
+% =============================================================================
+\chapter{Curved FLRW, Bounce/Preheating, DM/Baryon Co-Genesis, \& \texorpdfstring{$\thetaFourF=\pi$}{theta4F = pi} Dark Energy}\label{ch:12}
+
+\scalelocator{-35}{26}{\hyperref[ch:06]{Ch.~6--7}, \hyperref[ch:11]{Ch.~11}}{How do a curved NEC bounce, Weyl preheating, co-genesis, and frustrated $\thetaFourF = \pi$ vacuum flux connect inflation to $(\LambdaDEStar)^{1/4}$?}
+
+\noindent\textbf{Chapter Scope.} \hyperref[ch:11]{Chapter~11} closed the microscopic particle sector: dimensional transmutation on $\twoDfour$ sets $\fEWStar = \valFEWStarGeV\,\mathrm{GeV}$, custodial $\PLR$ protects the composite Higgs, $P_q/P_\ell$ alignment tames flavor-changing operators, and strong residual forces bind light and heavy nuclei. This chapter propagates that fixed microscopic architecture across the entire thermal history of the universe---from pre-crystallization disordered plenum hydrodynamics and a nonsingular closed ($k=+1$) bounce, through non-perturbative 3D Weyl crystallization preheating and stiff Kalb--Ramond kination ($\wKR = +1$), into isorotating $Q$-hopfion dark matter, Harvey--Turner baryogenesis, and frustrated $\thetaFourF = \pi$ four-form dark energy---across \textbf{26 active nodes} (indexed in \hyperref[app:O]{Appendix~O}, with lean analytical proofs paired one-to-one in \hyperref[app:L]{Appendix~L}).
+
+\section{Plain-Language Mechanism: Bouncing, Freezing, Co-Generating, \& Frustrating}
+
+Imagine cooling a swirling, disordered superfluid inside a closed spherical container ($S^3$, $k=+1$) until it crystallizes into an ordered elastic solid. Long before the crystal forms, the fluid is already incompressible enough to refuse collapse to zero volume: positive spatial curvature $k=+1$ and a stiff osmotic equation of state halt contraction at a smooth minimum radius $\aBounce$ without violating the null energy condition (NEC). The same turbulence that roiled the pre-bounce plenum is rapidly stretched and damped once Starobinsky-like Weyl inflation~\cite{starobinsky1980,mukhanov_chibisov1981} begins, leaving behind Gaussian primordial perturbations whose non-Gaussianity parameters ($\fNLloc$, $\fNLeq$, $\fNLortho$) lie far below CMB sensitivity~\cite{maldacena2003fnl,planck2018fnl}.
+
+When the inflationary phase ends, the fluid locks onto the body-centered cubic (BCC) plenum crystal, exciting the Kalb--Ramond torsion two-form~\cite{kalb_ramond1974} and ten mirror scalar components in a sharp crystallization burst. Because the homogeneous Kalb--Ramond background carries a stiff equation of state $\wKR = +1$, its energy density dilutes as $a^{-6}$---faster than radiation ($a^{-4}$) and matter ($a^{-3}$). That transient \emph{kination} epoch stretches the horizon-exit number of e-folds $N_*$, shifting the scalar spectral index $n_s$ gently upward toward modern ACT DR6 measurements~\cite{louis2025actdr6} while preserving low primordial gravitational waves ($\DeltaNeff$ safely bounded).
+
+Meanwhile, topological defects survive the phase transition: knotted, isorotating $Q$-hopfions~\cite{coleman1985qballs,faddeev_niemi1997} stabilized by internal phase rotation carry conserved dark-matter charge alongside the Pati--Salam baryon asymmetry produced via Harvey--Turner sphaleron equilibrium~\cite{harvey_turner1990}. Finally, the quantized four-form flux~\cite{brown_teitelboim1988,bousso_polchinski2000} that threads the crystallized plenum sits at the parity-frustrated angle $\thetaFourF = \pi$: instead of decaying completely to zero, its two degenerate ground states ($n \in \{-1, 0\}$) trap a strictly positive minimax floor that naturally lands near the observed dark-energy scale, while thermal agitation in hot galaxy clusters decoheres its local gravitational memory via a Kubo susceptibility $\SKubo$~\cite{kubo1957,eckert2019xcop}.
+
+\begin{vpftanalogy}[Analogy vs.\ Exact Law --- Superfluid Bounce \& Frustrated Magnet Vacuum]
+Think of the frustrated $\thetaFourF = \pi$ four-form floor like a ring of antiferromagnetic spins with an odd number of links: no spin arrangement can satisfy every bond simultaneously, so even the absolute lowest-energy state retains a nonzero, discrete zero-point energy. Think of $\wKR = +1$ kination like a flywheel shedding rotational kinetic energy faster than ambient fluid friction drains heat. \emph{Exact law:} the $k=+1$ NEC bounce follows directly from the curved teleparallel Friedmann Hamiltonian with Hoppe--osmotic compressibility ($c_s^2 \to 1$), the $\thetaFourF = \pi$ floor equals $V_{\min}/e_4^2 = (n + 1/2)^2/2 = \valPiFourFormVMin{}$ for $n \in \{-1, 0\}$ (no continuous tuning; equivalent to $\{0,1\}$ under $n \mapsto n+1$), and the thermal cluster suppression is the closed-form Kubo response $\SKubo = [1 + w^4 + (5/3)\Theta_T^2]^{-1}$.
+\end{vpftanalogy}
+
+\section{Curved FLRW Trichotomy, \texorpdfstring{$k=+1$}{k=+1} Bounce, \& Turbulent Washout}
+
+Before evolving the early universe, we establish the exact curved teleparallel cosmology across all three spatial curvatures $k \in \{-1, 0, +1\}$, separate genuine derivations from rewriting equivalences and eliminated foils, and then confront the pre-crystallization disordered plenum directly.
+
+\begin{vpfttheorem}{Theorem 12.1 --- Curved FLRW Trichotomy, EOS Hierarchy, \& Fluid Rewriting \hfill \badgePureBU}
+\begin{theorem}[Good Tetrads, Curved EOS Hierarchy, \& Cosmological No-Go Ledger]\label{thm:ch12-curved-flrw-trichotomy-eos-hierarchy-and-fluid-penrose}
+Across the foundational cosmological nodes \texttt{L8.1.0\_NOGO\_DILUTION}, \texttt{L8.1.1}, \texttt{L8.1.2\_CURVED\_FLRW\_TRICHOTOMY\_CLOSURE}, \texttt{L8.1.3\_CURVED\_FLRW\_EOS\_HIERARCHY\_AND\_KNDS\_THERMAL\_HORIZON}, \texttt{EXP.COSMO.FLUID\_TRIPLE\_WEYL\_PENROSE}, and \texttt{EXP.COSMO.NOGO\_LEDGER\_10}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Dilution No-Go \& Flat FRW Non-Contamination} (\texttt{L8.1.0\_NOGO\_DILUTION}, \texttt{L8.1.1}): Exact parcel conservation under bare penalties forces negative dust ($-K_n C_0 a^{-3}$) and pure $\beta(t)$ rescaling gives zero redshift ($z=0$). On universal TEGR, flat FLRW preserves the exact Friedmann equations and cancels $w=-1$ scalar UV vacuum offsets at equilibrium.
+  \item \textbf{Curved FLRW Trichotomy \& EOS Hierarchy} (\texttt{L8.1.2}, \texttt{L8.1.3}): Explicit good tetrads realize all three spatial curvatures $k \in \{-1, 0, +1\}$ (diagonal $k=0$, Hopf $S^3$ Maurer--Cartan $k=+1$ with $T_{\mathrm{TEGR}} = 6(k/a^2 - H^2)$, and Milne $k=-1$ with $T_{\mathrm{TEGR}} = -6(H+\sqrt{-k}/a)^2$). Across all $k$, Derrick equilibrium on Generalized BPS-Skyrme enforces zero integrated pressure (dust $w=0$) while coupling seamlessly to KNdS thermal horizons.
+  \item \textbf{Claim-Class Discipline} (\texttt{EXP.COSMO.FLUID\_TRIPLE\_WEYL\_PENROSE} [\texttt{REWRITING\_EQUIVALENCE}] \& \texttt{EXP.COSMO.NOGO\_LEDGER\_10} [\texttt{ELIMINATION\_NOGO}]): The three-sector hydrodynamic closure (vacuum, vortex/soliton, degenerate fluid) with simultaneous Kalb--Ramond invariance is an explicit invertible \emph{rewriting equivalence} rather than a new dynamical postulate; the nineteen-way cosmological elimination ledger is an explicit \emph{elimination no-go}.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch12-curved-flrw-trichotomy-eos-hierarchy-and-fluid-penrose}{App.~L.1} \hfill
+\ghPy{src/pft5/dag_staged_cert_bu_closures}\;\ghPy{src/pft5/power_mitosis_weyl_and_nogo_closures}
+\end{vpfttheorem}
+
+With the curved $k=+1$ Maurer--Cartan frame fixed, we test whether a disordered, cold plenum actually bounces smoothly and washes out pre-bounce turbulence before horizon exit.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch12_fig01_3d_curved_nec_bounce_and_ns_madelung_washout.pdf}
+  \caption{\textbf{3D Curved $k=+1$ NEC Bounce \& 3D Navier--Stokes--Madelung Washout.} \emph{(a)}~3D embedding of the smooth closed ($k=+1$) bounce throat $a(t) \simeq \aBounce \cosh(\sqrt{\dot{H}_B}\,(t-t_B))$ calibrated to the finest $4000$-step RK4 integration ($\aBounce = \valABounce{}$, Hamiltonian residual $\valUSevenHamRes{}$). \emph{(b)}~Cold $k=+1$ plenum ($\sigmaShear^2 = \valUSevenSigColdSq{} \ll \Sigma_{\mathrm{crit}}^2 = \valUSevenSigCritSq{}$) bounces cleanly, whereas flat $k=0$ ($a_{\mathrm{final}}=\valUSevenFlatCrunchA{}$), open $k=-1$ ($\valUSevenOpenCrunchA{}$), and supercritical BKL shear ($\valUSevenBKLCrunchA{}$) all crunch (\textsc{NG-IV.186a}). \emph{(c)}~Three-grid $64^3 \to 256^3$ 3D NS--Madelung convergence ($p_{\xiCore} = \valUSevenPNSMXi{}$, $p_E = \valUSevenPNSME{}$), showing turbulent vs.\ cold washout within $\valUSevenXiWashDiffPct{}\%$ and the $D=0/D=1$ Hadamard UV blowup ratio ($\valUSevenUVBlowupRatio{}\times$).}
+  \label{fig:ch12-bounce-3d}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 12.2 --- Curved NEC Bounce, Turbulent Washout, \& Waterfall \texorpdfstring{$f_{\mathrm{NL}}$}{fNL} \hfill \badgePureBU}
+\begin{theorem}[Pre-Crystallization Genesis, BKL Shear Threshold, \& CMB Non-Gaussianity]\label{thm:ch12-u07-precrystallization-curved-nec-bounce-turbulent-washout-and-fnl}
+Across the pure-BU genesis closure \texttt{L8.1.29} and its paired elimination no-go \texttt{L8.1.29a} (with Planck, P-ACT-LB, ACT DR6, BICEP/Keck, and CMB-S4 pulls isolated in the SI-anchored empirical-confrontation layer):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Hoppe--Osmotic EOS \& Nonsingular $k=+1$ Bounce}: At equilibrium $x_{\mathrm{eq}} = \valUSevenHoppeXEq{}$, the compressed plenum maintains causal stiffness $c_s^2 \in [\valUSevenMinCsSq{}, \valUSevenAsymCsSq{}]$. On the closed $k=+1$ branch, RK4 integration ($p = \valUSevenBouncePRKFour{}$) bounces smoothly at $\aBounce = \valABounce{}$ with strictly positive NEC ($\min(\rho+p) = \valUSevenMinNEC{}$) and Hamiltonian relative residual $\valUSevenHamRes{}$, followed by $\valPostBounceEFolds{}$ post-bounce e-folds diluting spatial curvature to $|\Omegak|_{\mathrm{end}} = \valUSevenOmKEnd{}$. By contrast (\texttt{L8.1.29a}, \textsc{NG-IV.186a}), flat ($k=0$), open ($k=-1$), and supercritical BKL shear~\cite{bkl1970} ($u_{\min} = \valUSevenBKLUMin{}$) trajectories all suffer singular collapse.
+  \item \textbf{3D NS--Madelung Turbulent Washout}: Three-grid $64^3 \to 256^3$ simulations converge at second order ($p_{\xiCore} = \valUSevenPNSMXi{}$, $p_E = \valUSevenPNSME{}$), washing turbulent initial states onto the cold attractor within $\valUSevenXiWashDiffPct{}\%$ in coherence length ($\valUSevenEfWashDiffPct{}\%$ in energy), while disabling regularization ($D=0$ vs.\ $D=1$) triggers a $\valUSevenUVBlowupRatio{}\times$ Hadamard UV blowup.
+  \item \textbf{Weyl--Waterfall Bispectrum \& Quarantined CMB Pulls}: Fourth-order $\delta N$ evolution ($p = \valUSevenDeltaNPRKFour{}$) yields $\fNLloc = \valUSevenFnlLoc{}$, $\fNLeq = \valUSevenFnlEq{}$, and $\fNLortho = \valUSevenFnlOrtho{}$, with $n_s = \valNSWaterfall{}$ and $r_{0.05} = \valTensorRWaterfall{}$. Twelve pre-horizon e-folds suppress primordial turbulent non-Gaussianity from $\valUSevenTurbFnlZero{}$ down to $\valUSevenTurbFnlTwelve{}$. In SI-anchored confrontation, Planck~2018~\cite{planck2018params,planck2018fnl} pulls are $\valUSevenPlanckFnlLocSig{}$ ($\fNLloc$), $\valUSevenPlanckFnlEqSig{}$ ($\fNLeq$), $\valUSevenPlanckFnlOrthoSig{}$ ($\fNLortho$), and $\valUSevenPlanckOmKSig{}$ ($\Omegak$); P-ACT-LB and ACT DR6~\cite{louis2025actdr6} $n_s$ pulls are $\valUSevenPActLbNSSig{}$ and $\valUSevenActDrSixNSSig{}$; BICEP/Keck~\cite{bicep_keck2021} clears $r_{0.05}$ by a factor of $\valUSevenBKMargin{}\times$; and CMB-S4~\cite{abazajian2019cmbs4} projects $\mathrm{SNR}_r = \valUSevenCMBSFourSNR{}$.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch12-u07-precrystallization-curved-nec-bounce-turbulent-washout-and-fnl}{App.~L.2} \hfill
+\ghPy{src/pft5/dag_round134_u07_precrystallization_genesis_closure}\;\ghLean{12691}{\S116}
+\end{vpfttheorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch12_fig02_u07_weyl_waterfall_fnl_and_cmb_confrontation.pdf}
+  \caption{\textbf{Weyl--Waterfall Non-Gaussianity, Turbulent Washout, \& CMB Confrontation.} \emph{(a)}~Exponential washout $\propto e^{-2\Delta N_{\mathrm{pre}}}$ drives primordial turbulent $\delta\fNLloc$ from $\valUSevenTurbFnlZero{}$ at $\Delta N_{\mathrm{pre}}=0$ down to $\valUSevenTurbFnlTwelve{}$ at $\Delta N_{\mathrm{pre}}=12$ (and $\Omegak$ residual symmetrically). \emph{(b)}~Total bispectrum predictions ($\fNLloc = \valUSevenFnlLoc{}$, $\fNLeq = \valUSevenFnlEq{}$, $\fNLortho = \valUSevenFnlOrtho{}$) sit orders of magnitude below the Planck~2018 sensitivity~\cite{planck2018fnl} and the excluded \textsc{NG-IV.186b} curvaton ($\valUSevenCurvFnlFoil{}$, $\valUSevenCurvPullSig{}$ s.d.) and unwashed turbulent ($\valUSevenUnwashFnlSig{}$ s.d.) foils. \emph{(c)}~Standardized SI-anchored CMB pulls across Planck~2018, P-ACT-LB, and ACT DR6~\cite{louis2025actdr6}, all inside $\pm 2$ s.d.}
+  \label{fig:ch12-fnl-cmb}
+\end{figure}
+
+\section{3D Weyl Crystallization Preheating, \texorpdfstring{$\wKR = +1$}{wKR=+1} Kination, \& KZ Grain Walls}
+
+After inflation ends, the disordered plenum undergoes a rapid crystallization transition~\cite{kofman_linde_starobinsky1997}, forming a Kibble--Zurek polycrystalline network~\cite{kibble1976,zurek1985} while pumping energy simultaneously into the homogeneous Kalb--Ramond torsion field and all ten mirror scalar degrees of freedom.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch12_fig03_f08_3d_preheating_kination_and_kz_homogenization.pdf}
+  \caption{\textbf{Non-Perturbative 3D Weyl Crystallization Preheating, KZ Homogenization, \& Coarsening.} \emph{(a)}~Effective relativistic degrees of freedom shift $\DeltaNeff^{\mathrm{PGW}}$ from primordial gravitational waves: single-field $N=1$ KR-only reheating yields $\valFEightDNeffKR{}$ (excluded), whereas the full registered $N=11$ symplectic lattice yields $\valFEightDNeffSymp{}$ (WKB2 cross-check $\valFEightDNeffWKB{}$), clearing the external $0.17$ BBN/CMB benchmark. \emph{(b)}~Three-grid $32^3 \to 128^3$ Kibble--Zurek grain-wall homogenization ($p_{\mathrm{hom}} = \valFEightPHom{}$) brackets $\kappaHom = \valKappaHom{}$ strictly between the Reuss ($\valFEightKReuss{}$) and Voigt ($\valFEightKVoigt{}$) bounds with $\valFEightAnisoPct{}\%$ residual anisotropy. \emph{(c)}~Unseeded $256^3$ NS--Madelung coarsening grows the domain scale from $\valFEightXiZero{}$ to $\valFEightXiFinal{}$ (ratio $\valFEightXiRatio{}$, exponent $\valFEightAlphaCoarsen{}$), contrasted against the pinned stasis foil ($\valFEightPinnedRatio{}$).}
+  \label{fig:ch12-f08-preheat}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 12.3 --- Non-Perturbative 3D Weyl Preheating \& KZ Grain-Wall Homogenization \hfill \badgePureBU}
+\begin{theorem}[Symplectic 11-Component Preheating, Reuss--Voigt Homogenization, \& Coarsening]\label{thm:ch12-f08-3d-weyl-preheating-symplectic-radiation-kz-homogenization-and-coarsening}
+Across the non-perturbative 3D closure \texttt{L8.1.26} and paired elimination no-go \texttt{L8.1.26a} (with dimensional $T_{\mathrm{dom}}$ and ACT pulls isolated in the SI-anchored empirical-confrontation layer):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Dynamically Locked Preheating \& 11-Component Symplectic Lattice}: Without any ad hoc $\tanh$ ansatz, the $256^3$ crystallization simulation converges at second order ($p = \valFEightPPreheat{}$, max Bianchi residual $\valFEightBianchiRes{}$) to pure $\wKR = +1$ kination with locked residual matter fraction $\epsilon_m = \valFEightEpsMLocked{}$---suppressing kination spoiling by $\valFEightSuppRatio{}\times$ relative to unpinned reversible scalar preheating ($\epsilon_m = \valFEightEpsMUnpinned{}$, $w_{\mathrm{eff}} = \valFEightWEffUnpinned{}$, \textsc{NG-IV.168a}). The 3D symplectic $N=11$ lattice matches WKB2 Bogoliubov particle production to $\valFEightRescatterPct{}\%$ ($c_{\mathrm{bog},1}^{\mathrm{3D}} = \valFEightCBogSymp{}$ vs.\ $\valFEightCBogWKB{}$), yielding SI-anchored domination temperature $T_{\mathrm{dom}} = \valFEightTDomSympGeV{}\,\mathrm{GeV}$, $n_s = \valNSPreheat{}$, $r_{0.05} = \valTensorRPreheat{}$, $\DeltaNeff^{\mathrm{PGW}} = \valFEightDNeffSymp{}$, and ACT DR6 pull $\valFEightActPullSymp{}$ s.d.\ (vs.\ excluded $N=1$ KR-only $\valFEightDNeffKR{}$).
+  \item \textbf{KZ Grain-Wall Homogenization \& Zero-Proxy Spin Dressing}: On $128^3$, polycrystalline homogenization ($p_{\mathrm{hom}} = \valFEightPHom{}$) locks $\kappaHom = \valKappaHom{}$ between Reuss ($\valFEightKReuss{}$) and Voigt ($\valFEightKVoigt{}$) limits with $\valFEightAnisoPct{}\%$ anisotropy. On $1536^2$, regularized spin-connection dressing follows Weber scaling ($\alpha_W = \valFEightAlphaWeber{}$), whereas bare nodal toroidal dressing diverges by $\valFEightCausticAmpHSB{}\times$ in NGC~2841 (\textsc{NG-IV.168b}).
+  \item \textbf{Unseeded NS--Madelung Coarsening}: Free $256^3$ evolution grows the Brazovskii shell-dominated ($\valFEightShellFracPct{}\%$) domain length from $\valFEightXiZero{}$ to $\valFEightXiFinal{}$ (ratio $\valFEightXiRatio{}$, exponent $\valFEightAlphaCoarsen{}$), cleanly beating the pinned stasis foil ($\valFEightPinnedRatio{}$).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch12-f08-3d-weyl-preheating-symplectic-radiation-kz-homogenization-and-coarsening}{App.~L.3} \hfill
+\ghPy{src/pft5/dag_round116_3d_crystallization_preheating_grainwall_stiffness_and_ns_madelung_coarsening_closure}\;\ghLean{8675}{\S98}
+\end{vpfttheorem}
+
+Next we connect the stiff Kalb--Ramond kination dynamics and deconstructed chiral-moose spectrum directly to BBN dilution, Starobinsky $n_s$ shifts, and random-walk cosmic birefringence~\cite{kalb_ramond1974,desi2025dr2}.
+
+\begin{vpfttheorem}{Theorem 12.4 --- Kalb--Ramond Kination, Bogoliubov Onset, \& Polycrystal Birefringence \hfill \badgePureBU}
+\begin{theorem}[Weyl Rank Weights, Starobinsky $n_s$ Shift, \& All-$K$ Deconstructed Moose]\label{thm:ch12-kr-stiff-kination-starobinsky-ns-bogoliubov-preheating-and-bbn-dilution}
+Across \texttt{L8.1.5} (\texttt{NON\_CONTAMINATION\_CHECK}), \texttt{L8.1.11}, and \texttt{L8.1.16} (with all dimensional GeV/meV scales isolated in the SI-anchored empirical-confrontation layer):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Stiff Dilution \& Weyl $(p+1)$-Form Rank-Weight Trichotomy}: Under Weyl rescaling $g_{\mathrm{op}} = \Psi^2 g_E$, $p=0$ scalars carry $Z_0 = \Psi^{+2}$, $p=1$ Maxwell decouples ($Z_1 \equiv 1$), $p=2$ Kalb--Ramond~\cite{kalb_ramond1974} carries $Z_2 = \Psi^{-2} = Z_0^{-1}$, and $p=3$ four-forms carry $Z_3 = \Psi^{-4}$. Homogeneous spatial vorticity ($E^2=0$) drives $\wKR = +1$ ($a^{-6}$) BBN-safe dilution (\texttt{L8.1.5}), whereas sub-horizon waves ($E^2=B^2$) average to $\langle w \rangle = +1/3$ (\textsc{NG-IV.142a}).
+  \item \textbf{Starobinsky $n_s(N_*)$ Shift, Thawing $w_0$, \& Birefringence Random Walk} (\texttt{L8.1.11}): Pure-ODE integration from $N_{\mathrm{end}} = \valKrNEndExact{}$ shifts $n_s$ from $\valKrNSFiftyOne{}$ ($N_*=51$) and $\valKrNSFiftyFive{}$ ($55.5$) up to $\valKrNSSixtyFive{}$ ($65$)---lifting $n_s$ above matter-reheated ($w=0$) suppression (\textsc{NG-IV.133a})---while $r_{0.05}$ drops from $\valKrRFiftyOne{}$ to $\valKrRSixtyFive{}$. The dimensionless bottom-up numerical four-form thawing ODE reaches $w_0 = \valKrWZeroFine{}$ (distinct from the SI-anchored DESI~DR2~\cite{desi2025dr2} NEC-ceiling fit vs.\ phantom CPL, \textsc{NG-IV.133b}). Random-orientation polycrystalline domains produce zero-mean isotropic cosmic birefringence (mean $\valKrRWMeanMax{} \pm \valKrRWSEMax{}$) scaling with random-walk slope $\valKrRWSlope{}$.
+  \item \textbf{Static Floquet \& All-$K$ Linear Chiral Moose} (\texttt{L8.1.16}): Static Floquet monodromy gives $\mu(1/2) = \valFloquetMuHalf{}$ with symplectic determinant error $\valFloquetDetErr{}$. Across the $K$-link linear chiral moose, the continuum $n=1$ pole $m_1^{\mathrm{flat}}(\infty) = \valMooseMOneInf{}$ is one of the seven single-meson poles that fail Coleman stability (\textsc{NG-IV.142b(i)}), while the $n=2$ single-axial pole $m_2^{\mathrm{flat}}(\infty) = \valMooseMTwoInf{}$ is excluded by Planck relic overclosure (\textsc{NG-IV.142b(ii)}). Together they isolate the ghost-free two-meson bracket $[m_{2V}^{\mathrm{KSRF}}, m_{2A}^{\mathrm{GHLS}}] = [2\sqrt{2}, 3]$, whose SI-anchored relic band encloses Planck~2018 (\cite{planck2018params}; see \hyperref[ch:11]{Ch.~11}).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch12-kr-stiff-kination-starobinsky-ns-bogoliubov-preheating-and-bbn-dilution}{App.~L.4} \hfill
+\ghPy{src/pft5/dag_round82_kr_kination_starobinsky_ns_nonsusy_4form_desi_dr2_and_birefringence}\;\ghPy{src/pft5/dag_round91_weyl_kr_preheating_kination_all_k_qhopfion_screening_and_4form_charge_closure}\;\ghLean{5262}{\S64}\;\ghLean{5865}{\S73}
+\end{vpfttheorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch12_fig06_kr_kination_ns_shift_and_polycrystal_birefringence.pdf}
+  \caption{\textbf{Kalb--Ramond Kination Shift, Deconstructed Moose Spectrum, \& Polycrystal Birefringence.} \emph{(a)}~Pure-ODE Starobinsky spectral index $n_s(N_*)$ rises smoothly from $\valKrNSFiftyOne{}$ ($N_*=51$) into the P-ACT-LB band~\cite{louis2025actdr6} around $N_* \gtrsim 62$ due to the post-inflationary $\wKR = +1$ kination phase (overcoming $w=0$ suppression, \textsc{NG-IV.133a}). \emph{(b)}~Deconstructed $K$-link linear chiral moose and GHLS pole spectrum: single-meson poles (crimson) fail Coleman stability (\textsc{NG-IV.142b(i)}) and $n=2$ single-axial $m_2(\infty)$ (amber) overcloses relic density (\textsc{NG-IV.142b(ii)}), leaving the shaded two-meson bracket $[m_{2V}^{\mathrm{KSRF}}, m_{2A}^{\mathrm{GHLS}}] = [2\sqrt{2}, 3]$. \emph{(c)}~Polycrystal cosmic birefringence RMS rotation angle scales as $N_{\mathrm{dom}}^{\valKrRWSlope{}}$ with zero mean ($\valKrRWMeanMax{}\pm\valKrRWSEMax{}\,\mathrm{rad}$ at $N_{\max}$).}
+  \label{fig:ch12-kr-moose}
+\end{figure}
+
+\section{Isorotating \texorpdfstring{$Q$}{Q}-Hopfion Dark Matter \& Harvey--Turner Co-Genesis}
+
+Why do static Hopfions fail to survive as dark matter? Because equatorial $S^2_{\mathrm{eq}} \subset S^3$ caps carry a zero-cost unwinding pathway (\textsc{NG-IV.48}). Adding internal phase rotation converts the static texture into an isorotating $Q$-Hopfion~\cite{coleman1985qballs,faddeev_niemi1997} whose centrifugal barrier locks the core against collapse.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch12_fig04_3d_isorotating_qhopfion_and_harvey_turner_cogenesis.pdf}
+  \caption{\textbf{3D Isorotating $Q$-Hopfion Ring \& Harvey--Turner $\Delta_R$ Co-Genesis.} \emph{(a)}~3D toroidal $Q$-Hopfion rendering with linked $|Q_H|=1$ Hopf fiber: major ring radius $R_*$ is taken from the live $N=160$ minimum (the minor cross-section is schematic, while $x_* = \cos^2\alpha_*$ denotes the internal cap-tilt coordinate). \emph{(b)}~Coleman stability ratio $E_{\mathrm{tot}}/(m_\pi Q_{\mathrm{iso}})$ against each state's own threshold: the $N=160$ reference ($Q_{\mathrm{iso}}=150$, $E_{\mathrm{tot}}=\valQHopfETot{} < 525.0$, margin $\Delta E_{150}=\valQHopfBindMargin{}$) and the heavy equator-locked state ($Q_{\mathrm{iso}}=900$, $E_{\mathrm{tot}}=\valQHopfEqLockE{} < 3150.0$) are both strictly bound, whereas the sub-critical $m_\pi = 1.5$, $Q_{\mathrm{iso}}=120$ foil (\textsc{NG-IV.90b}, $E_{\mathrm{tot}}=\valQHopfNGNintyBE{} > 180.0$) fails Coleman stability and radiates. \emph{(c)}~SI-anchored dark-matter relic density $\Omega_c h^2$: Pati--Salam $\Delta_R$ co-genesis ($B-L = -3H$, using both unbroken $28/79$ and broken $12/37$ Harvey--Turner ratios) yields $[\valHTOmegaCLo{}, \valHTOmegaCHi{}]$, enclosing the external Planck~2018~\cite{planck2018params} benchmark ($0.1200$), whereas unassisted sphalerons ($B-L=-H$) overclose at $\valHTOmegaCNoGo{}$ (\textsc{NG-IV.158b}).}
+  \label{fig:ch12-qhopfion-3d}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 12.5 --- Isorotating \texorpdfstring{$Q$}{Q}-Hopfion Stabilization, 3D PDE, \& Bipartite Co-Genesis \hfill \badgePureBU}
+\begin{theorem}[Centrifugal Cap Lock, Unconstrained 3D PDE, \& Coleman Bifurcation]\label{thm:ch12-isorotating-qhopfion-stabilization-3d-pde-and-bipartite-cogenesis}
+Across \texttt{L8.1.6}, \texttt{L8.1.7}, \texttt{L8.1.9} (\badgePureBU) and the explicit \texttt{CONDITIONAL\_EFT} physical-scale benchmark \texttt{L8.1.8}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Isorotating Cap Stabilization \& Existence Boundaries} (\texttt{L8.1.6}): At $N=160$ ($m_\pi = 3.5$, $Q_{\mathrm{iso}}=150$), internal rotation stabilizes $|Q_H| = 1$ at $\alpha_* = \valQHopfAlphaStar{}$ and $E_{\mathrm{tot}} = \valQHopfETot{} < 525.0$ (binding margin $\valQHopfBindMargin{}$, RK4 energy drift $\valQHopfRKFourCons{}$); the heavy $Q_{\mathrm{iso}}=900$ equator-locked state is likewise strictly Coleman-bound ($E_{\mathrm{tot}} = \valQHopfEqLockE{} < 3150.0$). Two sharp boundaries bound existence: massless $m_\pi = 0$ causes linear rotational-inertia divergence $\Lambda_2(R_{\mathrm{box}}) \to +\infty$ (\textsc{NG-IV.90a}), and sub-critical $m_\pi = 1.5$, $Q_{\mathrm{iso}} = 120$ arrests cap unwinding yet breaches Coleman stability ($E_{\mathrm{tot}} = \valQHopfNGNintyBE{} > 180.0$, \textsc{NG-IV.90b}).
+  \item \textbf{Unconstrained 3D PDE, Multipole Boltzmann, \& 3D PM Void Closure} (\texttt{L8.1.7}, \texttt{L8.1.9}): Removing symmetry constraints in full 3D PDE evolution, coupled relativistic Boltzmann shear, multipole hierarchy, and 3D particle-mesh void clustering preserves soliton stability and yields pure-BU Coleman bifurcation thresholds (\textsc{NG-IV.113a/b}).
+  \item \textbf{Governed-EFT Co-Genesis \& SPARC Benchmark} (\texttt{L8.1.8}, \texttt{CONDITIONAL\_EFT}): Anchoring the dimensionless $Q$-Hopfion to physical units verifies bipartite helicity co-genesis, 3-grid IRK4 BBN safety, and an axisymmetric 2D galactic rotation-curve benchmark.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch12-isorotating-qhopfion-stabilization-3d-pde-and-bipartite-cogenesis}{App.~L.5} \hfill
+\ghPy{src/pft5/dag_round37_qhopfion_stroboscopic_shamir_and_weber_dk_closures}\;\ghPy{src/pft5/dag_round47_3d_qhopfion_boltzmann_shear_bbn_and_sparc_closures}\;\ghPy{src/pft5/dag_round58_multipole_boltzmann_3d_pm_void_ab_initio_qhopfion_and_covariant_sparc}\;\ghLean{2061}{\S19}\;\ghLean{2589}{\S29}\;\ghLean{3417}{\S40}
+\end{vpfttheorem}
+
+\section{Four-Form Flux, Kinetic Umklapp NEC, \& Frustrated \texorpdfstring{$\thetaFourF = \pi$}{theta4F = pi} Dark Energy}
+
+Finally, we close the late-time vacuum-energy sector: establishing why naive multi-flux landscapes and higher-derivative ghosts fail, closing the microscopic anisotropic Umklapp momentum-relaxation integral, coupling the four-form to Witten--Veneziano dynamics~\cite{witten1979wv}, and proving that $\thetaFourF = \pi$ frustration combined with Kubo cluster decoherence~\cite{kubo1957} and Pati--Salam $\Delta_R$ co-genesis solves the dark-energy and coincidence puzzles simultaneously.
+
+\begin{vpfttheorem}{Theorem 12.6 --- Four-Form CDL, Bousso--Polchinski, Ostrogradsky, \& Kinetic Umklapp NEC \hfill \badgePureBU}
+\begin{theorem}[Step Relaxation, Low-Rank No-Go, Ghost Exclusion, \& Bl\"ochl Umklapp Closure]\label{thm:ch12-four-form-cdl-bousso-polchinski-ostrogradsky-and-kinetic-umklapp-nec}
+Across \texttt{L0.4.4}, \texttt{L0.4.6}, \texttt{L0.4.7}, \texttt{L0.4.8}, \texttt{L0.4.10}, and \texttt{L0.4.9\_OPEN} (now closed as \badgePureBU):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{CDL Bounce \& Low-Rank Diophantine Bound} (\texttt{L0.4.4}, \texttt{L0.4.6}): Thin-wall Coleman--De~Luccia Euclidean bounces~\cite{coleman_deluccia1980} quench step relaxation across horizon spin-ice states, while Bousso--Polchinski~\cite{bousso_polchinski2000} ellipsoidal shell enumeration proves that VPFT's finite field registry cannot generate a fine-tuned continuum landscape (\textsc{NG-IV.43}).
+  \item \textbf{Ostrogradsky Ghost Exclusion \& Kinetic Boltzmann NEC} (\texttt{L0.4.7}, \texttt{L0.4.8}): Higher-derivative 3-form relaxation triggers Ostrogradsky ghosts (\textsc{NG-IV.44}); replacing it with Israel--Stewart dissipation and relativistic Anderson--Witting Boltzmann BGK kinetics satisfies the NEC across 3-grid non-Beltrami viscous flow (\textsc{NG-IV.37}).
+  \item \textbf{Anisotropic 44-Band Umklapp \& Bl\"ochl Tetrahedron Closure} (\texttt{L0.4.10}, \texttt{L0.4.9\_OPEN}): Exact anisotropic Brillouin-zone Umklapp relaxation rates coupled to moving seam-collar fluid--structure interaction close the momentum-transfer NEC (\textsc{NG-IV.88a/b}), sealed by exact linear-tetrahedron integration~\cite{blochl1994tetrahedron} and Laguerre $T_1$ boundary closure (\textsc{NG-IV.94a/b}).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch12-four-form-cdl-bousso-polchinski-ostrogradsky-and-kinetic-umklapp-nec}{App.~L.6} \hfill
+\ghPy{src/pft5/dag_round12_clusters_dns_anomaly_and_automaton}\;\ghPy{src/pft5/dag_round36_umklapp_moving_seam_fsi_and_twosheet_bvp_closures}\;\ghPy{src/pft5/dag_round39_exact_tetrahedron_umklapp_and_laguerre_t1_fsi_closures}\;\ghLean{2011}{\S18}\;\ghLean{2155}{\S21}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 12.7 --- Witten--Veneziano Four-Form Portal \& Seam-Compliance Screening \hfill \badgePureBU}
+\begin{theorem}[Gravitational-Portal Mixing, Grain-Wall Jeans Window, \& Yukawa Screening]\label{thm:ch12-witten-veneziano-four-form-portal-and-grainwall-kinetic-relaxation}
+For \texttt{L8.1.17} (dimensionless bottom-up proofs; Lean~4 \S76):
+Coupling the quantized four-form field strength~\cite{brown_teitelboim1988} to the confining topological susceptibility through the Witten--Veneziano mechanism~\cite{witten1979wv} yields a gravitational-portal effective charge $e_4^{\mathrm{grav}} = M^4 / M_{\mathrm{Pl,red}}^2$ that removes the $\sim 10^{30}\times$ bare-charge overshoot (\textsc{NG-IV.142c}). Three paired portal obstructions are likewise eliminated: FLRW parity-odd nullity and 2-loop graviton suppression (\textsc{NG-IV.145a}), ungated/slow grain-wall $Q_H^* \to Q_H$ relaxation (\textsc{NG-IV.145b}), and the $p=1$ singular charge sheet or unfiltered short-$L_{\mathrm{lss}}$ screening (\textsc{NG-IV.145c}). The Arrhenius-gated kinetic grain-wall Jeans density-contrast suppression ratio relative to the cold reference equals $|d_{\mathrm{Arr}}(\mathrm{today})|/|d_{\mathrm{cold}}(\mathrm{today})| = \valWVPortalTodayRatio{}$, while Yukawa seam-compliance BVP relaxation converges to residual $\valWVPortalBVPDiff{}$ with smoke effective coupling ratio $G/G_N = \valWVPortalGOverGN{}$.
+\end{theorem}
+\noindent\proofref{proof:ch12-witten-veneziano-four-form-portal-and-grainwall-kinetic-relaxation}{App.~L.7} \hfill
+\ghPy{src/pft5/dag_round94_four_form_wv_portal_grain_wall_kinetic_jeans_and_seam_compliance_screening_closure}\;\ghLean{6070}{\S76}
+\end{vpfttheorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch12_fig05_four_form_theta_pi_frustration_and_kubo_decoherence.pdf}
+  \caption{\textbf{Frustrated $\thetaFourF = \pi$ Four-Form Vacua, Kubo Cluster Decoherence, \& Dark-Energy Scale.} \emph{(a)}~Discrete flux potentials $V(n)/e_4^2 = \frac{1}{2}(n + \thetaFourF/(2\pi))^2$: the unfrustrated $\thetaFourF = 0$ vacuum decays to $V_{\min} = 0$ (\textsc{NG-IV.158a}), whereas parity-locked $\thetaFourF = \pi$ traps two degenerate ground states ($n \in \{-1, 0\}$) at strictly positive minimax floor $V_{\min}/e_4^2 = \valPiFourFormVMin{}$. \emph{(b)}~Closed-form Kubo thermal decoherence curve $\SKubo(k_B T) = [1 + (5/3)(T/T_{\mathrm{crit}})^2]^{-1}$ (with $w \ll 1$ for hot ICM gas; $p_{\mathrm{quad}} = \valPiKuboPQuad{}$, $k_B T_{\mathrm{crit}} = \valPiKuboKTCrit{}\,\mathrm{keV}$), preserving full coherence in cold galactic disks ($\SKubo = \valPiKuboADisk{}$) while strongly suppressing hot ICM cluster Abell~1795~\cite{eckert2019xcop} ($\SKubo = \valPiKuboAAOneSeven{}$). \emph{(c)}~SI-anchored dark-energy band $(\LambdaDEStar)^{1/4} \in [\valPiLambdaDELoMeV{}, \valPiLambdaDEHiMeV{}]\,\mathrm{meV}$ (midpoint $\valPiLambdaDEMeV{}\,\mathrm{meV}$, $\valPiLambdaDERelErrPct{}\%$ vs.\ the external Planck~2018~\cite{planck2018params} benchmark $2.253\,\mathrm{meV}$).}
+  \label{fig:ch12-theta-pi-kubo}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 12.8 --- Frustrated \texorpdfstring{$\thetaFourF = \pi$}{theta4F = pi} Ground State, Kubo Decoherence, \& \texorpdfstring{$\Delta_R$}{DeltaR} Co-Genesis \hfill \badgePureBU}
+\begin{theorem}[Positive Flux Floor, Thermal Cluster Suppression, \& Asymmetric Dark-Matter Ratio]\label{thm:ch12-frustrated-pi-four-form-kubo-cluster-and-delta-r-harvey-turner-cogenesis}
+Across dimensionless bottom-up proofs (\texttt{L8.1.22}) and paired elimination no-go \texttt{L8.1.22a} (with $\mathrm{meV}$, $\mathrm{keV}$, $\mathrm{km/s}$, and Planck/X-COP comparisons isolated in the SI-anchored empirical-confrontation layer):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Frustrated $\thetaFourF = \pi$ Minimax Floor}: Whereas $\thetaFourF = 0$ admits Schwinger decay to zero energy (\textsc{NG-IV.158a}), parity-locked $\thetaFourF = \pi$ locks two degenerate global minima ($n \in \{-1, 0\}$) at $V_{\min}/e_4^2 = \valPiFourFormVMin{} > 0$, shifting the fourth-root scale by $\Lambda_\pi / \Lambda_0 = \valPiFourFormLamRatio{}$. SI-anchored evaluation gives $(\LambdaDEStar)^{1/4} = \valPiLambdaDEMeV{}\,\mathrm{meV}$ (band $[\valPiLambdaDELoMeV{}, \valPiLambdaDEHiMeV{}]\,\mathrm{meV}$, $\valPiLambdaDERelErrPct{}\%$ vs.\ Planck~2018~\cite{planck2018params}; the slight offset from the coupled spine $\valLambdaDEStarMeV{}\,\mathrm{meV}$ reflects the higher coupled frozen spine $\fEWStar = \valFEWStarGeV{}\,\mathrm{GeV}$ relative to the standalone SI-anchored input).
+  \item \textbf{Unified Kubo Cluster Decoherence}: Exact 3D Maxwell--Boltzmann quadrature ($p_{\mathrm{quad}} = \valPiKuboPQuad{}$) verifies dimensionless $\SKubo^{\mathrm{cold}} = \valPiKuboSCold{}$ and $\SKubo^{\mathrm{hot}} = \valPiKuboSHot{}$. In SI-anchored, the velocity barrier $v_{\mathrm{crit}} = \valPiKuboVCrit{}\,\mathrm{km/s}$ corresponds to $k_B T_{\mathrm{crit}} = \valPiKuboKTCrit{}\,\mathrm{keV}$ (vs.\ the coupled spine reference $\valKTCritKeV{}\,\mathrm{keV}$ from the same $\fEWStar$ offset), preserving cold galactic disks ($\SKubo = \valPiKuboADisk{}$) while decohering hot Abell~1795 ICM gas~\cite{eckert2019xcop} ($\SKubo = \valPiKuboAAOneSeven{}$).
+  \item \textbf{Pati--Salam $\Delta_R$ Harvey--Turner Co-Genesis}: Exact electroweak sphaleron equilibrium~\cite{harvey_turner1990} gives $B/(B-L) = 28/79$ (unbroken) and $12/37$ (broken). Unassisted $L_{\mathrm{init}}=0$ yields $\eta_H/\eta_B \in [\valHTRatioNoGoLo{}, \valHTRatioNoGoHi{}]$ and overcloses dark matter at $\Omega_c h^2 = \valHTOmegaCNoGo{}$ (\textsc{NG-IV.158b}). Adding Pati--Salam $\Delta_R$ ($B-L = -2$) yields $\eta_H/\eta_B \in [\valHTRatioDeltaRLo{}, \valHTRatioDeltaRHi{}]$ and SI-anchored band $\Omega_c h^2 \in [\valHTOmegaCLo{}, \valHTOmegaCHi{}]$, enclosing Planck~2018~\cite{planck2018params} (and consistent with the $16^4$ $2V_{\mathrm{KSRF}}$ band $[\valFSevenOmegaCLo{}, \valFSevenOmegaCHi{}]$ of \hyperref[ch:11]{Ch.~11}).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch12-frustrated-pi-four-form-kubo-cluster-and-delta-r-harvey-turner-cogenesis}{App.~L.8} \hfill
+\ghPy{src/pft5/dag_round106_frustrated_pi_four_form_kubo_cluster_decoherence_and_harvey_turner_cogenesis}\;\ghLean{6873}{\S88}
+\end{vpfttheorem}
+
+\section{Absolute Baryon Asymmetry \& Primordial CMB Amplitude}
+
+Three precision cosmological closures complete Chapter~\ref{ch:12} by closing the two remaining cosmological magnitudes---the \emph{absolute} baryon-to-photon ratio $\eta_B$ (removing the historical \texttt{IMP.COSMO} anchor) and the primordial CMB scalar amplitude $A_s$ alongside exact kination Mukhanov--Sasaki spectral running---and by contracting $\eta_B$ through a $6$-sector AMY--LPM kinetic Boltzmann solver while fencing the crystallization spinodal scale cleanly inside \texttt{M-03}.
+
+\begin{vpfttheorem}{Theorem 12.9 --- Absolute $\eta_B$ via KR Axial-Torsion Spontaneous Baryogenesis \hfill \badgePureBU}
+\begin{theorem}[Einstein--Cartan KR Torsion, Weinberg $\Delta L=2$ Freeze-In, \& $\Delta_R$ Co-Genesis]\label{thm:ch12-dc01-absolute-eta-b-kr-axial-torsion-cogenesis}
+(\texttt{L8.1.30}, \texttt{L8.1.30a\_NOGO})
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact Axial-Torsion Chemical Potential \& Kination Freeze-In:} Matching the Einstein--Cartan axial torsion $S_\mu$ to the Kalb--Ramond kination 3-form $\frac{1}{12}H^2 = \frac{3}{4}M_{\mathrm{Pl}}^2 S^2$ locks $|b_0(T)| \equiv \frac{3}{2}H_{\mathrm{kin}}(T)$ identically, while Harvey--Turner electroweak sphaleron equilibrium fixes $c_{HT,L}^{\mathrm{SM}} = c_{HT,L}^{\mathrm{int}} = 66/79$. Tree-level Weinberg $\Delta L = 2$ freeze-in yields (SI-anchored) pure-$W_{23}$ $\eta_B \in [\valDCOneEtaWLo,\, \valDCOneEtaWHi]$, crosses the Planck baseline at $T_{\mathrm{on}}^*/T_f = \valDCOneTonOverTf$ (unlocking $\Omega_b h^2 = \valDCOneOmegaB$ and Q-Hopfion $\Omega_c h^2$ without importing $\eta_B$), and clears modern SME axial-torsion limits by $\valDCOneSMESafetyDec$ decades.
+  \item \textbf{Zero-Kination, Thermal-$N_{R,1}$, \& SM-Desert No-Gos} (\textsc{NG-IV.187a/b})\textbf{:} Pure radiation domination ($b_0 = 0$) produces identically zero spontaneous asymmetry ($Y_{B-L} \equiv 0$), stiff $w=+1$ kination suppresses thermal Type-I $N_{R,1}$ leptogenesis efficiency to $\kappa_f = \valDCOneThermKappa$, and omitting the intermediate $A_1/E_g$ plasma degrees of freedom overshoots $\eta_B$.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch12-dc01-absolute-eta-b-kr-axial-torsion-cogenesis}{App.~L.9} \hfill
+\ghPy{src/pft5/dag_round135_dc01_absolute_eta_b_closure}\;\ghTest{tests/test_226_round135_dc01_absolute_baryon_to_photon_ratio_closure}\;\ghLean{\valLeanLineDCOne}{\S117}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 12.10 --- Primordial CMB $A_s$, Weyl--Scalaron Valley, \& Mukhanov--Sasaki \hfill \badgePureBU}
+\begin{theorem}[Seeley--DeWitt $R^2$ Obstruction, Valley Unification, \& 2-Stage Mukhanov--Sasaki Running]\label{thm:ch12-dc02-primordial-cmb-as-seeley-dewitt-nogo-mukhanov-sasaki}
+(\texttt{L8.1.31}, \texttt{L8.1.31a\_NOGO})
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Weyl--Scalaron Valley \& Exact Mukhanov--Sasaki Observables:} Jordan-frame crystallization + $R^2$ slow-roll unifies into $\alpha_{R^2}^{\mathrm{eff}} = \alpha_{R^2} + \xi_\chi^2/(4\lambda_\chi)$, yielding (SI-anchored) scalaron mass $M_\phi = \valDCTwoMPhiGeV\,\mathrm{GeV}$ and valley ratio $\xi_\chi/\sqrt{\lambda_\chi} = \valDCTwoXiOverSqrtLam$. Exact 2-stage Mukhanov--Sasaki kination integration yields $n_s = \valDCTwoNSKin$ (ACT~DR6 pull $\valDCTwoACTPull\,\mathrm{s.d.}$), $r_{0.05} = \valDCTwoRKin$ ($\valDCTwoBKMargin\times$ below BK18), $\alpha_s = \valDCTwoAlphaSKin$, and $\beta_s = \valDCTwoBetaSKin$.
+  \item \textbf{Seeley--DeWitt $R^2$ Shortfall \& Species-Scale No-Go} (\textsc{NG-IV.188a/b})\textbf{:} Pure 1-loop minimally coupled Seeley--DeWitt $a_2$ induced $R^2$ falls short of Planck's $A_s$ target by $\valDCTwoShortfallMax\times$ even at the $N=77$ upper bound (with $\TVor$ Witten supertrace $\STr(a_{2,R^2}) \equiv 0$), while species-bound saturation, quartic chaos, and $w=0$ matter reheating are sharply excluded.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch12-dc02-primordial-cmb-as-seeley-dewitt-nogo-mukhanov-sasaki}{App.~L.10} \hfill
+\ghPy{src/pft5/dag_round136_dc02_primordial_cmb_as_and_running_closure}\;\ghTest{tests/test_227_round136_dc02_primordial_cmb_as_and_running_closure}\;\ghLean{\valLeanLineDCTwo}{\S118}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 12.11 --- $\chi$-Crystallization Boundary \& 6-Sector AMY--LPM Baryogenesis \hfill \badgePureBU}
+\begin{theorem}[Portal Cauchy--Schwarz Wall, Metric vs.\ Palatini $r$, \& Contracted Kinetic $\eta_B$]\label{thm:ch12-uv06-chi-crystallization-boundary-and-amy-lpm-eta-b}
+(\texttt{L8.1.32}, \texttt{L8.1.32a\_NOGO})
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Crystallization Spinodal Boundary \& Metric vs.\ Palatini Test} (\textsc{NG-IV.210a})\textbf{:} Multi-portal 1-loop induced $R^2$ obeys an exact Cauchy--Schwarz ceiling $\alpha_{R^2}^{\mathrm{ind}} \le N_S L_{\mathrm{UV}}/(1152\pi^2)$ and heavy $\mathrm{SU}(4)_c$ condensates cancel $f_{\mathrm{PS}}$ identically, removing $\xi_\chi/\sqrt{\lambda_\chi}$ from \texttt{F-13} and identifying Ginzburg--Landau spinodal correlation length $L_{\mathrm{corr}}/d_K = \valUVSixLCorrCells$ (fenced in \texttt{M-03}). Metric vs.\ Palatini crystallization splits tensor power cleanly (SI-anchored: $r_{\mathrm{met}} = \valUVSixRMetric$, LiteBIRD $\mathrm{SNR} = \valUVSixLiteBirdSNR$, vs.\ $r_{\mathrm{Pal}} = \valUVSixRPalatini$).
+  \item \textbf{6-Sector AMY--LPM Non-Equilibrium Freeze-In} (\textsc{NG-IV.210b})\textbf{:} Solving the $6$-sector 1D Arnold--Moore--Yaffe / LPM kinetic Boltzmann equations over the $g_*^{\mathrm{int}} = 164.50$ plasma contracts the leading KR torsion bracket by $\valUVSixContractFactor\times$ to (SI-anchored)
+  \begin{equation}
+    \eta_B \in [\valUVSixEtaLo,\; \valUVSixEtaHi],
+    \qquad
+    \eta_B^{\mathrm{geo\text{-}mid}} = \valUVSixEtaGeoMid,
+    \qquad
+    \Omega_b h^2 = \valUVSixOmegaB,
+    \label{eq:ch12-uv06-etab}
+  \end{equation}
+  while proving elastic-only scattering gives zero asymmetry and instantaneous equilibrium overshoots.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch12-uv06-chi-crystallization-boundary-and-amy-lpm-eta-b}{App.~L.11} \hfill
+\ghPy{src/pft5/dag_round158_chi_crystallization_matching_and_amy_lpm_kinetic_baryogenesis_closure}\;\ghTest{tests/test_249_round158_chi_crystallization_matching_and_amy_lpm_kinetic_baryogenesis_closure}\;\ghLean{\valLeanLineUVSix}{\S140}
+\end{vpfttheorem}
+
+\section{Why Simpler Choices Fail \& Observational Confrontation}
+
+\begin{vpftnogo}[B1/B2]{Curated Chapter~12 Structural Eliminations}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{\texttt{NG-IV.186a/b} (Flat/Open/BKL Crunches \& Unwashed Non-Gaussianity):} Flat $k=0$ ($a_{\mathrm{final}}=\valUSevenFlatCrunchA{}$), open $k=-1$ ($\valUSevenOpenCrunchA{}$), and supercritical BKL shear ($\valUSevenBKLCrunchA{}$) all collapse; curvaton ($f_{\mathrm{NL}}=\valUSevenCurvFnlFoil{}$, $\valUSevenCurvPullSig{}$ s.d.), unwashed turbulent $f_{\mathrm{NL}}$ ($\valUSevenUnwashFnlSig{}$ s.d.), and unwashed $\Omegak$ ($\valUSevenUnwashOmKSig{}$ s.d.) are excluded.
+  \item \textbf{\texttt{NG-IV.168a/b} (Unpinned Preheating \& Bare Toroidal Caustics):} Unpinned reversible preheating retains $\epsilon_m = \valFEightEpsMUnpinned{}$ ($w_{\mathrm{eff}}=\valFEightWEffUnpinned{}$), spoiling kination by $\valFEightSuppRatio{}\times$; bare nodal spin dressing diverges by $\valFEightCausticAmpHSB{}\times$ in NGC~2841.
+  \item \textbf{\texttt{NG-IV.133a/b} (Matter Reheating \& Phantom CPL):} $w=0$ matter reheating suppresses Starobinsky $n_s$ relative to ACT~DR6 (\textsc{NG-IV.133a}); phantom CPL violates the homogeneous NEC distance ceiling (\textsc{NG-IV.133b}).
+  \item \textbf{\texttt{NG-IV.142a/b/c} (KR Waves, Moose Poles, \& Bare $e_4$):} Sub-horizon KR waves average to $w=+1/3$, never kination (\textsc{NG-IV.142a}); all 7 single-meson poles fail Coleman stability (\textsc{NG-IV.142b(i)}) and $n=2$ axial poles overclose Planck (\textsc{NG-IV.142b(ii)}); bare charge $M_{\mathrm{comp}}^2$ overshoots observations by $>10^{29}\times$ (\textsc{NG-IV.142c}).
+  \item \textbf{\texttt{NG-IV.48} \& \texttt{NG-IV.90a/b} (Static/Massless/Sub-Critical Hopfions):} Static equatorial Hopfions unwind (\textsc{NG-IV.48}); massless $m_\pi=0$ causes linear rotational-inertia divergence (\textsc{NG-IV.90a}); sub-critical $m_\pi=1.5$, $Q_{\mathrm{iso}}=120$ breaches Coleman stability ($\valQHopfNGNintyBE{} > 180.0$, \textsc{NG-IV.90b}).
+  \item \textbf{\texttt{NG-IV.37}, \texttt{43}, \texttt{44}, \texttt{88a/b}, \texttt{94a/b}, \texttt{113a/b}, \& \texttt{145a/b/c}:} Eliminates Ostrogradsky higher-derivative ghosts, low-rank flux landscapes, non-Umklapp models, FLRW parity-odd nullity / 2-loop graviton suppression (\textsc{NG-IV.145a}), ungated grain-wall relaxation (\textsc{NG-IV.145b}), and singular charge sheets / short-$L_{\mathrm{lss}}$ screening (\textsc{NG-IV.145c}).
+  \item \textbf{\texttt{NG-IV.158a/b} ($\thetaFourF = 0$ Decay \& Unassisted DM Overclosure):} $\thetaFourF = 0$ allows Schwinger decay to zero energy, and unassisted $L_{\mathrm{init}}=0$ sphaleron equilibrium overcloses dark matter at $\Omega_c h^2 = \valHTOmegaCNoGo{}$.
+\end{itemize}
+\end{vpftnogo}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Parameter-Frozen Chapter~12 Confrontation Scorecard} (all VPFT values exported deterministically from live verifiers and GPU production summaries; dimensional empirical benchmarks isolated in the SI-anchored layer / \texttt{CONDITIONAL\_EFT}).}
+\label{tab:ch12-scorecard}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Observable / Sector} & \textbf{VPFT Value} & \textbf{Benchmark / Status} & \textbf{Primary Foil} \\
+\midrule
+$k=+1$ NEC bounce $\aBounce$ & $\valABounce{}$ & $\valPostBounceEFolds{}$ e-f., $|\Omegak|_{\mathrm{end}}=\valUSevenOmKEnd{}$ & Crunch $\valUSevenFlatCrunchA{}$ (\textsc{NG-IV.186a}) \\
+Waterfall $\fNLloc$ / $\fNLeq$ & $\valUSevenFnlLoc{}$ / $\valUSevenFnlEq{}$ & Planck $\valUSevenPlanckFnlLocSig{}$ / $\valUSevenPlanckFnlEqSig{}$ s.d.~\cite{planck2018fnl} & Curv.\ $\valUSevenCurvFnlFoil{}$ (\textsc{NG-IV.186b}) \\
+Waterfall $n_s$ / $r_{0.05}$ & $\valNSWaterfall{}$ / $\valTensorRWaterfall{}$ & P-ACT-LB $\valUSevenPActLbNSSig{}$, BK $\valUSevenBKMargin{}\times$ & Unwash.\ $\valUSevenUnwashOmKSig{}$ s.d. \\
+Kination $n_s / r_{0.05}$ & $\valDCTwoNSKin{}$ / $\valDCTwoRKin{}$ & ACT $\valDCTwoACTPull\,\mathrm{s.d.}$, $\alpha_s{=}\valDCTwoAlphaSKin{}$ & 1L $R^2$ $\valDCTwoShortfallMax{}\times$ (\textsc{NG-IV.188a}) \\
+3D Preheating $\DeltaNeff^{\mathrm{PGW}}$ & $\valFEightDNeffSymp{}$ & $T_{\mathrm{dom}}=\valFEightTDomSympGeV{}\,\mathrm{GeV}$ ($N{=}11$) & $N{=}1$ $\valFEightDNeffKR{}$ (\textsc{NG-IV.142a}) \\
+KZ grain-wall $\kappaHom$ & $\valKappaHom{}$ & $[\valFEightKReuss{}, \valFEightKVoigt{}]$, $\valFEightAnisoPct{}\%$ & Caustic $\valFEightCausticAmpHSB{}\times$ (\textsc{NG-IV.168b}) \\
+$256^3$ $\xiKZ(t_f)/\xiKZ(t_0)$ & $\valFEightXiRatio{}$ & $\alpha=\valFEightAlphaCoarsen{}$, shell $\valFEightShellFracPct{}\%$ & Stasis $\valFEightPinnedRatio{}$ \\
+$Q$-Hopfion $E_{\mathrm{tot}}$ ($Q{=}150$) & $\valQHopfETot{}$ & Margin $\valQHopfBindMargin{}$, $\alpha_*=\valQHopfAlphaStar{}$ & Sub-crit.\ $\valQHopfNGNintyBE{}$ (\textsc{NG-IV.90b}) \\
+Polycrystal biref.\ slope & $\valKrRWSlope{}$ & $\valKrRWMeanMax{}\pm\valKrRWSEMax{}\,\mathrm{rad}$ & Uniform-axis bias \\
+$\thetaFourF=\pi$ $(\LambdaDEStar)^{1/4}$ & $\valPiLambdaDEMeV{}\,\mathrm{meV}$ & $\valPiLambdaDERelErrPct{}\%$ vs.\ Planck~\cite{planck2018params} & $\thetaFourF{=}0$ (\textsc{NG-IV.158a}) \\
+Kubo $\SKubo$ (disk / A1795) & $\valPiKuboADisk{}$ / $\valPiKuboAAOneSeven{}$ & $k_B T_{\mathrm{crit}}=\valPiKuboKTCrit{}\,\mathrm{keV}$~\cite{eckert2019xcop} & Unscreened cluster \\
+KR+AMY $\eta_B$ & $[\valUVSixEtaLo{},\valUVSixEtaHi{}]$ & $\Omega_b h^2{=}\valUVSixOmegaB{}$, mid $\valUVSixEtaGeoMid{}$ & $b_0{=}0$; $\kappa_f{=}\valDCOneThermKappa{}$ \\
+$\Delta_R$ co-gen.\ $\Omega_c h^2$ & $[\valHTOmegaCLo{}, \valHTOmegaCHi{}]$ & Encl.\ Planck $0.1200$~\cite{planck2018params} & Unass.\ $\valHTOmegaCNoGo{}$ (\textsc{NG-IV.158b}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Synthesis \& Honest Epistemic Boundary}
+
+\begin{vpftboundary}[Closed Pure-BU Theorems vs.\ Governed EFT \& Deferred Pure-Math Frontiers]
+All dimensionless curved-FLRW tetrad identities, Hoppe--osmotic compressibility bounds, $k=+1$ bounce/washout mechanics, 3D Weyl crystallization preheating and KZ homogenization bounds, Kalb--Ramond kination shifts, $Q$-Hopfion centrifugal cap locking, Bl\"ochl tetrahedron Umklapp NEC integrals, Witten--Veneziano portal scaling, frustrated $\thetaFourF = \pi$ flux floors, Kubo susceptibilities, Harvey--Turner sphaleron fractions, KR axial-torsion + 6-sector AMY--LPM absolute baryogenesis (unlocking $\eta_B \in [\valUVSixEtaLo, \valUVSixEtaHi]$ and $\Omega_b h^2 = \valUVSixOmegaB$), and exact kination Mukhanov--Sasaki spectral observables across \hyperref[ch:12]{Chapter~12} are closed as \badgePureBU{} (with exact Lean~4 witnesses across \S18--\S140). Three boundaries remain explicitly fenced: (i)~node \texttt{L8.1.8} is explicitly \texttt{CONDITIONAL\_EFT}, and all dimensionful cosmological comparisons ($\mathrm{GeV}$, $\mathrm{meV}$, $\mathrm{keV}$, $\mathrm{km/s}$, $\Omega_b h^2$, $\Omega_c h^2$, and Planck/ACT/DESI/BICEP/X-COP pulls) live strictly inside the SI-anchored empirical-confrontation dictionaries; (ii)~the crystallization spinodal correlation scale $L_{\mathrm{corr}}/d_K = \valUVSixLCorrCells$ (removed from \texttt{F-13} and fenced in \texttt{M-03}) together with full 3D kinetic Boltzmann transport and multi-scale non-Abelian preheating beyond single-GPU $256^3$ remain natural precision frontiers; and (iii)~the five underlying constructive continuum-limit postulates (\texttt{L3.2.0b\_EFT}, \texttt{L4.1.0b\_EFT}, \texttt{L4.3.0b\_EFT}, \texttt{L5.3.0b\_EFT}, \texttt{L6.4.0b\_EFT}) remain strictly deferred as open pure-mathematics problems. \hyperref[ch:13]{Chapter~13} carries these cosmological initial conditions into late-time structure growth, galaxy rotation curves, BAO, low-$\ell$ ISW, and cluster lensing.
+\end{vpftboundary}

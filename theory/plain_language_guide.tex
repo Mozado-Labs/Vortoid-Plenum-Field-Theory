@@ -1,0 +1,471 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,float,array,longtable}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figures/vpft/}}
+\emergencystretch=2.5em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45\baselineskip}
+\numberwithin{equation}{section}
+
+% Unified Theory Nomenclature Macros
+\newcommand{\TheoryName}{Vortoid Plenum Field Theory}
+\newcommand{\TheoryShort}{VPFT}
+\newcommand{\UnitSing}{Vortoid}
+\newcommand{\UnitPlur}{Vortoids}
+\newcommand{\dd}{\mathrm{d}}
+
+\hypersetup{
+  pdftitle={Vortoid Plenum Field Theory (VPFT): A Plain-Language Guide to the Theory and Modern Physics Mysteries},
+  pdfauthor={Joshua Adelberg}
+}
+
+\title{\textbf{\TheoryName{} (\TheoryShort):\\A Plain-Language Guide to the Theory and Modern Physics Mysteries}\\[0.55em]{\large The Self-Driving, Continuous-Scene 3D Liquid-Crystal Picture, Core Mechanics, and an Honest Scorecard}}
+\author{Joshua Adelberg\\[0.25em]\small\texttt{\href{mailto:josh@mozado.com}{josh@mozado.com}}}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We live inside a self-driving, flexible 3D liquid-crystal display where microscopic spinning whirlpools called \textbf{\UnitPlur} act as the stationary pixels. Because the display can never jump-cut or randomly change scenes, light and matter are continuous, self-sustaining patterns of pixel alignment gliding smoothly from neighbor to neighbor---while heavy patterns flex and warp the screen itself to create gravity and slow time.
+
+This plain-language guide translates the mathematical and computational architecture of \TheoryName{} (\TheoryShort)~\cite{adelberg2026paper1,adelberg2026horizons,adelberg2026tracker,adelberg2026supplement} into everyday physical intuition, explains why the continuous-scene liquid-crystal analogy avoids classic misconceptions about space-filling media, and presents a candid scorecard of how \TheoryShort{} addresses ten major open mysteries in physics. Every claim is graded transparently using four provenance tags: \textbf{Derived / Closed} (rigorously proved inside Paper~I~\cite{adelberg2026paper1}), \textbf{Partial / EFT} (mathematically derived within an explicit effective-field closure or scope), \textbf{Exploratory} (active phenomenological or heuristic model in Paper~II~\cite{adelberg2026horizons}), and \textbf{Open Frontier} (unsolved Tier~III problem cataloged in Paper~III~\cite{adelberg2026tracker}).
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% =============================================================================
+% SECTION 1: THE BIG PICTURE
+% =============================================================================
+\section{The Big Picture: A Self-Driving, Continuous-Scene 3D Liquid-Crystal Display}
+\label{sec:plain-big-picture}
+
+\subsection{Turning ``Empty Space'' Inside Out}
+\label{subsec:plain-inside-out}
+
+Everyday physics and schoolroom diagrams picture space as an empty, featureless stage and matter as solid marbles flying through nothingness. \TheoryName{} (\TheoryShort) turns that picture inside out: \textbf{there is no empty stage---there is only the medium.}
+
+The closest way to picture \TheoryShort{} in plain language is that \textbf{we live inside a boundless, self-driving, flexible 3D liquid-crystal display}, where the stationary ``pixels'' are microscopic, frictionless whirlpools of fluid (called \emph{\UnitPlur}) spinning endlessly against one another with zero drag.
+
+Unlike a television hooked up to a computer, this 3D display has no external controller and obeys a strict \textbf{``continuous, unbroken scene'' rule}: the pixels can never jump-cut, teleport an object, or randomly flip into a brand-new image. Every pixel can only physically hand its state off to its immediate neighbors, one step at a time. Within that unbroken continuous scene:
+\begin{itemize}
+  \item \textbf{Light} is a crisp ripple of pixel alignment gliding smoothly from neighbor to neighbor at the screen's maximum handoff speed ($c$).
+  \item \textbf{Matter} (protons, neutrons, electrons, and atoms) consists of tightly braided \textbf{3D twists and standing harmonic patterns} spanning trillions of pixels. Just like a runner moving across a screen, the \emph{pattern} glides smoothly across space while the underlying \UnitSing{} pixels stay in place---yet the pattern feels solid and persistent because its 3D twist is physically knotted into the continuous display and cannot simply be erased.
+  \item \textbf{Gravity and time} come from the flexibility of the screen itself: a dense, heavy pattern stretches and warps the surrounding pixels out of their relaxed shape, which physically slows down how quickly neighboring pixels can hand states to one another. That slowdown bends passing light rays, pulls objects together, and makes every clock inside the warped region tick slower.
+\end{itemize}
+In short, nothing in the universe is a separate object floating \emph{through} empty space---everything we see and touch is part of one continuous, unbroken scene playing out across a living, flexible 3D liquid-crystal medium.
+
+\subsection{Why the ``Continuous, Unbroken Scene'' Rule Works So Well}
+\label{subsec:plain-why-analogy-works}
+
+Screen metaphors in popular science often confuse readers by suggesting either that the universe is a computer simulation or that ``pixels'' fly around with particles. Casting \UnitPlur{} as a \emph{self-driving, continuous-scene 3D liquid-crystal display} avoids the main conceptual traps at once:
+\begin{enumerate}
+  \item \textbf{Prevents the ``flying \UnitPlur'' misconception:} Keeping \UnitPlur{} cast as \emph{stationary pixels} makes it immediately clear that throwing a baseball across a room does \textbf{not} drag \UnitPlur{} across the room. Only the \emph{pattern of pixel orientations} glides from neighbor to neighbor, just as a character walks across a screen without the LEDs leaving their frame.
+  \item \textbf{``Liquid crystal'' is scientifically accurate, not merely poetic:} Real liquid crystals in laboratories flow with zero static shear rigidity while spontaneously organizing into locally aligned crystal patches (\emph{domains}) separated by thin seams. Chiral liquid crystals even host genuine 3D \emph{Skyrmions}---topological fluid knots directly analogous to \TheoryShort{}'s baryons---and exhibit directional light-splitting (\emph{birefringence}) unless averaged over randomly oriented domains.
+  \item \textbf{Replaces ``computer simulation'' with local physical law:} On an ordinary monitor, an external graphics card can jump-cut to a new frame, teleport a sprite, or erase an object instantly. In \TheoryShort{}'s display, there is \textbf{no external computer}. Because pixels can only hand state changes to their immediate touching neighbors, that single intuitive rule captures three deep physical laws simultaneously:
+  \begin{itemize}
+    \item \emph{Local causality and the speed of light ($c$):} Influence can only ripple outward from pixel to adjacent pixel at one fixed handoff speed.
+    \item \emph{Conservation and persistence of matter:} A proton or atom cannot blink out of existence because its pixel alignments are braided into a continuous 3D knot spanning trillions of pixels ($10^{12}\text{--}10^{19}$ wide) that can only glide or untangle locally.
+    \item \emph{Active, self-spinning pixels:} Unlike passive LCD cells waiting on electrical wires, every \UnitSing{} pixel is a microscopic, zero-friction fluid whirlpool spinning continuously in place; this perpetual internal motion powers every neighbor-to-neighbor handoff.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Complete \TheoryShort{}-to-Analogy Translation Map}
+\label{subsec:plain-translation-map}
+
+Table~\ref{tab:plain-analogy-map} translates every foundational pillar of the technical monograph~\cite{adelberg2026paper1} into the continuous-scene 3D liquid-crystal picture.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{One-to-one translation between everyday physics, the continuous-scene 3D liquid-crystal analogy, and the underlying mathematical mechanisms of \TheoryShort{}.}
+\label{tab:plain-analogy-map}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+\textbf{Physical Concept} & \textbf{Refined \TheoryShort{} Analogy (Continuous-Scene 3D LCD)} & \textbf{Underlying Technical Mechanism} \\
+\midrule
+Empty Space & Boundless, self-driving, flexible 3D liquid-crystal display whose pixels are endlessly spinning fluid whirlpools locked side by side & Space-filling 4-facet Voronoi disphenoids hosting counter-spinning Horn \UnitPlur{} ($\mathcal{G}_V$) \\
+Continuous Scene Rule & Screen has no external controller and can never jump-cut, teleport, or switch scenes; every pixel updates only via immediate neighbors & Local conservation, frictionless volume-preserving fluid dynamics, and causal handoff at speed $c$ \\
+Light (Photons) & Clean alignment wave or color ripple gliding seamlessly from pixel to pixel at the maximum handoff speed ($c$) & Transverse electromagnetic waves on the zero-flat-band Voronoi complex ($\mathcal{T}_{\mathrm{Vor}}$) \\
+Protons \& Neutrons & Tightly braided, self-sustaining 3D twist spread across trillions of pixels; glides smoothly yet cannot vanish & Topological $S^3$ Generalized BPS--Skyrme solitons ($B=1$) spanning $10^{12}\text{--}10^{19}$ \UnitPlur{} \\
+Electrons & Quantized, self-sustaining harmonic shimmer gliding across a wide patch of pixels & Quantized $B=0$ Dirac--K\"ahler wave modes on the bipartite complex $\mathcal{T}_{\mathrm{Vor}}$ \\
+Gravity \& Time Dilation & Heavy patterns flex and warp the 3D screen, distorting pixel shapes and slowing handoff speed---bending light and slowing clocks & Poloidal Hill vs.\ Ring deformation ($R/r = e^{-4\varphi}$, wave speed $c_{\mathrm{op}}/c_* = e^{-2\varphi}$, clocks $e^{-\varphi}$) \\
+Domains \& Seams & Large crystal patches tilted at different angles, cushioned by ultra-thin, frictionless ``roller-bearing'' seams of tiny eddies & $SO(3)$ polycrystalline grains separated by gravitationally neutral 2D roller-bearing seams \\
+Cosmic Expansion & Display slowly nucleates new pixels along its fluid seams so distant objects are separated by more pixels (or fixed screen, shrinking pixels) & Grand-canonical 2D seam accretion / Proposition~B Weyl duality \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+% SECTION 2: HOW THE VORTOID MEDIUM ACTUALLY WORKS
+% =============================================================================
+\section{How the \UnitSing{} Medium Actually Works (Without Heavy Equations)}
+\label{sec:plain-mechanics}
+
+Behind the display analogy sits a concrete mechanical chain proved across Sections~2--11 of Paper~I~\cite{adelberg2026paper1}. Five geometric and fluid-mechanical insights explain why this specific medium behaves like the universe we observe rather than failing like nineteenth-century ``luminiferous aether'' models.
+
+\subsection{Why a Frictionless Fluid Instead of a Solid Grid}
+\label{subsec:plain-fluid-vs-solid}
+
+Early ether theories pictured space as an elastic solid---essentially an invisible block of stiff jelly or crystal springs. Paper~I proves that any elastic-label solid fails immediately for two reasons:
+\begin{itemize}
+  \item \textbf{Huge background stress:} Stretching an elastic block out to fill space stores permanent tension energy with positive pressure, gravitating violently unless artificially canceled.
+  \item \textbf{Catastrophic vortex wind-up:} If you try to spin a steady swirl inside an elastic rubber block, neighbor rubber fibers wind tighter and tighter as $t^2$ over time until the solid locks up or tears.
+\end{itemize}
+\TheoryShort{} avoids both traps by building the vacuum from a \textbf{frictionless, volume-preserving fluid} (technically $\mathrm{SDiff}(\mathbb{R}^3)$ flow coupled to Kalb--Ramond vorticity and a $4$-form vacuum compressibility field~\cite{volovik2003,klinkhamer2008}). Fluid parcels can trade places endlessly around closed circulation loops without stretching elastic bonds, so undisturbed vacuum carries zero classical background stress ($\rho_{\mathrm{vac}} = p_{\mathrm{vac}} = 0$) and steady whirlpools spin forever with zero wind-up.
+
+This resolves an apparent paradox at the foundation of the framework---\textbf{Operational Vacuum Nullity}: why an active, space-filling fluid continuum appears completely invisible to observers inside it. What everyday physics interprets as ``empty nothingness'' is the unique self-bound, chirality-balanced, zero-stress equilibrium of the plenum ($\Omega_{\mathrm{vac}} = \partial_q \Omega_{\mathrm{vac}} = 0$, $50/50$ handedness $\sum H(v) = 0$, and zero ether-wind drag $\alpha_{1..3}^{\mathrm{PPN}} = 0$ in Paper~I~\cite{adelberg2026paper1}), whose hidden physical reality reveals itself only in its positive second-order stiffness ($\partial_q^2 \Omega_{\mathrm{vac}} > 0$) when disturbed. Undisturbed, every zeroth-order and first-order measurement---gravitating energy density, static pressure, net handedness, electric charge, curvature, and rest-frame drag---vanishes identically; only when twisted into matter, rippled by light, or strained by gravity does the plenum's positive physical capacity become observable (unlike literal philosophical nothingness, which has identically zero susceptibility at all orders and could never propagate waves, host topological knots, or curve clocks).
+
+\subsection{Space-Filling Wedge Cells and $45^\circ$ Bevel-Gear Packing}
+\label{subsec:plain-bevel-packing}
+
+Why doesn't the universe break into chaotic turbulence? Inside \TheoryShort{}'s ground state, fluid circulation locks into an orderly 3D crystal of microscopic cells called \UnitPlur{}.
+
+Naive guesses---stacking round rings like coins on a cubic grid, or packing cells like soap bubbles with 8 or 12 parallel neighbors---fail immediately. If two adjacent fluid rings spin face-to-face or in triangles of odd numbers, their rims rub in opposite directions ($50\%$ to $100\%$ slip frustration) and grind energy away. Paper~I proves a sharp geometric uniqueness theorem: there is only \textbf{one} lattice arrangement ($\mathcal{G}_V$, a 12-center periodic crystal) where every neighbor contact turns smoothly with \textbf{zero slip ($0/24$ mismatch)}:
+\begin{itemize}
+  \item Each \UnitSing{} connects to only \textbf{four} nearest neighbors arranged symmetrically like the corners of a tetrahedron.
+  \item Neighboring \UnitPlur{} do not sit parallel; every linked pair meets with axes at \textbf{right angles ($90^\circ$)} along a $45^\circ$ beveled equator---exactly like meshing $45^\circ$ bevel gears in a mechanical differential.
+  \item Neighboring pixels automatically alternate left-handed and right-handed twist ($6$ left, $6$ right per periodic repeat block, exact $50/50$ parity).
+  \item \textbf{No empty gaps:} Although each spinning vortex core is smoothly curved like a smoke ring, its surrounding ``pixel box'' is a space-filling \textbf{4-facet Voronoi disphenoid} (a stretched acute tetrahedron) whose four flat faces pack seamlessly edge-to-edge with zero empty void anywhere in 3D space.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{vpft_fig01_conceptual_overview.png}
+  \caption{Plain-language roadmap of \TheoryShort{}. \textbf{(A)} Three scales of one unified medium: continuous incompressible fluid $\to$ space-filling 4-facet disphenoid \UnitSing{} pixels $\to$ braided protons/neutrons, harmonic electrons, light waves, and warped gravity. \textbf{(B)} Fixed-volume shape breathing of one pixel from open \emph{Ring} (relaxed empty space), through the critical pinched \emph{Horn} ($58.33\%/41.67\%$ split), to the plump spherical-like \emph{Poloidal Hill} (strong gravity). \textbf{(C)} Why electric charge cancels identically ($50/50$ left/right chirality) while gravity always pulls constructively ($3.5:1$ Ring-vs.-Hill inertia asymmetry). Reproduced from Paper~I~\cite{adelberg2026paper1}.}
+  \label{fig:plain-conceptual-overview}
+\end{figure}
+
+\subsection{Constant-Volume Breathing: Ring, Horn, and Poloidal Hill}
+\label{subsec:plain-breathing}
+
+Each \UnitSing{} pixel spins in two ways at once (Figure~\ref{fig:plain-conceptual-overview}B): \emph{toroidal} spin around its equator (like a spinning tire) and \emph{poloidal} turnover rolling through its center throat (like a smoke ring turning itself inside out). Because fluid volume inside each cell is strictly conserved, a \UnitSing{} can morph smoothly across three shapes:
+\begin{enumerate}
+  \item \textbf{Ring \UnitSing{}:} An open central hole with a slender tube---the relaxed ground shape in empty intergalactic space.
+  \item \textbf{Horn \UnitSing{}:} The critical cusp where the center hole pinches shut to a point, splitting flow kinetic energy in the exact ratio $58.33\%$ toroidal to $41.67\%$ poloidal.
+  \item \textbf{Poloidal Hill \UnitSing{}:} As poloidal turnover swells, the cell plumps into a compact spherical Hill vortex~\cite{hill1894} typical of strong gravitational wells.
+\end{enumerate}
+Crucially, at the Horn point, equatorial rotation has \textbf{3.5 times more inertia} than poloidal turnover ($I_{\mathrm{tor}}/I_{\mathrm{pol}} = 3.50$). Whenever energy sloshes back and forth inside neutral matter pairs, that built-in $3.5:1$ leverage tilts cells toward the Poloidal Hill shape---making gravity universally attractive---while electric charge uses the cleanly separated $50/50$ left/right handedness channel.
+
+\subsection{Braided Matter, Gravity Slowdown, and Time Dilation}
+\label{subsec:plain-matter-gravity}
+
+In \TheoryShort{}, particle physics splits cleanly into two natural excitations of the display:
+\begin{itemize}
+  \item \textbf{Protons and Neutrons (Braided Knots):} Hadrons are large collective 3D twists (\emph{Generalized BPS--Skyrme solitons}) spanning $10^{12}\text{--}10^{19}$ pixels in width, carrying a conserved integer wrap count ($B \in \mathbb{Z}$)~\cite{adkins1983,adam2024}. Their energy density is smooth everywhere---no infinite point cores---and rotating a single $B=1$ knot by $360^\circ$ flips its internal $SU(2)$ orientation sign to $-1$, requiring a full $720^\circ$ turn to return home (naturally explaining quantum spin-$1/2$ and Fermi exchange).
+  \item \textbf{Electrons (Quantized Harmonic Shimmers):} An early bug in draft models tried to make electrons tiny tight Skyrme knots (giving an unphysical $29\,\mathrm{GeV}$ electron). Paper~I cleanly separates them: electrons have zero baryon wrap ($B=0$) and live instead as quantized standing wave modes of the discrete K\"ahler--Dirac operator across the full 3D Voronoi cell complex $\mathcal{T}_{\mathrm{Vor}}$~\cite{catterall2026}.
+  \item \textbf{Light on the Complete 3D Mesh:} Early attempts on only the 1D bevel contact lines suffered 12 spurious ``ghost flat bands'' of stuck light. Moving electromagnetism onto the complete 3D Voronoi cells, faces, edges, and nodes eliminates every flat band and forces light waves and gravitational ripples to travel along the \emph{exact same speed cone} ($c_{\mathrm{EM}} \equiv c_{\mathrm{GW}} \equiv c_{\mathrm{op}}$).
+  \item \textbf{Why Clocks Tick Slower Near Heavy Matter:} Surrounding a massive star or planet, each fluid cell keeps fixed proper total volume ($h_{\mathrm{prop}} = R_{\mathrm{prop}} + \sqrt{2}\,r_{\mathrm{prop}} = \mathrm{const}$) while shifting volume from the equatorial ring into the plumped poloidal throat. That internal shape shift slows pixel-to-pixel signal speed by $c_{\mathrm{op}}/c_* = e^{-2\varphi} \approx 1 - 2\varphi$ (bending starlight), while knotted rulers shrink radially by $e^{-\varphi}$. Recent $3\mathrm{D}$ fluid simulations across strained disphenoid cells (Paper~II Sec.~6.14~\cite{adelberg2026horizons}) verify directly that thin bevel shear collars automatically produce the exact square-root slowdown law $c_{\mathrm{op}}/c_* = \sqrt{R/r}$ while all $12$ tilted crystal neighbors lock together to stabilize single-cell shear saddles into a rigid medium. Dividing shrunk ruler length by doubled wave delay slows every physical clock tick by $\dd\tau/\dd t = e^{-\varphi} \approx 1 - \varphi$---reproducing Einstein's gravitational redshift and general-relativistic weak- and strong-field kinematics through $(1,2,-4)$ teleparallel gravity (TEGR~\cite{aldrovandi2013}).
+\end{itemize}
+
+\subsection{Polycrystalline Patches and Frictionless ``Roller-Bearing'' Seams}
+\label{subsec:plain-domains-seams}
+
+Like a real liquid crystal cooled quickly in the early universe, \TheoryShort{}'s space does not need to form one giant single crystal stretching across billions of light-years. Instead, space naturally forms \textbf{polycrystalline domains}---patches oriented at random 3D angles. That immediately raises a huge question: wouldn't jagged borders between tilted pixel patches scatter light, trap atoms, or generate huge walls of dark gravitational mass?
+
+Recent theorems promoted into Paper~I Section~11.2~\cite{adelberg2026paper1} and Paper~II Section~2.8~\cite{adelberg2026horizons} prove why clean fluid seams stay invisible:
+\begin{itemize}
+  \item \textbf{Exact Color-Polarization Cancellation:} Although one single crystal patch bends light very slightly differently depending on polarization and direction, averaging across randomly oriented domains cancels directional birefringence to \textbf{zero} ($\langle\Delta\zeta_4\rangle_{SO(3)} \equiv 0$).
+  \item \textbf{Roller-Bearing Micro-Eddies:} Where mismatched pixel grids meet around 5- or 7-sided loops along a boundary seam, direct contact would clash two same-spin neighbors. A frictionless fluid automatically rolls tiny opposite-spin \emph{idler micro-eddies} into each frustrated seam gap---turning every boundary into a zero-slip mechanical roller bearing that restores $50/50$ alternating handedness cleanly.
+  \item \textbf{Zero Wall Gravity \& Transparency:} Because fluid parcels can orient freely across a seam without solid elastic springs, $(1,2,-4)$ teleparallel gravity assigns \textbf{identically zero gravitational wall energy} to twist or tilt grain walls (whereas an ordinary locked solid stores huge torsion tension), and exact discrete geometric identities keep both light speed ($n_{\mathrm{seam}}\equiv 1$) and matter wave stiffness seamless across grain borders.
+\end{itemize}
+
+% =============================================================================
+% SECTION 3: TEN MAJOR MYSTERIES IN PHYSICS (HONEST SCORECARD)
+% =============================================================================
+\section{How \TheoryShort{} Addresses Ten Major Physics Mysteries: An Honest Scorecard}
+\label{sec:plain-mysteries}
+
+No physical theory should overstate what it has proved. Table~\ref{tab:plain-scorecard} gives a candid summary of ten major puzzles in modern physics, showing what \TheoryShort{} genuinely explains today, what remains a working exploratory hypothesis, and where hard unsolved mathematics still stands. Subsections~\ref{subsec:mys-cc}--\ref{subsec:mys-clocks} unpack each mystery in plain language.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.10}
+\caption{Honest scorecard of ten major mysteries in physics across the \TheoryShort{} corpus.}
+\label{tab:plain-scorecard}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+\textbf{Physics Mystery} & \textbf{Plain-Language \TheoryShort{} Angle} & \textbf{Honest Status} & \textbf{Solved vs.\ Open} \\
+\midrule
+1.\ Cosmological Constant ($10^{120}$ vacuum clash) & Self-tuning $4$-form fluid pressure cancels $w=-1$ scalar vacuum offsets ($\Lambda_{\mathrm{eff}}(q_{\mathrm{eq}}) \equiv 0$) while keeping lab Casimir forces intact & \textbf{Partial / EFT} (Paper~I) & Exact Gibbs--Duhem $w=-1$ bulk cancellation proved; standing-vortex NEC \& 6-field step instanton open \\
+2.\ Dark Energy \& Hubble Tension & Pure $\Lambda=0$ flat FRW is excluded; Paper~II tests $(M_S^*)^2/M_{\mathrm{Pl}}$ $4$-form steps, grain-gated $z_{\mathrm{cross}}\in[1.0,1.5]$ onset, \& $3\mathrm{D}$ cosmic-web bounds & \textbf{Exploratory} (Paper~II) & Zero-param $(M_S^*)^2/M_{\mathrm{Pl}}\in[1.28,2.41]\,\mathrm{meV}$ brackets $2.253\,\mathrm{meV}$, fits DESI/SNe/ISW, \& $64^3$ web $\le 1.08\%$; full Boltzmann open \\
+3.\ Dark Matter \& Flat Galaxy Curves & Neutral optical lattice modes (``WIMPzillas'') \& knotted neutral Hopfions + cored superfluid/threshold halos & \textbf{Exploratory} (Paper~II) & Candidates exist inside fluid without new fields; full CMB/halo proofs open \\
+4.\ Black Hole Singularities \& Info Paradox & Regular finite-density soliton stars ($\varepsilon_G\le 0.08$, $\Lambda_{\mathrm{tidal}}>0$); exploratory bounces \& echoes & \textbf{Partial / EFT + Exploratory} & Sub-critical stars singularity-free; ultra-compact horizons \& mergers open \\
+5.\ Quantum Gravity \& Smooth vs.\ Discrete Space & Spin-2 TEGR matches GR; Voronoi EM locks $c_{\mathrm{EM}}\equiv c_{\mathrm{GW}}$; LHAASO bounds $d_K\le 4.99\times 10^{-28}\,\mathrm{m}$ & \textbf{Partial / EFT + Open Frontier} & Classical/UV photon sector strong; loop speed lock ($c_f=c_\gamma$, Open Prob.~5) open \\
+6.\ Quantum Weirdness (Spin-$1/2$, Pauli, Born) & $720^\circ$ twist sign flip, topological Pauli exclusion, Dirac--Fisher pressure, \& stochastic Kelvin-bath ideas & \textbf{Partial / EFT + Open Frontier} & Spin, Pauli, \& wave stats derived; Born collapse \& Bell nonlocality open (Open~1) \\
+7.\ Origin of Mass ($m_i=m_g$), Charge \& SM & Braided solitons obey exact $m_i=m_g$; chiral $V_\pm$ locks $E(+1)\equiv E(-1)$; compact $U(1)$ integer charge & \textbf{Partial / EFT + Open Frontier} & Mass equality \& discrete $q$ derived; $\alpha_{\mathrm{EM}}$, $|q_p|=|q_e|$, 3 generations open (Open~2) \\
+8.\ Matter--Antimatter Asymmetry & Exact antimatter symmetry today paired with transient early crystallization-quench hand bias & \textbf{Exploratory} (Paper~II) & Today's $m_p=m_{\bar{p}}$ is exact; early quench amplitude is heuristic \\
+9.\ Big Bang Singularity \& Inflation & Stiff $a^{-6}$ vorticity damps chaos; Fierz axial torsion bounces; pre-BBN plenum crystallization inflates ($n_s\approx 0.965$) & \textbf{Partial / EFT + Exploratory} & $a^{-6}$ \& Fierz $\rho_{\mathrm{crit}}^{\mathrm{EC}}$ exact; full bouncing/inflationary perturbation transfer open \\
+10.\ Time Dilation \& Varying ``Constants'' ($\hbar$) & Warped cells slow clocks ($e^{-\varphi}$); coarse-grained $\hbar_{\mathrm{eff}}(t)\propto d_K^4$ locks $\dot{\alpha}\equiv 0$ \& tests LLR/FIRAS via $\Theta$-duality & \textbf{Derived / Closed + Exploratory} & Gravity clocks closed; classic $\hbar(t)$ drift tightly ruled out unless $\Theta$-dual \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% --- Mystery 1 ---
+\subsection{Mystery 1: The Cosmological Constant Problem ($10^{120}$ Vacuum Energy Clash)}
+\label{subsec:mys-cc}
+\textbf{The Mystery.} Standard quantum field theory sums zero-point jitters of every quantum mode and predicts a vacuum energy roughly $10^{120}$ times larger than the tiny cosmic acceleration astronomers observe---why doesn't empty space instantly curl up or explode?
+
+\textbf{How \TheoryShort{} Approaches It.} In a liquid or fluid display, individual microscopic whirlpools hold enormous kinetic motion, yet a calm pool of water does not blow apart---its internal molecules automatically settle to the density where outward pressure balances the surroundings ($p_{\mathrm{vac}} = 0$). Mathematically, \TheoryShort{} encodes vacuum compressibility using a non-propagating $4$-form fluid variable~\cite{volovik2003,klinkhamer2008} rather than a fixed cosmological constant. Any huge uniform microscopic energy density is absorbed into the equilibrium chemical potential so the effective gravitating cosmological constant vanishes identically: $\Lambda_{\mathrm{eff}}(q_0) \equiv 0$, while localized laboratory Casimir plate shifts remain fully intact.
+
+\textbf{What Is Solved vs.\ Still Open.} \emph{Status: \texttt{CLOSED (BU)} at classical $w=-1$ equilibrium (Paper~I Thms.~2.3(2), 11.6).} Holding topological flux fixed under zero external pressure ($P_{\mathrm{ext}}=0$) self-tunes $q_{\mathrm{eq}} = \sqrt{q_*^2 + 2 e_{\mathrm{uv}}/K_q} > 0$ and cancels arbitrary $w=-1$ scalar vacuum offsets ($\Lambda_{\mathrm{eff}}(q_{\mathrm{eq}})\equiv 0$) identically without tuning $\mu_q$ or spoiling Casimir forces and Solar System gravity, while Paper~II Secs.~5.5--5.6~\cite{adelberg2026horizons} close the $p=4..9$ disphenoid virial balance and demonstrate why smooth scalar adjustments fail Weinberg's theorem~\cite{weinberg1989} whereas $4$-form steps generate the $(M_S^*)^2/M_{\mathrm{Pl}}\in[1.28,2.41]\,\mathrm{meV}$ scale. Post-quench dynamical $4$-form membrane relaxation and $w\neq -1$ microscopic standing-vortex circulation enthalpy ($\rho_{\mathrm{circ}}+p_{\mathrm{circ}}>0$) remain open in Open Problem~4~\cite{adelberg2026tracker}.
+
+% --- Mystery 2 ---
+\subsection{Mystery 2: Dark Energy, Cosmic Acceleration, and the Hubble Tension}
+\label{subsec:mys-de}
+\textbf{The Mystery.} Distant supernovae and galaxy-clustering rulers (BAO) show that cosmic expansion appears to accelerate at late times, while early-universe measurements (Planck CMB, $H_0 \approx 67.4\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) and local distance-ladder measurements (SH0ES, $H_0 \approx 73\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$) disagree on today's expansion rate.
+
+\textbf{How \TheoryShort{} Approaches It.} First, Paper~I states plainly what does \emph{not} work: setting $\Lambda_{\mathrm{eff}}(q_0) \equiv 0$ in a completely smooth, featureless FRW universe is \textbf{ruled out} by BOSS/DESI BAO and supernova data. To account for real cosmic data, Paper~II~\cite{adelberg2026horizons} explores three concrete mechanisms:
+\begin{enumerate}
+  \item \emph{Evanescent $4$-form domain membranes (Primary consolidated chain):} Tiny quantized steps in the $4$-form fluid field separated by dark domain membranes ($\approx 2.25\,\mathrm{meV}$~\cite{kaloper2025,kaloper2026}) give effective $w_0 \approx -0.997$, fit $18$ joint DESI DR1 BAO, Pantheon+, and Planck probes ($\chi^2 = 19.62$), preserve the Integrated Sachs--Wolfe (ISW) gravity-potential decay ($\Lambda$CDM match $1.002$), and add zero extra bulk scalar fields or fifth forces. Paper~II Sections~5.5--5.6~\cite{adelberg2026horizons} unify this late-time track into a zero-extra-field cosmic history and audit eight zero-parameter candidate scales: naive Planck, QCD, electroweak ($v_{\mathrm{EW}}^2/M_{\mathrm{Pl}}\approx 0.005\,\mathrm{meV}$), neutrino-loop, and grain Casimir ($w=+\frac{1}{3}$ radiation!) scales are eliminated, whereas the gravitational--SUSY $4$-form step scale $(M_S^*)^2/M_{\mathrm{Pl}} \in [1.284, 2.412]\,\mathrm{meV}$ brackets observed $2.253\,\mathrm{meV}$ with zero free parameters, and expanding polycrystalline grains cross the $0.263\,\mathrm{mm}$ bubble threshold at $z_{\mathrm{cross}}\in[1.01,1.53]$—switching dark-energy discharge cleanly on after CMB recombination.
+  \item \emph{Poly-domain dark-ages coarsening \& inhomogeneous voids ($\lesssim 1.5\%$ perturbations):} Slight grain coarsening in the dark ages (Tweak~C) shifts inferred $H_0$ upward to $70.1\text{--}70.8\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ within $2\sigma$ without breaking Solar System gravity; explicit $64^3$ periodic $600\,\mathrm{Mpc}$ cosmic-web and $64$-ray optical focusing simulations confirm global backreaction cancels to $<1.6\times 10^{-20}$, $150\,\mathrm{Mpc}$ fluctuations stay $\le 1.08\%$, and ray-traced distance dispersion stays $0.05\%$. By contrast, exact relativistic Sachs optical focusing shows standalone $\Omega_\Lambda=0$ curved-void models defocus CMB light rays too strongly to simultaneously match Planck $\theta_*$ and $\omega_m = 0.1424$, fixing $4$-form membranes as \TheoryShort{}'s primary dark-energy chain.
+  \item \emph{Seam accretion and the horizon-entropy arrow of time:} Pixel rearrangement along fluid grain seams yields exact closed-form rate laws linking new-cell birth rate $\Gamma_{\mathrm{add}} = 3H_{\mathrm{eff}}$ to redshift. Moreover, casting pixel growth in thermodynamic variables reveals an exact link: cosmic acceleration ($z < 0.632$) begins at the exact inflection point where the cosmic horizon's Bekenstein--Hawking entropy switches from runaway convex growth ($\ddot{S}_H > 0$) to smooth concave leveling-off ($\ddot{S}_H < 0$, carrying $\approx 2.04$ holographic bits per Planck-scale disphenoid face), while downward relaxation of evanescent $4$-form dark energy shifts the cosmic jerk $j(z)$ measurably and is rendered irreversible by the Generalized Second Law.
+\end{enumerate}
+
+\textbf{What Is Solved vs.\ Still Open.} \emph{Status: Exploratory (Paper~II Secs.~2, 5).} While $(M_S^*)^2/M_{\mathrm{Pl}}$ brackets $2.25\,\mathrm{meV}$ without free parameters and $64^3$ cosmic-web backreaction stays $\le 1.08\%$, deriving $4$-form step instantons purely from Paper~I's $6$-field Master Action without importing SUGRA, full $(3+1)\mathrm{D}$ relativistic Boltzmann evolution, and reconciling static discrete lattices with cosmic expansion remain open in Tier~III (Open Problem~4).
+
+% --- Mystery 3 ---
+\subsection{Mystery 3: Dark Matter and Flat Galactic Rotation Curves}
+\label{subsec:mys-dm}
+\textbf{The Mystery.} Outer stars in spiral galaxies orbit too fast to be held by visible stars and gas alone, and gravitational lensing shows extra unseen mass clustering around galaxies and clusters.
+
+\textbf{How \TheoryShort{} Approaches It.} Because every \UnitSing{} pixel lives in a 3D periodic complex ($\mathcal{G}_V$ / $\mathcal{T}_{\mathrm{Vor}}$) and the fluid supports closed vortex knots, Paper~II Section~3 identifies two native electrically neutral dark candidates without inventing an external sector:
+\begin{itemize}
+  \item \emph{Gapped lattice optical modes (``WIMPzillas''):} High-frequency internal vibration modes between sub-cells sit above an exact Brillouin-zone band gap ($\Delta_{\mathrm{opt}} = 0.6068$), giving superheavy neutral excitations ($\gtrsim 1.4\text{--}3.1\times 10^{11}\,\mathrm{GeV}$ at the LHAASO cell bound).
+  \item \emph{Neutral $Q=0$ Hopfions, Bogoliubov/NMSSM relics, \& horizon-elastic $g_*\equiv a_0$ halos:} Closed fluid circulation knots with zero net baryon wrap ($S^2\subset S^3$ Hopfions at $M_H^{\mathrm{BS}}\approx 2.19\,\mathrm{GeV}$), Starobinsky Bogoliubov excitations ($M_X\approx 2.45\times 10^{13}\,\mathrm{GeV}$), and $\mathbb{Z}_3$-NMSSM thermal neutralinos ($1.174\,\mathrm{TeV}$) provide concrete $\Omega_c h^2 = 0.1200$ dark-matter channels, while Milestone~34's $4$-form de~Sitter horizon elasticity spans $c_*\sqrt{\Lambda}/(2\pi)\in[0.491,1.731]\times 10^{-10}\,\mathrm{m\,s^{-2}}$ (matching the SPARC Radial Acceleration Relation down to $0.0368\,\mathrm{dex}$ while local crystal/domain acceleration scales fail by $>30$ orders of magnitude).
+\end{itemize}
+
+\textbf{What Is Solved vs.\ Still Open.} \emph{Status: Exploratory (Paper~II Secs.~3 \& 6.40).} The lattice band gap itself is proved in Paper~I (preventing Planck-cell thermal overclosure), and Paper~II Section~6.40 establishes explicit $\Omega_c h^2$ budgets alongside horizon-elastic $g_*$ bracketing $g_\dagger = 1.20\times 10^{-10}\,\mathrm{m\,s^{-2}}$, whereas nonlinear 3D SPARC halo dynamics, Bullet Cluster multi-body simulations, and full Boltzmann CMB/dark-matter evolution remain exploratory.
+
+% --- Mystery 4 ---
+\subsection{Mystery 4: Black Hole Singularities and the Information Paradox}
+\label{subsec:mys-bh}
+\textbf{The Mystery.} General Relativity predicts infinitely dense point singularities inside black holes and event horizons whose Hawking evaporation raises deep puzzles about whether quantum information is destroyed.
+
+\textbf{How \TheoryShort{} Approaches It.} A continuous liquid-crystal medium with finite pixel spacing $d_K$ and finite-size braided $S^3$ soliton cores naturally resists infinite compression:
+\begin{itemize}
+  \item \emph{Regular soliton stars:} Paper~I solves coupled $(1,2,-4)$ TEGR gravity plus smooth generalized BPS--Skyrme matter self-consistently up to compactness $\varepsilon_G \le 0.08$, proving finite central curvature, finite clock lapse ($\mathcal{N}(0) = 0.8703 > 0$, zero horizon), and strictly positive weak-field tidal deformability ($\Lambda_{\mathrm{tidal}} > 0$~\cite{hinderer2008})---giving a clean gravitational-wave discriminant against vacuum GR black holes ($\Lambda_{\mathrm{tidal}}^{\mathrm{BH}} \equiv 0$).
+  \item \emph{Horizonless echoes, fold limits, \& exact relativistic Love numbers:} Paper~II pushes the full relativistic soliton-star equations all the way through their maximum-mass tipping point ($\varepsilon_G^{\max} \approx 0.25\text{--}0.27$), proves radial pulsation stability ($\omega_0^2 > 0$) up to that peak, and computes exact relativistic tidal deformability ($\Lambda_{\mathrm{tidal}}(0.25) = 23.54$ down to $8.68$ at $M_{\max}$, vs.\ $0$ for black holes), while regularized Poloidal-Hill/Simpson--Visser profiles cast an Event-Horizon-Telescope shadow within $0.75\%$ of Schwarzschild ($R_{\mathrm{sh}}/M \approx 5.16$), match LIGO/Virgo ringdown frequencies to $<0.01\%$, and emit unitary post-ringdown echoes~\cite{cardoso2016echoes}.
+\end{itemize}
+
+\textbf{What Is Solved vs.\ Still Open.} \emph{Status: Partial / EFT (Paper~I Sec.~11.3) + Exploratory (Paper~II Sec.~4).} Spherical soliton-star fold stability, radial pulsations, and exact $\ell=2$ relativistic Love numbers up to $M_{\max}$ are now solved; full $(3+1)\mathrm{D}$ non-spherical merger stability, dynamic collapse into ultra-compact echo throats without phantom throat parameterizations, and realistic binary waveforms remain open.
+
+% --- Mystery 5 ---
+\subsection{Mystery 5: Quantum Gravity and Smooth vs.\ Discrete Spacetime}
+\label{subsec:mys-qg}
+\textbf{The Mystery.} Physics lacks a universally accepted reconciliation between smooth, Lorentz-invariant General Relativity and discrete quantum microstructure---naive space lattices typically crack Lorentz symmetry, slow light below gravitational waves, or suffer fatal quantum loop corrections.
+
+\textbf{How \TheoryShort{} Approaches It.} \TheoryShort{} splits classical gravity from discrete UV microstructure carefully:
+\begin{itemize}
+  \item \emph{Classical spin-2 gravity:} Fluid frame indifference paired with classical hyperbolicity, plenum incompressibility, and common-cone uniqueness ($p_7=4$, Paper~I Thm.~7.9) derives local $SO^+(1,3)$ invariance and selects the $(1,2,-4)$ teleparallel TEGR action equivalent to General Relativity (\texttt{CLOSED (BU)}), passing Cassini PPN tests ($\gamma=\beta=1$), MICROSCOPE equivalence tests ($\eta_{\mathrm{WEP}}=0$), Gravity Probe B frame dragging, binary-pulsar quadrupole radiation, $E(2)$ class-$N_2$ GWs, $16/16$ Kerr coframes, and Kerr $1/4$ horizon thermodynamics. On discrete tetrahedral meshes, Paper~I formulates Stueckelberg-free simplicial Einstein--Cartan--Regge gravity~\cite{yan2026}.
+  \item \emph{Exact speed locking \& UV photon bounds:} Moving electrodynamics onto the full $\chi=0$ 3D Voronoi complex $\mathcal{T}_{\mathrm{Vor}}$ locks $c_{\mathrm{EM}} \equiv c_{\mathrm{GW}} \equiv c_{\mathrm{op}}$ (GW170817-safe), eliminates cubic dispersion identically ($\zeta_3 \equiv 0$), cancels polycrystalline birefringence identically ($\langle\Delta\zeta_4\rangle_{SO(3)}\equiv 0$), and satisfies LHAASO gamma-ray burst timing whenever pixel spacing $d_K \le 4.99\times 10^{-28}\,\mathrm{m}$.
+\end{itemize}
+
+\textbf{What Is Solved vs.\ Still Open.} \emph{Status: Partial / EFT + Open Frontier (Open Problem~5).} The hardest barrier is the \emph{Collins--Perez--Sudarsky radiative fine-tuning problem}~\cite{collins2004}: on any spatial lattice, 4D quantum loops tend to split the maximum speed of electrons and quarks from photons. Paper~II Sections~6.12 and~6.18 recently evaluated those exact 1-loop shifts across the $52$-band $\mathcal{T}_{\mathrm{Vor}}$ crystal, showing that bare lattice QED produces $\sim (3.7\text{--}8.3)\times 10^{-4}$ speed drift (and still $5.0\times 10^{-4}$ even with exact tree-level speed matching or $O(k^4)$ Symanzik tuning), proving rigorously why fixed-frame workarounds fail (finite-stencil Leibniz obstructions $\ge 1.02$, SLAC $2\pi$ Umklapp jumps, gauge Ward non-locking $\Pi_E\neq\Pi_B$, chiral Neuberger overlap $7.98\times 10^{-4}$ drifts, $0.85\times$ QED RG suppression, and $T_{\mathrm{cut}}^2$ link explosions in causal 4D Poisson sprinklings), while identifying two concrete architectures that clear all $5/5$ UV boost gates---site-local twisted orbifold $4$-supercharge SUSY ($\mathcal{Q}^2\equiv 0$ at finite $d_K>0$, keeping CPS $\le 4.9\times 10^{-34}$ up to $M_{\mathrm{ext}}^{\max}\sim 2.08\times 10^9\,\mathrm{GeV}$) and the $4\mathrm{D}$ $D_4/F_4$ $24$-cell hyper-disphenoid ($12$ spatial Kelvin bevels $+ 12$ null $45^\circ$ steps, cancelling $1$-loop CPS and $18\,\mathrm{TeV}$ $O(P^4)$ anisotropy below $10^{-15}$). Resolving the $24$-cell's high-momentum corner signs in full Lorentzian dynamics, deriving $M_{\mathrm{SUSY}}$ dynamically, and proving non-compact gravitational path-integral convergence remain open.
+
+% --- Mystery 6 ---
+\subsection{Mystery 6: Quantum Weirdness --- Wave--Particle Duality, Spin-$1/2$, Pauli Exclusion, and Measurement}
+\label{subsec:mys-qm}
+\textbf{The Mystery.} Why do elementary particles behave like probability waves, carry intrinsic half-integer spin requiring a $720^\circ$ rotation to reset, refuse to share the same state (Pauli exclusion), collapse unpredictably when measured, and show Bell-inequality entanglement across vast distances?
+
+\textbf{How \TheoryShort{} Approaches It.} Because objects are extended patterns living on one continuous fluid medium rather than hard little billiard balls:
+\begin{itemize}
+  \item \emph{Derived quantum kinematics:} A braided $S^3$ twist oscillating at $\omega_0 = E_0/\hbar_{\mathrm{eff}}$ obeys relativistic de Broglie wavelength scaling ($\lambda_{\mathrm{dB}} = h_{\mathrm{eff}}/p$), flips sign under $360^\circ$ rotation (requiring $720^\circ$ to return, Finkelstein--Rubinstein spin-$1/2$~\cite{finkelstein1968}), forces two identical knots to cancel when overlapped (topological Pauli exclusion), reproduces Gordon/Belinfante spin-$1/2$ ($g=2$) and 1-loop QED radiative benchmarks (Schwinger $g-2$, $1057.69\,\mathrm{MHz}$ Lamb shift, Casimir $B_4=-1/30$), and yields the exact quantum Bohm/Fisher pressure $\frac{\hbar_{\mathrm{eff}}^2}{8m_0}\frac{|\nabla\rho|^2}{\rho}$ straight from first-order left/right bipartite flow.
+  \item \emph{Statistical Born relaxation \& topological Bell correlations (Exploratory):} Paper~II proves that projecting isotropic zero-point fluid-bath fluctuations onto soliton collective coordinates automatically yields the exact curved moduli-space diffusion tensor $g_{\mathrm{mod}}^{MN}$ with zero parameter tuning~\cite{nelson1966,valentini1991}, simulates curved $2\mathrm{D}$ two-soliton relaxation where relativistic Zitterbewegung jitter heals impassable wave nodes so probabilities converge cleanly toward $|\Psi|^2$ ($\sim 10^{-14}\,\mathrm{s}$ at atomic scales), shows in Sec.~6.17 exactly why separated whirlpools carrying only classical local spin directions can never cross Bell's ceiling ($|S_{\mathrm{CHSH}}| \le 2$) whereas topological Kalb--Ramond/Hopf linking paired with an entangled $12\mathrm{D}$ two-soliton $S^3\times S^3$ wavepacket from their shared origin reaches Cirel'son's $2\sqrt{2}\approx 2.828$ with zero faster-than-light signaling, and extends this picture in Sec.~6.20 to composite multi-cell solitons whose coprime internal vortex cycles yield natural $O(N_{\mathrm{cell}}^{-2})$ rest-mass hierarchies, isotropic $O(a/R)$ Bell curves, and multipartite $N\ge 3$ GHZ parity interference ($M_3\to 4$).
+\end{itemize}
+
+\textbf{What Is Solved vs.\ Still Open.} \emph{Status: Partial / EFT + Open Frontier (Open Problem~1).} Single-outcome measurement collapse from purely deterministic fluid PDEs and deriving the multi-soliton $6Q$-dimensional configuration-space wavefunctional directly from a single 3D Euler fluid field remain explicitly open.
+
+% --- Mystery 7 ---
+\subsection{Mystery 7: Mass Origin, $m_i = m_g$, Electric Charge, and Standard Model Numbers}
+\label{subsec:mys-sm}
+\textbf{The Mystery.} Why does inertial mass always equal gravitational mass ($m_i = m_g$), why do protons and electrons have exactly opposite electric charge ($|q_p|=|q_e|$), and why do parameters like $\alpha_{\mathrm{EM}} \approx 1/137.036$, $m_e/M_{\mathrm{Pl}}$, and three particle generations have their observed values?
+
+\textbf{How \TheoryShort{} Approaches It.} Within the continuous-scene picture, inertial mass is simply the total internal knot/wave energy opposing acceleration divided by $c_{\mathrm{op}}^2$, and Paper~I proves via Derrick's virial identity and von Laue's stress theorem that $m_{\mathrm{inertial}} \equiv E_0/c_{\mathrm{op}}^2 \equiv m_{\mathrm{grav}}$ holds exactly. Compact $U(1)$ lattice winding enforces quantized integer electric charge, and the $50/50$ left/right chiral crystal structure guarantees exact antimatter mass equality ($E(+1) \equiv E(-1)$).
+
+\textbf{What Is Solved vs.\ Still Open.} \emph{Status: Partial / EFT + Open Frontier (Open Problem~2).} \TheoryShort{} does \textbf{not} yet derive the electron-to-Planck mass ratio $m_e/M_{\mathrm{Pl}}$, three fermion generations, or CKM/PMNS mixing angles from first principles. However, Paper~II Secs.~6.7--6.32 recently evaluated the 3D cell and 12-cell fluid geometry behind both electromagnetic and nuclear couplings with zero free parameters: early runs compared a discrete $N_\Gamma = 10^6$ filament-bundle scale against an infinitely divisible continuum fluid ($N_\Gamma \equiv 1$, zero discrete circulation integer $\Gamma_0$). Secs.~6.9 and~6.16 now standardize \TheoryShort{} uniquely around the \textbf{zero-$N_\Gamma$ continuum Planck-cell fluid} ($\bar{d}_K \in [0.75, 1.22]\,\ell_{\mathrm{Pl}}$), proving across six physical gates ($6/6$ vs.\ $1/6$) that $N_\Gamma = 10^6$ overshoots cutoff-free quantum Sakharov gravity by $1.8\times 10^5\text{--}1.4\times 10^6\times$, inflates bevel-facet holographic capacity to $\sim 10^6\,\mathrm{bits/facet}$ (vs.\ $1.1\text{--}3.0\,\mathrm{bits/facet}$), and fails monocrystal $1\,\mathrm{MeV}$ GRB polarimetry (whereas the zero-$N_\Gamma$ Planck pixel passes at $\le 6.5\times 10^{-8}\,\mathrm{rad}$ even without crystal domains). Along this continuum baseline, $\mathcal{T}_{\mathrm{Vor}}$ SUSY plus a Type-I seesaw scale ($M_R^* \sim 10^{13}\,\mathrm{GeV}$, matching natural $m_\nu \sim 0.04\text{--}0.05\,\mathrm{eV}$ neutrino masses and $\sum m_\nu \approx 0.060\,\mathrm{eV} < 0.12\,\mathrm{eV}$), full 12-cell finite-element homogenization, and dual Kelvin $SU(3)_c$ lattice loops predict $\alpha_s(M_Z) = 0.1200$ ($+1.8\%$ vs.\ PDG $0.1179$), $\Lambda_{\overline{\mathrm{MS}}}^{(5)} = 232.9\,\mathrm{MeV}$ across $19$ decades, and non-circular $\alpha_{\mathrm{EM}}^{-1}(0) = 137.6\text{--}139.0$ ($+0.4\%\text{--}1.4\%$ from CODATA $137.036$, invariant within $1.3$ across the full converged $p=9$ stiffness range). Meanwhile, Sec.~6.13 reduces the $52\to 8$ $\mathcal{T}_{\mathrm{Vor}}$ wave band directly to a spin-$1/2$ lepton doublet ($g\equiv 2$) and locks exact hydrogen neutrality ($|q_p| = |q_e|$) via $(8,8,8)\oplus U(1)_{B-L}$ anomalies and Witten's baryon current, Sec.~6.15 dresses the $0.32\,\mathrm{fm}$ proton knot core with parameter-free $\omega$/pion clouds ($r_p \in [0.78, 0.92]\,\mathrm{fm}$, $0.854\,\mathrm{fm}$ at $g_A=1.0$ vs.\ CODATA $0.8409\,\mathrm{fm}$, with $\langle r^2\rangle_n < 0$), Secs.~6.23 \&~6.28 show how three spatial disphenoid crystal axes give $N_{\mathrm{gen}}=3$ uniquely with a Frobenius-equipartitioned Hurwitz--Fierz Koide phase $\theta_0 = \frac{2}{9}$ (matching $m_\mu/m_e$ and $m_\tau/m_e$ to $<0.01\%$) alongside parameter-free bevel coupling $c_\epsilon = \frac{2}{\sqrt{3}}$ ($m_e \in [0.507, 0.528]\,\mathrm{MeV}$) and two-stage $SU(4)$ plus top-driven radiative symmetry breaking ($m_h = 125.25\,\mathrm{GeV}$), and Sec.~6.32 shows how exact $8\text{--}8\text{--}8$ crystal port overlaps yield $A_4/S_4$ Tri-Bimaximal mixing whose zero-parameter $\mathrm{TM}_1(c_\epsilon\theta_0)$ bevel perturbation predicts neutrino reactor angle $\theta_{13} \approx 8.43^\circ$ ($-1.17\sigma$ vs.\ NuFIT) and Cabibbo mixing $\sin(2/9) = 0.2204$ ($-2.05\%$ vs.\ PDG) alongside triaxial $\mathbb{Z}_3$-NMSSM $\mu$-relaxation ($m_h^{\mathrm{tree}} = 104.23\,\mathrm{GeV}$, $23.1\times$ lower required stop-squared scale), while Sec.~6.39 further verifies radiative $W$-boson mass ($M_W = 80.355\text{--}80.358\,\mathrm{GeV}$), oblique $(S,T,U)$ precision consistency, zero-EW-input out-of-sample weak mixing ($\sin^2\hat{\theta}_W(M_Z) \in [0.2306, 0.2314]$), and non-vanishing $\mathrm{TM}_1$ Majorana $0\nu 2\beta$ bands ($1.61\text{--}3.76\,\mathrm{meV}$ at $m_1=0$). Deriving dynamical cell-scale selection, the full non-Abelian lattice QCD string tension and quark Yukawa prefactors, and SUGRA-free $\mu/\lambda$ dynamics remains open.
+
+% --- Mystery 8 ---
+\subsection{Mystery 8: Matter--Antimatter Asymmetry (Baryogenesis)}
+\label{subsec:mys-baryo}
+\textbf{The Mystery.} If the Big Bang produced matter and antimatter symmetrically, why is our universe filled overwhelmingly with ordinary baryons rather than equal amounts of antimatter?
+
+\textbf{How \TheoryShort{} Approaches It.} Today's relaxed crystal treats $+1$ and $-1$ twists symmetrically ($m_p \equiv m_{\bar{p}}$). Paper~II Section~5 explores a transient early-universe \emph{chiral quench}: while the primordial fluid crystal rapidly froze and aligned, a temporary out-of-equilibrium handedness bias made anti-twisted ($Q=-1$) knots vastly costlier to nucleate than forward ($Q=+1$) knots ($\sim 45\times$ higher core barrier), favoring ordinary matter before thermal equilibration relaxed the background back to exact $50/50$ CPT symmetry. Additionally, Paper~II shows how compact positive knots can balance globally against ultra-diffuse, vanishingly low-energy under-pitch cosmic voids.
+
+\textbf{What Is Solved vs.\ Still Open.} \emph{Status: Exploratory (Paper~II Sec.~5.1).} Present-day CPT mass equality is exact in Paper~I, whereas the size and duration of the primordial quench bias $\eta_{\mathrm{quench}}(t)$ are heuristic model parameters rather than derived cosmological dynamics.
+
+% --- Mystery 9 ---
+\subsection{Mystery 9: The Big Bang Singularity and Cosmic Inflation}
+\label{subsec:mys-bb}
+\textbf{The Mystery.} Tracing standard cosmology backward hits an initial infinite-density Big Bang singularity ($t=0$), and explaining why the CMB sky is extraordinarily smooth and flat seems to require an early burst of exponential inflation.
+
+\textbf{How \TheoryShort{} Approaches It.} First, Paper~I proves that homogeneous Kalb--Ramond vorticity flux dilutes ultra-fast as $\rho_{\mathrm{KR}} \propto a^{-6}$ ($w_{\mathrm{KR}}=+1$, strongly bounded today by BBN to $\Omega_{\mathrm{KR},0} \le 2.33\times 10^{-23}$), which naturally suppresses chaotic anisotropic shear near high densities. Building on that, Paper~II develops two exploratory mechanisms:
+\begin{itemize}
+  \item \emph{Quantum-Fierz axial-torsion bounce:} Extending simplicial Einstein--Cartan gravity to unpolarized spin-1/2 fermions yields a parameter-free repulsive spin-torsion density threshold ($\rho_{\mathrm{crit}}^{\mathrm{EC}}$~\cite{magueijo2013}) that reverses gravitational collapse smoothly without ghost/phantom fields.
+  \item \emph{Pre-BBN plenum crystallization inflation (Tweak~B):} A Landau--Ginzburg phase transition turning a softer primordial fluid into the stiff crystal (via the conformal Operational coframe factor $\Psi$) maps algebraically onto the exact Starobinsky inflationary potential~\cite{starobinsky1980,kallosh2013}, yielding spectral tilt $n_s \approx 0.962\text{--}0.965$ and tensor-to-scalar ratio $r \approx 0.0035\text{--}0.0040$ while reheating to $T_{\mathrm{reh}} \sim 5\times 10^9\,\mathrm{GeV}$ long before Big Bang Nucleosynthesis. Crucially, the crystal lattice's optical band gap locks all $\sim 4.8\times 10^{182}$ bulk interior \UnitPlur{} into a zero-entropy ground state---preventing a $10^{60}\times$ holographic entropy overshoot---while the crystallon mass scale ($m_\varphi^{-1}$) sets grain boundaries comfortably above reheating holographic limits ($0.85\,\mathrm{mm}$--$18.7\,\mathrm{m}$ today).
+\end{itemize}
+
+\textbf{What Is Solved vs.\ Still Open.} \emph{Status: Partial / EFT (Paper~I) + Exploratory (Paper~II Secs.~2.6, 5.2--5.3).} Stiff $a^{-6}$ scaling and algebraic Fierz/Starobinsky mappings are exact, but full nonlinear 3D inflationary perturbations and bounce-to-late-time entropy evolution remain exploratory.
+
+% --- Mystery 10 ---
+\subsection{Mystery 10: Gravitational Time Dilation and Whether ``Fundamental Constants'' Can Drift}
+\label{subsec:mys-clocks}
+\textbf{The Mystery.} Why does gravity slow down physical clocks, and could quantities like Planck's constant $\hbar$ or pixel size $d_K$ drift subtly over cosmic time if vortices redistribute energy?
+
+\textbf{How \TheoryShort{} Approaches It.} Locally, gravitational time dilation ($\dd\tau/\dd t = e^{-\varphi}$) is \textbf{closed} inside Paper~I from constant-volume pixel morphing ($c_{\mathrm{op}}\propto e^{-2\varphi}$) plus soliton contraction ($e^{-\varphi}$). On cosmic timescales, Paper~II Section~2.7 recently examined coarse-grained vortex scaling where vortices redirect flow at fixed kinetic energy density ($\rho_0, c_* = \mathrm{const}$) while cell size $d_K(t)$ and effective action quantum $\hbar_{\mathrm{eff}}(t) \propto d_K(t)^4$ co-evolve:
+\begin{itemize}
+  \item Because every dimensionless ratio built from the fluid triple—including the fine-structure constant $\alpha_{\mathrm{EM}}$, Newton-to-quantum ratio $\alpha_G$, and all length ratios—carries zero scaling exponent, $\dot{\alpha}_{\mathrm{EM}} \equiv 0$ holds identically!
+  \item Yet under ordinary classical fluid equations ($\delta S_{\mathrm{fluid}}=0$), shrinking $\hbar_{\mathrm{eff}}(t)$ drives an unmistakable drift in planetary-to-atomic size ratios ($\dot{r}/r|_{\mathrm{LLR}} = +8H_0$, $3{,}676\times$ larger than Lunar Laser Ranging~\cite{hofmann2018llr}) and boosts CMB photon number as $(1+z)^4$ (excluded by COBE/FIRAS~\cite{fixsen1996firas}).
+  \item Paper~II discovers an exact \emph{five-sector factorization} showing that if quantum histories count \emph{local vortex phase cycles} ($\Theta = \int(\mathcal{L}_{\mathrm{fluid}}/\hbar_{\mathrm{eff}}(t))\,\dd^4x$), all five sectors transform identically into standard expanding Friedmann cosmology—hiding the variation inside both LLR and COBE/FIRAS simultaneously unless one tracks down the sub-quantum turbulence mechanism generating $\Theta$-weighting.
+\end{itemize}
+
+\textbf{What Is Solved vs.\ Still Open.} \emph{Status: Derived / Closed (Gravity clocks) + Exploratory ($\hbar_{\mathrm{eff}}$ duality, Paper~II Sec.~2.7).} Classical unscreened $\hbar_{\mathrm{eff}}(t)$ drift today is tightly ruled out; surviving static-space options reduce cleanly to either pre-BBN evolution, classical compensatory drift curves, or 2D seam accretion of fixed-$d_K$ cells.
+
+% =============================================================================
+% SECTION 4: EXPERIMENTAL TESTS & FALSIFICATION
+% =============================================================================
+\section{How \TheoryShort{} Can Be Tested (and Falsified)}
+\label{sec:plain-tests}
+
+Rather than retreating into untestable metaphysics, \TheoryShort{} exposes itself to sharp observational falsification across five independent frontiers:
+\begin{enumerate}
+  \item \textbf{Ultra-High-Energy Gamma Rays (LHAASO \& CTA):} Because cubic photon dispersion vanishes ($\zeta_3 \equiv 0$) while quartic Voronoi dispersion is fixed parameter-free ($\zeta_4^{\mathrm{Vor}} \in [\frac{5}{24}, \frac{7}{24}]$) with exact $SO(3)$ domain birefringence cancellation, improved multi-TeV GRB timing pushes directly down on the pixel spacing bound $d_K^{\mathrm{Vor}} \le 4.99\times 10^{-28}\,\mathrm{m}$~\cite{cao2023lhaaso}, while GRB MeV polarimetry constrains single-crystal patch sizes $\xi_{\mathrm{dom}}$ whenever $d_K \ge 7.73\times 10^{-32}\,\mathrm{m}$ (whereas at the Planck-scale pixel size $d_K \sim \ell_{\mathrm{Pl}}$, even a single perfect crystal shifts $1\,\mathrm{MeV}$ polarization over $1\,\mathrm{Gpc}$ by only $\sim 4.4\times 10^{-8}\,\mathrm{rad}$, far below modern polarimeters).
+  \item \textbf{Gravitational-Wave Tidal Love Numbers ($k_2$) and Echoes (LIGO/Virgo/KAGRA, Einstein Telescope, LISA):} Vacuum GR black holes have strictly zero tidal deformability ($\Lambda_{\mathrm{tidal}}^{\mathrm{BH}} \equiv 0$~\cite{hinderer2008}). \TheoryShort{}'s sub-critical regular soliton stars predict strictly positive $\Lambda_{\mathrm{tidal}} > 0$~\cite{adelberg2026paper1}, and horizonless compact cores predict phase-coherent post-ringdown echoes~\cite{cardoso2016echoes,adelberg2026horizons}.
+  \item \textbf{Nuclear Clocks ($^{229}\mathrm{Th}$):} Residual polycrystalline domain coarsening (Tweak~C~\cite{adelberg2026horizons}) shifts $\dot{\alpha}_{\mathrm{EM}}/\alpha_{\mathrm{EM}}$ weakly; $^{229}\mathrm{Th}$ thorium-229 nuclear isomer clocks~\cite{tiedau2024th229} will push sensitivity three orders of magnitude deeper (to dimensionless drift $\epsilon_{\mathrm{ann}} \sim 3.4\times 10^{-9}$) than current optical $\mathrm{Yb}^+$ bounds.
+  \item \textbf{Cosmic Expansion, CMB Birefringence, and Large-Scale Potential Decay (DESI, Euclid, CMB-S4):} A smooth $\Omega_\Lambda=0$ FRW baseline is already ruled out. Ongoing observations directly test whether Paper~II's evanescent $4$-form membranes ($w_0 \approx -0.997$, achromatic CMB rotation $\Delta\vartheta \sim 10^{-3}\,\mathrm{rad}$)~\cite{kaloper2026} or inhomogeneous non-FLRW void-backreaction tracks survive high-precision BAO, ISW, and weak-lensing cross-checks.
+  \item \textbf{Precision Lorentz-Invariance \& Equivalence Tests:} Future species-dependent speed comparisons ($|c_f - c_\gamma|$) directly test the Collins--Perez--Sudarsky loop boundary~\cite{collins2004} around Open Problem~5.
+\end{enumerate}
+
+% =============================================================================
+% SECTION 5: GUIDE TO THE FULL DOCUMENT SUITE
+% =============================================================================
+\section{Navigating the Full \TheoryShort{} Document Suite}
+\label{sec:plain-corpus-map}
+
+This Plain-Language Guide sits alongside four rigorous technical documents so readers of any background can move from big-picture intuition down to symbolic proofs and executable code:
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.10}
+\caption{Overview of the five-document \TheoryShort{} release architecture.}
+\label{tab:plain-corpus-map}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
+\toprule
+\textbf{Document Title} & \textbf{Audience / Role} & \textbf{What It Contains} \\
+\midrule
+\emph{VPFT Plain-Language Guide} (Present Document) & Curious readers, physicists entering from other fields & The continuous-scene 3D liquid-crystal picture, visual mechanics without tensor calculus, and an honest 10-mystery scorecard. \\
+\emph{Foundational Monograph} (Paper~I~\cite{adelberg2026paper1}) & Peer reviewers, mathematical \& theoretical physicists & Self-contained pure-proof derivations: fluid Master Action, 4-facet Voronoi disphenoid geometry, TEGR gravity, $\mathcal{T}_{\mathrm{Vor}}$ DEC Maxwell, Generalized BPS--Skyrme matter, Dirac--K\"ahler leptons, UV dispersion, and polycrystal seam neutrality. \\
+\emph{Exploratory Horizons Working Paper} (Paper~II~\cite{adelberg2026horizons}) & Phenomenologists \& astrophysicists & Explicitly scoped exploratory models: consolidated zero-extra-field cosmic chain \& curved-void Sachs test, evanescent $4$-form dark energy, crystallization inflation, $\hbar_{\mathrm{eff}}(t)$ duality, thermodynamic/holographic \UnitSing{}-count cosmology, WIMPzillas, BH echoes/bounces, quench baryogenesis, $\mathcal{T}_{\mathrm{Vor}}$ lattice SUSY, stochastic Born relaxation, and $19$ ruled-out no-go models. \\
+\emph{Bottom-Up Proof Tracker} (Paper~III~\cite{adelberg2026tracker}) & Auditors \& rigor verification & Nine-layer dependency audit (Levels~0--8), $17$-item forensic repair matrix, $95$-suite verification ledger ($361/361$ tests), $143$-node Schema~v1.1 Proof DAG ($18/18$ postulate-free Paper~1; $54$-node \texttt{CERTIFIED\_BU} Subgraph; Paper~I EFT postulates $6\to 3$; $6/6$ Paper~I native conversions; $12$ Tier~III open frontiers), and the five Tier~III Open Problems. \\
+\emph{Computational Verification Supplement}~\cite{adelberg2026supplement} & Computational physicists \& reproducibility & Solver settings, mesh-refinement convergence studies, Riemannian Newton--CG / Lanczos Hessians, and full module-to-theorem traceability across $95$ suites. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Disclosure of AI Assistance.} The foundational physical concepts, geometric insights, and continuous-scene 3D liquid-crystal analogy of \TheoryName{} (\TheoryShort) are the author's own. AI research tools~\cite{google_antigravity_gemini2026} were used under the author's direction to assist with mathematical development, symbolic and numerical checks, literature review, and \LaTeX{} drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{adelberg2026paper1}
+J.~Adelberg, ``Vortoid Plenum Field Theory (VPFT): Space-Filling Vortex Continuum, Topological Matter, Electromagnetism, and Relativistic Gravity'' (Foundational Monograph / Paper~I, 2026).
+
+\bibitem{adelberg2026horizons}
+J.~Adelberg, ``Vortoid Plenum Field Theory (VPFT): Exploratory Cosmological, Dark-Sector, Compact-Remnant, Baryogenesis, and Subatomic Phenomenology'' (Companion Working Paper / Paper~II, 2026).
+
+\bibitem{adelberg2026tracker}
+J.~Adelberg, ``Vortoid Plenum Field Theory (VPFT): Bottom-Up Derivation \& Proof Audit Working Paper'' (Companion Working Paper / Paper~III, 2026).
+
+\bibitem{adelberg2026supplement}
+J.~Adelberg, ``Vortoid Plenum Field Theory (VPFT): Computational Verification, Numerical Solver Diagnostics, and Code Traceability Supplement'' (Technical Verification Supplement, 2026).
+
+\bibitem{hill1894}
+M.~J.~M.~Hill, ``On a spherical vortex,'' \emph{Philos.\ Trans.\ R.\ Soc.\ Lond.\ A} \textbf{185}, 213--245 (1894).
+
+\bibitem{finkelstein1968}
+D.~Finkelstein and J.~Rubinstein, ``Connection between spin, statistics, and kinks,'' \emph{J.\ Math.\ Phys.}\ \textbf{9}, 1762--1779 (1968).
+
+\bibitem{adkins1983}
+G.~S.~Adkins, C.~R.~Nappi, and E.~Witten, ``Static properties of nucleons in the Skyrme model,'' \emph{Nucl.\ Phys.\ B} \textbf{228}, 552--566 (1983).
+
+\bibitem{adam2024}
+C.~Adam, A.~Garc\'{\i}a Mart\'{\i}n-Caro, C.~Naya, and A.~Wereszczy\'nski, ``Integral identities and universal relations for solitons,'' \emph{Phys.\ Rev.\ D} \textbf{110}, 116014 (2024).
+
+\bibitem{aldrovandi2013}
+R.~Aldrovandi and J.~G.~Pereira, \emph{Teleparallel Gravity: An Introduction} (Springer, Dordrecht, 2013).
+
+\bibitem{volovik2003}
+G.~E.~Volovik, \emph{The Universe in a Helium Droplet} (Oxford University Press, Oxford, 2003).
+
+\bibitem{klinkhamer2008}
+F.~R.~Klinkhamer and G.~E.~Volovik, ``Self-tuning vacuum variable and cosmological constant,'' \emph{Phys.\ Rev.\ D} \textbf{77}, 085015 (2008).
+
+\bibitem{weinberg1989}
+S.~Weinberg, ``The cosmological constant problem,'' \emph{Rev.\ Mod.\ Phys.} \textbf{61}, 1--23 (1989).
+
+\bibitem{cao2023lhaaso}
+Z.~Cao \emph{et al.}\ (LHAASO Collaboration), ``Stringent Tests of Lorentz Invariance Violation from LHAASO Observations of GRB~221009A,'' \emph{Phys.\ Rev.\ Lett.}\ \textbf{133}, 071501 (2024).
+
+\bibitem{hinderer2008}
+T.~Hinderer, ``Tidal Love numbers of neutron stars,'' \emph{Astrophys.\ J.}\ \textbf{677}, 1216--1220 (2008).
+
+\bibitem{cardoso2016echoes}
+V.~Cardoso, E.~Franzin, and P.~Pani, ``Is the Gravitational-Wave Ringdown a Probe of the Event Horizon?,'' \emph{Phys.\ Rev.\ Lett.}\ \textbf{116}, 171101 (2016).
+
+\bibitem{collins2004}
+J.~Collins, A.~Perez, D.~Sudarsky, L.~Urrutia, and H.~Vucetich, ``Lorentz invariance and quantum gravity: An additional fine-tuning problem?,'' \emph{Phys.\ Rev.\ Lett.}\ \textbf{93}, 191301 (2004).
+
+\bibitem{nelson1966}
+E.~Nelson, ``Derivation of the Schr\"odinger equation from Newtonian mechanics,'' \emph{Phys.\ Rev.}\ \textbf{150}, 1079--1085 (1966).
+
+\bibitem{valentini1991}
+A.~Valentini, ``Signal-locality, uncertainty, and the subquantum $H$-theorem.\ I,'' \emph{Phys.\ Lett.\ A} \textbf{156}, 5--11 (1991).
+
+\bibitem{starobinsky1980}
+A.~A.~Starobinsky, ``A new type of isotropic cosmological models without singularity,'' \emph{Phys.\ Lett.\ B}\ \textbf{91}, 99--102 (1980).
+
+\bibitem{kallosh2013}
+R.~Kallosh, A.~Linde, and D.~Roest, ``Superconformal inflationary $\alpha$-attractors,'' \emph{J.\ High Energy Phys.}\ \textbf{11}, 198 (2013).
+
+\bibitem{magueijo2013}
+J.~Magueijo, T.~G.~Zlosnik, and T.~W.~B.~Kibble, ``Cosmology with a spin,'' \emph{Phys.\ Rev.\ D}\ \textbf{87}, 063504 (2013).
+
+\bibitem{kaloper2025}
+N.~Kaloper, ``Discretely Evanescent Dark Energy,'' \texttt{arXiv:2506.04317} [hep-th] (2025).
+
+\bibitem{kaloper2026}
+N.~Kaloper, ``Electromagnetic Couplings of Dark Domain Walls,'' \emph{Phys.\ Rev.\ D}\ \textbf{114}, L011904 (2026) [\texttt{arXiv:2602.03933}].
+
+\bibitem{yan2026}
+R.~Yan, Y.~Ding, Y.~Ma, and C.~Zhang, ``Dynamics of Regge calculus with torsion,'' \texttt{arXiv:2610.00593} [gr-qc] (2026).
+
+\bibitem{catterall2026}
+S.~Catterall, ``Anomaly inflow for simplicial K\"ahler--Dirac fermions,'' \texttt{arXiv:2611.21860} [hep-lat] (2026).
+
+\bibitem{berenstein2026}
+D.~Berenstein and S.~Catterall, ``Supersymmetric lattice theories on curved space,'' \emph{Phys.\ Rev.\ D}\ \textbf{113}, 054513 (2026) [\texttt{arXiv:2509.08885}].
+
+\bibitem{hofmann2018llr}
+F.~Hofmann and J.~M\"uller, ``Relativistic tests with lunar laser ranging,'' \emph{Class.\ Quantum Grav.}\ \textbf{35}, 035015 (2018).
+
+\bibitem{fixsen1996firas}
+D.~J.~Fixsen \emph{et al.}, ``The Cosmic Microwave Background Spectrum from the Full COBE FIRAS Data Set,'' \emph{Astrophys.\ J.}\ \textbf{473}, 576--587 (1996).
+
+\bibitem{tiedau2024th229}
+J.~Tiedau \emph{et al.}, ``Laser Excitation of the Th-229 Nuclear Isomeric Transition in a Solid-State Host,'' \emph{Phys.\ Rev.\ Lett.}\ \textbf{132}, 182501 (2024).
+
+\bibitem{google_antigravity_gemini2026}
+Google DeepMind, \emph{Gemini and Antigravity} (2026), AI research environment used under the author's direction for mathematical development, symbolic and numerical checks, literature review, and \LaTeX{} drafting.
+
+\end{thebibliography}
+
+\end{document}

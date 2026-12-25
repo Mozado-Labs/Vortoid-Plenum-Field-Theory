@@ -1,0 +1,129 @@
+% =============================================================================
+% Appendix H --- Complete Analytical Proofs & Identities for Chapter 8
+% Mirrors Chapter 8 1:1 (Thm. 8.1--Thm. 8.12; 29 active DAG nodes)
+% =============================================================================
+\chapter{Proofs \& Analytical Identities for Chapter~8}\label{app:H}
+
+\noindent\textbf{Paired Main-Text Chapter:} \hyperref[ch:08]{Chapter~8} (\emph{Nonsingular Black-Hole Cores, GW Echoes, Hawking/Unruh, \& Neutron Stars}) \hfill \textbf{Assigned DAG Nodes:} 29
+
+\medskip
+\noindent Every proof below pairs 1:1 with Chapter~\ref{ch:08}. All executable verification scripts, GPU checkpoints, and Core Lean~4 formalizations reside on GitHub (indexed node-by-node in \hyperref[app:O]{Appendix~O}). Note that \texttt{L7.3.19} / \texttt{L7.3.19a} run in \texttt{finite\_dK\_analog\_mesh}, while the remaining continuum-limit closures run in \texttt{dK\_to\_0\_covariant\_EFT}.
+
+% -----------------------------------------------------------------------------
+\section{Horizon Pinch-Off, Soliton Stars, and \texorpdfstring{$128^3$}{128\^{}3} \texttt{BSSN/Z4c} Proofs}\label{sec:appH-horizons}
+
+\label{proof:thm-ch08-horizon-pinchoff-kerr-zamo-and-knds-zeroth-law}
+\appproofheader{Proof of Theorem~\ref{thm:ch08-horizon-pinchoff-kerr-zamo-and-knds-zeroth-law}}{L4.3.8, L4.3.10, L4.3.11}{\badgePureBU}{thm:ch08-horizon-pinchoff-kerr-zamo-and-knds-zeroth-law}
+
+\begin{proof}
+(1) \emph{Hayashi--Shirafuji plane \& Schwarzschild (\texttt{L4.3.8}):} Substituting the isotropic Schwarzschild coframe $N=(1-u)/(1+u)$, $\Psi=(1+u)^2$ ($u=m/2r_{\mathrm{iso}}$) into the general quadratic torsion functional $c_1 I_1 + c_2 I_2 + c_3 I_3$~\cite{hayashi_shirafuji1979} factors both radial Euler--Lagrange equations identically by $(2c_1+c_2+c_3)$ ($0$ residual). Intersecting with spatial rotational indifference ($c_2 = 2c_1$) isolates $(1,2,-4)$. Solving the constitutive static cage yields $r_{\mathrm{prop}} = \rIn$ at the horizon while Painlev\'e--Gullstrand free-fall frames cross $r=2M$ smoothly; maximizing the toroidal-throat volume yields $r_{\mathrm{schw}} = (2+\sqrt{2})r_s$ ($r/M = \valKerrPeakSchw$).
+
+\smallskip
+\noindent(2) \emph{Kerr ZAMO \& Reissner--Nordstr\"om (\texttt{L4.3.10}):} On Boyer--Lindquist Kerr~\cite{kerr1963}, $R_{\mathrm{stat}}(r_{\mathrm{ergo}}(\theta)) \equiv 0$, while ZAMO frame-dragging ($\omega_{\mathrm{FD}} = 2Mar/A$) keeps $R_{\mathrm{ZAMO}}(2M,\pi/2)/R_0 = (1+\sqrt{2})\chi^2/[\chi^2 + 2\sqrt{2}(\chi^2+2)] = (11+5\sqrt{2})/71 = \valKerrZAMOErgo$ at $\chi=1$ ($r_{\mathrm{peak}}/M = \valKerrPeakExt$) and vanishes strictly at $r_+ = M+\sqrt{M^2-a^2}$. On RN, $\mathrm{d}\kappaH/\mathrm{d}|Q|$ and $R_{\mathrm{hor}}$ vanish at extremality ($r_{\mathrm{peak}}/M = \valRNExtPeak$, critical charge $|Q|/M = \valRNCritCharge$).
+
+\smallskip
+\noindent(3) \emph{4-parameter KNdS Zeroth Law \& spindle core (\texttt{L4.3.11}):} Polar warping $\Delta_\theta$ and $\Sigma$ cancel identically in the ZAMO proper-radial pinch-off gradient ($\equiv \kappaH^{\mathrm{KNdS}}$ $\forall\theta$). Ultracold RNdS triple coalescence occurs at $M^2\Lambda = 2/9$, $|Q|/M = 3\sqrt{2}/4$, SdS coalescence at $9M^2\Lambda = (2-\sqrt{2})^3/8$, and exact KN Smarr/First Law, GHY-free quasilocal mass $M_{\mathrm{TEGR}}(r)$, and Horn--Spindle--Hill union volume $V_{\mathrm{Hill}}/r_0^3 = \valVHillRatio$ hold with zero symbolic residual. \qedhere
+\end{proof}
+
+\label{proof:thm-ch08-gravitating-soliton-bvp-radial-pulsation-and-bssn-z4c-merger}
+\appproofheader{Proof of Theorem~\ref{thm:ch08-gravitating-soliton-bvp-radial-pulsation-and-bssn-z4c-merger}}{L7.3.1, L7.3.2, L7.3.9\_OPEN\_LOVE\_3D, L7.3.19}{\badgePureBU\ \textbar\ \badgeGovEFT{4D QG/BSSN}}{thm:ch08-gravitating-soliton-bvp-radial-pulsation-and-bssn-z4c-merger}
+
+\begin{proof}
+(1) \emph{SEC BVP \& radial pulsation (\texttt{L7.3.1}, \texttt{L7.3.2}):} Setting $\mu_V = 0$ in $E_2+E_4+E_6$ enforces $\rho+3p > 0$, producing monotonic $0 < N(0) < 1$ and $\LamTidal > 0$ ($\varepsilon_G \le 0.08$, 3-grid collocation). In Lorentzian signature, $\dot{f}f'$ cross-terms cancel identically, giving strictly positive radial inertia $W_{\mathrm{kin}}(r) > 0$ with Sturm--Liouville eigenvalues $\omega_0^2 = \valPulsFlat$ (flat) and $\valPulsEpsHigh$ ($\varepsilon_G = 0.08$). On Brinkmann pp-waves, the $4\times 4$ Dirac spin connection and all-loops Euler--Heisenberg invariants $F^2, F\tilde{F}$ vanish identically.
+
+\smallskip
+\noindent(2) \emph{3+1D \texttt{BSSN/Z4c} \& $128^3$ wave-zone merger (\texttt{L7.3.9\_OPEN\_LOVE\_3D}, \texttt{L7.3.19}, Core Lean~4 \S38, \S102):} Projecting the 48 directed $\langle 110\rangle$ disphenoid facet normals yields $M_{\mathrm{norm}}+M_{\mathrm{shear}} = \frac{4}{3}I_5$. Evolving the 22-component Bernuzzi--Hilditch \texttt{BSSN/Z4c}~\cite{bernuzzi_hilditch2010} + spatial-$E_4$ $S^3$ ($B=2$) merger on $64^3/96^3/128^3$ ($L=16, R_{\mathrm{ext}}=5$) achieves 4th-order Ricci convergence $p = \valFTwelveRicciP$, waveform convergence $p = \valFTwelveMergerP$, conserved $B = \valFTwelveBInit \to \valFTwelveBEnd$, $M_0 = \valFTwelveMZero$, $H_0 = \valFTwelveHZero$, $S^3$ norm error $\valFTwelveQNorm$, $\alpha_{\min} = \valFTwelveAlMin > 0$, $\max|h_{22}^+| = \valFTwelveHPMax$, $\max|h_{22}^\times| = \valFTwelveHXMax$, and head-on $|h_{22}^\times| = \valFTwelveHeadonHX$. \qedhere
+\end{proof}
+
+\label{proof:prop-ch08-undamped-bssn-boulware-lossless-mirror-and-naive-echo-nogo}
+\appproofheader{Proof of Proposition~\ref{prop:ch08-undamped-bssn-boulware-lossless-mirror-and-naive-echo-nogo}}{L7.3.19a, L7.3.14a, L7.3.20a}{\badgeNoGo{B2}}{prop:ch08-undamped-bssn-boulware-lossless-mirror-and-naive-echo-nogo}
+
+\begin{proof}
+(1) \emph{Undamped \texttt{BSSN} \& quartic collapse (\texttt{L7.3.19a}, \S102):} Turning off Z4c $\Theta$-damping keeps seeded $H_{\mathrm{end}} = \valFTwelveBSSNHEnd > \valFTwelveZFourH$; removing sextic $L_6$ collapses $w_{\mathrm{core}}$ from $\valFTwelveWSex$ to $\valFTwelveWQuart$. (2) \emph{Naive echo product (\texttt{L7.3.14a}, \S81):} Dropping $t_{\mathrm{el}}^2 = 1-\RelPow = \valEchoTelSq$ replaces $t_{\mathrm{el}}^2 r_{\mathrm{KMS}} = \valEchoRedhefferAmp$ with $|\RelAmp|r_{\mathrm{KMS}} = \valEchoNaiveAmp$, underpredicting by the exact Stokes ratio $(1-\RelPow)/|\RelAmp| = \valEchoStokesRatio\times$. (3) \emph{Boulware divergence (\texttt{L7.3.20a}, \S109):} Setting $c_u=c_v=0$ forces $\langle T_{uu}^B(2M)\rangle = -1/(768\pi M^2)$, diverging as $O((r-2M)^{-2})$ in Kruskal frame and suppressing Unruh/collapse excitation ($R_+ = \valUSixBoulNull$, $|\beta|^2 = \valUSixBDStratErr$). (4) \emph{Lossless mirror (\texttt{L7.3.20a}, \S109):} At $\RelPow = 1$, $\Gamma_{\mathrm{VPFT}} = (1-\RelPow)\Gamma_{\mathrm{BH}}/[1-\RelPow(1-\Gamma_{\mathrm{BH}})] \equiv 0$ identically for all $s \in \{0,1,2\}$. \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Love Numbers, Kerr Ports, Redheffer Echoes, and Hawking/Unruh Proofs}\label{sec:appH-echoes}
+
+\label{proof:thm-ch08-hinderer-love-nullity-iloveq-and-kerr-voronoi-port-stability}
+\appproofheader{Proof of Theorem~\ref{thm:ch08-hinderer-love-nullity-iloveq-and-kerr-voronoi-port-stability}}{L7.3.3, L7.3.5, L7.3.6, L7.3.8}{\badgePureBU}{thm:ch08-hinderer-love-nullity-iloveq-and-kerr-voronoi-port-stability}
+
+\begin{proof}
+(1) \emph{Hinderer Love nullity \& $I$--Love--$Q$ (\texttt{L7.3.3}, \texttt{L7.3.5}):} The unique horizon-regular exterior $l=2$ Hinderer solution~\cite{hinderer2008} is $H_{\mathrm{reg}} = r(r-2M)$, carrying zero $r^{-3}$ tail ($k_2^{\mathrm{BH}} \equiv 0$), Kelvin limit $3/4$, and exact $40/7$ 1PN expansion (err $\valHindOnePNErr$, RK4 order $\valHindLoveOrder$). The $1+1$D RW Verlet solver (order $\valHindRWOrder$, drift $\valHindEDrift$) verifies causal prompt ringdown and echoes at $\valHindEchoThirty\,\mathrm{s}$ ($30\,M_\odot$) and $\valHindEchoSixTwo\,\mathrm{s}$ ($62\,M_\odot$). Coupled Hartle--Thorne BVPs~\cite{hartle_thorne1968} reproduce Yagi--Yunes universality~\cite{yagi_yunes2013} within $\valHTISpread\%$ ($\bar{I}$) and $\valHTQSpread\%$ ($\bar{Q}$), and Boltzmann reflectivity ($\min|\mathcal{R}_B|=\valHTBoltzMinR$) keeps $s=0$ Kerr loop gain $\valHTBoltzLoop < 1$ (Wronskian err $\valHTWronsk$).
+
+\smallskip
+\noindent(2) \emph{Kerr $s=-2$ ports \& arbitrary-$N$ Page curve (\texttt{L7.3.6}, \texttt{L7.3.8}, \S27, \S38):} Exact Sasaki--Nakamura~\cite{sasaki_nakamura1982} transformation confirms passive Voronoi port absorption $|R_{\mathrm{port}}|^2 = 1 - 4\eta_p/[(1+\eta_p)^2 + X^2] < 1$, quenching $s=-2$ Kerr superradiant instabilities at $a = 0.998$. The 48 $\langle 110\rangle$ disphenoid normals give isotropic $5\times 5$ spin-2 TT response ($\frac{4}{3}I_5$), stable complex-$\omega$ QNMs, and Mezzadri--Majorana unitary Page turnover~\cite{page1993} through $N=256$ ($\dim\mathcal{H}_{\mathrm{sub}} = 2^{256}$). \qedhere
+\end{proof}
+
+\label{proof:thm-ch08-redheffer-echo-cavity-and-dynamical-hawking-unruh-u06}
+\appproofheader{Proof of Theorem~\ref{thm:ch08-redheffer-echo-cavity-and-dynamical-hawking-unruh-u06}}{L7.3.14, L7.3.20}{\badgePureBU}{thm:ch08-redheffer-echo-cavity-and-dynamical-hawking-unruh-u06}
+
+\begin{proof}
+(1) \emph{Redheffer cavity (\texttt{L7.3.14}, \S81):} Exact SymPy identity gives $1 - |\Rcav|^2 = (1-\RelPow)(1-|r_{\mathrm{KMS}}|^2)/|1+\RelAmp r_{\mathrm{KMS}} e^{i\phi}|^2 \ge 0$, proving passivity across all frequencies. With $\RelAmp = \valEchoRelAmp$, $\RelPow = \valEchoRelPow$, and $t_{\mathrm{el}}^2 = \valEchoTelSq$, the first transmitted echo amplitude is $\valEchoRedhefferAmp$ ($\valEchoStokesRatio\times$ above naive $\valEchoNaiveAmp$; 3-grid FFT drift $\valEchoFFTDrift$), mapping \texttt{GW250114} to $\mathrm{SNR} = \valEchoSNROFour$ (O4, vs.\ naive $\valEchoSNRNaive$) and $\valEchoSNRThreeG$ (3G \texttt{CE+ET})~\cite{cardoso_franzin_pani2016}.
+
+\smallskip
+\noindent(2) \emph{Unruh--KMS, Hadamard $\TVor$, \& Page greybody (\texttt{L7.3.20}, \S109):} Exact quartic Kruskal factorization of the Christensen--Fulling anomaly~\cite{christensen_fulling1977} yields horizon flux $+1/(128\pi M^2)$, Hawking temperature $\THawk = \kappaH/(2\pi)$ ($\THawk \to 0$ at extremality), and smooth collapse Schwarzian buildup to $+1/(768\pi M^2)$. Lorentzian Kruskal-strip Bogoliubov integrals~\cite{unruh1976} recover Bose--Einstein ($\valUSixBoseErr$) and Pauli Fermi--Dirac ($\valUSixFermiErr$) KMS spectra; RK4 $\TVor$ horizon scattering converges at order $p = \valUSixTVorP$ with $O(d_K^2)$ ratio $\valUSixDKRatio$. Fourth-order Yoshida Regge--Wheeler scattering (order $\valUSixRWP$) matches Page (1976)~\cite{page1976} $L_0 = \valUSixLumZero$, $L_1 = \valUSixLumOne$, $L_2 = \valUSixLumTwo$, with Redheffer transmission $\valUSixTransZero, \valUSixTransOne, \valUSixTransTwo$ and Vaidya--Page mass loss ($p = \valUSixVaidyaP$, $\mathrm{d}S_{\mathrm{gen}}/\mathrm{d}t > 0$). \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+% Section 3 --- Supranuclear Matter, Half-Skyrmions, Pasta, & QHC-CFL Proofs
+% -----------------------------------------------------------------------------
+\section{Supranuclear EoS, Pasta, and \texttt{QHC-CFL} Proofs}\label{sec:appH-nuclear}
+
+\label{proof:thm-ch08-bps-skyrme-css-tov-and-variable-cs2-chiral-sextic-eos}
+\appproofheader{Proof of Theorem~\ref{thm:ch08-bps-skyrme-css-tov-and-variable-cs2-chiral-sextic-eos}}{L7.3.4, L7.3.7}{\badgeGovEFT{L3.2.0\_EFT}}{thm:ch08-bps-skyrme-css-tov-and-variable-cs2-chiral-sextic-eos}
+
+\begin{proof}
+(1) \emph{CSS BPS--Skyrme fold (\texttt{L7.3.4}):} Two-stage fixed-endpoint RK4 TOV+Hinderer integration gives $M_{\max} = \valCSSMMaxOne\,M_\odot$ ($c_s^2 = 1$) and $\valCSSMMaxSix\,M_\odot$ ($c_s^2 = 0.6$). Solving the Chandrasekhar Sturm--Liouville BVP verifies $\omega_0^2 = 0$ at the fold turning point to relative error $\valCSSTurnErr$. (2) \emph{Chiral-pion + sextic $L_6$ (\texttt{L7.3.7}, \S27):} Exact Legendre transformation gives asymptotic $c_s^2 \to 1^-$ (vs.\ bare cubic $n^3 \to 2$, \texttt{NG-IV.100c}), raising $M_{\max}$ from $0.747\,M_\odot$ to $2.130\,M_\odot$ ($\Lambda_{1.4} = 402.8$), paired with a 3-grid conformal-isotropic TEGR binary Q-soliton merger check. \qedhere
+\end{proof}
+
+\label{proof:prop-ch08-nuclear-eos-pasta-and-seidov-nogo}
+\appproofheader{Proof of Proposition~\ref{prop:ch08-nuclear-eos-pasta-and-seidov-nogo}}{L7.3.15a, L7.3.18a, L7.3.22a}{\badgeNoGo{B2}}{prop:ch08-nuclear-eos-pasta-and-seidov-nogo}
+
+\begin{proof}
+(1) \emph{Dual-$\sigmaMeson$ \& poly-3NF (\texttt{L7.3.15a}, \S83):} Decoupling Hartree $a_2$ from Fock $g_F$ violates single-action Fierz--Legendre matching by $+15.71\%$ (Gaussian) / $+18.60\%$ (Step-BG); bare polynomial-$n^3$ 3NF yields $c_s^2(6n_0) = \valRHFPolyCS > 1$. (2) \emph{Unprojected $G$-matrix \& jamming (\texttt{L7.3.18a}, \S100):} Setting $\bar{Q} \equiv 1$ gives $^3S_1\text{--}^3D_1$ eigenvalue $\valFTenUnprojEig > 1$ (vs.\ Pauli $\valFTenPauliEig$), and rigid $B=1$ jamming drives $c_{s,\max}^2 = 42.32$ (T4; $717.3$ dimensionless). (3) \emph{Droplet-only crust (\texttt{L7.3.18a}, \S100):} Omitting slab/bubble geometries overshoots energy by $1.087\times$ and $\valFTenDropBub\times$. (4) \emph{Cooling inversion \& Seidov (\texttt{L7.3.22a}, \S114):} Fixed-$\beta$ $N_t = 2 \to 6$ drops $|\langle P\rangle|$ by $\valUTwoCoolRatio\times$ (fast-smoke; $7.47\times$ full grid); unpaired MIT-bag Maxwell jumps exceed the Seidov threshold~\cite{seidov1971}, collapsing $M_{\max}$ to $\valUTwoSeidovM\,M_\odot$ ($0.708$ vs.\ $2.942$ dimensionless). \qedhere
+\end{proof}
+
+\label{proof:thm-ch08-bethe-goldstone-gprime-and-single-sigma-rhf-eos}
+\appproofheader{Proof of Theorem~\ref{thm:ch08-bethe-goldstone-gprime-and-single-sigma-rhf-eos}}{L7.3.12, L7.3.15}{\badgePureBU}{thm:ch08-bethe-goldstone-gprime-and-single-sigma-rhf-eos}
+
+\begin{proof}
+Exact $4\times 4$ Dirac--Fock traces and Bethe--Goldstone antiderivative $g' \equiv 1/3$ ($0$ SymPy res) verify correlated short-range screening (\texttt{L7.3.12}, \S70), eliminating point-RHF overstiffening ($\Lambda_{1.4} = 765.2$, \texttt{NG-IV.139a}) and pion-only softening (\texttt{NG-IV.139b}). Enforcing the single-$\sigmaMeson$ variational lock $g_{\sigmaMeson}^{(H)} \equiv g_{\sigmaMeson}^{(F)}$ closes the coupling gap to $\valRHFVarGap$, satisfies exact Hugenholtz--Van~Hove thermodynamics, and pairs with chiral $2\pi$-3NF to yield $M_{\max} = 2.0752\text{--}2.0828\,M_\odot$, $\Lambda_{1.4} = 546.5\text{--}577.7 \le 580$, and causal $0 < c_s^2 < 1$ (\texttt{L7.3.15}, \S83). \qedhere
+\end{proof}
+
+\label{proof:thm-ch08-f10-dbhf-half-skyrmion-and-wigner-seitz-pasta-ns}
+\appproofheader{Proof of Theorem~\ref{thm:ch08-f10-dbhf-half-skyrmion-and-wigner-seitz-pasta-ns}}{L7.3.18}{\badgePureBU\ \textbar\ \badgeGovEFT{Nuclear EoS}}{thm:ch08-f10-dbhf-half-skyrmion-and-wigner-seitz-pasta-ns}
+
+\begin{proof}
+On the 12/12-gate nuclear/Skyrmion GPU production run (Core Lean~4 \S100), Pauli-projected 8-partial-wave DBHF eliminates the deuteron pole ($\valFTenPauliEig < 1$), 3D periodic $B=4$ Half-Skyrmion FCC minimization converges at $p = \valFTenSkP$ with parity doubling at $\uHalf = \valFTenUHalf$, and 5-phase Wigner--Seitz pasta~\cite{ravenhall_pethick_wilson1983} satisfies $E_{\mathrm{surf}} = 2E_{\mathrm{Coul}}$ exactly. Seven-component TOV+Hinderer+Hartle integration yields Step-core $M_{\max} = \valFTenStepMMax\,M_\odot$, $R_{1.418} = \valFTenStepR\,\mathrm{km}$, $\Lambda_{1.4} = \valFTenStepLam$, $\Delta I_{\mathrm{crust}}/I = \valFTenStepDI\%$, and Gauss-core $M_{\max} = \valFTenGaussMMax\,M_\odot$, $R_{1.418} = \valFTenGaussR\,\mathrm{km}$, $\Lambda_{1.4} = \valFTenGaussLam$, all strictly causal. \qedhere
+\end{proof}
+
+\label{proof:thm-ch08-u02a-quenched-su3-deconfinement-and-qhc-cfl-cores}
+\appproofheader{Proof of Theorem~\ref{thm:ch08-u02a-quenched-su3-deconfinement-and-qhc-cfl-cores}}{L7.3.22}{\badgePureBU\ \textbar\ \badgeGovEFT{Dyn.\ QCD}}{thm:ch08-u02a-quenched-su3-deconfinement-and-qhc-cfl-cores}
+
+\begin{proof}
+On the 12/12-gate quenched $\mathrm{SU}(3)_c$ GPU production run (Core Lean~4 \S114), exact $\mathbb{Z}_3$ coboundary algebra and Ferrenberg--Swendsen reweighting across $16^3\times N_t$ ($N_t = 4,6,8$) and $16^4$ scale-setting yield $\TcQCD/\sqrt{\sigmaString} = \valUTwoTcRatio$ ($\valUTwoTcLat$ raw lattice; $\valUTwoTcMeV\,\mathrm{MeV}$ vs.\ Boyd~1996~\cite{boyd1996su3}), with native deconfinement jumps $|\Delta P| = \valUTwoJumpDfour$ ($\twoDfour$) and $\valUTwoJumpTKel$ ($\TKel\times\mathbb{Z}_4$). Solving the exact $9\times 9$ CFL gap spectrum~\cite{alford_rajagopal_wilczek1999} ($\DeltaCFL = \valUTwoDeltaCFL\,\mathrm{MeV}$ at $u_2 = 4.8$) with neutrality and Meissner positivity, joined via quintic $C^2$ \texttt{QHC-CFL} crossover~\cite{baym_hatsudo_kojo2018}, yields Step-core $M_{\max} = \valUTwoStepMMax\,M_\odot$, $R_{1.418} = \valUTwoStepR\,\mathrm{km}$, $\Lambda_{1.4} = \valUTwoStepLam$ and Gauss-core $M_{\max} = \valUTwoGaussMMax\,M_\odot$, $R_{1.418} = \valUTwoGaussR\,\mathrm{km}$, $\Lambda_{1.4} = \valUTwoGaussLam$, clearing \texttt{NICER}~\cite{salmi2024nicer,choudhury2024nicer} and \texttt{GW170817}~\cite{abbott2018gw170817}. \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Horizon Thermodynamics, Non-Spherical Bounce, \& Kerr No-Hair Proofs}\label{sec:appH-fp06-fp08}
+
+\label{proof:thm-ch08-fp06-bekenstein-hawking-quarter-jacobson-clausius-gsl}
+\appproofheader{Proof of Theorem~\ref{thm:ch08-fp06-bekenstein-hawking-quarter-jacobson-clausius-gsl}}{L7.3.23, L7.3.23a}{\badgePureBU}{thm:ch08-fp06-bekenstein-hawking-quarter-jacobson-clausius-gsl}
+
+\begin{proof}
+(1) \emph{Exact $1/4$ law, Jacobson Clausius, \& GSL (\texttt{L7.3.23}, \S124):} Differentiating the Christodoulou--Ruffini mass formula $M^2 = (S + \pi Q^2)^2/(4\pi S) + \pi J^2/S$ yields exact Kerr--Newman First Law, Smarr identity, and vanishing extremal surface gravity. Both Euclidean TEGR Gibbons--Hawking evaluation and local-Rindler Jacobson Clausius ($\delta Q = \THawk\,\dd S_{\mathrm{BH}}$) lock the coefficient $1/4$ uniquely, while data-processing monotonicity of relative entropy (Wall/Casini) enforces the Generalized Second Law across pointwise Bose and Fermi greybody radiation (yielding \texttt{GW250114} area ratio $\valFPSixAreaRatioGW$ with $S_{\mathrm{BH}} = \valFPSixSBHGW$, Sgr~A$^*$ $\valFPSixSBHSgrA$, and M87$^*$ $\valFPSixSBHMES$).
+
+\smallskip
+\noindent(2) \emph{Horizon-ice vs.\ entanglement budget} (\textsc{NG-IV.194a/b})\emph{:} Evaluating bare sodalite horizon-ice counting at $\xeqStar = \valXeqStar$ without any free Barbero--Immirzi parameter gives $c_{\mathrm{BH}}^{\mathrm{ice}} = \valFPSixIceCBH$ ($\valFPSixIcePct\%$ of $1/4$; $\valFPSixIceBareCBH$ without chiral $\mathbb{Z}_2$ doubling), showing that Susskind--Uglum vacuum entanglement across the horizon supplies the exact remaining $\valFPSixEntPct\%$ and preventing bare-ice Clausius $G$ shifts or GSL/area breaches. \qedhere
+\end{proof}
+
+\label{proof:thm-ch08-fp08-nonspherical-raychaudhuri-bounce-kerr-no-hair}
+\appproofheader{Proof of Theorem~\ref{thm:ch08-fp08-nonspherical-raychaudhuri-bounce-kerr-no-hair}}{L7.3.24, L7.3.24a}{\badgePureBU}{thm:ch08-fp08-nonspherical-raychaudhuri-bounce-kerr-no-hair}
+
+\begin{proof}
+(1) \emph{Triaxial Korteweg \& finite-cell saturated bounce (\texttt{L7.3.24}, \S128):} For a 3D triaxial Gaussian fluid profile with semi-axes $(a_1, a_2, a_3)$, the Korteweg quantum-pressure acceleration $a_K^i = +d_K^2 x_i / (4 a_i^4)$ has strictly positive divergence $\nabla\cdot\mathbf{a}_K > 0$, while finite-cell saturation caps anisotropic Bianchi-I shear ($\propto a^{-6}$) and reverses Raychaudhuri expansion via $\dot{\theta} = \frac{3}{2}\kappaG(\rho_c + p_c) > 0$. By contrast, $d_K = 0$ GR triaxial collapse and unsaturated bare-Korteweg repulsion ($\propto a^{-4}$) both succumb to shear focusing and hit finite-time caustics (\textsc{NG-IV.198a}).
+
+\smallskip
+\noindent(2) \emph{Kerr Geroch--Hansen multipoles \& EMRI bounds} (\textsc{NG-IV.198b})\emph{:} Exterior TEGR Kerr solutions satisfy the exact Geroch--Hansen multipole relation $M_\ell + iS_\ell = M(ia)^\ell$. Planck-suppressed cellular corrections yield algebraic LISA EMRI dephasing $\Delta\Phi_{\mathrm{LISA}}^{\mathrm{alg}} = \valFPEightDPhiAlg \ll \valFPEightDPhiThr$ (logarithmic horizon-shell bound $\valFPEightDPhiLog$), ruling out unsuppressed quadrupole horizon poles. \qedhere
+\end{proof}

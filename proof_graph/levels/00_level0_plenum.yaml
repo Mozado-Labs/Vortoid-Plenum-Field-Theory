@@ -1,0 +1,1239 @@
+nodes:
+  - id: L0.0.1
+    wbs_path:
+      - L0_Plenum
+      - Axioms
+      - Fluid_Kinematics
+    title: Volume-preserving SDiff(R^3) fluid parcel kinematics
+    statement: Plenum flows are represented by smooth volume-preserving diffeomorphisms X^a(t,x) with conserved current J_X^mu and operational metric g_op.
+    local_status: AXIOM_BU
+    claim_class: NATIVE_DERIVATION
+    depends_on: []
+    action_fields_used:
+      - e_A_mu
+    narrative_role: axiom
+    verification:
+      pytest_refs:
+        - tests/test_00_legacy_baseline.py::test_legacy_operational_metric_identities
+        - tests/test_01_base_action.py::test_model_b1_sdiff_fluid_and_relaxed_masslessness
+      lean_ref: null
+  - id: L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+    wbs_path:
+      - L0_Plenum
+      - Axioms
+      - Finite_Unitary_Gluing
+    title: "VPFT-0 Single Unified Master Functorial Axiom F_VPFT unpacked into 5 irreducible structural slots {P1, P2, P3a, P3b, P4} (P3c derived via IMP.QM & verified in L0.0.4; Lean 4 §26 & §49)"
+    statement: "Unifies with L0.0.1 into VPFT-0's single quantum-free Master Axiom (Equation I — Conservation of Finite Reversible Distinction): physical kinematics is a volume-neutral (P4) symmetric-monoidal (P3b) functor F_VPFT : (Bord_SDiff^RP(4D), u, empty) -> (State_R^rev, (x)_R, R) on purely real operational state cones S_Omega subset R^{d_Omega} (zero C, zero Hilbert space, zero hbar, zero metric, zero gauge group assumed upfront), transparently unpacked into its five irreducible structural slots: (P1) Domain category Bord_SDiff^RP(4D) of volume-preserving 4D cellular spacetime cobordisms between smooth SDiff(R^3) spatial plenum slices (det(DX) = 1, L0.0.1), equipped with non-trivial continuous two-region reversible port gluing, involutive orientation-reversing reflection Theta(M) preserving symmetric cone positivity under self-gluing M_1 = Theta(M_{1/2}) o M_{1/2}, and 4D elementary cell-axis exchange covariance (transparently unifying former UV kinematic bridge L4.4.0b_EFT into (P1) past NG-IV.130a while preserving 5 irreducible quantum-free primitives and zero circularity with IMP.QM.GPT_MASANES_MULLER_WIGNER whose H1-H3 act strictly on 3D boundary state cones S_Omega and slice automorphisms Aut_0(S_K)); (P2) Generating binary distinction unit S_2 (State Equivalence: every bounded region of finite operational capacity 1 < K < infty can be reversibly encoded into n elementary binary capacity-2 distinction units S_2 with 2^n >= K and multiplicative composite capacity K_AB = K_A K_B, where cap(S_2) = 2 obeys No Simultaneous Encoding — maximal 2-outcome faces F_+, F_- are single pure points dim F_+ = dim F_- = 0); (P3a) Pure-State Transitivity / No Superselection Barrier (connected reversible slice flows Aut_0(S_K) — whose continuity and invertibility are induced functorially from SDiff_0(R^3) — act transitively on extremal pure states d_ext S_K with Aut_0^*-covariant physical effects); (P3b) Monoidal product preservation (Span_R(S_{A u B}) = Span_R(S_A) (x)_R Span_R(S_B), d_{AB} = d_A d_B, i.e. Local Tomographic Completeness); and (P4) Volume-neutral monoidal ground unit (F_VPFT(empty_R) === 1, sigma_vac = 0; dropping permits a confining n_F = 0 bosonic foam per NG-IV.99a). Former primitive (P3c) (homogeneous self-dual cone, No-Restriction effect completeness, & arbitrary-rank subspace equivalence) is omitted from the axiom because it is derived as an output theorem from {P1, P2, P3a, P3b} via imported GPT/Wigner-Bargmann-Stone contract IMP.QM.GPT_MASANES_MULLER_WIGNER (with finite-dimensional constructive, countermodel, & 5x5 independence checks in L0.0.4, L0.0.3, and L4.4.16), lifting Equation I uniquely to complex unitary gluing F_VPFT(M) = Ad_{Z_VPFT(M)} with H_cell = C^K, d_Bloch = 3, reflection-positive 1-tick transfer T = A^dag A > 0, Lorentzian U_tick = exp(-i H_OS), and |chi| = 1. As proved explicitly in L0.0.5a_NOGO & L0.0.5 (NG-IV.148a), finite extreme classical simplices Delta_{K-1} (Aut = S_K discrete) cannot realize continuous pure-to-pure reversible flow without purity deficit, confirming VPFT-0 (including 4D-RP cobordisms) as an irreducible quantum-reconstruction axiom boundary rather than a deduction from classical continuum fluids."
+    local_status: AXIOM_BU
+    claim_class: NATIVE_DERIVATION
+    depends_on:
+      - L0.0.1
+    action_fields_used:
+      - e_A_mu
+    narrative_role: axiom
+    verification:
+      pytest_refs:
+        - tests/test_134_round44_vpft0_functorial_axiom_and_born_bell_closures.py::test_round44_fast_algebraic_and_lean4_smoke
+      lean_ref: formal/VPFTCore.lean::vpft0_five_primitive_independence_and_bloch_selfdual_cone_structural_closure
+  - id: IMP.QM.GPT_MASANES_MULLER_WIGNER
+    wbs_path:
+      - L0_Plenum
+      - Imports
+      - GPT_JvNW_Wigner_Bargmann_Stone
+    title: "Imported GPT / Masanes-Muller-Augusiak-Perez-Garcia (2013) / Muller-Ududec (2012) / Koecher-Vinberg-JvNW & Wigner-Bargmann-Stone complex-unitary reconstruction contract"
+    statement: "Under VPFT-0's reduced 5 physical primitives — specifically universal binary information-unit capacity cap(S_2)=2 with No Simultaneous Encoding, reversible State-Equivalence encoding into n units (2^n >= K), multiplicative K_AB = K_A K_B (P2), continuous transitive reversibility (P3a), and local tomographic completeness (P3b) with non-trivial two-unit interaction (P1) — Masanes, Muller, Augusiak & Perez-Garcia (PNAS 110, 16373, 2013) and Muller & Ududec (PRL 108, 130401, 2012) derive strong cone self-duality (C_K^* = C_K), No-Restriction effect completeness (E_K^phys = E_K^max), Koecher-Vinberg interior homogeneity, and arbitrary-rank Subspace Equivalence (F_M cong S_M, formerly axiom P3c) as output theorems alongside unique finite-dimensional complex density matrices S_Omega = D(C^K) (d_C(K)=K^2, d_Bloch=3), whose reversible automorphisms lift via Wigner-Bargmann-Stone to strongly continuous unitary representations U(t) = exp(-i t H / hbar_0)."
+    local_status: IMPORTED_THEOREM
+    claim_class: INHERITED_CONSEQUENCE
+    depends_on:
+      - L0.0.1
+      - L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+    action_fields_used:
+      - e_A_mu
+    interface_contract:
+      source_citation: "Jordan, von Neumann & Wigner (Ann. Math. 35, 29, 1934); Koecher (1957) & Vinberg (1963); Wigner (1931); Stone (1932); Bargmann (Ann. Math. 59, 1, 1954); Hardy (quant-ph/0101012, 2001); Masanes & Muller (New J. Phys. 13, 063001, 2011); Chiribella, D'Ariano & Perinotti (PRA 84, 012311, 2011); Muller & Ududec (Phys. Rev. Lett. 108, 130401, 2012); Masanes, Muller, Augusiak & Perez-Garcia (PNAS 110, 16373, 2013 [arXiv:1208.0493])"
+      imported_equation: "C_K^* = C_K, E_K^phys = E_K^max, F_M cong D(C^M), S_Omega = D(H_Omega), H_cell = C^K, F_VPFT(M) = Ad_{U(M)}, U(t) = exp(-i t H / hbar_0)"
+      required_hypotheses:
+        - h_id: H1_FINITE_CAPACITY
+          description: Finite universal binary information-unit capacity (reversible State-Equivalence encoding of any finite capacity 1 < K < infty into n elementary S_2 units with 2^n >= K, cap(S_2) = 2 with No Simultaneous Encoding dim F_+ = dim F_- = 0, multiplicative K_AB = K_A K_B, and non-trivial reversible two-unit interaction under P1).
+          satisfied_by: L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+        - h_id: H2_CONTINUOUS_REVERSIBILITY
+          description: Pure-state transitivity (no superselection barrier) under the connected reversible automorphism group Aut_0(S_K) induced from SDiff_0(R^3) with Aut_0^*-covariant physical effects.
+          satisfied_by: L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+        - h_id: H3_LOCAL_TOMOGRAPHY
+          description: Local tomographic completeness d(K_A K_B) = d(K_A) d(K_B) with zero holistic ghost parameters.
+          satisfied_by: L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+      non_contamination_checks:
+        - L0.0.1
+        - L0.0.4_VPFT0_P3C_SELFDUAL_CONE_AND_SUBSPACE_EQUIVALENCE_DERIVATION_FROM_5_PRIMITIVES
+        - L0.0.3_VPFT0_UNITARY_COMPLEX_RECONSTRUCTION_FROM_REVERSIBILITY_AND_LOCAL_TOMOGRAPHY
+        - L4.3.20_IMPORT_CONTRACT_HYPOTHESIS_DISCHARGE_CURVED_DEC_POS_RADIUS_SEPTIC_GP_REGULARIZATION_AND_STUECKELBERG_TEGR_CLOSURE
+      prose_permission_block: "By Masanes, Muller, Augusiak & Perez-Garcia (PNAS 110, 16373, 2013 [arXiv:1208.0493]) and Muller & Ududec (PRL 108, 130401, 2012), together with Jordan-von Neumann-Wigner (1934), Koecher-Vinberg, Masanes-Muller (2011), Chiribella-D'Ariano-Perinotti (2011), and Wigner-Bargmann-Stone, any operational GPT satisfying strictly H1-H3 (VPFT-0's reduced 5-primitive structure in L0.0.1 and L0.0.2) derives former axiom (P3c) — strong cone self-duality C_K^* = C_K, No-Restriction effect completeness E_K^phys = E_K^max, Koecher-Vinberg interior homogeneity, and arbitrary-rank Subspace Equivalence F_M cong D(C^M) — as an output theorem alongside unique finite-dimensional complex quantum mechanics S_Omega = D(H_Omega) with projective unitary automorphisms lifting to U(H_Omega). We import this classification theorem directly from H1-H3 (zero semantic circularity) and instantiate its finite-dimensional constructive checks, countermodels (NG-IV.122a/b/c, NG-IV.103a/b/c), 5x5 primitive independence matrix, and non-diagonal SU(2) Bargmann/Stone checks downstream in L0.0.4 and L0.0.3.\n"
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_138_round48_vpft0_physical_primitive_reconstruction_and_unitary_uniqueness.py::test_round48_fast_algebraic_and_lean4_smoke
+      lean_ref: formal/VPFTCore.lean::import_contract_hypothesis_discharge_curved_dec_positivity_and_stueckelberg_tegr_closure
+  - id: L0.0.4_VPFT0_P3C_SELFDUAL_CONE_AND_SUBSPACE_EQUIVALENCE_DERIVATION_FROM_5_PRIMITIVES
+    wbs_path:
+      - L0_Plenum
+      - Architecture
+      - SelfDual_Cone_And_5Primitive_Reduction
+    title: "Finite-dimensional constructive & countermodel verification of (P3c) cone self-duality, No-Restriction, & subspace equivalence retiring VPFT-0 from 6 to 5 primitives (NG-IV.122a/b/c, Lean 4 §49)"
+    statement: "Constructively verifies the finite-dimensional self-duality, No-Restriction, subspace-equivalence, countermodel (NG-IV.122a/b/c), and 5x5 primitive-independence mechanisms backing the retirement of former axiom (P3c) via IMP.QM.GPT_MASANES_MULLER_WIGNER on VPFT-0's reduced 5 physical primitives {P1, P2, P3a, P3b, P4} in L0.0.1 + L0.0.2, paired with offline Core Lean 4 v4.28.0 Section 49 ([propext] only, 0 warnings, 0 sorry — certifying universal Int antipodal effect pinning, 3D Bloch completion-of-squares self-dual inner-product positivity, No-Simultaneous-Encoding probability-saturation complement vanishing, and gbit tensor-dimension quadrupling): (1) Pillar 1 (Weyl-Haar Invariant Metric, Antipodal Effect Pinning, & Full Self-Dual Cone Generation on B^D vs. NG-IV.122a): explicit B_D^+ 2-design Weyl-Haar averaging across skewed ellipsoids (initial anisotropy >= 4.22) in D in {2,3,4,5} recovers the unique invariant Euclidean metric (invariance err <= 1.56e-14, sphere dispersion <= 1.42e-14, SO(D) err <= 4.81e-14, independent MC Haar cross-check <= 4.05e-2); exact SymPy Cauchy-Schwarz pinning (0 res) forces any single cap=2 distinguishing effect on B^D to e_0 = (1/2)(1, u_0), whose SO(D)-covariant orbit constructively generates 100% of (C(B^D))^* = C(B^D) (dual-cone reconstruction err <= 1.41e-14, min self-dual pairing >= 0) WITHOUT assuming No-Restriction, while NG-IV.122a proves (i) 2D square boxworld S_sq = [-1,1]^2 has dim Aut_0 === 0, fails strong self-duality across ALL symmetric inner products G = G^T (all 24 ray permutations yield either linear inconsistency or det(P) < 0 reflection in SymPy; 3D cube vs octahedron has 8 != 6 rays), fails (P2) via 1D edges (dim F_+ = 1), and hits PR-box CHSH = 4.0, (ii) strictly convex L^4 superellipse balls B_{L^4}^2 satisfy (P2) (dim F_+ = dim F_- = 0, cap = 2) yet fail self-duality (dual L^{4/3} != L^4) and (P3a), and (iii) equatorially restricted effect cones |b_z| <= 0.6 alpha on B^3 lose polar distinguishability (POVM p_max = 0.80 < 1.0, single-effect 0.875 < 1.0) and breach SO(3) covariance by +0.20; (2) Pillar 2 (No-Simultaneous-Encoding & Proper-Orbit Foil Elimination vs. B^3 — NG-IV.122b): proves via SymPy central-symmetry bound (e(x)+e(-x)=2 alpha => cap <= 2) and explicit affine obstruction (s_1 + s_4 = 0 = s_2 + s_3) that cylindrical drums B^2 x [-1,1] and reducible connected-transitive Clifford torus orbits T^2 subset S^3 both have cap = 2 yet strictly violate (P2) No-Simultaneous-Encoding via incompatible 2-bit readouts on 2D faces (dim F_+ = dim F_- = 2 > 0), and proves irreducible connected-transitive proper Veronese orbits RP^2 subset S^4 (dim F_- = 2 rebit disk, cap = 3) and CP^2 subset S^7 (dim F_- = 3 Bloch ball, cap = 3) also violate No-Simultaneous-Encoding, whereas VPFT's binary vortoid circulation-bit Bloch ball B^3 = D(C^2) satisfies dim F_+ = dim F_- = 0 across all directions (HS overlap err <= 1.11e-16); (3) Pillar 3 (Composite su(4) -> Transitive su(2^n), Herm_+(C^{2^n}) Self-Duality, & Subspace Equivalence Verification vs. NG-IV.122c): within the complex D=3 gbit sector selected by IMP.QM.GPT_MASANES_MULLER_WIGNER, local su(2) + nearest-neighbor 2-gbit su(4) generators close exact transitive su(2^n) Lie algebras of ranks 3, 15, 63 for K = 2, 4, 8 (closure res <= 1.57e-16), verifying Rayleigh-Ritz cone self-duality Herm_+(C^K)^* = Herm_+(C^K) (err <= 4.44e-15), Koecher-Vinberg interior homogeneity (err <= 3.20e-15), and exact isometric Subspace Equivalence F_M cong D(C^M) (face dim M^2, stabilizer rank M^2 - 1, trace iso err <= 1.11e-16) for all M in {2..7} inside K = 8, while NG-IV.122c refutes the non-self-dual separable bipartite cone (span rank 16, swap witness Tr(V_swap rho_sep) >= 0 vs singlet -1.0 < 0, local Aut_0 dim 6 < 15); and (4) Pillar 4 (5x5 Five-Primitive Independence Matrix): explicit computed countermodels dropping each of {P1, P2, P3a, P3b, P4} individually (including 3D integer mode-sphere Koopman UV sum and 16-vertex classical CHSH + simplex SVD checks) confirm none of the remaining 5 primitives is redundant."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NON_CONTAMINATION_CHECK
+    novelty_delta: "Instantiates the upgraded Masanes-Muller-Augusiak-Perez-Garcia (PNAS 2013) / Muller-Ududec (PRL 2012) contract IMP.QM.GPT_MASANES_MULLER_WIGNER on VPFT-0's reduced 5 physical primitives {P1, P2, P3a, P3b, P4} with constructive B^D Weyl-Haar/Cauchy-Schwarz self-duality, arbitrary-inner-product boxworld and L^4 checks (NG-IV.122a), exact central-symmetry cap=2 / incompatible 2-bit proper-orbit countermodels (NG-IV.122b), pairwise su(4) -> su(2^n) Koecher-Vinberg & subspace-equivalence checks (NG-IV.122c), an explicit computed 5x5 primitive-independence matrix, and Core Lean 4 §49 discrete witness locks."
+    depends_on:
+      - L0.0.1
+      - L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+      - IMP.QM.GPT_MASANES_MULLER_WIGNER
+    action_fields_used:
+      - e_A_mu
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: "Offline Core Lean 4 v4.28.0 §49 discrete algebraic witness lock ([propext] only, 0 warnings, 0 sorry, 51 #print axioms); SymPy 0 res (pinning, 24-perm boxworld non-SPD, central-sym cap<=2); Weyl-Haar inv err <= 1.56e-14, sphere disp <= 1.42e-14, dual cone err <= 1.41e-14; NG-IV.122a polar p_max = 0.80 / cov viol +0.20 / L^4 dual L^{4/3}; NG-IV.122b face dims (cyl 2, T^2 2 [cap=2], RP^2 2 [cap=3], CP^2 3 [cap=3] vs B^3 0); su(2^n) ranks 3/15/63 (res 1.57e-16), subspace iso err 1.11e-16 (M=2..7), NG-IV.122c singlet swap -1.0; computed 5x5 independence matrix verified"
+      referee_objections_logged:
+        - "Zero axiom-smuggling disclosure on (P2): articulating reversible State-Equivalence encoding into binary units cap(S_2) = 2 with No Simultaneous Encoding (dim F_+ = dim F_- = 0 on maximal 2-outcome faces) is purely the operational definition of a 1-bit information unit (Masanes, Muller, Augusiak & Perez-Garcia, PNAS 110, 16373, 2013), NOT a disguised form of (P3c): classical bits Delta_1, strictly convex non-self-dual L^p balls B_p^D (1 < p < infty, p != 2, e.g. L^4 superellipse with L^{4/3} dual), real rebits B^2, quaternionic qubits B^5, and higher spin-factor balls B^D (D != 3) all satisfy (P2) without assuming cone self-duality, No-Restriction, Jordan homogeneity, or complex Hilbert space. Conversely, polygon boxworld gbits (n >= 3) violate (P2) via 1D edge faces (dim F_- = 1 > 0)."
+        - "Zero circularity & credit-boundary disclosure ([GATE2]/[GATE3]): IMP.QM.GPT_MASANES_MULLER_WIGNER sits upstream of L0.0.4 with strictly H1-H3 as input hypotheses (satisfied by L0.0.1 + L0.0.2) and derives former (P3c) (self-duality, No-Restriction, homogeneity, Subspace Equivalence) plus D(C^K) as an output theorem via Masanes, Muller, Augusiak & Perez-Garcia (PNAS 110, 16373, 2013; arXiv:1208.0493) and Muller & Ududec (PRL 108, 130401, 2012). L0.0.4 is classified honestly as a downstream NON_CONTAMINATION_CHECK verifying the finite-dimensional B^D Weyl-Haar/Cauchy-Schwarz self-duality mechanism, NG-IV.122a/b/c countermodels, pairwise su(4) -> su(2^n) composite/subspace checks, and computed 5x5 independence."
+        - "Lean 4 scope honesty: Core Lean 4 §49 certifies the universal Int antipodal effect-pinning identity, 3D Bloch completion-of-squares self-dual inner-product positivity, No-Simultaneous-Encoding probability-saturation complement vanishing, and Nat gbit dimension-quadrupling / arithmetic witnesses ([propext] only), not a mechanized formalization of compact-Lie-group classification."
+        - "Wave 13 Stage 3A (L4.4.16) 4D reflection-symmetric (P1) compatibility disclosure: unifying (P1) in L0.0.2 to Bord_SDiff^RP(4D) (retiring L4.4.0b_EFT past NG-IV.130a) leaves H1-H3 of IMP.QM.GPT_MASANES_MULLER_WIGNER strictly untouched (since H1-H3 act solely on 3D boundary state cones S_Omega and slice automorphisms Aut_0(S_K)), introduces zero C/Hilbert-space circularity, and preserves full 5x5 primitive independence (re-verified in L4.4.16)."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_157_round67_vpft0_p3c_selfdual_cone_derivation_and_5primitive_reduction.py::test_round67_fast_algebraic_and_lean4_smoke
+        - tests/test_157_round67_vpft0_p3c_selfdual_cone_derivation_and_5primitive_reduction.py::test_l004_vpft0_p3c_selfdual_cone_derivation_and_5primitive_reduction_closure
+      lean_ref: formal/VPFTCore.lean::vpft0_five_primitive_independence_and_bloch_selfdual_cone_structural_closure
+  - id: L0.0.3_VPFT0_UNITARY_COMPLEX_RECONSTRUCTION_FROM_REVERSIBILITY_AND_LOCAL_TOMOGRAPHY
+    wbs_path:
+      - L0_Plenum
+      - Architecture
+      - Unitary_Complex_Reconstruction
+    title: "Countermodel & non-contamination verification of complex unitary U(K), B^3 su(4) closure, & non-diagonal SU(2) Bargmann/Stone lift under VPFT-0's reduced 5 physical primitives + 6-flag ablation control (NG-IV.103a/b/c, Lean 4 §30 arithmetic lock)"
+    statement: "Verifies finite-dimensional countermodels and non-contamination checks backing imported GPT/JvNW/Wigner-Bargmann-Stone contract IMP.QM.GPT_MASANES_MULLER_WIGNER under VPFT-0's reduced 5 physical primitives {P1, P2, P3a, P3b, P4} (with P3c retired into IMP.QM.GPT_MASANES_MULLER_WIGNER and verified in L0.0.4, while preserving the historical 6-flag ablation split as a control showing why non-self-dual cones arise if P2's binary information-unit / No-Simultaneous-Encoding constraint is omitted), paired with offline Core Lean 4 v4.28.0 Section 30 ([propext] only, 0 warnings, 0 sorry — certifying the elementary arithmetic/combinatorial dimension & purity inequalities): (1) Pillar 1 (NG-IV.103a Classical Simplex Freezing): SymPy (0 res) & K in {2..6} audits verify dim Aut_0(Delta_{K-1}) === 0 and strict Markov purity contraction on the 12-vertex 4-regular non-bipartite cuboctahedron (Kelvin-port dual) random walk (step purity 0.7494); (2) Pillar 2 (NG-IV.103b JvNW/Hurwitz Local-Tomography Countermodels): SymPy (0 res) checks Delta_R > 0, Delta_H < 0, Delta_C === 0 within the Euclidean Jordan family, constructs 2x2 real-symmetric holistic ghost states (local diff 0.00e+00 vs. trace dist 1.000), verifies Fano octonion associator norm 2.000, and verifies complex Hermitian tensor completeness across (2x2..2x4) to 3.45e-15; (3) Pillar 3 (NG-IV.103c Euclidean Bloch-Ball B^D Entanglement Closure): within the Euclidean-ball B^D class across D in {2,3,4,5,7}, D != 3 orthogonal commutator flows leak out of boundary tangent space (min leak 1.1547, min prob -0.03139 < 0) whereas D = 3 uniquely closes su(4) (rank 15, leak 6.28e-16); and (4) Pillar 4 (Real-R^16 Tsirelson CHSH & Non-Diagonal SU(2) Bargmann/Stone Lift): direct real-R^16 evolution hits Tsirelson CHSH = 2*sqrt(2) (err 4.44e-16, marginal 6.12e-17), non-commuting non-diagonal SU(2) generators verify projective ray preservation, Bargmann group composition U(t+s)=U(t)U(s), and O(dt) Stone generator recovery, alongside the 6-flag ablation control (P3a/P3b/P3c split) complementing L0.0.4's reduced 5x5 independence matrix."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NON_CONTAMINATION_CHECK
+    novelty_delta: "Instantiates IMP.QM.GPT_MASANES_MULLER_WIGNER on VPFT-0's reduced 5 physical primitives (with P3c retired into IMP.QM and verified in L0.0.4) with explicit countermodel checks (NG-IV.103a/b/c), real-R^16 Tsirelson CHSH verification, and non-diagonal SU(2) Bargmann/Stone checks backed by Lean 4 §30 arithmetic locks."
+    depends_on:
+      - L0.0.1
+      - L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+      - IMP.QM.GPT_MASANES_MULLER_WIGNER
+      - L0.0.4_VPFT0_P3C_SELFDUAL_CONE_AND_SUBSPACE_EQUIVALENCE_DERIVATION_FROM_5_PRIMITIVES
+    action_fields_used:
+      - e_A_mu
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: "Offline Core Lean 4 v4.28.0 §30 arithmetic witness lock ([propext], 0 warnings); SymPy 0 res; cuboctahedron walk purity 0.7494; real ghost local diff 0.00e+00 vs trace dist 1.000; B^D D!=3 min leak 1.1547 vs D=3 su(4) rank 15 (6.28e-16); real R^16 CHSH err 4.44e-16; non-diagonal SU(2) Bargmann/Stone check"
+      referee_objections_logged:
+        - "Formal import contract IMP.QM.GPT_MASANES_MULLER_WIGNER credits Jordan, von Neumann & Wigner (1934), Koecher (1957) & Vinberg (1963), Wigner (1931), Stone (1932), Bargmann (1954), Hardy (2001), Masanes & Muller (2011), Chiribella, D'Ariano & Perinotti (2011), Muller & Ududec (2012), and Masanes, Muller, Augusiak & Perez-Garcia (PNAS 2013); L0.0.3 is classified honestly as NON_CONTAMINATION_CHECK verifying finite-dimensional countermodels within the Euclidean Jordan / Bloch-ball classes."
+        - "Wave 7 / Round 67 primitive reduction disclosure: Round 67 retired (P3c) from L0.0.2 by upgrading IMP.QM.GPT_MASANES_MULLER_WIGNER to the 3-hypothesis Masanes-Muller-Augusiak-Perez-Garcia (PNAS 2013) / Muller-Ududec (PRL 2012) contract (H1-H3 satisfied directly by L0.0.2's 5 physical primitives) and verifying the constructive/countermodel mechanisms and computed 5x5 independence matrix downstream in L0.0.4 (test_157). L0.0.3 preserves Round 48's 6-flag diagnostic table (test_138) as an ablation control demonstrating why non-self-dual cones arise if (P2)'s binary information-unit / No-Simultaneous-Encoding structure is omitted. Core Lean 4 §30 certifies the elementary Nat/Int dimension and purity inequalities (arithmetic witness lock), not a mechanized proof of JvNW or countermodel independence."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_138_round48_vpft0_physical_primitive_reconstruction_and_unitary_uniqueness.py::test_round48_fast_algebraic_and_lean4_smoke
+        - tests/test_138_round48_vpft0_physical_primitive_reconstruction_and_unitary_uniqueness.py::test_l003_vpft0_physical_primitive_reconstruction_and_unitary_uniqueness_closure
+      lean_ref: formal/VPFTCore.lean::vpft0_five_primitive_independence_and_bloch_selfdual_cone_structural_closure
+  - id: L0.0.5a_NOGO_CLASSICAL_SIMPLEX_CONTINUOUS_TRANSDUCTION_AND_UNAVERAGED_TWOSHEET_POSTSELECTION
+    wbs_path:
+      - L0_Plenum
+      - Eliminations
+      - VPFT0_Classical_Simplex_And_PostSelection_NoGo
+    title: "Classical Simplex Connectedness / Aut(Delta_{K-1})=S_K Transduction No-Go (NG-IV.148a) & Un-Averaged Post-Selected Two-Sheeted Retrocausal Signaling No-Go (NG-IV.148b)"
+    statement: "Proves two sharp impossibility barriers closing C-04 (test_187, Core Lean 4 §79): (1) NG-IV.148a (Classical Simplex Transduction No-Go): on any finite-capacity classical probability simplex Delta_{K-1} (K >= 2), the pure extreme set ext(Delta_{K-1}) is discrete (K isolated vertices with identity (sum p_i)^2 - sum p_i^2 === 2 sum_{i<j} p_i p_j, 0 SymPy residual) and Aut(Delta_{K-1}) = S_K has trivial identity component {I_K}; hence any continuous interior doubly-stochastic transport T(theta) between extreme points necessarily inflicts strictly positive purity loss (1 - sum p_i^2 > 0) and non-Markov negative inverse entries (min T(theta)^(-1) < 0), making continuous SDiff_0(R^3)-induced pure-state flow impossible on classical simplices and proving VPFT-0 (including L4.4.16's 4D-RP cobordisms) is an irreducible quantum-reconstruction axiom boundary; and (2) NG-IV.148b (Un-Averaged Post-Selection Two-Sheeted No-Go): any rank-deficient terminal projection psi_-(T) = P_post psi_+(T) with P_post != I in a two-sheeted BVP excites non-zero Keldysh quantum difference mode psi_a(T) != 0, diverging from causal forward retarded IVP evolution (> 0.25) and leaking retrocausal FTL signaling (> 0.25) across Bob's unitary angle sweep."
+    local_status: NOGO_PROVED
+    claim_class: ELIMINATION_NOGO
+    depends_on:
+      - L0.0.1
+      - L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+      - L0.0.4_VPFT0_P3C_SELFDUAL_CONE_AND_SUBSPACE_EQUIVALENCE_DERIVATION_FROM_5_PRIMITIVES
+      - L6.2.20_TIME_SYMMETRIC_TWOSHEET_STATIONARY_ACTION_BVP_AND_SPIN_ICE_PORT_GLUING
+    action_fields_used:
+      - e_A_mu
+      - A_mu
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: classical_simplex_discreteness_and_twosheet_postselection_nogo
+      scale_window: vpft0_axiom_boundary_to_worldtube_ctp_gluing
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: "Offline Core Lean 4 §79 (<= {propext}, 0 sorry); SymPy 0-res purity-gap & Keldysh (r,a); K=2,3,4 bistochastic purity loss & Markov-inverse negativity; 3-grid RK4 un-averaged postselection signaling > 0.25 vs. causal IVP"
+      referee_objections_logged:
+        - "Resolves C-04 by explicitly separating the classical continuum simplex impossibility (NG-IV.148a) and un-averaged post-selection leakage (NG-IV.148b) from the positive Schwinger-Keldysh CTP equivalence in L0.0.5."
+    narrative_role: nogo_wall
+    verification:
+      pytest_refs:
+        - tests/test_187_round97_vpft0_classical_nogo_and_schwinger_keldysh_bvp.py::test_round97_fast_algebraic_and_lean4_smoke
+        - tests/test_187_round97_vpft0_classical_nogo_and_schwinger_keldysh_bvp.py::test_round97_l005_full_3grid_vpft0_nogo_and_keldysh_ctp_closure
+      lean_ref: formal/VPFTCore.lean::vpft0_simplex_connectedness_obstruction_buckingham_nullspace_and_ctp_retarded_equivalence
+    roadmap_tier: TIER_S_READY
+    campaign_id: Z8
+  - id: L0.0.5_VPFT0_4DRP_AXIOM_BOUNDARY_BUCKINGHAM_RANK3_KERNEL_AND_SCHWINGER_KELDYSH_CTP_EQUIVALENCE
+    wbs_path:
+      - L0_Plenum
+      - Axioms
+      - VPFT0_Axiom_Boundary_And_Keldysh_CTP_Reconciliation
+    title: "VPFT-0 4D-RP Irreducible Axiom Boundary, Exact 3x5 [M,L,T] Buckingham Kernel (A_SI), & Unweighted Two-Sheeted Schwinger-Keldysh Retarded Equivalence (Lean 4 §79, C-04)"
+    statement: "Certifies 100% dimensionless, zero-postulate, pure bottom-up (CERTIFIED_BU; zero empirical benchmarks, AST-verified zero forbidden imports across 9 pure-BU functions, backed by Core Lean 4 §79 Tier-1 structural theorem vpft0_simplex_connectedness_obstruction_buckingham_nullspace_and_ctp_retarded_equivalence, propext only, 0 warnings, 0 sorry) Round 97 closure of C-04 (test_187): (1) Pillar 1 establishes past NG-IV.148a that classical simplices Delta_{K-1} (K=2,3,4) suffer strict interior purity deficit and non-Markov inverse violations under continuous flows whereas quantum SU(2)/Bloch unitaries maintain Tr(rho^2) === 1 (< 1e-14) and L4.4.16 4D-RP cobordisms maintain T = A^dag A > 0; (2) Pillar 2 proves on SymPy's exact 3x5 [M,L,T] dimensional matrix A_SI over (c_*, G_eff, hbar_eff, d_K, rho_0) that rank(A_SI) = 3 (minors 2, 1 != 0) and dim ker(A_SI) = 2 spanned by exact integer vectors v_{Pi_1} = (3,-1,-1,2,0) and v_{Pi_2} = (-2,1,0,2,1), locking the unique rank-1 SI action-quantum gauge direction v_SI = (0,2,0,1,-4) (L6.0.3 / L6.0.1_EFT); and (3) Pillar 3 proves in exact SymPy and on 3-grid RK4 coupled 2-qubit spin-ice dynamics (N_t in {200, 400, 800}) that L6.2.20's unweighted complete terminal POVM sum_k P_k = I enforces exact Keldysh quantum difference vanishing psi_a(T) === 0 (psi_-(T) = psi_+(T)), yielding convergent past-state reconstruction identical to causal forward retarded density-matrix IVP evolution (past err < 1e-10, 12-angle marginal signaling < 1e-15, coherent CHSH > 2.80 vs. diagonal <= 2.0) and refuting NG-IV.148b."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: "Establishes VPFT-0 (with L4.4.16 4D-RP cobordisms) as a minimal irreducible quantum-reconstruction boundary past classical simplex discreteness (NG-IV.148a), proves exact rank-3/2D kernel structure of 3x5 A_SI with integer vectors v_{Pi_1}, v_{Pi_2}, v_SI, and proves unweighted sum_k P_k = I two-sheeted BVP reduces identically to causal Schwinger-Keldysh retarded CTP evolution (Core Lean 4 §79 Tier-1 [propext])."
+    depends_on:
+      - L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+      - L0.0.4_VPFT0_P3C_SELFDUAL_CONE_AND_SUBSPACE_EQUIVALENCE_DERIVATION_FROM_5_PRIMITIVES
+      - L4.4.16_KMS_MODULAR_ANISOTROPY_NOGO_AND_4D_REFLECTION_POSITIVE_P1_COBORDISM_UNIFICATION_CLOSURE
+      - L6.0.3_BUCKINGHAM_PI_ZERO_FREE_DIMENSIONLESS_CONSTANTS_AND_RANK1_SI_UNIT_GAUGE_THEOREM
+      - L6.2.20_TIME_SYMMETRIC_TWOSHEET_STATIONARY_ACTION_BVP_AND_SPIN_ICE_PORT_GLUING
+    pivots_from:
+      - L0.0.5a_NOGO_CLASSICAL_SIMPLEX_CONTINUOUS_TRANSDUCTION_AND_UNAVERAGED_TWOSHEET_POSTSELECTION
+    action_fields_used:
+      - e_A_mu
+      - A_mu
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: vpft0_axiom_boundary_dimensional_kernel_and_ctp_equivalence
+      scale_window: discrete_4d_rp_cell_to_quantum_worldtube
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "Offline Core Lean 4 §79 Tier-1 structural theorem ([propext] only); P1 SymPy 0-res gap2/gap4 & SU(2) purity err < 1e-14; P2 3x5 A_SI rank=3 nullity=2 & v_SI=(0,2,0,1,-4); P3 SymPy Keldysh (r,a) & 3-grid RK4 (200,400,800) causal IVP match < 1e-10 & max_sig < 1e-15 (vs. NG-IV.148b > 0.25)"
+      referee_objections_logged:
+        - "Closes C-04 transparently: acknowledges VPFT-0 (upgraded to 4D-RP cobordisms in L4.4.16) as an irreducible quantum-reconstruction axiom rather than a classical fluid derivation, reconciles 3x5 Buckingham SI unit freedom, and proves unweighted complete POVM two-sheeted BVP = causal Schwinger-Keldysh CTP."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_187_round97_vpft0_classical_nogo_and_schwinger_keldysh_bvp.py::test_round97_fast_algebraic_and_lean4_smoke
+        - tests/test_187_round97_vpft0_classical_nogo_and_schwinger_keldysh_bvp.py::test_round97_l005_full_3grid_vpft0_nogo_and_keldysh_ctp_closure
+      lean_ref: formal/VPFTCore.lean::vpft0_simplex_connectedness_obstruction_buckingham_nullspace_and_ctp_retarded_equivalence
+    roadmap_tier: TIER_S_READY
+    campaign_id: Z8
+  - id: L0.1.0_NOGO
+    wbs_path:
+      - L0_Plenum
+      - Eliminations
+      - Elastic_Solid_NoGo
+    title: Elastic-label solid no-go (prestress, t^2 vortex wind-up, and undensitized boost defect)
+    statement: Inverse-label elastic solids suffer rho_e + p_e = sigma_e l^2 > 0 prestress, |grad X|_F^2 = 3 + r^2(Omega')^2 t^2 wind-up, and 1 - e^(4 alpha+beta) boost violations.
+    local_status: NOGO_PROVED
+    claim_class: ELIMINATION_NOGO
+    depends_on:
+      - L0.0.1
+    narrative_role: nogo_wall
+    verification:
+      pytest_refs:
+        - tests/test_01_base_action.py::test_legacy_five_field_obstructions
+      lean_ref: null
+  - id: L0.2.0_NOGO
+    wbs_path:
+      - L0_Plenum
+      - Eliminations
+      - Degenerate_Parcel_Penalty
+    title: m_pl -> 0+ bare K_n(n_op - 1)^2 penalty pathology
+    statement: Taking m_pl -> 0+ at fixed K_n > 0 drives barotropic sound speed c_s -> infinity and removes quadratic X^a time kinetics, producing FRW negative dust if retained.
+    local_status: NOGO_PROVED
+    claim_class: ELIMINATION_NOGO
+    depends_on:
+      - L0.0.1
+    narrative_role: nogo_wall
+    verification:
+      pytest_refs:
+        - tests/test_41_audit_remediation_and_bps_skyrme_repairs.py::test_proper_cell_incompressibility_and_voronoi_zero_flat_band_maxwell
+      lean_ref: null
+  - id: L0.2.1
+    wbs_path:
+      - L0_Plenum
+      - Parcel_Current
+      - Kinematic_SDiff_Invariance
+    title: Off-shell parcel current conservation, Lorentz contraction, and Hopf helicity
+    statement: On any background operational metric g_op, d_mu J_X^mu = 0 identically with zero t^2 shear wind-up, relativistic Gordon acoustic lightcone, and Hopf helicity 4 pi^2.
+    local_status: PASS_ANALYTIC
+    claim_class: NATIVE_DERIVATION
+    depends_on:
+      - L0.0.1
+    pivots_from:
+      - L0.1.0_NOGO
+      - L0.2.0_NOGO
+    action_fields_used:
+      - e_A_mu
+      - N_S3
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_01_base_action.py::test_operational_lorentz_contraction
+        - tests/test_01_base_action.py::test_model_b2_s3_hopf_vortex_helicity
+        - tests/test_05_hyperbolicity_and_homogenization.py::test_fluid_acoustic_3plus1_hyperbolicity
+      lean_ref: null
+    notes: Decoupled cleanly from L4.1 by proving invariance for arbitrary background g_op, breaking the L0.2 <-> L4.1 cycle.
+  - id: L0.2.2_SINGLE_FIELD_CLEBSCH_DEC_PARTITION
+    wbs_path:
+      - L0_Plenum
+      - Architecture
+      - Single_Field_Clebsch_DEC_Partition
+    title: Exterior-grade stratification and linearized non-redundancy of single-substance plenum collective modes
+    statement: "Proves that collective excitations of a single incompressible fluid plenum organized on the periodic Voronoi disphenoid complex T_Vor=(2,14,24,12) (52 cochains, chi=0) stratify cleanly without linearized polarization double-counting by exterior-calculus form grade (0..4-forms) and scale (d_K << ell_core << L_macro) into the 6-sector Paper I Master Action [B_munu, C_nurhosig, e^A_mu, N_S3, A_mu, Psi_D]: exact closed pullback d(dX^1^dX^2^dX^3)===0 and 4-form Gibbs-Duhem neutrality (0 propagating modes), Clebsch-Hopf closed vorticity dF^Hopf===0 with Poincare 1-DOF B_munu duality (1 mode), symmetry-selected coframe e^A_mu (2 TT modes), star_1-orthogonal T_Vor C^1 Hodge split 14=2+0+12 (<2e-16 orthogonality; 2 acoustic photons + 10 optical modes at omega^2=4/3), collective S^3 Skyrme pions/baryons (3 modes), and 52=8+44 O_h-invariant vector-like two-taste T_Vor Kahler-Dirac benchmark Psi_D (Q_em = q_em I_2, 8 = 4+4 fermionic states, optical gap sqrt(3)/2), while preserving all No-Go walls and EFT boundaries."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Proves exact exterior-form grade (0..4-form) and multi-scale linearized non-redundancy partitioning of single-substance incompressible plenum collective modes on T_Vor (52=2+14+24+12) into the 6-sector Master Action with zero polarization double-counting and explicit No-Go / EFT scope preservation.
+    depends_on:
+      - L0.0.1
+      - L0.2.1
+      - L0.3.1
+      - L0.4.1
+      - L1.1.3
+      - L4.3.1
+      - L5.2.3_TVOR_CHI_ZERO
+      - L6.1.0_TVOR_DIRAC_DOUBLET
+    pivots_from:
+      - L0.1.0_NOGO
+      - L0.2.0_NOGO
+      - L4.3.0_NOGO_SCALAR
+    action_fields_used:
+      - B_munu
+      - C_nurhosig
+      - e_A_mu
+      - N_S3
+      - A_mu
+      - Psi_D
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: Exact SymPy exterior/Clebsch/Poincare identities (0 residual) + 52x52 T_Vor Hodge orthogonality (<2e-16)
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_92_single_field_partition_and_native_maxwell_skyrme_closure.py::test_single_field_clebsch_hodge_dec_partition
+        - tests/test_92_single_field_partition_and_native_maxwell_skyrme_closure.py::test_paper_i_non_native_equation_inventory_and_dag_audit
+      lean_ref: null
+  - id: L0.2.3_SODALITE_SPIN_ICE_TRANSFER_MATRIX_AND_EMERGENT_COULOMB_MONOPOLES
+    wbs_path:
+      - L0_Plenum
+      - Kinematics
+      - Sodalite_Spin_Ice_Transfer_Matrix_And_Monopoles
+    title: Exact 16x16 sodalite spin-ice transfer matrix (W_12..W_36, W_inf^(1/12)=1.6206), entropic monopole attraction, & 3D deconfined U(1) Coulomb phase
+    statement: "Constructs the exact 16x16 integer z-seam transfer matrix T_ice (k_cut=4 boundary edges) for 2-in/2-out Pauling spin-ice states on VPFT's 12-vertex sodalite lattice G_V: (1) exact matrix traces yield W_12 = 546, W_24 = 127794, and W_36 = 37358874, with exact L_z -> infinity dominant eigenvalue lam_1 = 328.220035, exact integer subleading eigenvalue lam_2 = 100, residual entropy per vertex W_inf^(1/12) = 1.62061713 > 1.5 Pauling, and correlation length xi_z = 0.84139 cells; (2) exact monopole (3-out) plus antimonopole (1-out) pair counts yield strictly monotonic entropic attraction W(d=1)=305 > W(d=2,nontwin)=262 > W(d=3)=248 (Delta F = +0.2069 k_B T); and (3) exact ice-preserving directed-loop worm sampling on 3D periodic LxLxL lattices (L=2,3,4; div_max === 0) verifies nonzero topological flux variance <P^2>/(3*16*L^3) ~ 1.9-2.3, establishing a deconfined 3D emergent U(1) Coulomb phase."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Derives the exact 16x16 integer sodalite spin-ice transfer matrix T_ice (W_12=546, W_24=127794, W_36=37358874, W_inf^(1/12)=1.62061713, lam_2=100), exact entropic monopole-antimonopole attraction on G_V, and 3D periodic directed-loop worm proof of a deconfined emergent U(1) Coulomb phase.
+    depends_on:
+      - L0.2.2_SINGLE_FIELD_CLEBSCH_DEC_PARTITION
+      - L1.1.3
+      - L1.2.2_GV_KRONECKER_SU3_COMMUTANT
+    action_fields_used:
+      - B_munu
+      - e_A_mu
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: Exact integer 16x16 transfer matrix traces & monopole enumeration + 3D L=2,3,4 directed-loop worm sampling (div_max === 0)
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_103_dag_round11_c_and_cross_sector.py::test_sodalite_spin_ice_transfer_matrix_and_emergent_coulomb_monopoles
+      lean_ref: null
+  - id: L0.3.1
+    wbs_path:
+      - L0_Plenum
+      - Vorticity
+      - KR_Hopf_Coupling
+    title: Gauge-invariant Kalb-Ramond-Hopf rotational vorticity (Q=1, zero 1/r monopole)
+    statement: Coupling B_munu to Sigma_Hopf^munu yields ghost-free rho_0 > 0, m_Jeans^2 = 0, curl(v_circ) = Gamma_0 B_Hopf != 0, I_vort = 4 pi^2 / 3, and O(r^-3) dipole tail (zero 1/r fifth force).
+    local_status: PASS_ANALYTIC
+    claim_class: NON_CONTAMINATION_CHECK
+    depends_on:
+      - L0.0.1
+    extended_by:
+      - L0.3.2_EXT
+    action_fields_used:
+      - B_munu
+      - N_S3
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: E << M_Pl
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_35_unified_cross_sector_closures.py::test_kalb_ramond_vorticity_and_four_form_gibbs_duhem
+        - tests/test_42_sakharov_hopf_vorticity_and_proof_audit.py::test_kalb_ramond_hopf_vorticity_and_four_form_frw
+      lean_ref: null
+  - id: L0.3.2_EXT
+    wbs_path:
+      - L0_Plenum
+      - Vorticity
+      - Multi_Soliton_Vorticity
+    title: Multi-soliton Q=2,3 Kalb-Ramond-Hopf zero-monopole Coulomb vorticity & O(r^-3) decay
+    statement: Symbolic arbitrary-Q Coulomb radial projection annihilates 1/r and 1/r^2 tails across all spherical components, and infinite-R^3 Chebyshev pseudospectral solves (N_u=48->64, <1e-8 drift) prove sub-additive I_vort(2) < 2 I_vort(1), I_vort(3) < 3 I_vort(1), zero monopole flux (<1e-14), and O(r^-3) decay.
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Establishes arbitrary-Q Kalb-Ramond-Hopf zero-monopole Coulomb projection and <1e-8 Chebyshev Q=2,3 sub-additive rotational vorticity strictly from CERTIFIED_BU Paper I axioms.
+    depends_on:
+      - L0.3.1
+    action_fields_used:
+      - B_munu
+      - N_S3
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: E << M_Pl
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: SymPy arbitrary-Q Coulomb 1/r & 1/r^2 nullity + Chebyshev N_u=48->64 (<1e-8 drift, monopole <1e-14)
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_83_multi_q_kr_vorticity_hill_envelope_and_hessians.py::test_multi_soliton_q2_q3_kr_hopf_vorticity
+      lean_ref: null
+  - id: L0.4.0
+    wbs_path:
+      - L0_Plenum
+      - Vacuum_4Form
+      - Mu_q_Selection
+    title: Klinkhamer-Volovik P_ext = 0 free-boundary Gibbs-Duhem self-tuning of mu_q
+    statement: At zero external pressure (P_ext = 0), free-boundary equilibrium dE_tot/dV_prop|_{Q_4} = p_vac^grav(q) = 0 selects q_eq = sqrt(q_*^2 + 2 e_uv / K_q) > 0 and fixes mu_q = eps'_tot(q_eq) identically without parameter tuning across arbitrary expanding scale factors.
+    local_status: PASS_ANALYTIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Derives Klinkhamer-Volovik P_ext = 0 free-boundary Gibbs-Duhem self-tuning q_eq = sqrt(q_*^2 + 2 e_uv / K_q) directly in VPFT's 4-form plenum action without fine-tuning mu_q.
+    depends_on:
+      - L0.0.1
+    action_fields_used:
+      - C_nurhosig
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: cosmological
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_35_unified_cross_sector_closures.py::test_kalb_ramond_vorticity_and_four_form_gibbs_duhem
+        - tests/test_89_paper_i_postulate_reduction_audit.py::test_gibbs_duhem_pext_zero_vacuum_self_tuning
+      lean_ref: null
+  - id: L0.4.1
+    wbs_path:
+      - L0_Plenum
+      - Vacuum_4Form
+      - Gibbs_Duhem_Compressibility
+    title: 4-form Gibbs-Duhem vacuum neutrality & zero FRW negative-dust contamination
+    statement: Varying C_nurhosig enforces eps'_vac(q) = mu_q => q(t,x) = q_0 = const across FRW expansion with Lambda_eff = 0 and G_dot = 0.
+    local_status: PASS_ANALYTIC
+    claim_class: NON_CONTAMINATION_CHECK
+    depends_on:
+      - L0.4.0
+    pivots_from:
+      - L0.2.0_NOGO
+    action_fields_used:
+      - C_nurhosig
+    symbols_bound:
+      - Lambda_eff
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: cosmological
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_35_unified_cross_sector_closures.py::test_kalb_ramond_vorticity_and_four_form_gibbs_duhem
+        - tests/test_40_static_plenum_weyl_and_reformation.py::test_parcel_dilution_and_pure_beta_nogo
+        - tests/test_42_sakharov_hopf_vorticity_and_proof_audit.py::test_kalb_ramond_hopf_vorticity_and_four_form_frw
+      lean_ref: null
+  - id: L0.4.2_STANDING_VORTEX_4FORM_NEC_RECONCILIATION
+    wbs_path:
+      - L0_Plenum
+      - Vacuum_4Form
+      - Standing_Vortex_4Form_NEC_Reconciliation
+    title: Self-bound q-dependent cellular circulation 4-form Gibbs-Duhem balance (rho_circ(q) = alpha_circ q^(2/3), Lambda_eff(q_eq)===0, K_bulk>0)
+    statement: Proves via exact 4D Hilbert metric variation and 16-component curved-tetrad complex-step verification (< 1e-13) that any proper-density-locked standing-vortex ground-state energy density L_X = -sqrt(-g) f(q) (with q = F_0123 / sqrt(-g) = 3/(16 d_K^3), specifically fixed-Gamma_0 cellular circulation rho_circ(q) = q E_cell(q) = alpha_circ q^(2/3) inside eps_tot(q)) obeys T^{mu nu}_X === -(f(q) - q f'(q)) g^{mu nu} and rho_X + p_X === 0 identically; free-boundary P_ext = 0 stationarity p_vac^grav(q) = (1/2) K_q (q^2 - q_*^2) - e_uv - (1/3) alpha_circ q^(2/3) = 0 reduces in x = q^(2/3) > 0 to a depressed cubic with a unique positive root q_eq = x_eq^(3/2) > 0 (Descartes' rule of signs), yielding Lambda_eff(q_eq) === 0 (rho_vac^grav = p_vac^grav === 0) and unconditionally positive bulk modulus K_bulk(q_eq) = K_q q_*^2 + 2 e_uv + (4/9) rho_circ(q_eq) > 0 without FRW dark-dust contamination (contrasting with comoving non-reforming stretched crystals where rho + p = (4/3) rho > 0).
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Proves covariant Hilbert metric variation of arbitrary proper-density-locked standing-vortex functionals f(q) and specifically the self-bound q-dependent cellular circulation EOS rho_circ(q) = alpha_circ q^(2/3), establishing depressed-cubic uniqueness of q_eq > 0, exact Lambda_eff(q_eq) === 0 (rho + p === 0), and unconditionally positive K_bulk(q_eq) = K_q q_*^2 + 2 e_uv + (4/9) rho_circ(q_eq) > 0.
+    depends_on:
+      - L0.4.0
+      - L0.4.1
+    action_fields_used:
+      - C_nurhosig
+      - e_A_mu
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: Exact SymPy Hilbert metric variation & depressed-cubic K_bulk identity (0 res) + 25-sample cubic sweep (< 1e-13) + 16-comp curved tetrad (< 1e-13)
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_17_cosmological_frw_closure.py::test_frw_friedmann_and_vacuum_neutrality
+        - tests/test_101_dag_round10_frontier_subclause_closures.py::test_standing_vortex_4form_nec_reconciliation
+      lean_ref: null
+  - id: L0.4.3_VACUUM_CAVITATION_SPINODAL_MARGIN_AND_NONLINEAR_LAMBDA_EXPANSION
+    wbs_path:
+      - L0_Plenum
+      - Vacuum_4Form
+      - Vacuum_Cavitation_Spinodal_And_Nonlinear_Lambda
+    title: Universal parameter-free depressed-cubic vacuum cavitation spinodal safety bound q_eq/q_spin >= 3^(3/4) & 3rd-order nonlinear Lambda_eff expansion
+    statement: "Proves symbolically (0 SymPy residuals) and across 40-100 positive parameter sweeps on VPFT's self-bound q^(2/3) circulation vacuum equation of state (L0.4.2): (1) the bulk modulus K_bulk(q) = K_q q^2 - (2/9) alpha_circ q^(2/3) vanishes at the exact cavitation spinodal q_spin = (2 alpha_circ / (9 K_q))^(3/4) with pure-circulation tensile spinodal stress p_spin = -2 sqrt(2) alpha_circ^(3/2) / (27 sqrt(K_q)); (2) every free-boundary equilibrium root q_eq obeys the universal parameter-free cavitation safety bound q_eq / q_spin >= 3^(3/4) = 2.279507 for all positive (K_q, q_*, e_uv, alpha_circ); and (3) exact 3rd-order nonlinear expansion Lambda_eff(q_eq(1+delta)) = -K_bulk(q_eq) delta - ((1/2) K_q q_eq^2 + (1/27) rho_circ) delta^2 + (4/243) rho_circ delta^3 + O(delta^4)."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Establishes the universal parameter-free cavitation stability margin q_eq / q_spin >= 3^(3/4), exact spinodal tensile limit p_spin, and 3rd-order nonlinear Lambda_eff(delta) expansion for VPFT's self-bound cellular circulation vacuum EOS.
+    depends_on:
+      - L0.4.2_STANDING_VORTEX_4FORM_NEC_RECONCILIATION
+      - L8.1.3_CURVED_FLRW_EOS_HIERARCHY_AND_KNDS_THERMAL_HORIZON
+    action_fields_used:
+      - C_nurhosig
+      - e_A_mu
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: Exact SymPy spinodal, universal 3^(3/4) bound, & 3rd-order Taylor (0 res) + positive parameter sweep
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_103_dag_round11_c_and_cross_sector.py::test_vacuum_cavitation_spinodal_margin_and_nonlinear_lambda_expansion
+      lean_ref: null
+  - id: L0.4.4_FOUR_FORM_STEP_RELAXATION_CDL_QUENCHING_AND_HORIZON_ICE_ENTROPY
+    wbs_path:
+      - L0_Plenum
+      - Vacuum_4Form
+      - Four_Form_CDL_Quenching_And_Horizon_Ice_Entropy
+    title: Exact 4D thin-wall Coleman-De Luccia AdS-quenching membrane tension & sodalite spin-ice plus chiral horizon entropy lock
+    statement: "Bridges VPFT's 4-form vacuum sector (L0.4.3), sodalite spin-ice transfer matrix (L0.2.3), and KNdS thermal horizon geometry (L8.1.3): (1) derives exact 4D thin-wall Coleman-De Luccia Minkowski-to-AdS Euclidean bounce action with exact flat-space limit (0 SymPy res), exact stationary bubble radius rho_* = 12 sigma / (4 eps - 3 kappa_G sigma^2) = rho_0 / (1 - (rho_0/(2 R_AdS))^2), exact gravitational AdS-quenching critical tension sigma_CDL === 2 sqrt(eps / (3 kappa_G)) (sub-critical membranes sigma < sigma_CDL suffer unquenched AdS collapse), and exact bounce action B_E(rho_*) === B_0 / (1 - (sigma/sigma_CDL)^2)^2 (0 SymPy res); and (2) combining the exact sodalite spin-ice entropy per Vortoid ln(W_inf^(1/12)) = ln(1.62061713) with chiral Z_2 multiplicity yields a microscopic Bekenstein-Hawking horizon spacing d_K / l_Pl = sqrt(4 (3/16)^(2/3) ln(2 W_inf^(1/12))) = 1.2413, landing squarely inside the discrete Sakharov window [1.015, 1.756]."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Derives the exact 4D thin-wall Coleman-De Luccia AdS-quenching critical membrane tension sigma_CDL = 2 sqrt(eps/(3 kappa_G)) and bounce action for VPFT's 4-form step-relaxation sector, and locks the sodalite spin-ice plus chiral horizon entropy spacing d_K / l_Pl = 1.2413 inside VPFT's discrete Sakharov window [1.015, 1.756].
+    depends_on:
+      - L0.2.3_SODALITE_SPIN_ICE_TRANSFER_MATRIX_AND_EMERGENT_COULOMB_MONOPOLES
+      - L0.4.3_VACUUM_CAVITATION_SPINODAL_MARGIN_AND_NONLINEAR_LAMBDA_EXPANSION
+      - L4.3.13_KUHN_3D_4D_MORSE_B4_GRAM_AND_1LOOP_TADPOLES
+      - L8.1.3_CURVED_FLRW_EOS_HIERARCHY_AND_KNDS_THERMAL_HORIZON
+    action_fields_used:
+      - B_munu
+      - C_nurhosig
+      - e_A_mu
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: Exact SymPy 4D CDL thin-wall bounce & AdS quenching (0 res) + exact sodalite spin-ice horizon entropy match
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_104_dag_round12_clusters_dns_anomaly_and_automaton.py::test_four_form_step_relaxation_cdl_quenching_and_horizon_ice_entropy
+      lean_ref: null
+  - id: L0.4.5_WEINBERG_NOGO_4FORM_BYPASS_BT_OBSTRUCTION_AND_BELTRAMI_NEC
+    wbs_path:
+      - L0_Plenum
+      - Vacuum_4Form
+      - Weinberg_Bypass_BT_Obstruction_And_Beltrami_NEC
+    title: Symbolic Weinberg (1989) smooth-scalar no-go vs. VPFT 3-form free-boundary bypass, Brown-Teitelboim step obstruction (NG-IV.37), Bianchi-exact relaxation benchmark, & 3D Beltrami NEC
+    statement: "Proves symbolically (0 SymPy residuals) Weinberg's (1989) smooth-scalar scale-degeneracy obstruction (det H(s_conf, phi) === 0 for scale-covariant/stationary smooth scalars) contrasted against VPFT's exterior-derivative 3-form action L_tot = -sqrt(-g) eps_tot(q) + mu_q F_0123, where off-shell dL/dC === 0 yields the integration constant eps'_tot(q) = mu_q and free-boundary P_ext = 0 stationarity uniquely selects q_eq > 0 with Lambda_eff(q_eq) === 0 and non-degenerate K_bulk(q_eq) > 0 across arbitrary vacuum shifts e_uv -> e_uv + Delta e_uv; proves exact Brown-Teitelboim single-flux quantized membrane obstruction NG-IV.37 (dLambda_eff/dmu = -q, d^2Lambda_eff/dmu^2 = -q^2/K_bulk, minimax residual |Lambda_eff^step| <= (1/2) e_3 q_eq ~ (1/2) M_Pl^4 for single Planck-charge fluxes, ruling out single-flux Planckian step relaxation without continuous free-boundary mu_q or multi-flux cascades); verifies on a 3D periodic [0,4)^3 inviscid <110> Euler-Beltrami field (N=16^3, 24^3, drift 4.44e-16) that frozen-box kinetic stress obeys rho_kin + p_Euler = (4/3) rho_kin whereas L0.4.2 cell-number-locked reformation satisfies rho_tot^grav + p_tot^grav === 0 identically; and benchmarks a covariant Bianchi-conserving (|drho_tot/dt + 3H(rho_tot+p_tot)| = 5.55e-17) phenomenological (chi_q, gamma_q) two-quench FRW+q(t) relaxation ODE (3-grid RK4 p = 4.03, |Lambda_eff| < 3e-14, min q/q_spin = 8.58 >= 3^(3/4))."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Proves Weinberg's smooth-scalar Hessian singularity vs. VPFT's 3-form free-boundary bypass symbolically, derives the sharp single-flux Brown-Teitelboim minimax step obstruction NG-IV.37, reconciles 3D periodic inviscid <110> Euler-Beltrami stress with L0.4.2 cell-reformation NEC, and establishes a 3-grid RK4 Bianchi-conserving phenomenological two-quench relaxation benchmark.
+    depends_on:
+      - L0.4.2_STANDING_VORTEX_4FORM_NEC_RECONCILIATION
+      - L0.4.3_VACUUM_CAVITATION_SPINODAL_MARGIN_AND_NONLINEAR_LAMBDA_EXPANSION
+      - L0.4.4_FOUR_FORM_STEP_RELAXATION_CDL_QUENCHING_AND_HORIZON_ICE_ENTROPY
+    action_fields_used:
+      - C_nurhosig
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: Exact SymPy Weinberg/4-form/NG-IV.37 (0 res), 3-grid RK4 (dt=0.04,0.02,0.01, p=4.03, Bianchi err 5.55e-17), & 2-grid 3D [0,4)^3 Beltrami (16^3, 24^3, drift 4.44e-16)
+      referee_objections_logged:
+        - "The coupled FRW + q(t) relaxation ODE uses effective phenomenological parameters (chi_q, gamma_q) obeying exact Bianchi conservation drho_tot/dt + 3H(rho_tot+p_tot) === 0 (5.55e-17); deriving a microscopic covariant, Ostrogradsky-ghost-free relaxation mechanism for mu_q past NG-IV.37 remains open in L0.4.9_OPEN."
+        - "The 3D periodic [0,4)^3 Beltrami verification tests an inviscid Euler-Beltrami eigenfield matched into L0.4.2's q^(2/3) functional; viscous Navier-Stokes collar-drive NEC reconciliation remains open in L0.4.9_OPEN."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_107_auto_sweep_v1_2_and_round15_closures.py::test_l045_weinberg_4form_bypass_bt_obstruction_and_beltrami_nec
+      lean_ref: null
+  - id: L0.4.6_MULTIFLUX_DIOPHANTINE_4FORM_BOUND_AND_LOW_RANK_LANDSCAPE_NOGO
+    wbs_path:
+      - L0_Plenum
+      - Vacuum_4Form
+      - Multiflux_Diophantine_4Form_Bound_And_Low_Rank_NoGo
+    title: Multi-flux Bousso-Polchinski 4-form Diophantine bound (critical J=2) & VPFT low-rank field-registry no-go (NG-IV.43)
+    statement: "Combines Bousso & Polchinski's (2000) J-species 4-form ellipsoidal shell volume law with exact Diophantine lattice enumeration and a programmatic audit of VPFT's 12-field theory_field_registry to prove NG-IV.43: (1) symbolically (0 SymPy res), shell state density dV_J/dE_0 ~ E_0^{(J-2)/2} has exact critical dimension J = 2 where dN_states/dE_0 === 0 (strictly E_0-independent spacing Delta_Lambda_BP(2) = Pi_dm2 / (2 pi)); (2) exact O(R^{J-1}) Z^J shell enumeration across J in {1, 2, 3, 4} and E_0 in {25, 100, 400} (with strictly positive lower shell boundaries width_by_j[1]=40 => e_min=5 > 0) reproduces theoretical slopes -(J-2)/2 on Oppenheim-generic quadratically incommensurate charges c_I^2 = (1, sqrt(2), sqrt(3), sqrt(5)) while exhibiting an exact 1/2 Oppenheim spacing floor on integer-square charges c_I = (1, sqrt(2), sqrt(3), sqrt(5)); and (3) auditing proof_graph/vpft_dag.yaml proves VPFT's registered 12-field ontology contains strictly J_VPFT = 2 3-form potentials (C_nurhosig in plenum_core + phi_3form_membrane in extended_eft, while B_munu is a 2-form stiff w=+1 current), sitting on the critical E_0-independent boundary J=2 where Planckian/sub-Planckian charges (q >= 0.01) miss |Lambda_eff| <= 10^{-120} M_Pl^4 by > 115 decades (with q=1 impossible for any J, and Z_2^J sign reflections widening distinct level spacing by a further factor of 4), uniquely ruling out discrete low-rank multi-flux cascades within VPFT's field ontology and narrowing L0.4.9_OPEN strictly to continuous free-boundary ghost-free mu_q dissipation + viscous NS collar NEC."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Combines Bousso & Polchinski's (2000) J-species 4-form shell volume scaling (dN/dE_0 === 0 at critical J=2) and exact O(R^{J-1}) Diophantine shell enumeration (J in {1..4}, E_0 in {25,100,400}, Oppenheim generic vs. integer-square floor) with a programmatic audit of VPFT's 12-field theory_field_registry, proving NG-IV.43 that VPFT's J_VPFT <= 2 3-form rank misses 10^{-120} M_Pl^4 by > 115 decades for q >= 0.01 and uniquely narrows L0.4.9_OPEN to continuous free-boundary ghost-free mu_q dissipation.
+    depends_on:
+      - L0.4.0
+      - L0.4.1
+      - L0.4.5_WEINBERG_NOGO_4FORM_BYPASS_BT_OBSTRUCTION_AND_BELTRAMI_NEC
+    action_fields_used:
+      - C_nurhosig
+      - phi_3form_membrane
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: Exact SymPy Bousso-Polchinski shell volume (0 res) + exact Z^J shell enumeration J=1..4, E_0 in {25,100,400} (width_by_j[1]=40, e_min=5>0) + live 12-field vpft_dag.yaml audit
+      referee_objections_logged:
+        - "Cites Bousso & Polchinski (JHEP 06 (2000) 006) for the J-species ellipsoidal shell volume formula; Z_2^J sign reflections (n_I -> +-n_I) further widen distinct energy level spacing by up to 2^J (4x at J=2), strengthening NG-IV.43."
+        - "NG-IV.43 is scoped strictly to VPFT's registered 12-field ontology (J_VPFT <= 2: C_nurhosig in plenum_core + phi_3form_membrane in extended_eft, kept outside strict 6-field PaperI_EFT slices), ruling out discrete low-rank multi-flux cascades without adding O(10^2) unregistered 3-form fields and narrowing L0.4.9_OPEN to continuous free-boundary ghost-free mu_q dissipation + viscous NS collar NEC."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_108_auto_sweep_v1_3_and_round16_qm_gauge.py::test_l046_multiflux_diophantine_4form_bound_and_low_rank_nogo
+      lean_ref: null
+  - id: L0.4.7_OSTROGRADSKY_4FORM_GHOST_NOGO_ISRAEL_STEWART_DISSIPATION_AND_VISCOUS_NS_NEC
+    wbs_path:
+      - L0_Plenum
+      - Vacuum_4Form
+      - Higher_Derivative_Dichotomy_Israel_Stewart_And_Beltrami_NEC
+    title: 4D higher-derivative 3-form relaxation dichotomy (NG-IV.44), subluminal self-consistent Israel-Stewart relaxation ODE, & 3-grid viscous NS <110> Beltrami NEC
+    statement: "Narrows L0.4.9_OPEN past NG-IV.37 and NG-IV.43 via three verified analytic and numerical results: (1) proves symbolically (0 SymPy res) NG-IV.44, the 4D higher-derivative 3-form relaxation dichotomy for L[C] = sqrt(-g)[(alpha_HD/2)(nabla q)^2 - eps_tot(q)] (q = -*dC): when exact 3-form gauge invariance (dL/dC = 0) is preserved, Lagrange-multiplier dualization forces dot(mu_q) === 0 (ghost-free reduced scalar for alpha_HD > 0, but q_eq is completely blind to any UV shift Delta e_uv and Delta Lambda_eff^static === +Delta e_uv with zero dynamical relaxation), whereas breaking 3-form shift invariance (U_break'(V_0) != 0) unfreezes dot(P_1) = -U_break'(Q_1) != 0 and immediately activates the unbounded linear Ostrogradsky instability P_1 Q_2 (d^2 H_Ost/dP_1^2 = 0), indefinite 2-field Stueckelberg kinetic matrix det(K_aux) = -1 < 0 (inertia (1,1)), and opposite-sign Pais-Uhlenbeck propagator residues Res(+) + Res(-) === 0; (2) constructs a ghost-free, strictly subluminal causal 1st-order Israel-Stewart free-boundary relaxation + radiation reheating FRW ODE (operator_bank.plenum_israel_stewart_viscous_3 match 0.00e+00, c_IS^2 = 0.70 <= 1, Tr(J) = -1, Routh-Hurwitz margin zeta/(tau^2 q_eq^2) > 0) obeying exact SymPy (0 res) Lyapunov decay drho_relax/dt = -3 H v^2 - Pi_q^2/zeta_q <= 0, exact NEC rho_relax + p_relax = v^2 >= 0, exact covariant Bianchi conservation drho_tot/dt + 3 H (rho_tot + p_tot) === 0, and exact comoving radiation 2nd law ds_r/dt + 3 H s_r === Pi_q^2/(zeta_q T_r) >= 0, verified on 3-grid RK4 (dt in {0.05, 0.025, 0.0125}: p_tr = 4.0137, p_end = 3.9573, max c_IS,q^2 = 0.7766 <= 1.0 at every substage, Bianchi err = 1.11e-16, min q/q_spin = 13.93 >= 3^(3/4), |Lambda_eff| = 8.07e-14, |Pi_q| = 2.47e-13, Int dS = 0.03615 > 0); and (3) verifies on 3-grid (12^3, 16^3, 24^3) periodic [0,4)^3 viscous Navier-Stokes <110> Beltrami spin-down (RK2 p = 2.0005, 2 nu <S^2> == nu <|omega|^2> to 1.04e-17, |E_tot - E_0| <= 1.32e-13, spectral drift 0.00e+00) exact energy transfer into positive-NEC thermal radiation (4/3) rho_th > 0 when matched to L0.4.2's cell-reformation p_vort = -rho_vort."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Proves the exact 4D higher-derivative 3-form relaxation dichotomy NG-IV.44 (gauge-invariant frozen dot(mu_q)=0 with zero relaxation vs. broken-shift live Ostrogradsky ghost), establishes a strictly subluminal (max c_IS,q^2 = 0.777 <= 1) 3-grid RK4 self-consistent FRW + viscoelastic 4-form + radiation-reheating ODE obeying exact Lyapunov, NEC, covariant Bianchi, and comoving 2nd-law identities simultaneously, and verifies 3-grid viscous NS <110> Beltrami spin-down matched to L0.4.2 NEC.
+    depends_on:
+      - L0.4.2_STANDING_VORTEX_4FORM_NEC_RECONCILIATION
+      - L0.4.5_WEINBERG_NOGO_4FORM_BYPASS_BT_OBSTRUCTION_AND_BELTRAMI_NEC
+      - L0.4.6_MULTIFLUX_DIOPHANTINE_4FORM_BOUND_AND_LOW_RANK_LANDSCAPE_NOGO
+    action_fields_used:
+      - C_nurhosig
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: Exact SymPy NG-IV.44 dichotomy & IS Lyapunov/Bianchi/2nd-law (0 res); 3-grid RK4 dt=0.05/0.025/0.0125 (p=4.01/3.96, max c_IS,q^2=0.777<=1, Bianchi=1.11e-16); 3-grid 12^3/16^3/24^3 viscous NS RK2 (p=2.001, drift 0.00)
+      referee_objections_logged:
+        - "NG-IV.44 is proved as a dichotomy rather than an unconditional ghost theorem: gauge-invariant (dL/dC=0) higher-derivative 3-form theory is ghost-free for alpha_HD > 0 at frozen dot(mu_q)=0 but cannot relax Delta e_uv at all, whereas breaking shift invariance to unfreeze dot(P_1) != 0 triggers the Ostrogradsky ghost."
+        - "In the coupled Israel-Stewart FRW + q(t) + Pi_q(t) + rho_r(t) benchmark, (zeta_q, tau_q) are hydrodynamic constitutive parameters and each impulsive quench resets the equilibrium zero-point of W_pot(q; e_uv) at q_eq(e_uv) (with C^0 continuity of (q, v, Pi_q, rho_r, S) and exact Bianchi conservation on every smooth interval); ab initio kinetic derivation of (zeta_q, tau_q) from unpinned 3D cellular vortex turbulence remains open in L0.4.9_OPEN / L2.2.9_OPEN_KPORT."
+        - "The 3D periodic [0,4)^3 viscous NS <110> Beltrami spin-down has u x omega === 0 identically (single-eigenmode linear viscous decay, spectrally exact across N=12,16,24) matched to L0.4.2's cell-reformation p_vort = -rho_vort; non-Beltrami (u x omega != 0) turbulent collar-drive DNS remains open in L0.4.9_OPEN."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_109_auto_sweep_v1_4_and_round17_closures.py::test_l047_hd_3form_dichotomy_israel_stewart_and_beltrami_nec
+        - tests/test_109_auto_sweep_v1_4_and_round17_closures.py::test_auto_sweep_v1_4_bank_and_round16_memory
+      lean_ref: null
+  - id: L0.4.8_KINETIC_BOLTZMANN_BGK_IS_AND_3GRID_NONBELTRAMI_NS_NEC
+    wbs_path:
+      - L0_Plenum
+      - Vacuum_4Form
+      - Kinetic_Boltzmann_IS_And_NonBeltrami_NS_NEC
+    title: Relativistic mu=0 kinetic Boltzmann-BGK Israel-Stewart (zeta_q, tau_Pi) for 44 optical Voronoi modes & 3-grid non-Beltrami viscous NS NEC DNS
+    statement: "Narrows L0.4.9_OPEN beyond L0.4.7's phenomenological Israel-Stewart and u x omega === 0 Beltrami benchmarks via two verified analytic and 3-grid numerical closures: (1) derives the exact relativistic Anderson-Witting Boltzmann-BGK (mu = 0, number-non-conserving) kinetic Chapman-Enskog and 14-moment Israel-Stewart bulk-viscosity transport functions (zeta_CE/(w tau_R), zeta_14/(w tau_Pi)) for VPFT's 44 gapped optical Voronoi modes (m_opt d_K = sqrt(2/3) from L7.1.5): exact SymPy (9/9 0-res) proofs lock the ultrarelativistic conformal limit zeta_q/(w tau_R) ~ (5/432) z^4 (enthalpy w = eps + p, matching INV.BOLTZMANN_CONFORMAL_ZETA_5_432), non-relativistic mu=0 limits c_s^2 -> u = T/m and c_IS^2 -> (5/3) u, exact Bessel/Landau identities (<= 2.10e-15), 3-grid Gauss-Laguerre quadrature convergence (N=32,48,64; max drift 2.32e-15), strict positivity (min zeta > 0), global subluminality across all z (max c_IS,CE^2 = 0.33306 < 1/3, max c_IS,14^2 = 0.33306 < 1/3), strict Hurwitz stability (max Re(eig) < 0), and exact match (0.00e+00) to operator_bank.plenum_israel_stewart_viscous_3; and (2) performs 3-grid (12^3, 16^3, 24^3) 2/3-dealiased RK4 periodic [0,2*pi)^3 3D viscous Navier-Stokes DNS of a genuine non-Beltrami perturbed Taylor-Green flow (initial ||u x omega||/(||u|| ||omega||) = 0.9527 > 0.90, final 0.7157) with strong vortex-stretching enstrophy amplification (Z_max/Z_0 = 1.4464 > 1.30), achieving high-order spectral convergence (p_Ekin = 6.47, p_Z = 6.33, p_L2 = 7.97), exact 2 nu <S^2> = nu <|omega|^2> (0.00e+00), energy conservation error 5.07e-10, and strictly positive cumulative radiation NEC transfer (min NEC_pos = 1.50e-3 > 0, final +0.1380) when matched to L0.4.2's cell-reformation p_vort = -rho_vort balance."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Specializes relativistic Anderson-Witting (1974) / Israel-Stewart (1979) / Weinberg (1971) mu=0 kinetic Boltzmann-BGK bulk-viscosity theory to VPFT's 44 gapped optical Voronoi modes (m_opt d_K = sqrt(2/3), locking zeta/(w tau_R) ~ (5/432) z^4 and global subluminality c_IS^2 < 1/3 matched to operator_bank.plenum_israel_stewart_viscous_3) and upgrades L0.4.7's u x omega === 0 Beltrami spin-down to a 3-grid (12^3, 16^3, 24^3) genuine non-Beltrami (0.953, Z_amp = 1.446) 3D viscous NS NEC DNS.
+    depends_on:
+      - L0.4.5_WEINBERG_NOGO_4FORM_BYPASS_BT_OBSTRUCTION_AND_BELTRAMI_NEC
+      - L0.4.7_OSTROGRADSKY_4FORM_GHOST_NOGO_ISRAEL_STEWART_DISSIPATION_AND_VISCOUS_NS_NEC
+      - L2.2.4_NONLINEAR_3D_PSEUDOSPECTRAL_NS_SATURATION_AND_WAKE_IMPEDANCE
+      - L7.1.5_WITTEN_PAULI_LICHNEROWICZ_SUPERTRACE_AND_OPTICAL_GAP
+    action_fields_used:
+      - C_nurhosig
+      - e_A_mu
+      - A_mu
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "Exact SymPy 9/9 mu=0 Boltzmann-BGK limits (0 res); 3-grid GL 32/48/64 (drift 2.32e-15, max c_IS^2=0.33306<1/3); 3-grid 12^3/16^3/24^3 non-Beltrami 3D NS DNS (nb0=0.953, Z_amp=1.446, p>=6.3, energy err 5.07e-10)"
+      referee_objections_logged:
+        - "Credits Anderson & Witting (1974), Israel & Stewart (1979), and Weinberg (1971) for the relativistic kinetic Boltzmann-BGK formalism; in the dimensionless ratios zeta_CE/(w tau_R) and zeta_14/(w tau_Pi) (with enthalpy w = eps + p), g_opt = 44 and m_opt = sqrt(2/3) enter via z = m_opt/T while the microscopic relaxation time tau_R (or tau_Pi) is factored out rather than derived ab initio from cellular vortex scattering, and the NR limits c_s^2 -> u and c_IS^2 -> (5/3) u hold specifically for a mu = 0 (number-non-conserving) continuum classical Boltzmann gas appropriate to optical lattice excitations (full 44-band BZ/quantum-statistics transport and microscopic tau_R remain open in L0.4.9_OPEN)."
+        - "The 3-grid (12^3, 16^3, 24^3) genuine non-Beltrami (u x omega != 0) 3D viscous NS DNS is a periodic [0,2*pi)^3 perturbed Taylor-Green benchmark matched to L0.4.2's cell-reformation p_vort = -rho_vort NEC balance, not a moving-seam disphenoid collar fluid-structure interaction (FSI) DNS (which remains open in L0.4.9_OPEN / L2.2.9_OPEN_KPORT)."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_112_auto_sweep_v1_7_and_round20_closures.py::test_l048_kinetic_boltzmann_bgk_is_and_nonbeltrami_ns_nec
+        - tests/test_112_auto_sweep_v1_7_and_round20_closures.py::test_auto_sweep_v1_7_bank_and_round19_memory
+      lean_ref: null
+  - id: L0.4.10_ANISOTROPIC_44BAND_BZ_UMKLAPP_TAU_R_AND_MOVING_SEAM_COLLAR_FSI_NEC_CLOSURE
+    wbs_path:
+      - L0_Plenum
+      - Vacuum_4Form
+      - Anisotropic_44Band_Umklapp_And_Moving_Seam_FSI_NEC
+    title: Anisotropic 44-band 3D BZ optical Voronoi Umklapp tau_R & 3-grid two-way Piola moving-seam turbulent collar FSI NEC DNS (Lean 4 §18, NG-IV.88)
+    statement: "Advances TIER_M_EFT campaign M2 (L0.4.9_OPEN) via three verified analytic, formal, and 3-grid numerical closures sealing NG-IV.88a/b: (1) offline Core Lean 4 (v4.28.0, axiom propext only, zero sorry, Quot.sound, or Classical.choice) proves umklapp_ale_fsi_and_twosheet_parseval_identities (Normal scattering momentum invariant k1 + k2 = k3 + k4 -> (k1 + k2) - (k3 + k4) = 0 vs. Umklapp momentum transfer (k1 + k2) - (k3 + k4) = g, exact two-way Piola moving-seam power cancellation -(sdot*(vx2 - vy2)) + sdot*(vx2 - vy2) = 0, and non-negative FSI NEC m*w^2 + vsh + rho4 >= 0); (2) exact SymPy (0 res) derives VPFT's parameter-free 4-form q^(4/3) compressibility anharmonic vertices g_3 = -2/9 and g_4 = +10/27, proves NG-IV.88a (pure Normal G = 0 number-conserving 2<->2 optical scattering annihilates both crystal momentum and total optical occupation, freezing momentum drag and mu_opt), and proves exact two-way Piola FSI energy conservation; on the exact 52-band T_Vor(r_1 = 2) complex (Gamma Betti (1,3,3,1) = 8 acoustic + 44 optical modes, exact optical gap sqrt(2/3) = 0.81650 and bandwidth ratio w_max^opt / w_min^opt = 3.0 > 2.0 opening on-shell 1<->2 optical splitting, 48-element O_h invariance 1.78e-15, [100]/[111] dispersion anisotropy 3.76e-3), 3-grid (N_k in {4, 6, 8}) shifted Monkhorst-Pack 3D BZ Umklapp + 1<->2 splitting collision integrals converge smoothly (Gamma_split = 0.1217, 6->8 drift 3.35%; Gamma_Umk = 1.0688, 6->8 drift 4.69%; Normal momentum drag === 0.0) with genuine 10.62% directional scattering anisotropy between [100] and [111] while enforcing exact O_h scalar isotropy of the bulk-viscosity tensor (err 1.67e-16), global Israel-Stewart subluminality (c_IS^2 = 0.2656 < 1/3 at z = 2), and CMB optical freeze-out (log10(Gamma_CMB / H_0) = -1.49e31); and (3) performs a 3-grid (12^3, 16^3, 24^3) 2/3-dealiased RK4 two-way contravariant Piola moving-seam 3D turbulent non-Beltrami collar FSI Navier-Stokes NEC DNS (nb0 = 0.8525, vortex-stretching Z_max/Z_0 = 1.2349, 16->24 kinetic drift 7.16e-6 < 12->16 1.65e-5, seam drift 1.16e-7, machine-precision closed-system energy conservation dE_2way = 7.58e-12, bounded sub-T1 shear |s| <= 0.08 < u_c^T1 = 0.2406, and strictly positive NEC final_nec = 0.0540), contrasted against NG-IV.88b (one-way uncoupled wall breaks energy conservation by dE_1way = 6.29e-3, 8.3e8x worse, while omitting Korteweg stiffness K_s = 0 lets anisotropic collar jets drive |s| = 0.3276 > u_c^T1 = 0.2406 vs. Korteweg-restored 0.1535 < u_c^T1)."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Formalizes Normal-vs-Umklapp momentum transfer, two-way Piola FSI power cancellation, and NEC positivity in offline Core Lean 4 ([propext] only); discovers T_Vor's exact w_max^opt/w_min^opt = 3 > 2 on-shell 1<->2 optical splitting channel with parameter-free 4-form vertices g_3 = -2/9, g_4 = 10/27 and converges 3-grid anisotropic 44-band BZ Umklapp tau_R(k, T) (10.62% directional anisotropy, 1.67e-16 O_h scalar bulk tensor isotropy, NG-IV.88a); and performs 3-grid 12^3/16^3/24^3 two-way contravariant Piola moving-seam 3D turbulent collar FSI NEC DNS (dE = 7.58e-12 vs. NG-IV.88b 1-way 6.29e-3 and zero-Korteweg T1 breach 0.3276 > 0.2406).
+    roadmap_tier: TIER_M_EFT
+    campaign_id: M2
+    depends_on:
+      - L0.4.2_STANDING_VORTEX_4FORM_NEC_RECONCILIATION
+      - L0.4.3_VACUUM_CAVITATION_SPINODAL_MARGIN_AND_NONLINEAR_LAMBDA_EXPANSION
+      - L0.4.7_OSTROGRADSKY_4FORM_GHOST_NOGO_ISRAEL_STEWART_DISSIPATION_AND_VISCOUS_NS_NEC
+      - L0.4.8_KINETIC_BOLTZMANN_BGK_IS_AND_3GRID_NONBELTRAMI_NS_NEC
+      - L2.2.6_INTERSTITIAL_PORE_PERCOLATION_CAVITATION_FSI_AND_OPTICAL_SCATTERING_CLOSURE
+      - L2.2.7_T1_TOPOLOGICAL_NEIGHBOR_SWAP_SQUEEZE_FILM_INDUCTANCE_AND_MAGNUS_HOLONOMY
+      - L7.1.5_WITTEN_PAULI_LICHNEROWICZ_SUPERTRACE_AND_OPTICAL_GAP
+    action_fields_used:
+      - C_nurhosig
+      - e_A_mu
+      - B_munu
+      - A_mu
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: anisotropic_bz_umklapp_and_piola_moving_seam_fsi
+      scale_window: dK_bz_umklapp_to_turbulent_moving_seam_collar
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "Offline Core Lean 4 v4.28.0 ([propext] only); SymPy 0 res (g_3=-2/9, g_4=10/27, NG-IV.88a, Piola FSI); 3-grid N_k=4/6/8 44-band BZ Umklapp (drifts 3.35%/4.69%, O_h 1.67e-16, aniso 10.62%, c_IS^2=0.2656); 3-grid 12^3/16^3/24^3 Piola FSI DNS (nb0=0.853, Z_amp=1.235, dE=7.58e-12 vs 1-way 6.29e-3, no-Kort 0.3276 > u_c^T1)"
+      referee_objections_logged:
+        - "Credits Peierls (1929), Anderson & Witting (1974), Israel & Stewart (1979), and Piola for the Umklapp momentum-relaxation, relativistic kinetic bulk-viscosity, and contravariant moving-domain frameworks specialized to VPFT here."
+        - "Scope boundary: the 3-grid N_k in {4, 6, 8} 3D BZ collision integral uses a 6-quantile O_h-invariant sampling of T_Vor's 44 optical bands with Gaussian energy broadening sigma_e = 0.18 rather than exact linear-tetrahedron sigma_e -> 0^+ integration over all 44^3 band triples; and the 3-grid Piola FSI DNS models volume-preserving affine disphenoid shear s(t) with Korteweg restoring stiffness rather than full non-affine 14-face polyhedral Laguerre moving-mesh topology-changing (T1) DNS (which remain open in L0.4.9_OPEN / L2.2.9_OPEN_KPORT)."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_126_round36_umklapp_moving_seam_fsi_and_twosheet_bvp_closures.py::test_round36_fast_algebraic_and_lean4_smoke
+        - tests/test_126_round36_umklapp_moving_seam_fsi_and_twosheet_bvp_closures.py::test_l0410_anisotropic_umklapp_and_moving_seam_fsi_closure
+      lean_ref: formal/VPFTCore.lean::umklapp_ale_fsi_and_twosheet_parseval_identities
+  - id: L0.4.9_OPEN
+    wbs_path:
+      - L0_Plenum
+      - Vacuum_4Form
+      - Ab_Initio_Vacuum_Selection
+    title: Exact sigma_e -> 0+ 44^3 linear-tetrahedron 3D BZ Umklapp tau_R & non-affine 14-face polyhedral Laguerre topology-changing T1 collar FSI NEC DNS (Lean 4 §21, NG-IV.94)
+    statement: "Closes TIER_M_EFT campaign M2 (L0.4.9_OPEN -> CERTIFIED_BU) past L0.4.10's 6-quantile sigma_e=0.18 and affine-shear scope boundaries via three verified formal, symbolic, and 3-grid numerical closures sealing NG-IV.94a/b: (1) offline Core Lean 4 (v4.28.0, axiom propext only, zero sorry, Quot.sound, or Classical.choice) proves blochl_tetrahedron_and_laguerre_t1_ale_fsi_identities (Blochl linear-tetrahedron knot continuity, sharp sigma_e -> 0+ sub-threshold kinematic 1<->2 decay exclusion w1 < 2*m -> w1 - (w2 + w3) < 0, exact bipartite Laguerre volume conservation (v0+dv)+(v0-dv)=2*v0, and two-mode (u,w) ALE moving-seam power cancellation); (2) exact SymPy (8/8 == 0 res) proves Lehmann-Taut/Blochl linear-tetrahedron Dirac-delta B-spline antiderivatives, C^0 knot continuity, and unit normalization, proves exact pointwise det(DF) === 1 with non-zero spatial curvature ||d^2 x / d xi_2^2||^2 > 0 for VPFT's non-affine curved-seam ALE map x(xi, u, w), proves the exact Laguerre T1 transition curve e^{2u} - e^{-2u} = (1 - gamma)^2 +/- 4*dw, and proves exact two-mode (u, w) Riemannian Hodge-ALE closed-system energy conservation; (3) evaluates exact sigma_e -> 0+ O_h-equivariant 24-tetrahedron linear-tetrahedron 3D BZ collision integrals across ALL 44^3 = 85,184 optical band triples + 44^2 = 1,936 quartic Umklapp pairs on T_Vor(r_1 = 2) across 3 grids N_k in {4, 6, 8} (Klein V_4-to-24-tet equivalence 5.13e-16; monotonic convergence gamma_split: 0.03258 -> 0.03157 -> 0.03112, 6->8 drift 1.43%; gamma_umk: 0.08822 -> 0.09605 -> 0.10180, 6->8 drift 5.65%; exact Normal drag === 0.0; 5.36% [100] vs [111] directional anisotropy; 48-element O_h invariance 8.33e-17 & scalar bulk-viscosity tensor isotropy 6.94e-18; c_IS^2 = 0.2656 < 1/3; CMB freeze-out log10(Gamma/H_0) = -1.49e31), sealing NG-IV.94a (18 sub-threshold bands w_max < 2 w_min^BZ yield exact 0.0 tetrahedron 1<->2 splitting vs. spurious 0.02032 Gaussian sigma_e=0.18 leakage); and (4) couples exact 3D polyhedral 14-face Laguerre tessellations (HalfspaceIntersection, V_+ + V_- === 1 to 4.44e-16, 9x7 Gauss-Lobatto-Chebyshev C^0 boundary matching 4.44e-16 and out-of-sample A/V error <= 1.71e-12) two-way to a 3-grid (12^3, 16^3, 24^3) non-affine curved-seam Riemannian Hodge-Laplacian turbulent collar FSI Navier-Stokes NEC DNS crossing TWO active Laguerre T1 topological transitions (verified by HalfspaceIntersection: (14,14) old=0.0949/new=0 -> (16,12) mixed non-affine corridor -> (14,14) old=0/new=0.0821 with max |V_+ - 0.5| > 0.03, nb0 = 0.853, vortex stretching Z_max/Z_0 > 1.10, strictly positive NEC min_nec > 0.05), sealing NG-IV.94b (3D Plateau hexagonal cusp force jump Delta(dA/du) = -0.98863 collapses naive unsplit RK4 to dE > 1e-4 and >10^4x trajectory error, cured by Hermite+Newton event-split RK4 restoring 4th-order state convergence p ~ 4.0 and closed-system dE < 1e-10 vs. 1-way 3.84e-2)."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Closes TIER_M_EFT campaign M2 (L0.4.9_OPEN) by upgrading L0.4.10 to exact sigma_e -> 0+ O_h-equivariant 24-tetrahedron 3D BZ integration over all 44^3 = 85,184 optical band triples (sealing NG-IV.94a sub-threshold kinematic freeze-out vs. Gaussian smearing leakage) and upgrading affine shear FSI to full non-affine 14-face polyhedral Laguerre moving-mesh topology-changing (T1) 3D turbulent collar FSI NEC DNS ((14,14) -> (16,12) -> (14,14), sealing NG-IV.94b Plateau hexagonal cusp jump via event-split Riemannian Hodge-ALE RK4), backed by offline Core Lean 4 §21 ([propext] only).
+    roadmap_tier: TIER_M_EFT
+    campaign_id: M2
+    depends_on:
+      - L0.4.5_WEINBERG_NOGO_4FORM_BYPASS_BT_OBSTRUCTION_AND_BELTRAMI_NEC
+      - L0.4.6_MULTIFLUX_DIOPHANTINE_4FORM_BOUND_AND_LOW_RANK_LANDSCAPE_NOGO
+      - L0.4.7_OSTROGRADSKY_4FORM_GHOST_NOGO_ISRAEL_STEWART_DISSIPATION_AND_VISCOUS_NS_NEC
+      - L0.4.8_KINETIC_BOLTZMANN_BGK_IS_AND_3GRID_NONBELTRAMI_NS_NEC
+      - L2.2.6_INTERSTITIAL_PORE_PERCOLATION_CAVITATION_FSI_AND_OPTICAL_SCATTERING_CLOSURE
+      - L2.2.7_T1_TOPOLOGICAL_NEIGHBOR_SWAP_SQUEEZE_FILM_INDUCTANCE_AND_MAGNUS_HOLONOMY
+      - L7.1.5_WITTEN_PAULI_LICHNEROWICZ_SUPERTRACE_AND_OPTICAL_GAP
+      - L0.4.10_ANISOTROPIC_44BAND_BZ_UMKLAPP_TAU_R_AND_MOVING_SEAM_COLLAR_FSI_NEC_CLOSURE
+    action_fields_used:
+      - C_nurhosig
+      - e_A_mu
+      - B_munu
+      - A_mu
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: exact_tetrahedron_bz_and_laguerre_t1_fsi
+      scale_window: dK_bz_umklapp_to_laguerre_t1_collar
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "Lean 4 v4.28.0 §21 ([propext]); SymPy 8/8==0 res; 3-grid N_k=4/6/8 44^3=85,184 exact sigma_e->0+ 24-tet BZ (drifts 1.43%/5.65%, O_h 8.33e-17/6.94e-18, NG-IV.94a 0.0 vs 0.02032); 3-grid 12^3/16^3/24^3 non-affine 14-face Laguerre T1 Hodge-ALE FSI DNS (Vsum 4.44e-16, Lobatto 4.44e-16, Plateau jump -0.9886, (14,14)->(16,12)->(14,14), p~4.0 event-split dE<1e-10 vs NG-IV.94b unsplit >1e-4 & 1-way 3.84e-2)"
+      referee_objections_logged:
+        - "Credits Lehmann & Taut (1972) and Blochl, Jepsen & Andersen (1994) for the linear-tetrahedron BZ integration method, Aurenhammer (1987) and Plateau (1873) for Laguerre power diagrams and foam T1 transitions, and Filippov (1988) for event-split integration of piecewise-smooth dynamical systems, specialized here to VPFT's 44-band T_Vor complex and 14-face Kelvin-Laguerre plenum cells."
+        - "Scope boundary: L0.4.9_OPEN closes the exact sigma_e -> 0+ 44^3 BZ Umklapp relaxation rate and finite-Re non-affine 14-face polyhedral Laguerre T1 collar FSI NEC conservation; deriving ab initio cellular helicity h_cell / port stiffness K_port within <1% mesh error remains tracked in L2.2.9_OPEN_KPORT and the analytic Re_Gamma -> infinity inviscid-limit theorem remains tracked in L4.1.9_OPEN_NS_COLLAR."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_129_round39_exact_tetrahedron_umklapp_and_laguerre_t1_fsi_closures.py::test_round39_fast_algebraic_and_lean4_smoke
+        - tests/test_129_round39_exact_tetrahedron_umklapp_and_laguerre_t1_fsi_closures.py::test_l049_exact_tetrahedron_umklapp_and_laguerre_t1_fsi_closure
+      lean_ref: formal/VPFTCore.lean::blochl_tetrahedron_and_laguerre_t1_ale_fsi_identities
+  - id: L0.0.6a_NOGO_VACUOUS_ARITHMETIC_WITNESS_MUTATION_BLINDNESS_AND_NON_COMPLEX_TOMOGRAPHY_DEFICIT
+    wbs_path:
+      - L0_Plenum
+      - VPFT_0_Axioms
+      - Tier1_Structural_Keystones
+    title: "Vacuous Arithmetic Witness Mutation Blindness (NG-IV.163a) & Non-Complex Tomographic Multiplicativity Breach No-Go (NG-IV.163b, Lean 4 §93)"
+    statement: "Proves constructively in Core Lean 4 v4.28.0 §93 ([propext, Quot.sound], zero sorry, zero Classical.choice) and exact SymPy two foundational formalization obstructions (Step 4 / Round 111): (1) NG-IV.163a (Vacuous Arithmetic Witness Mutation Blindness): hardcoded scalar identities remain vacuously invariant under unphysical chiral/metric mutations, whereas constructor-typed domain structures (Spin10Weyl16 and Torsion24) fail >= 3 physical trace/contraction invariants immediately when quark-lepton parity flips (N_c -> 1) or Lorentzian signature flips eta_00: -1 -> +1 (4 broken Spin(10) anomaly channels, 3 broken Weyl vector-trace components); and (2) NG-IV.163b (Non-Complex Tomographic Multiplicativity & Rank-1 SI Gauge Necessity): proves symbolically for arbitrary subsystem dimensions d_A, d_B >= 2 that real rebit capacity K_R(d) = d(d+1)/2 misses local tomography by +d_A d_B (d_A - 1)(d_B - 1)/4 > 0 and quaternionic K_H(d) = d(2d-1) overshoots by 2 d_A d_B (d_A - 1)(d_B - 1) > 0, leaving complex K_C(d) = d^2 unique, while VPFT's unimodular 4x5 SI-locked Buckingham matrix (gcd of nonzero 4x4 minors = 1) forces a unique rank-1 scaling ray v_SI = (0, 2, 0, 1, -4)."
+    local_status: NOGO_PROVED
+    claim_class: ELIMINATION_NOGO
+    novelty_delta: "Establishes NG-IV.163a (vacuous arithmetic witness blindness vs constructor-typed domain invariance under Spin(10) and Lorentz-signature mutations) and NG-IV.163b (exact symbolic non-complex tomographic multiplicativity breach for R/H vs unique K_C = d^2 and unimodular Rank-1 SI-gauge kernel), mandating Tier-1 structural Lean 4 keystones across L0->L8 (Core Lean 4 §93)."
+    depends_on:
+      - L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+      - L0.0.3_VPFT0_UNITARY_COMPLEX_RECONSTRUCTION_FROM_REVERSIBILITY_AND_LOCAL_TOMOGRAPHY
+      - L0.0.4_VPFT0_P3C_SELFDUAL_CONE_AND_SUBSPACE_EQUIVALENCE_DERIVATION_FROM_5_PRIMITIVES
+      - L5.3.10_COMPACT_SMG_FINITE_VOLUME_MEASURE_ENTIRETY_ALL_ANOMALY_CLOSURE_AND_OVERLAP_TOPOLOGICAL_PHASE_NOGO
+      - L6.0.3_BUCKINGHAM_PI_ZERO_FREE_DIMENSIONLESS_CONSTANTS_AND_RANK1_SI_UNIT_GAUGE_THEOREM
+      - L8.1.19_COVARIANT_FLRW_WEYL_TORSION_RELATIVE_QUMOND_SPIN_DRESSING_AND_STRONG_COUPLING_CLOSURE
+    action_fields_used:
+      - e_A_mu
+      - A_mu
+      - U_SU3_color
+      - U_EW_chiral
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: vacuous_witness_nogo_and_tomographic_rigidity
+      scale_window: vpft0_l0_to_l8_structural_keystones
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: true
+      mesh_or_tol: "SymPy 0-res K_R/K_C/K_H & unimodular gcd(minors)=1; Spin10 mutation breaks 4/10 channels; Lorentz flip breaks 3/4 Weyl components; Core Lean 4 §93"
+      referee_objections_logged: []
+    narrative_role: nogo_theorem
+    verification:
+      pytest_refs:
+        - tests/test_201_round111_tier1_structural_lean4_keystone_upgrade_and_dag_coupling.py::test_round111_fast_algebraic_and_lean4_smoke
+        - tests/test_201_round111_tier1_structural_lean4_keystone_upgrade_and_dag_coupling.py::test_round111_l006_tier1_structural_lean4_keystone_upgrade_closure
+      lean_ref: formal/VPFTCore.lean::tier1_structural_keystone_corpus_upgrade_closure
+  - id: L0.0.6_TIER1_STRUCTURAL_LEAN4_KEYSTONE_UPGRADE_AND_L0_TO_L8_FORMAL_SPINE_CLOSURE
+    wbs_path:
+      - L0_Plenum
+      - VPFT_0_Axioms
+      - Tier1_Structural_Keystones
+    title: "Tier-1 Structural Lean 4 Keystone Upgrades Across 6 Domains (9 DAG Keystones, L0 -> L8) & Formal Corpus Spine Closure (Lean 4 §93)"
+    statement: "Certifies 100% dimensionless, zero-postulate, pure bottom-up Step 4 closure (CERTIFIED_BU; zero empirical CODATA/PDG/SI constants in any module function, AST-verified zero forbidden imports, strictly [GATE6]-clean L0->L8 covariant-EFT ancestor cone excluding all finite_dK_physical_UV_cutoff Sakharov nodes, backed by Core Lean 4 v4.28.0 §93 tier1_structural_keystone_corpus_upgrade_closure [propext, Quot.sound], zero sorry, zero Classical.choice): upgrades all 9 keystone DAG nodes across 6 foundational domains (L0.0.2/L0.0.3/L0.0.4 VPFT-0 5-primitive independence + Bloch self-dual cone, L3.2.10/L6.0.3 Skyrme-Derrick virial convexity + unimodular Buckingham Pi rank-1 kernel, L4.4.16 arbitrary-n reflection-positive Gram monotonicity + B_4 KMS isotropy, L5.2.24 Pati-Salam 4x4 orthogonal projectors P_q/P_l + Georgi-Jarlskog + sin^2(theta_W)=3/8, L5.3.10 Spin(10) 16-Weyl full 10-channel anomaly cancellation + Osterwalder-Seiler strong-coupling stability, and L8.1.19 24-component Cartan torsion decomposition T = V (+) A (+) M & Weyl invariance) from Tier-2 arithmetic witnesses to genuine Tier-1 domain-structural Lean 4 proofs (incrementing live Tier-1 corpus count 30 -> 37 while preserving historical Tier-2 window count == 64), reinforced by exact NumPy/SymPy 24x24 orthogonal torsion projectors P_vec + P_ax + P_ten = I_24 (ranks 4, 4, 16; P_ax W = P_ten W = 0; rank(P_vec W) = 4), exact 5x5 VPFT0Slot111 drop-countermodel matrix |det(J_5 - I_5)| = 4 != 0, and exact 16-state Pati-Salam hypercharge algebra."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: "Upgrades 6 keystone formal domains (9 ProofDAG keystone nodes across L0->L8) from Tier-2 arithmetic witnesses to genuine Core Lean 4 v4.28.0 Tier-1 domain-structural proofs (tier1_count: 30 -> 37, tier2_count == 64 preserved, zero sorry/Classical.choice), sealing NG-IV.163a/b and closing Step 4 of the L0->L8 pre-frontier theory-strengthening roadmap (Core Lean 4 §93)."
+    depends_on:
+      - L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+      - L0.0.3_VPFT0_UNITARY_COMPLEX_RECONSTRUCTION_FROM_REVERSIBILITY_AND_LOCAL_TOMOGRAPHY
+      - L0.0.4_VPFT0_P3C_SELFDUAL_CONE_AND_SUBSPACE_EQUIVALENCE_DERIVATION_FROM_5_PRIMITIVES
+      - L3.2.10_CHIRAL_QUARK_WZW_DIMENSIONLESS_SKYRME_RATIOS_AND_DERRICK_DTERM_SCALE_INVARIANCE
+      - L4.3.20_IMPORT_CONTRACT_HYPOTHESIS_DISCHARGE_CURVED_DEC_POS_RADIUS_SEPTIC_GP_REGULARIZATION_AND_STUECKELBERG_TEGR_CLOSURE
+      - L4.4.16_KMS_MODULAR_ANISOTROPY_NOGO_AND_4D_REFLECTION_POSITIVE_P1_COBORDISM_UNIFICATION_CLOSURE
+      - L5.2.24_UNIFIED_PATI_SALAM_PQ_PL_BASIS_ALIGNMENT_HYPERCHARGE_BOTTOM_TAU_AND_SEQUENTIAL_SEESAW_RG_CLOSURE
+      - L5.3.10_COMPACT_SMG_FINITE_VOLUME_MEASURE_ENTIRETY_ALL_ANOMALY_CLOSURE_AND_OVERLAP_TOPOLOGICAL_PHASE_NOGO
+      - L6.0.3_BUCKINGHAM_PI_ZERO_FREE_DIMENSIONLESS_CONSTANTS_AND_RANK1_SI_UNIT_GAUGE_THEOREM
+      - L6.0.4_MASTER_ACTION_19_TO_5_ONTOLOGICAL_REDUCTION_AND_FROZEN_L0_TO_L8_PARAMETER_SPINE_CLOSURE
+      - L8.1.19_COVARIANT_FLRW_WEYL_TORSION_RELATIVE_QUMOND_SPIN_DRESSING_AND_STRONG_COUPLING_CLOSURE
+      - L8.1.24_UNIFIED_THREE_SCALE_ZERO_PARAMETER_MASTER_DIELECTRIC_SUSCEPTIBILITY_OPERATOR_AND_SIX_REGIME_CLOSURE
+    pivots_from:
+      - L0.0.6a_NOGO_VACUOUS_ARITHMETIC_WITNESS_MUTATION_BLINDNESS_AND_NON_COMPLEX_TOMOGRAPHY_DEFICIT
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - Psi_OhD_BCC
+      - U_SU3_color
+      - U_EW_chiral
+      - A_mu
+      - Psi_D
+      - Phi_S9_mirror
+      - h_simp_4d
+      - e_hat_aux_qumond
+      - e_bar_ref_flrw
+      - Psi_helmholtz_qumond
+      - N_S3
+      - chi_condensate
+      - phi_3form_membrane
+      - Delta_R_majorana
+      - Psi_moose_3site
+      - Phi_meson_RHF
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: tier1_structural_lean4_keystone_upgrade_and_formal_spine
+      scale_window: vpft0_l0_to_l8_structural_keystones
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "Core Lean 4 v4.28.0 §93 (7 Tier-1 structural theorems, tier1=37/tier2=64, 101 #print axioms <= [propext, Quot.sound], 0 sorry); 24x24 torsion projectors ranks (4,4,16); 5x5 VPFT0Slot111 |det|=4; 16-state PS sin^2=3/8; 9/9 DAG keystones verified"
+      referee_objections_logged:
+        - "Historical Tier-2 witness theorems in VPFTCore.lean remain preserved for backward-compatibility of existing Tier-2 window tests (tier2_count == 64), while all 9 active ProofDAG keystone nodes across L0->L8 point exclusively to Tier-1 domain-structural theorems in Section 93."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_201_round111_tier1_structural_lean4_keystone_upgrade_and_dag_coupling.py::test_round111_fast_algebraic_and_lean4_smoke
+        - tests/test_201_round111_tier1_structural_lean4_keystone_upgrade_and_dag_coupling.py::test_round111_l006_tier1_structural_lean4_keystone_upgrade_closure
+        - tests/test_202_canonical_parameter_concordance_and_pre_manuscript_audit.py::test_canonical_frozen_spine_parameter_concordance
+        - tests/test_202_canonical_parameter_concordance_and_pre_manuscript_audit.py::test_pre_manuscript_dag_tier1_import_and_doc_sync_invariants
+      lean_ref: formal/VPFTCore.lean::tier1_structural_keystone_corpus_upgrade_closure
+  - id: L0.0.7a_NOGO_NON_COMPLEX_NOETHER_WICK_GENERATOR_MISMATCH_AND_HIGHER_RANK_WEYL_CAPACITY_CEILING
+    wbs_path:
+      - L0_Plenum
+      - Eliminations
+      - Noether_Wick_And_Weyl_Capacity_NoGo
+    title: "Noether-Wick non-complex generator obstruction (NG-IV.164a) and rank r >= 2 / Gr(r, K) Cartan-Killing Weyl-orbit capacity ceiling (NG-IV.164b)"
+    statement: "Proves strictly bottom-up (NOGO_MILESTONE, zero empirical constants, Core Lean 4 v4.28.0 §94 Tier-1 [propext]) two complementary physical-viability eliminations past VPFT-0's 5x5 logical countermodels: (1) NG-IV.164a (Noether-Wick Dynamical Generator & Rank-2 Weyl-Polytope Obstruction): demanding faithful Wick-rotated generator correspondence dim V_0 = dim aut_0 eliminates classical simplex Delta_{K-1} (Delta = K - 1), Real QM Sym_0(R^K) (Delta = K - 1; commutators [S_1, S_2] in so(K) orthogonal to V_0 to <= 4.44e-16, real-symmetric flow norm blows up > 3.39), Quaternionic H (-(2K+1)), Octonionic H_3(O) (-26), L^p cones, and all Euclidean Bloch balls B^{D != 3} via 2*Delta = D*(3 - D), while scipy.spatial.ConvexHull proves every rank r >= 2 Weyl polytope (A1xA1, A2, B2, G2) carries >= 2 vertices per maximal facet at K = 2, violating No Simultaneous Encoding (P2) and uniquely locking SU(2) / CP^1 = B^3; and (2) NG-IV.164b (Cartan-Killing Composite K >= 4 Capacity-Ceiling Obstruction): central symmetry -1 in W (B_r, C_r, D_{2m}, E_7, E_8, F_4, G_2) enforces 2*e_0 >= 1 => cap <= 2.0 < 4 universally, and Kostant Weyl-polytope LP proves SU(2)^2 / SU(2)^3 (2.0), B2/B3 (2.0), all 5 fundamental coweights of D5 (<= 2.6667 < 4, generic 2.2222), D7 spinor (2.40 < 8), all 6 fundamental coweights of E6 ([2.0, 3.0] < 8), K=4 regular flag (2.0 < 4), and all non-minimal Grassmannians Gr(r, K) subset su(K) (K in {4,5,6}, 2 <= r <= K-2, cap = K/min(r, K-r) <= K/2 < K) fail full binary capacity K, plus Krein indefinite-norm negative probability (-0.30, unitarity leak > 87.0), PR-box over-capacity (CHSH = 4.0), simplex Markov purity decay (-0.248), Real-QM holistic tomography gap (Delta_R = K - 1), and unbalanced vacuum charge (sigma_vac = 0.3)."
+    local_status: NOGO_PROVED
+    claim_class: ELIMINATION_NOGO
+    novelty_delta: "Establishes NG-IV.164a (Noether-Wick generator correspondence Bloch D=3 lock + rank r >= 2 ConvexHull Weyl-polytope P2 exclusion at K=2) and NG-IV.164b (-1 in W central symmetry + Kostant LP capacity ceiling across D5, D7, E6, B_m/C_m, SU(2)^n, and Gr(r, K) subset su(K), plus coupled 5-cycle viability interlock foils, Core Lean 4 §94 Tier-1 [propext])."
+    depends_on:
+      - L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+      - IMP.QM.GPT_MASANES_MULLER_WIGNER
+      - L0.0.3_VPFT0_UNITARY_COMPLEX_RECONSTRUCTION_FROM_REVERSIBILITY_AND_LOCAL_TOMOGRAPHY
+      - L0.0.4_VPFT0_P3C_SELFDUAL_CONE_AND_SUBSPACE_EQUIVALENCE_DERIVATION_FROM_5_PRIMITIVES
+      - L4.4.16_KMS_MODULAR_ANISOTROPY_NOGO_AND_4D_REFLECTION_POSITIVE_P1_COBORDISM_UNIFICATION_CLOSURE
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: noether_wick_and_cartan_killing_orbit_nogo
+      scale_window: vpft0_elementary_and_composite_regions
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: true
+      mesh_or_tol: "Offline Core Lean 4 v4.28.0 §94 Tier-1 ([propext] only, 102 #print axioms, 0 sorry); SymPy 0 res; ConvexHull rank-2 n_facet >= 2 vs A1 1; Kostant LP cap(Gr(r,K)) <= K/2, D5 <= 2.6667, D7 = 2.40, E6 <= 3.00 (-1 in W <= 2.0); Krein min prob -0.30, PR CHSH 4.0, simplex purity -0.248, Real-QM ghost dist 1.0, unbalanced vac F(empty)=0.7047"
+      referee_objections_logged:
+        - "Clean separation from logical independence (L0.0.4 / IMP.QM): single-drop logical countermodels verify abstract axiom non-redundancy, whereas NG-IV.164a/b prove coupled physical viability fails without complex CP^{K-1} geometry."
+    narrative_role: nogo_theorem
+    verification:
+      pytest_refs:
+        - tests/test_203_round112_noether_wick_correspondence_cartan_killing_interlock_and_vpfta0_bwb_duality_closure.py::test_round112_fast_algebraic_and_lean4_smoke
+        - tests/test_203_round112_noether_wick_correspondence_cartan_killing_interlock_and_vpfta0_bwb_duality_closure.py::test_round112_l007_full_noether_wick_cartan_killing_interlock_and_vpfta0_bwb_duality_closure
+      lean_ref: formal/VPFTCore.lean::noether_wick_cartan_killing_capacity_bipartite_chiral_p4_and_vpfta0_bwb_duality_structural_closure
+  - id: L0.0.7_VPFT0_FIVE_WAY_PHYSICAL_INTERLOCK_NOETHER_WICK_CARTAN_DERIVATION_OF_P3B_P4_AND_VPFTA0_BWB_DUALITY_CLOSURE
+    wbs_path:
+      - L0_Plenum
+      - Architecture
+      - Noether_Wick_Cartan_Unification_And_BWB_Duality
+    title: "VPFT-0 5-way physical viability interlock, Noether-Wick dynamical correspondence & Cartan-Killing capacity classification deriving Local Tomography (P3b) (NG-IV.164a/b), bipartite chiral derivation of (P4) with 3x3 core independence, & two-way VPFT-A0 <-> VPFT-0 Borel-Weil-Bott / Berezin-Toeplitz duality (Core Lean 4 §94 Tier-1)"
+    statement: "Establishes the pure bottom-up (CERTIFIED_BU, zero empirical benchmark literals, self-contained AST-verified across 22 pure-BU functions) axiomatic unification, dynamical Noether-Wick + Cartan-Killing classification (NG-IV.164a/b), bipartite chiral vacuum-neutrality derivation, and two-way VPFT-A0 <-> VPFT-0 quantization/classical-limit duality surrounding VPFT-0 (L0.0.1 + L0.0.2 + L4.4.16 + L0.0.5 + L0.0.6) and VPFT-A0 (L6.2.22), backed by offline Core Lean 4 v4.28.0 Section 94 Tier-1 structural closure ([propext] only, 0 warnings, 0 sorry, 102 #print axioms = 38 Tier-1 structural + 64 Tier-2 witness — certifying constructor-typed VPFT0Core3Slot112 3x3 drop independence, BipartiteVacuumBalance112 chiral neutrality, HigherGrassmannianOrbit112 Kostant capacity strict deficit, Bloch-ball D(D-3) & quaternionic -(2K+1) gaps, exact denominator-free Gr(2,4) Plucker identity 10(k+1)(k+2)^2(k+3), and 10 exact decide witnesses): (1) Pillar 1A & 1C (5-Way Physical Viability Interlock, Bipartite Chiral Derivation of P4, & Computed 3x3 Core Independence): computes all 25 evaluated entries of the 5x5 single-drop logical independence matrix on {P1, P2, P3a, P3b, P4} (5 False diagonals, 20 True off-diagonals using 4D-anisotropic qubit 1.134 != 1, unbounded-capacity harmonic Gaussian Weyl mode K -> infty, K=4 simplex Delta_3 SVD nullity 0, Real-QM holistic ghost 9 < 10, and scaled F(empty_R) = 0.7047 != 1) separately from the 5-cycle physical viability interlock foils showing each omission breaks physical realizability under coupled dynamics (Krein indefinite norm min prob -0.30 / unitarity leak > 87.0; 2D boxworld [-1,1]^2 edge dim=1 & PR CHSH = 4.0 > 2*sqrt(2); simplex Markov purity contraction -0.248; Real-QM Delta_R = K - 1; non-neutral sigma_vac > 0), proves via exact SymPy (0 res) & M in {1,2,3} bipartite chiral Hamiltonians that reflection-conjugation H -> -U_bip H U_bip^dag forces particle-hole pairing, sigma_vac === 0 (< 1.78e-15), Tr(Gamma_bip T) === 0 (< 1.57e-15), stabilizer dims S(U(M) x U(M)) = {1, 7, 17}, and F(empty_R) === 1 (deriving P4 from bipartite reflection symmetry of P1 vs unbalanced sigma_vac = 0.3), and computes all 9 evaluated LP/SVD/trace entries of the 3x3 independence matrix for the irreducible core {P1_BipRP, P2_Binary, P3_NoetherWick} (3 False diagonals, 6 True off-diagonals); (2) Pillar 1B (Noether-Wick Dynamical Correspondence): proves in exact SymPy (0 res) that faithful Wick-rotated generator correspondence dim V_0 = dim aut_0 isolates Bloch ball D = 3 uniquely via 2*Delta = D*(3 - D) while eliminating Delta_{K-1} (K-1), Real (K-1), Quaternionic (-(2K+1)), Octonionic H_3(O) (-26), and L^p (D > 0) cones, verifies exact skew-orthogonality of real-symmetric commutators (< 4.44e-16), and confirms 3-grid RK4 su(4) unitary evolution (N in {100,200,400}, p = 3.9996, fine err 1.10e-13, fine purity drift 5.00e-16, exact Wick match T(tau) = U(-i tau) err 5.99e-16) vs real-symmetric norm blowup (> 3.39); (3) Pillar 2 (Cartan-Killing Weyl-Orbit Classification & Derivation of Local Tomography P3b, NG-IV.164a/b): proves via scipy.spatial.ConvexHull across all rank-2 root systems (A1xA1, A2, B2, G2) that every rank r >= 2 Weyl polytope carries >= 2 vertices per maximal facet (dim F_+ >= 1), violating No Simultaneous Encoding (P2) at K = 2 and uniquely selecting SU(2) / CP^1 = B^3 (NG-IV.164a), while central symmetry -1 in W forces cap <= 2.0 < 4 for all B_r, C_r, D_{2m}, E_7, E_8, F_4, G_2 orbits and exact Kostant Weyl-polytope linear programming proves SU(2)xSU(2) & SU(2)^3 (cap=2), B2/B3 (cap=2), D5 all 5 fundamental coweights (cap <= 2.6667 < 4, generic 2.2222), D7 spinor (cap = 2.40 < 8), E6 all 6 fundamental coweights (cap in [2.0, 3.0] < 8), K=4 generic flag (2.0 < 4), and all higher Grassmannians Gr(r, K) subset su(K) for K in {4,5,6}, 2 <= r <= K-2 (cap = K/min(r,K-r) <= K/2 < K) fail full binary capacity (NG-IV.164b), uniquely selecting CP^{K-1} = Gr(1,K) (cap = K, d(K) = K^2) and deriving Local Tomography (P3b) d(K_A K_B) = d(K_A) d(K_B) with SymPy residual 0; and (4) Pillar 3 (Two-Way VPFT-A0 <-> VPFT-0 Duality): verifies forward k=1 Borel-Weil-Bott Plucker quantization H^0(Gr(M,2M), O(1)) = Lambda^M(C^{2M}) for M in {1,2,3} (dims 2, 6, 20; SU(2M) Lie homomorphism err 0.0; M=2 quadratic Plucker err 5.72e-17; generating P2, P3a, P3b, P4 & k=1 singlet CHSH = 2*sqrt(2) err 8.88e-16 while explicitly marking the k=1 Kahler step vs single-sheet classical CHSH <= 2.0), and verifies reverse k -> infty Berezin-Toeplitz O(1/k^2) classical convergence across two independent 3/4-level ladders on Gr(1,2) = S^2 (k in {16,32,64,128}, dims 17..129, lin err <= 5.22e-15, quad ratios 4.000000, p = 2.000000) and non-Abelian Gr(2,4) subset su(4) via exact ker(Delta_6D) subset Sym^k(C^6) (k in {2,4,8}, dims 20, 105, 825, lin err <= 2.90e-15, quad ratios 4.000000, p = 2.000000)."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: "Upgrades VPFT-0 beyond 5 logically independent primitives by proving their 5-way physical viability interlock, deriving (P4) via bipartite chiral reflection conjugation and deriving (P3b) Local Tomography purely from Noether-Wick dynamical correspondence plus Cartan-Killing Weyl-orbit LP classification (NG-IV.164a/b), proving an irreducible 3-primitive bipartite core {P1_BipRP, P2_Binary, P3_NoetherWick} with computed 3x3 independence matrix, establishing two-way Borel-Weil-Bott / Berezin-Toeplitz duality between VPFT-A0 (L6.2.22) and VPFT-0 across S^2 and Gr(2,4), and formalizing constructor-typed Tier-1 structural proofs in Core Lean 4 §94 ([propext] only)."
+    roadmap_tier: TIER_S_READY
+    depends_on:
+      - L0.0.1
+      - L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+      - IMP.QM.GPT_MASANES_MULLER_WIGNER
+      - L0.0.4_VPFT0_P3C_SELFDUAL_CONE_AND_SUBSPACE_EQUIVALENCE_DERIVATION_FROM_5_PRIMITIVES
+      - L0.0.3_VPFT0_UNITARY_COMPLEX_RECONSTRUCTION_FROM_REVERSIBILITY_AND_LOCAL_TOMOGRAPHY
+      - L0.0.5_VPFT0_4DRP_AXIOM_BOUNDARY_BUCKINGHAM_RANK3_KERNEL_AND_SCHWINGER_KELDYSH_CTP_EQUIVALENCE
+      - L0.0.6_TIER1_STRUCTURAL_LEAN4_KEYSTONE_UPGRADE_AND_L0_TO_L8_FORMAL_SPINE_CLOSURE
+      - L4.4.16_KMS_MODULAR_ANISOTROPY_NOGO_AND_4D_REFLECTION_POSITIVE_P1_COBORDISM_UNIFICATION_CLOSURE
+      - L6.2.22_ARNOLD_HELMHOLTZ_SINGLE_AXIOM_REDUCTION_BPS_CENTRAL_BOUND_AND_DUAL_CURVATURE_CLOSURE
+    pivots_from:
+      - L0.0.7a_NOGO_NON_COMPLEX_NOETHER_WICK_GENERATOR_MISMATCH_AND_HIGHER_RANK_WEYL_CAPACITY_CEILING
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: functorial_noether_wick_cartan_and_kahler_bwb_duality
+      scale_window: dK_vortoid_cell_to_macroscopic_composite_regions
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "Offline Core Lean 4 v4.28.0 §94 Tier-1 ([propext] only, 0 warnings, 0 sorry, 102 #print axioms, tier1=38/tier2=64); SymPy 0 res (Noether-Wick Bloch root [3], real/quat/oct gaps, bipartite chiral conjugation, Local Tomography P3b residual 0); ConvexHull rank-2 Weyl polytopes n_facet >= 2 vs A1 1; Kostant LP cap(Gr(r,K)) <= K/2, D5 <= 2.6667, D7 = 2.40, E6 <= 3.00 vs CP^{K-1} = K (-1 in W types capped <= 2.0); 3-grid RK4 su(4) N in {100,200,400} p = 3.9996 (err 1.10e-13, Wick 5.99e-16); BWB M=1..3 (dims 2,6,20, Lie err 0.0, Plucker 5.72e-17); Berezin-Toeplitz S^2 (k=16..128, p = 2.000000) & Gr(2,4) (k=2..8, dims 20,105,825, p = 2.000000)"
+      referee_objections_logged:
+        - "Distinction between 5x5 logical independence (L0.0.4 / IMP.QM.GPT_MASANES_MULLER_WIGNER, preserved completely intact on L0.0.2 and re-computed in L0.0.7 via 25 evaluated single-drop predicates alongside 5 separate coupled physical interlock foils) and 5-way physical/dynamical viability interlock + 3-primitive bipartite core {P1_BipRP, P2_Binary, P3_NoetherWick}: dropping any single slot of {P1, P2, P3a, P3b, P4} admits abstract single-drop logical models yet destroys coupled physical realizability once Noether-Wick generator correspondence and bipartite chiral reflection conjugation are enforced (which together derive P3b and P4, verified across all 9 dynamically computed LP/SVD/trace entries of the 3x3 core matrix)."
+        - "Full Cartan-Killing exhaustiveness disclosure: for every compact simple Lie algebra whose Weyl group contains -1 (B_r, C_r, D_{2m}, E_7, E_8, F_4, G_2), central symmetry w <-> -w inside Conv(W * w) forces 2 * e_0 >= 1 and hence operational capacity cap = 1/e_0 <= 2.0 < 4 identically; explicit Kostant LP solves then close all remaining non-centrally-symmetric types (D_5, D_7, E_6, and A_{K-1} Gr(r,K) orbits), leaving CP^{K-1} = Gr(1,K) unique."
+        - "Standard mathematics & quantum-reconstruction literature attribution: credits Noether (1918), Osterwalder & Schrader (1973/1975), Kostant (1973, Ann. Sci. Ecole Norm. Sup. convexity theorem), Cartan-Killing compact Lie classification, Borel-Weil-Bott theorem, Berezin (1975) & Bordemann, Meinrenken & Schlichenmaier (1994, Commun. Math. Phys. 165, 281 Berezin-Toeplitz asymptotics), Alfsen & Shultz (2001), Baez (2012, Found. Phys. 42, 819 division-algebra & Noether link), Masanes, Muller, Augusiak & Perez-Garcia (PNAS 2013), and Muller & Ududec (PRL 2012)."
+        - "Strict epistemic boundary on VPFT-A0 <-> VPFT-0 duality: consistent with NG-IV.93c (L6.2.21), NG-IV.98b/c (L6.2.23), and L6.9.1_OPEN_BORN_BELL, the forward k=1 Borel-Weil-Bott map H^0(Gr(M,2M), O(1)) = Lambda^M(C^{2M}) is an explicit functorial Kahler quantization bridge (explicitly contrasted against single-sheet classical point ensembles bounded by |S_CHSH| <= 2.0), whereas the reverse k -> infty Berezin-Toeplitz limit unconditionally recovers classical Lie-Poisson KKS kinematics at exact O(1/k^2) order on both S^2 and Gr(2,4)."
+        - "Lean 4 §94 Tier-1 formalization scope honesty: VPFTCore.lean §94 mechanizes constructor-typed VPFT0Core3Slot112 drop independence, BipartiteVacuumBalance112 chiral neutrality, HigherGrassmannianOrbit112 Kostant capacity strict deficits, Bloch-ball D(D-3) & quaternionic -(2K+1) gaps, and exact denominator-cleared Gr(2,4) Plucker identity + O(1/k^2) / RK4 inequalities plus 10 decide witnesses strictly on [propext] without Mathlib; it does not formalize abstract Cartan-Killing classification or infinite-dimensional Toeplitz microlocal analysis in Lean."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_203_round112_noether_wick_correspondence_cartan_killing_interlock_and_vpfta0_bwb_duality_closure.py::test_round112_fast_algebraic_and_lean4_smoke
+        - tests/test_203_round112_noether_wick_correspondence_cartan_killing_interlock_and_vpfta0_bwb_duality_closure.py::test_round112_l007_full_noether_wick_cartan_killing_interlock_and_vpfta0_bwb_duality_closure
+      lean_ref: formal/VPFTCore.lean::noether_wick_cartan_killing_capacity_bipartite_chiral_p4_and_vpfta0_bwb_duality_structural_closure
+  - id: L0.0.8a_NOGO_MONOPOLE_MULTIDIPOLE_CAPACITY_DEFICIT_AND_THREE_LEG_KAHLER_TRIAD_COLLAPSE
+    wbs_path:
+      - L0_Plenum
+      - Eliminations
+      - Kelvin_Dipole_And_Kahler_Triad_NoGo
+    title: "Discrete DEC Stokes odd-K monopole & Gr(M, 2M) M >= 2 capacity-deficit elimination (NG-IV.166a) and 3-leg prequantized Kahler triad collapse (NG-IV.166b)"
+    statement: "Proves strictly bottom-up (NOGO_MILESTONE, zero empirical constants, Core Lean 4 v4.28.0 §96 Tier-1 [propext]) two complementary obstructions reducing VPFT-0's 3-primitive core {P1_BipRP, P2_Binary, P3_NoetherWick} to a single prequantized k=1 Kahler dipole structure on T_Vor = (2, 14, 24, 12): (1) NG-IV.166a (Odd-K Monopole & Higher Half-Filled Grassmannian Capacity-Deficit No-Go): on the 3D periodic Voronoi-disphenoid complex T_Vor = (V=2, E=14, F=24, C=12, chi=0, d1*d0=0, d2*d1=0) carrying the 6+6 bipartite Kelvin-center dual G_V (24 crossing edges), discrete DEC Stokes circulation neutrality mu_{T^3}^T d_2 === 0 (max net flux 1.11e-15) plus uniform Kelvin circulation |Gamma_m| = Gamma_0 > 0 forces the vortex-charge sum over K = n_+ + n_- to vanish only when n_+ = n_- (eliminating all odd K in {1, 3, 5, 7} since min |sum sigma_m| = 1), and across balanced half-filled Grassmannian orbits Gr(M, 2M) for M in {1, 2, 3, 4} (vertices {2, 6, 20, 70}), exact Kostant Weyl-polytope LP proves universal capacity cap(Gr(M, 2M)) === 2.0 (leaving 2*M - 2 = {0, 2, 4, 6} wasted modes, SymPy deficit 2*(M - 1) === 0 iff M = 1) and monolith Gr(6, 12) cap = 2 << 64 of Segre (C^2)^{otimes 6}; and (2) NG-IV.166b (Three-Leg Prequantized k=1 Kahler Triad Collapse): breaking Leg 1 (positivity g > 0 / P1_BipRP) yields indefinite SU(2,1) pseudo-Kahler metric eigenvalues (-2.3325, +2.0001) with imaginary-time Wick norm blowup 11.0232; breaking Leg 2 (prequantized k=1 Chern integrality / P2_Binary) fails Wu-Yang equator overlap gluing (max mismatch 2.0 at k in {0.5, 1.5} vs <= 7.35e-16 for k in Z_{>=1}) and yields d = k + 1 in {3, 4, 5} > 2 eigenstates on O(k); breaking Leg 3 (closedness d*omega = 0 / P3_NoetherWick) via conformal metric deformation (g_tilde > 0, min eig 1.2355) leaves d*omega_tilde norm 0.7413 and nonzero Hamiltonian Jacobiator defect 0.1715 (vs <= 1.79e-11 when closed)."
+    local_status: NOGO_PROVED
+    claim_class: ELIMINATION_NOGO
+    novelty_delta: "Establishes NG-IV.166a (DEC Stokes circulation neutrality on T_Vor = (2,14,24,12) + Kostant LP half-filled Grassmannian deficit 2*(M-1) eliminating odd K and M >= 2) and NG-IV.166b (one-to-one 3-leg Kahler collapse foils across positivity g>0, Chern k=1 integrality, and closedness d*omega=0, Core Lean 4 §96 Tier-1 [propext])."
+    depends_on:
+      - L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+      - IMP.QM.GPT_MASANES_MULLER_WIGNER
+      - L0.0.7_VPFT0_FIVE_WAY_PHYSICAL_INTERLOCK_NOETHER_WICK_CARTAN_DERIVATION_OF_P3B_P4_AND_VPFTA0_BWB_DUALITY_CLOSURE
+      - L1.1.1
+      - L1.2.2_GV_KRONECKER_SU3_COMMUTANT
+      - L4.4.16_KMS_MODULAR_ANISOTROPY_NOGO_AND_4D_REFLECTION_POSITIVE_P1_COBORDISM_UNIFICATION_CLOSURE
+      - L5.2.1_TVOR_NILPOTENCY
+      - L6.2.22_ARNOLD_HELMHOLTZ_SINGLE_AXIOM_REDUCTION_BPS_CENTRAL_BOUND_AND_DUAL_CURVATURE_CLOSURE
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: kelvin_stokes_neutrality_and_kahler_triad_collapse_nogo
+      scale_window: dK_vortoid_cell_to_prequantized_cp1_bundle
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: true
+      mesh_or_tol: "Offline Core Lean 4 v4.28.0 §96 Tier-1 ([propext] only, 104 #print axioms = 40 Tier-1 + 64 Tier-2, 0 sorry); T_Vor = (2,14,24,12) chi=0, d1*d0=0, d2*d1=0, mu^T*d2=0 (max net flux 1.11e-15); odd K in {1,3,5,7} min |sum|=1; Kostant LP cap(Gr(M,2M))=2.0 for M=1..4 (deficit 0,2,4,6), Segre 64 vs Gr(6,12) 2; SU(2,1) blowup 11.0232; half-int gluing err 2.0 vs <=7.35e-16; deformed Jacobiator 0.1715"
+      referee_objections_logged:
+        - "3x3 core correspondence & prequantization scope separation: NG-IV.166b foils mirror the 3 irreducible primitives {P1_BipRP, P2_Binary, P3_NoetherWick} of L0.0.7 one-to-one while cleanly distinguishing classical Kelvin/Stokes capacity selection (M=1 => K=2) from the k=1 geometric-quantization O(1) Chern integrality leg."
+    narrative_role: nogo_theorem
+    verification:
+      pytest_refs:
+        - tests/test_205_round114_kelvin_dipole_uniqueness_and_prequantized_kahler_triad_equivalence_closure.py::test_round114_fast_algebraic_and_lean4_smoke
+        - tests/test_205_round114_kelvin_dipole_uniqueness_and_prequantized_kahler_triad_equivalence_closure.py::test_round114_l008_full_kelvin_dipole_uniqueness_and_kahler_triad_equivalence_closure
+      lean_ref: formal/VPFTCore.lean::kelvin_dipole_uniqueness_and_prequantized_kahler_triad_equivalence_structural_closure
+  - id: L0.0.8_KELVIN_CIRCULATION_DIPOLE_UNIQUENESS_AND_PREQUANTIZED_KAHLER_TRIAD_THREE_PRIMITIVE_EQUIVALENCE_CLOSURE
+    wbs_path:
+      - L0_Plenum
+      - Architecture
+      - Kelvin_Dipole_Kahler_Triad_Unification
+    title: "VPFT-0 3-primitive equivalence with a prequantized k = 1 Kahler dipole via T_Vor DEC Stokes Kelvin circulation uniqueness (NG-IV.166a) & exact SymPy curved CP^1/CP^2 Kahler triad (NG-IV.166b) (Core Lean 4 §96 Tier-1)"
+    statement: "Establishes pure bottom-up (CERTIFIED_BU, zero empirical benchmark literals, AST-verified across 20 pure-BU functions) the geometric-topological unification of VPFT-0's 3-primitive core {P1_BipRP, P2_Binary, P3_NoetherWick} (L0.0.7) into a single prequantized k=1 Kahler dipole structure on T_Vor = (2, 14, 24, 12), backed by offline Core Lean 4 v4.28.0 Section 96 Tier-1 structural closure ([propext] only, 0 warnings, 0 sorry, 104 #print axioms = 40 Tier-1 structural + 64 Tier-2 witness — certifying ClosedKelvinCell114 Stokes-balanced K=2M & M=1 uniqueness, explicit equivalence between KahlerTriadAssignment114 and VPFT0Core3Slot112 preserving 3x3 drop independence, and PrequantizedCP1Bundle114 O(1) unique k=1 capacity): (1) Pillar 1 (DEC Stokes Neutrality & Kelvin Dipole Uniqueness, NG-IV.166a): builds the periodic T_Vor = (V=2, E=14, F=24, C=12) Voronoi-disphenoid complex (chi = 0, exact coboundary nilpotency d1*d0 = 0 and d2*d1 = 0) with 6+6 bipartite dual Kelvin complex G_V (24 crossing edges), proves discrete Stokes identity mu_{T^3}^T d_2 === 0 identically (max Voronoi face flux residual 1.11e-15), shows uniform Kelvin circulation |Gamma_m| = Gamma_0 > 0 kills all odd K in {1, 3, 5, 7} (min |sum sigma_m| = 1) and Kostant Weyl-polytope LP locks every balanced Grassmannian Gr(M, 2M) for M in {1, 2, 3, 4} (vertices {2, 6, 20, 70}) at cap === 2.0 with SymPy wasted-mode deficit 2*(M - 1) === 0 iff M = 1 (forcing K = 2 elementary CP^1 dipoles and factoring the 12-cell supercell into Segre (C^2)^{otimes 6} capacity 64 vs monolithic Gr(6, 12) capacity 2); (2) Pillar 2 (Exact SymPy Curved CP^1 & CP^2 Kahler Triad Equivalence & 3-Leg Collapse Foils, NG-IV.166b): proves symbolically with zero residual across general (n+1)x(n+1) Hermitian Hamiltonians H on curved CP^1 (det G = 4/N^4, exact Chern integral (1/2pi) int omega = +1) and curved CP^2 (det G = 16/N^6, all 4 binomial(4,3) components d*omega === 0) that G === G^T, Omega === -Omega^T, J_0^2 === -I, Omega*J_0 === G, G*dot_xi_Wick + grad_f === 0, dot_xi_unitary === J_0*dot_xi_Wick, and Omega*dot_xi_unitary + grad_f === 0 (exact isomorphism between the Kahler triad (g > 0, k = 1, d*omega = 0) and {P1_BipRP, P2_Binary, P3_NoetherWick}), while demonstrating 3-leg collapse in NG-IV.166b (SU(2,1) indefinite metric -2.3325 / Wick blowup 11.0232; half-integer Chern k in {0.5, 1.5} gluing mismatch 2.0 & higher O(k) dims {3,4,5}; conformal deformed g_tilde d*omega norm 0.7413 & Jacobiator defect 0.1715); and (3) Pillar 3 (Dual 3-Grid Continuum Convergence): confirms 3-grid (N in {32, 64, 128}) Wu-Yang O(1) patch Chern quadrature p_chern = 2.000048 (ratios 4.0002, 4.0001; fine Chern err 6.27e-6; integer Chern k in {1,2,3} gluing <= 7.35e-16) and 3-grid (N_steps in {100, 200, 400}) nonlinear curved CP^2 RK4 integration achieving p_wick = 3.9898 (fine err 5.75e-14, monotonic Lyapunov drop 0.6515) and p_ham = 4.0033 (fine err 1.23e-13, energy drift 8.63e-14, J-rotation / symplectic / Riemannian step residuals all 5.55e-17)."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: "Proves VPFT-0's irreducible 3-primitive core {P1_BipRP, P2_Binary, P3_NoetherWick} is equivalent to a single prequantized k=1 Kahler dipole structure (g > 0, k = 1, d*omega = 0) on T_Vor = (2,14,24,12), derives M = 1 (K = 2) dipole uniqueness and Segre (C^2)^{otimes 6} factorization from DEC Stokes circulation neutrality + Kostant LP capacity (NG-IV.166a), establishes 3-leg Kahler collapse mirroring the 3x3 core 1-to-1 on curved CP^1/CP^2 (NG-IV.166b), confirms dual 3-grid p=2.00 / p=4.00 convergence, and mechanizes constructor-typed domain structural theorems in Core Lean 4 §96 ([propext] only)."
+    roadmap_tier: TIER_S_READY
+    depends_on:
+      - L0.0.1
+      - L0.0.2_VPFT0_FINITE_UNITARY_GLUING_AXIOM
+      - IMP.QM.GPT_MASANES_MULLER_WIGNER
+      - L0.0.4_VPFT0_P3C_SELFDUAL_CONE_AND_SUBSPACE_EQUIVALENCE_DERIVATION_FROM_5_PRIMITIVES
+      - L0.0.5_VPFT0_4DRP_AXIOM_BOUNDARY_BUCKINGHAM_RANK3_KERNEL_AND_SCHWINGER_KELDYSH_CTP_EQUIVALENCE
+      - L0.0.6_TIER1_STRUCTURAL_LEAN4_KEYSTONE_UPGRADE_AND_L0_TO_L8_FORMAL_SPINE_CLOSURE
+      - L0.0.7_VPFT0_FIVE_WAY_PHYSICAL_INTERLOCK_NOETHER_WICK_CARTAN_DERIVATION_OF_P3B_P4_AND_VPFTA0_BWB_DUALITY_CLOSURE
+      - L1.1.1
+      - L1.1.3
+      - L1.2.2_GV_KRONECKER_SU3_COMMUTANT
+      - L4.4.16_KMS_MODULAR_ANISOTROPY_NOGO_AND_4D_REFLECTION_POSITIVE_P1_COBORDISM_UNIFICATION_CLOSURE
+      - L5.2.1_TVOR_NILPOTENCY
+      - L6.2.22_ARNOLD_HELMHOLTZ_SINGLE_AXIOM_REDUCTION_BPS_CENTRAL_BOUND_AND_DUAL_CURVATURE_CLOSURE
+    pivots_from:
+      - L0.0.8a_NOGO_MONOPOLE_MULTIDIPOLE_CAPACITY_DEFICIT_AND_THREE_LEG_KAHLER_TRIAD_COLLAPSE
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: kelvin_dipole_and_prequantized_kahler_triad_equivalence
+      scale_window: dK_vortoid_cell_to_prequantized_cp1_bundle
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "Offline Core Lean 4 v4.28.0 §96 Tier-1 ([propext] only, 0 warnings, 0 sorry, 104 #print axioms, tier1=40/tier2=64); T_Vor = (2,14,24,12) chi=0, d1*d0=0, d2*d1=0, mu^T*d2=0 (net flux 1.11e-15), G_V 6+6 24 edges; Gr(M,2M) Kostant LP cap=2.0 (deficit 2*(M-1)=0 iff M=1, Segre 64 vs 2); SymPy exact 0 res on CP^1 (det 4/N^4, Chern +1) & CP^2 (det 16/N^6, d*omega=0); 3-leg foils (SU(2,1) blowup 11.0232, k=0.5/1.5 mismatch 2.0, deformed Jacobiator 0.1715); 3-grid Wu-Yang N={32,64,128} p_chern=2.000048 (fine err 6.27e-6); 3-grid curved CP^2 RK4 N={100,200,400} p_wick=3.9898 (fine err 5.75e-14) & p_ham=4.0033 (fine err 1.23e-13, E drift 8.63e-14)"
+      referee_objections_logged:
+        - "Preservation of 5x5 (L0.0.2 / L0.0.4) and 3x3 (L0.0.7) logical independence alongside geometric unification: abstract single-drop countermodels establish logical non-redundancy, whereas L0.0.8 proves that the physical 3-primitive core {P1_BipRP, P2_Binary, P3_NoetherWick} on T_Vor = (2,14,24,12) is mathematically equivalent to the single prequantized k=1 Kahler dipole triad (g > 0, k = 1, d*omega = 0), whose 3 collapse foils (NG-IV.166b) match the 3x3 core 1-to-1."
+        - "Strict epistemic scope boundary on the k=1 prequantization leg: consistent with NG-IV.93c (L6.2.21), NG-IV.98b/c (L6.2.23), and L6.9.1_OPEN_BORN_BELL, classical DEC Stokes neutrality + uniform Kelvin circulation + maximal binary capacity uniquely force M = 1 (K = 2) CP^1 dipoles and Segre (C^2)^{otimes 6} factorization, while selecting the minimal prequantized k = 1 holomorphic line bundle O(1) over CP^1 (c_1 = +1) is the explicit geometric-quantization step separating quantum bipartite state spaces from classical single-sheet point ensembles bounded by |S_CHSH| <= 2."
+        - "Standard mathematical physics literature attribution: credits Helmholtz (1858) and Thomson / Lord Kelvin (1869) vortex circulation conservation, Kostant (1970) and Souriau (1970) geometric prequantization c_1 = [omega/2pi] in H^2(M, Z), Kostant (1973) convexity, Wu & Yang (1975) monopole bundle patch gluing, Kibble (1979, Commun. Math. Phys. 65, 189) & Ashtekar-Schilling (1999) geometric formulation of quantum mechanics, Woodhouse (1992) geometric quantization, and Borel-Weil-Bott."
+        - "Lean 4 §96 Tier-1 formalization scope honesty: VPFTCore.lean §96 mechanizes constructor-typed ClosedKelvinCell114 Stokes neutrality & M=1 uniqueness, explicit constructive equivalence KahlerTriadAssignment114 <-> VPFT0Core3Slot112 preserving 3x3 drop independence, PrequantizedCP1Bundle114 O(1) uniqueness (k in Z >= 1), and denominator-free scaling/flux identities strictly on [propext] without Mathlib; infinite-dimensional continuum geometric quantization and PDE flow existence live in the discrete/SymPy/RK4 audit rather than Mathlib."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_205_round114_kelvin_dipole_uniqueness_and_prequantized_kahler_triad_equivalence_closure.py::test_round114_fast_algebraic_and_lean4_smoke
+        - tests/test_205_round114_kelvin_dipole_uniqueness_and_prequantized_kahler_triad_equivalence_closure.py::test_round114_l008_full_kelvin_dipole_uniqueness_and_kahler_triad_equivalence_closure
+      lean_ref: formal/VPFTCore.lean::kelvin_dipole_uniqueness_and_prequantized_kahler_triad_equivalence_structural_closure
+  - id: L0.0.9a_NOGO_COMPOSITE_GHOST_STIFFNESS_PALATINI_SCALARON_NULLITY_SU4_PSEUDOREAL_VOID_AND_PORT_RICCATI_COLLAPSE_NOGO
+    wbs_path:
+      - L0_Plenum
+      - Eliminations
+      - Graded_Superconnection_And_Fork_Rigidity_NoGo
+    title: "TH-01 No-Go: Composite-Gauge Ghost Sign, Zero Pseudoreal SU(4)_c Irreps / S^9 Zero-Singlet Lock (NG-IV.215a), Palatini R^2 Scalaron Nullity / tanh^4 Quartic Minimum, Dielectric Zero-Switch, & 2-Loop Riccati Port-Lock Collapse (NG-IV.215b)"
+    statement: "Eliminates all four alternative bottom-up theory forks strictly in pure-BU dimensionless arithmetic (NOGO_MILESTONE, C-01 AST-quarantined across 15 pure-BU functions, Core Lean 4 §145 [propext] only, 0 sorry, 0 Classical.choice): (1) NG-IV.215a (Composite-Gauge Threshold Sign & SU(4)_c / S^9 Coset Exclusion): setting bare link stiffness to zero leaves a negative finite MSbar threshold-matching coefficient at mu_UV = 1/d_K (a_UV^ind = 24 pi p1_lin < 0 for p1_lin < 0; raw 5D Shamir VP remains reflection-positive for q d_K << 1; magnitude matches |24 pi p1_lin| in L5.2.24b_EFT cl. 17/18/24), ruling out flat-space composite emergence of the 3 UV fibers; and for SU(4)_c = Spin(6), every self-dual irrep (a, b, a) has even N-ality 4a + 2b and z^2 = (-1)^{2a} = +1, factoring through SO(6) = SU(4)/Z_2 with Frobenius-Schur indicator FS = +1 (3-grid Weyl character quadrature N_theta = 16, 20, 24 over all 64 irreps (0..3)^3 up to dim 4096: 16 real, 48 complex, 0 pseudoreal; N_theta = 16 is Nyquist-aliased for (3,3,3) [err = 3.0], unaliased N_theta = 20/24 yield 5.30e-15 / finest-grid error 2.50e-15), ruling out SU(4)_F/Sp(4)_F = SO(6)/SO(5) while rank(Sp(4)) = 2 < 3 and S^9 10 = (6,1,1) + (1,2,2) leaves 0 SM singlets in (6,1,1); and (2) NG-IV.215b (Palatini Tri-Obstruction, Zero-Switch Dielectric Lock, & 2-Loop Riccati Port-Lock Collapse): Planck-scale rank-0 elimination of 24-component h_simp_4d collapses gravity to coframe TEGR before chi_condensate coarse-graining, Palatini R + alpha R^2 has identically zero scalaron kinetic term (K_Pal = 0 vs metric (3/2) M_Pl^2 / (1+phi_aux)^2), and Palatini (1/2) xi chi^2 R - (1/4) lam chi^4 maps to U_E^Pal(phi) = (lam M_Pl^4 / (4 xi^2)) tanh^4(sqrt(xi) phi / M_Pl) with M_phi^2(0) = 0 and 3-grid RK4 <w_osc> -> 0.33324 (vs metric Starobinsky -0.00347 -> 0, p_w >= 4.18), destroying F-08 massive-scalaron preheating (quarantined ACT DR6 confrontation in L8.1.19b_EFT cl. 10); L8.1.24 carries zero tunable coupling multiplying chi_master (scales locked to Lambda_DE^* > 0 & causal KZ grain walls; zeroing chi_eff removes growth suppression ratio 0.7323); and 3-grid RK4 (N = 128, 256, 512, p >= 3.995) on the 2-loop gauge Riccati ODE proves locking a_UV to the 1D omega -> infty Biot-Johnson port bound 25.000249 shifts Delta t_c = +0.128824, collapsing f_EW by 0.5973x and Lambda_DE by exp(-8 Delta t_c) = 0.3568x (-64.32%)."
+    local_status: NOGO_PROVED
+    claim_class: ELIMINATION_NOGO
+    novelty_delta: "Proves all four proposed VPFT theory-fork modifications are eliminated strictly bottom-up (negative finite MSbar composite-gauge threshold coefficient at mu_UV, universal SU(4)_c zero-pseudoreal Frobenius-Schur void ruling out SU(4)/Sp(4), Palatini R^2 scalaron nullity & tanh^4 M_phi(0)=0, zero-switch dielectric lock, and 2-loop Riccati -64.32% Lambda_DE port-lock collapse; NG-IV.215a/b, Core Lean 4 §145 [propext])."
+    roadmap_tier: TIER_S_READY
+    campaign_id: TH01
+    nogo_ledger:
+      - NG-IV.215a
+      - NG-IV.215b
+    depends_on:
+      - L0.0.8_KELVIN_CIRCULATION_DIPOLE_UNIQUENESS_AND_PREQUANTIZED_KAHLER_TRIAD_THREE_PRIMITIVE_EQUIVALENCE_CLOSURE
+      - L6.0.4_MASTER_ACTION_19_TO_5_ONTOLOGICAL_REDUCTION_AND_FROZEN_L0_TO_L8_PARAMETER_SPINE_CLOSURE
+      - L1.2.5_GV_BLOCH_WILCZEK_ZEE_CURVATURE_INVERSION_STRAIN_NEUTRALITY_AND_INDEPENDENT_SU3_LINK_FIBER_BOUNDARY_CLOSURE
+      - L5.3.11_PATI_SALAM_MINIMAL_RANK5_CHIRAL_UNIQUENESS_SPIN10_SYMMETRIC_INVOLUTION_AND_INDEPENDENT_UEW_CHIRAL_FIBER_BOUNDARY_CLOSURE
+      - L6.1.10_PSI_OHD_BCC_NONPLANAR_BKSF_DUALITY_BOUNDARY_PROJECTIVE_SPIN_COCYCLE_WZW_QUARK_PROVENANCE_AND_IRREDUCIBLE_UV_FERMION_CLOSURE
+      - L1.1.15_TVOR_COADJOINT_CASIMIR_NULLSPACE_DEC_IMPEDANCE_INVARIANCE_KELVIN_NYQUIST_AND_CORE_DELOCALIZATION_BOUNDARY_CLOSURE
+      - L5.2.16_ISOTROPIC_2D4STAR_QUARTIC_DISPERSION_BUBBLE_MATCHING_D6_PATI_SALAM_HIERARCHY_AND_S9_PNGB_FLATNESS_CLOSURE
+      - L8.1.24_UNIFIED_THREE_SCALE_ZERO_PARAMETER_MASTER_DIELECTRIC_SUSCEPTIBILITY_OPERATOR_AND_SIX_REGIME_CLOSURE
+      - L8.1.31_PRIMORDIAL_CMB_AMPLITUDE_WEYL_SCALARON_UNIFICATION_AND_MUKHANOV_SASAKI_RUNNING_CLOSURE
+      - L8.1.32_CHI_CRYSTALLIZATION_WEAK_QUARTIC_PALATINI_BOUNDARY_AND_SIX_SECTOR_AMY_LPM_KINETIC_BARYOGENESIS_CLOSURE
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - Psi_OhD_BCC
+      - U_SU3_color
+      - U_EW_chiral
+      - Phi_S9_mirror
+      - chi_condensate
+      - h_simp_4d
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: graded_superconnection_and_bottom_up_fork_rigidity_nogo
+      scale_window: dK_vortoid_cell_to_M_PS_f_EW_and_cosmological_horizon
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "AST 15 pure-BU 0 leaks; SymPy 7/7 0-res; super-Jacobi 3.55e-14; 3-grid Weyl SU(4)_c FS N_theta=16/20/24 (64 irreps, max dim 4096, 16 real, 48 complex, 0 pseudoreal; N_theta=16 aliased [3.0], N_theta=20/24 unaliased 5.30e-15 / 2.50e-15); 3-grid RK4 Metric vs Palatini slow-roll p=3.84 & <w_osc> (-0.00347 vs 0.33324, p=5.10/4.18); 3-grid RK4 2L Riccati N=128/256/512 p=3.996 (dtc=+0.128824, f_EW 0.5973x, Lambda_DE 0.3568x); 3-grid RK4 growth p=3.97 (0.7323x); Lean 4 §145 [propext]"
+      referee_objections_logged:
+        - "Credits Peskin (1980), Kosower (1984), Vafa & Witten (1984), Bourbaki (Lie Groups VIII), Quillen (1985), Weyl (1925), Starobinsky (1980), and Bauer & Demir (2008) for the vacuum-alignment, Frobenius-Schur, super-connection, Weyl character integral, and metric-vs-Palatini inflation theorems applied natively to VPFT."
+    narrative_role: nogo_theorem
+    verification:
+      pytest_refs:
+        - tests/test_254_round163_th01_graded_plenum_superconnection_and_bottom_up_rigidity_closure.py::test_round163_fast_smoke_guard0_lean4_and_pillar1
+        - tests/test_254_round163_th01_graded_plenum_superconnection_and_bottom_up_rigidity_closure.py::test_round163_l009_graded_superconnection_su4_fs_palatini_and_riccati_rigidity
+        - tests/test_254_round163_th01_graded_plenum_superconnection_and_bottom_up_rigidity_closure.py::test_round163_quarantined_confrontations_and_lean_corpus_integrity
+      lean_ref: formal/VPFTCore.lean::graded_plenum_superconnection_su4_zero_pseudoreal_palatini_nullity_and_riccati_rigidity_structural_closure
+  - id: L0.0.9_GRADED_PLENUM_SUPERCONNECTION_EQUIVALENCE_SU4_FROBENIUS_SCHUR_MCHM5_AND_TEGR_DIELECTRIC_RIGIDITY_CLOSURE
+    wbs_path:
+      - L0_Plenum
+      - Architecture
+      - Graded_Superconnection_And_Fork_Rigidity
+    title: "TH-01 Closure: Unified Z_2-Graded Plenum Super-Connection Equivalence (77 UV Pols/Gen), SU(4)_c Zero-Pseudoreal MCHM5 Lock, Metric/TEGR Crystallization Lock, & Dielectric/Riccati Rigidity (Lean 4 §145)"
+    statement: "Certifies pure bottom-up (CERTIFIED_BU, zero empirical benchmark literals, AST-audited across 15 pure-BU functions, Core Lean 4 §145 [propext] only, 153 #print axioms = 89 Tier-1 / 64 Tier-2, 0 sorry, 0 Classical.choice) the unified Z_2-graded plenum super-connection equivalence and four-way bottom-up rigidity closure sealing all five candidate post-DOC-01 theory modifications: (1) Exact Z_2-Graded Cartan-Ehresmann / Quillen Super-Connection Rewriting Equivalence: packages L6.0.4's acyclic 19 = 6 + 2 + 5 + 6 Master Action (77 true on-shell UV polarizations/gen = 2 e + 1 B + 0 C + 42 G_PS + 32 Psi_{O_h^D,BCC}) as one single Z_2-graded connection D = d + A_plenum over L0.0.8's prequantized k=1 Kahler dipole on decorated cobordisms Bord_RP^{Spin-G_PS} (super-Jacobi residual 3.55e-14), explicitly preserving UV-02..UV-04 (NG-IV.207a..NG-IV.209b) rather than claiming classical-fluid emergence; (2) Exact MCHM5 SO(5)/SO(4) Rigidity: universal SU(4)_c self-dual even N-ality 4a + 2b & z^2 = +1 (zero pseudoreal irreps across all 64 irreps up to dim 4096; N_theta = 16 aliased [3.0], unaliased N_theta = 20/24 finest-grid Weyl error 2.50e-15), rank(Sp(4)) = 2 < 3, and S^9 10 = (6,1,1) + (1,2,2) zero-SM-singlet lock uniquely select 4 + 1 = 5 (SO(5)/SO(4) = S^4, A(5) = 0); (3) Metric/TEGR (s_conn = 1) Crystallization Lock: rank-0 Planck-scale contorsion elimination, metric R^2 scalaron kinetic positivity vs. K_Pal = 0, and massive quadratic preheating (<w_osc> = -0.00347 -> 0, p = 5.10) vs. Palatini tanh^4 (<w_osc> = 0.33324 -> 1/3, p = 4.18) uniquely lock s_conn = 1 (making LiteBIRD/CMB-S4 tensor r ~ 0.003 a non-negotiable falsification test); and (4) Zero-Switch Dielectric & Interior Finite-d_K Riccati Lock: L8.1.24 3-scale sum rules (0 SymPy res, growth suppression ratio 0.7323, p = 3.97) bind chi_master directly to Lambda_DE^* > 0 and causal KZ grain walls, and 3-grid RK4 2-loop gauge Riccati (p = 3.996) separates interior finite-d_K balance (24.637825) from the 1D Biot-Johnson port lock (25.000249: dtc = +0.128824, f_EW 0.5973x, Lambda_DE 0.3568x). Quarantined empirical confrontations live strictly in L5.2.24b_EFT cl. 24 and L8.1.19b_EFT cl. 10."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: "Formalizes the single Z_2-graded Cartan-Ehresmann/Quillen super-connection rewriting equivalence of L6.0.4 (preserving NG-IV.207a..NG-IV.209b) together with four native bottom-up rigidity theorems: universal SU(4)_c zero-pseudoreal Frobenius-Schur proof, metric/TEGR vs. Palatini tri-obstruction, zero-switch dielectric lock, and 2-loop Riccati port-boundary exclusion (NG-IV.215a/b, Core Lean 4 §145 [propext])."
+    roadmap_tier: TIER_S_READY
+    campaign_id: TH01
+    pivots_from:
+      - L0.0.9a_NOGO_COMPOSITE_GHOST_STIFFNESS_PALATINI_SCALARON_NULLITY_SU4_PSEUDOREAL_VOID_AND_PORT_RICCATI_COLLAPSE_NOGO
+    depends_on:
+      - L0.0.8_KELVIN_CIRCULATION_DIPOLE_UNIQUENESS_AND_PREQUANTIZED_KAHLER_TRIAD_THREE_PRIMITIVE_EQUIVALENCE_CLOSURE
+      - L6.0.4_MASTER_ACTION_19_TO_5_ONTOLOGICAL_REDUCTION_AND_FROZEN_L0_TO_L8_PARAMETER_SPINE_CLOSURE
+      - L1.2.5_GV_BLOCH_WILCZEK_ZEE_CURVATURE_INVERSION_STRAIN_NEUTRALITY_AND_INDEPENDENT_SU3_LINK_FIBER_BOUNDARY_CLOSURE
+      - L5.3.11_PATI_SALAM_MINIMAL_RANK5_CHIRAL_UNIQUENESS_SPIN10_SYMMETRIC_INVOLUTION_AND_INDEPENDENT_UEW_CHIRAL_FIBER_BOUNDARY_CLOSURE
+      - L6.1.10_PSI_OHD_BCC_NONPLANAR_BKSF_DUALITY_BOUNDARY_PROJECTIVE_SPIN_COCYCLE_WZW_QUARK_PROVENANCE_AND_IRREDUCIBLE_UV_FERMION_CLOSURE
+      - L1.1.15_TVOR_COADJOINT_CASIMIR_NULLSPACE_DEC_IMPEDANCE_INVARIANCE_KELVIN_NYQUIST_AND_CORE_DELOCALIZATION_BOUNDARY_CLOSURE
+      - L5.2.16_ISOTROPIC_2D4STAR_QUARTIC_DISPERSION_BUBBLE_MATCHING_D6_PATI_SALAM_HIERARCHY_AND_S9_PNGB_FLATNESS_CLOSURE
+      - L5.2.34_EXACT_THOOFT_ANOMALY_MATCHING_PATI_SALAM_A1_EG_MCHM5_DAI_FREED_Z16_AND_QCD_WZW_CLOSURE
+      - L8.1.24_UNIFIED_THREE_SCALE_ZERO_PARAMETER_MASTER_DIELECTRIC_SUSCEPTIBILITY_OPERATOR_AND_SIX_REGIME_CLOSURE
+      - L8.1.31_PRIMORDIAL_CMB_AMPLITUDE_WEYL_SCALARON_UNIFICATION_AND_MUKHANOV_SASAKI_RUNNING_CLOSURE
+      - L8.1.32_CHI_CRYSTALLIZATION_WEAK_QUARTIC_PALATINI_BOUNDARY_AND_SIX_SECTOR_AMY_LPM_KINETIC_BARYOGENESIS_CLOSURE
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - Psi_OhD_BCC
+      - U_SU3_color
+      - U_EW_chiral
+      - Phi_S9_mirror
+      - chi_condensate
+      - h_simp_4d
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: graded_superconnection_equivalence_and_bottom_up_fork_rigidity
+      scale_window: dK_vortoid_cell_to_M_PS_f_EW_and_cosmological_horizon
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "AST 15 pure-BU 0 leaks; SymPy 7/7 0-res; 19=6+2+5+6 registry & 77 UV pols; super-Jacobi 3.55e-14; 3-grid Weyl SU(4)_c FS N_theta=16/20/24 (64 irreps, max dim 4096, 16 real, 48 complex, 0 pseudoreal, err 2.50e-15); 3-grid RK4 Metric vs Palatini slow-roll p=3.84 & <w_osc> (-0.00347 vs 0.33324, p=5.10/4.18); 3-grid RK4 2L Riccati N=128/256/512 p=3.996 (dtc=+0.128824, f_EW 0.5973x, Lambda_DE 0.3568x); 3-grid RK4 growth p=3.97 (0.7323x); Lean 4 §145 [propext]"
+      referee_objections_logged:
+        - "Explicit Gate-3 / Rewriting Disclosure: the Z_2-graded Cartan-Ehresmann / Quillen super-connection D = d + A_plenum is strictly an exact functorial REWRITING_EQUIVALENCE packaging L6.0.4's 19 -> 5 Master Action and L0.0.8's k=1 Kahler dipole over the 3 irreducible UV fibers proven in UV-02..UV-04 (preserving NG-IV.207a..NG-IV.209b, NOT deriving them from a scalar classical fluid). The NATIVE_DERIVATION novelty_delta rests on the four bottom-up exclusion proofs (SU(4)_c zero-pseudoreal Frobenius-Schur theorem, Palatini tri-obstruction, zero-switch dielectric lock, and 2-loop Riccati port-boundary exclusion)."
+        - "Credits Peskin (1980), Kosower (1984), Vafa & Witten (1984), Bourbaki (Lie Groups VIII), Quillen (1985), Weyl (1925), Starobinsky (1980), and Bauer & Demir (2008)."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_254_round163_th01_graded_plenum_superconnection_and_bottom_up_rigidity_closure.py::test_round163_fast_smoke_guard0_lean4_and_pillar1
+        - tests/test_254_round163_th01_graded_plenum_superconnection_and_bottom_up_rigidity_closure.py::test_round163_l009_graded_superconnection_su4_fs_palatini_and_riccati_rigidity
+        - tests/test_254_round163_th01_graded_plenum_superconnection_and_bottom_up_rigidity_closure.py::test_round163_quarantined_confrontations_and_lean_corpus_integrity
+      lean_ref: formal/VPFTCore.lean::graded_plenum_superconnection_su4_zero_pseudoreal_palatini_nullity_and_riccati_rigidity_structural_closure
+  - id: L0.0.10a_NOGO_GHOST_FREE_SLAVNOV_TAYLOR_BREACH_GRIBOV_NEUBERGER_ZERO_OVER_ZERO_FLAT_SPIN2_WEINBERG_WITTEN_COLEMAN_MANDULA_AND_2D_MERMIN_WAGNER_NOGO
+    wbs_path:
+      - L0_Plenum
+      - Eliminations
+      - Universal_Master_Equations_NoGo
+    title: "TH-02 No-Go: Ghost-Free Slavnov-Taylor Breach & Gribov/Neuberger 0/0 Bias (NG-IV.216a), Flat Spin-2 Weinberg-Witten, Mixed Coleman-Mandula, & d <= 2 Mermin-Wagner SSB Collapse (NG-IV.216b)"
+    statement: "Eliminates five structural QFT/GR failure modes strictly in pure-BU dimensionless arithmetic (NOGO_MILESTONE, C-01 AST-quarantined across 24 pure-BU functions, Core Lean 4 §146 [propext] only, 0 sorry, 0 Classical.choice, zero empirical literals): (1) NG-IV.216a (Ghost-Free BRST/Slavnov-Taylor Breach & Gribov/Neuberger 0/0 Obstruction): omitting the non-Abelian ghost-ghost variation breaks nilpotency (s_bad^2 A_0^0 != 0), deforming su(3) structure constants breaks Chevalley-Eilenberg nilpotency (||Q_bad^2||_F = 5.656854 vs. 2.53e-15), dropping Faddeev-Popov ghosts leaves the exact d-dimensional Euclidean Feynman-gauge 3g+4g longitudinal sum -(d-1)/(d-2) x(1-x) nonzero (at d=4, int_0^1 [-(3/2)x(1-x)] dx = -1/4 != 0 vs. +1/4 ghost and pointwise 3g+4g+gh === 0; unphysical longitudinal leak 2 dim G > 0), and on a multi-copy S^1 gauge orbit F(theta) = sin(theta) + 0.8 sin(2 theta) = 0 with 4 roots and alternating signs (+1, -1, +1, -1), the signed Faddeev-Popov sum vanishes identically (Neuberger 0/0 = 0) while restricting to the positive Gribov horizon biases O(theta) = 1 + 0.5 cos(2 theta) by +50.0% (1.5 vs. compact Haar average 1.0); and (2) NG-IV.216b (Weinberg-Witten, Coleman-Mandula, & d <= 2 Mermin-Wagner Obstructions): in the massless brick-wall frame, Lorentz-covariant conserved rank-1 currents forbid |h| > 1/2 (2|Delta J_z| = 4 > 2 for spin-1) and symmetric rank-2 stress tensors forbid |h| > 1 (2|Delta J_z| = 8 > 4 for spin-2), adding a mixed vector-internal matrix B_{0,a} yields [J_{01}, B_{0,a}] outside iso(1,3) (+) g_PS, and exact periodic torus lattice Goldstone variances diverge as (L^2 - 1)/(12 L) in d = 1 (8.125x growth L=8->64) and logarithmically with slope 0.159186 (rel err 1.93e-4 vs. 1/(2 pi)) in d = 2, driving the 2D order-parameter ratio M_2(64)/M_2(8) down to 0.2657 -> 0 so 2D grain walls, horizon sheets, and 1+1D vortex worldsheets cannot sustain continuous SSB."
+    local_status: NOGO_PROVED
+    claim_class: ELIMINATION_NOGO
+    novelty_delta: "Proves exact pure-BU no-go eliminations for ghost-free non-Abelian gauge fixing, deformed Jacobi BRST charges, positive-horizon Gribov truncation & Neuberger 0/0 signed cancellation, flat-space Lorentz-covariant massless spin-2 tensors, mixed bosonic spacetime-internal Lie extensions, and d <= 2 continuous SSB (NG-IV.216a/b, Core Lean 4 §146 [propext])."
+    roadmap_tier: TIER_S_READY
+    campaign_id: TH02
+    nogo_ledger:
+      - NG-IV.216a
+      - NG-IV.216b
+    depends_on:
+      - L0.0.9_GRADED_PLENUM_SUPERCONNECTION_EQUIVALENCE_SU4_FROBENIUS_SCHUR_MCHM5_AND_TEGR_DIELECTRIC_RIGIDITY_CLOSURE
+      - L4.3.21_WEINBERG_SOFT_THEOREMS_BMS_MEMORY_DIELECTRIC_SCREENING_AND_NONLINEAR_4D_DIRAC_BERGMANN_TEGR_CLOSURE
+      - L5.2.33_TWOLOOP_2D4STAR_SUNSET_TI_MATCHING_3LOOP_RG_AB_INITIO_MW_AND_RICCATI_ALPHA_GEW_CLOSURE
+      - L5.3.10_COMPACT_SMG_FINITE_VOLUME_MEASURE_ENTIRETY_ALL_ANOMALY_CLOSURE_AND_OVERLAP_TOPOLOGICAL_PHASE_NOGO
+      - L6.1.9_UNIFIED_NATIVE_SPIN_STATISTICS_4DRP_CPT_MICROCAUSALITY_CAR_CCR_AND_FINKELSTEIN_RUBINSTEIN_CLOSURE
+      - L6.2.26_DISCRETE_ZT_STROBOSCOPIC_COHERENT_STATE_FEYNMAN_PATH_INTEGRAL_CTP_AND_SCHWINGER_DYSON_HIERARCHY_CLOSURE
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - Psi_OhD_BCC
+      - U_SU3_color
+      - U_EW_chiral
+      - chi_condensate
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: brst_bv_lsz_callan_symanzik_weinberg_witten_coleman_mandula_mermin_wagner_nogo
+      scale_window: dK_vortoid_cell_to_continuum_eft_smatrix_and_d_torus_ir
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "AST 24 pure-BU 0 leaks; SymPy 7/7 0-res; su(2) Q^2=0.0, su(3) Q^2=2.53e-15 vs deformed su(3) 5.656854; gluon 3g+4g ST=-1/4 vs ghost +1/4 (pointwise 0); Gribov 4 copies [+1,-1,+1,-1] sum=0 bias=+50.0%; d=1 W1 8.125x (err 4.88e-15); d=2 slope rel err 1.93e-4 & M2(64)/M2(8)=0.2657; Lean 4 §146 [propext]"
+      referee_objections_logged:
+        - "Credits Becchi, Rouet & Stora (1975), Tyutin (1975), Batalin & Vilkovisky (1981), Slavnov (1972), Taylor (1971), Gribov (1978), Neuberger (1987), Lehmann, Symanzik & Zimmermann (1955), Kallen (1952), Lehmann (1954), Cutkosky (1960), Callan (1970), Symanzik (1970), Weinberg & Witten (1980), Coleman & Mandula (1967), Mermin & Wagner (1966), Hohenberg (1967), and Watson (1939)."
+    narrative_role: nogo_theorem
+    verification:
+      pytest_refs:
+        - tests/test_255_round164_th02_brst_bv_lsz_callan_symanzik_weinberg_witten_coleman_mandula_and_mermin_wagner_closure.py::test_round164_fast_smoke_guard0_lean4_and_pillar1
+        - tests/test_255_round164_th02_brst_bv_lsz_callan_symanzik_weinberg_witten_coleman_mandula_and_mermin_wagner_closure.py::test_round164_l0010_master_equations_brst_lsz_cs_ww_cm_and_mw
+      lean_ref: formal/VPFTCore.lean::brst_bv_slavnov_taylor_lsz_optical_callan_symanzik_weinberg_witten_coleman_mandula_and_mermin_wagner_structural_closure
+  - id: L0.0.10_BRST_BV_SLAVNOV_TAYLOR_COMPACT_GRIBOV_BYPASS_LSZ_KALLEN_LEHMANN_OPTICAL_UNITARITY_CALLAN_SYMANZIK_WEINBERG_WITTEN_COLEMAN_MANDULA_AND_MERMIN_WAGNER_CLOSURE
+    wbs_path:
+      - L0_Plenum
+      - Architecture
+      - Universal_Master_Equations
+    title: "TH-02 Closure: Non-Abelian BRST/BV/Slavnov-Taylor & Compact-Haar Gribov Bypass, LSZ/Kallen-Lehmann/Cutkosky Unitarity, Callan-Symanzik RG, Weinberg-Witten/Coleman-Mandula, & Mermin-Wagner (Lean 4 §146)"
+    statement: "Certifies pure bottom-up (CERTIFIED_BU, zero empirical benchmark literals, AST-audited across 24 pure-BU functions, Core Lean 4 §146 [propext] only, 154 #print axioms = 90 Tier-1 / 64 Tier-2, 0 sorry, 0 Classical.choice) all five remaining universal textbook QFT/GR master equations and structural ToE theorems on VPFT's 77-polarization Z_2-graded super-connection architecture (L0.0.9): (1) Non-Abelian BRST/BV/Slavnov-Taylor & Compact-Haar Gribov Bypass: exact sparse 39-odd-jet su(2) Grassmann SymPy proof of s^2 A_mu = s^2 c = s^2 (d_mu c) = s^2 cbar = s^2 B === 0, covariant Yang-Mills curvature s F_01^a = g eps_{abc} F_01^b c^c (s S_YM === 0), and full graded Euler-Lagrange Batalin-Vilkovisky classical master equation (S_BV, S_BV) - d_mu J_BV^mu === 0 (ghost-pair net charge 0, antifield pairing -1, preserving 2+1+0+42+32 = 77 UV polarizations/gen); exact d-dimensional Euclidean Feynman-gauge 1-loop Slavnov-Taylor longitudinal Ward cancellation (cut === 0, pointwise 3g+4g+gh === 0 with 3g+4g = -(d-1)/(d-2) x(1-x) [int -1/4 at d=4] vs. ghost +(d-1)/(d-2) x(1-x) [int +1/4], and scale-free-tadpole-reduced 3g+gh exact weighted total derivative giving (3/2) int_0^1 [(1-2x)^2 - 2x(1-x)] dx === 0 at d=4); Fock-space Chevalley-Eilenberg cohomology H*(su(2)) = [1,0,0,1] (||Q^2||_F = 0.0) and H*(su(3)) = [1,0,0,1,0,1,0,0,1] (||Q^2||_F = 2.53e-15); 3-grid Simpson compact SU(2) Haar moment (N = 16, 32, 64, p = 4.028/4.007, fine err 1.16e-8) and exact Wilson-Bessel I_2/I_1 agreement (6.66e-16), bypassing Neuberger 0/0 and Gribov copy bias (NG-IV.216a); (2) LSZ Reduction, Kallen-Lehmann Positivity, & Cutkosky Optical Unitarity: exact SymPy Dyson pole-residue derivation Z = (1 - Sigma'(m^2))^-1 and LSZ amputation limit, Kallen-Lehmann sum rule Z = 1 - int rho(s) ds in (0, 1), and 1-loop scalar bubble Cutkosky discontinuity matching identical-scalar 2-body phase space; 3-grid identical-scalar subtracted dispersion reconstruction (N = 16, 32, 64, p = 3.982/3.995, fine err 3.77e-11), principal-sheet Kramers-Kronig checks (spacelike 1.41e-18, UHP 4.75e-13, cut boundary 5.34e-17), exact non-perturbative 2->2 optical unitarity (max err 3.33e-16, |S_0| - 1 = 0.0), and 3-grid FD4 LSZ residue (Z = 0.776398, p = 4.003/4.001, fine err 9.00e-10); (3) Callan-Symanzik RG PDE: exact SymPy annihilation under (mu d_mu + p d_p + beta d_g + n gamma) G^(n) === 0 and RG-invariant mass, plus 3-grid RK4 2-loop flow (N = 64, 128, 256, p = 3.999/3.978, invariant drift 1.53e-14); (4) Weinberg-Witten & Coleman-Mandula: brick-wall helicity-flip selection rule paired with linearized coframe local-Lorentz torsion shift (dg = 0, delta T != 0, evading flat rank-2 tensor obstruction) and non-gauge-invariant G_PS Noether color/isospin currents (evading rank-1 clause), plus concrete 13x13 anti-Hermitian real-Lie-algebra matrices verifying orthogonal ranks (10, 21), full internal bracket closure (100 Poincare + 441 Pati-Salam commutators), and all 10x21 = 210 cross-commutators [iso(1,3), g_PS] === 0 (total bosonic dim 31); and (5) Mermin-Wagner-Hohenberg Theorem: exact SymPy d = 1, 2 IR divergence vs. d = 3 finite Lambda, and periodic d-torus lattice variance (L = 8, 16, 32, 64) separating d = 1 (8.125x) and d = 2 (log slope rel err 1.93e-4, M_2(64)/M_2(8) = 0.2657) from convergent d = 3 (1/L order 0.9992/0.9998, extrapolated 0.252730 vs. Watson 0.252731, err 9.93e-7, M_3(inf) = 0.3639). Quarantined empirical confrontations live strictly in L5.2.24b_EFT cl. 25."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: "Completes VPFT's universal textbook QFT/GR master-equation layer across BRST/BV/Slavnov-Taylor + compact-Haar Gribov bypass, LSZ/Kallen-Lehmann/Cutkosky optical unitarity, 2-loop Callan-Symanzik RG, Weinberg-Witten/Coleman-Mandula evasion & compatibility on the 77-pol super-connection, and d <= 2 vs. d = 3 Mermin-Wagner-Hohenberg lattice variance (NG-IV.216a/b, Core Lean 4 §146 [propext])."
+    roadmap_tier: TIER_S_READY
+    campaign_id: TH02
+    pivots_from:
+      - L0.0.10a_NOGO_GHOST_FREE_SLAVNOV_TAYLOR_BREACH_GRIBOV_NEUBERGER_ZERO_OVER_ZERO_FLAT_SPIN2_WEINBERG_WITTEN_COLEMAN_MANDULA_AND_2D_MERMIN_WAGNER_NOGO
+    depends_on:
+      - L0.0.9_GRADED_PLENUM_SUPERCONNECTION_EQUIVALENCE_SU4_FROBENIUS_SCHUR_MCHM5_AND_TEGR_DIELECTRIC_RIGIDITY_CLOSURE
+      - L4.3.21_WEINBERG_SOFT_THEOREMS_BMS_MEMORY_DIELECTRIC_SCREENING_AND_NONLINEAR_4D_DIRAC_BERGMANN_TEGR_CLOSURE
+      - L5.2.33_TWOLOOP_2D4STAR_SUNSET_TI_MATCHING_3LOOP_RG_AB_INITIO_MW_AND_RICCATI_ALPHA_GEW_CLOSURE
+      - L5.3.10_COMPACT_SMG_FINITE_VOLUME_MEASURE_ENTIRETY_ALL_ANOMALY_CLOSURE_AND_OVERLAP_TOPOLOGICAL_PHASE_NOGO
+      - L6.1.9_UNIFIED_NATIVE_SPIN_STATISTICS_4DRP_CPT_MICROCAUSALITY_CAR_CCR_AND_FINKELSTEIN_RUBINSTEIN_CLOSURE
+      - L6.2.26_DISCRETE_ZT_STROBOSCOPIC_COHERENT_STATE_FEYNMAN_PATH_INTEGRAL_CTP_AND_SCHWINGER_DYSON_HIERARCHY_CLOSURE
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - Psi_OhD_BCC
+      - U_SU3_color
+      - U_EW_chiral
+      - chi_condensate
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: brst_bv_lsz_callan_symanzik_weinberg_witten_coleman_mandula_mermin_wagner
+      scale_window: dK_vortoid_cell_to_continuum_eft_smatrix_and_d_torus_ir
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: "AST 24 pure-BU 0 leaks; SymPy 7/7 0-res (39-odd-jet YM BV, d-dim ST 3g+4g+gh=0, Dyson LSZ, 100+441+210 Lie closure); su(2) Q^2=0.0 [1,0,0,1]; su(3) Q^2=2.53e-15 [1,0,0,1,0,1,0,0,1] vs bad 5.657; Haar p=4.028/4.007 (err 1.16e-8, Bessel 6.66e-16); Gribov 4 copies sum=0 bias=+50%; disp p=3.982/3.995 (err 3.77e-11; KK 1.41e-18 / 4.75e-13 / 5.34e-17); optical err=3.33e-16 (|S|-1=0.0); LSZ Z=0.776398 p=4.003/4.001 (err 9.00e-10); CS p=3.999/3.978 (drift 1.53e-14); MW d=1 8.125x, d=2 slope err 1.93e-4, d=3 extrap 0.252730 (err 9.93e-7, p=0.9992/0.9998); Lean 4 §146 [propext]"
+      referee_objections_logged:
+        - "Applies textbook BRST/BV, Slavnov-Taylor, Gribov-Neuberger, LSZ/Kallen-Lehmann/Cutkosky, Callan-Symanzik, Weinberg-Witten, Coleman-Mandula, and Mermin-Wagner-Hohenberg theorems natively to VPFT's 77-pol super-connection and TEGR coframe without touching deferred pure-math continuum postulates M-01..M-05."
+        - "Credits Becchi, Rouet & Stora (1975), Tyutin (1975), Batalin & Vilkovisky (1981), Slavnov (1972), Taylor (1971), Gribov (1978), Neuberger (1987), Lehmann, Symanzik & Zimmermann (1955), Kallen (1952), Lehmann (1954), Cutkosky (1960), Callan (1970), Symanzik (1970), Weinberg & Witten (1980), Coleman & Mandula (1967), Mermin & Wagner (1966), Hohenberg (1967), and Watson (1939)."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_255_round164_th02_brst_bv_lsz_callan_symanzik_weinberg_witten_coleman_mandula_and_mermin_wagner_closure.py::test_round164_fast_smoke_guard0_lean4_and_pillar1
+        - tests/test_255_round164_th02_brst_bv_lsz_callan_symanzik_weinberg_witten_coleman_mandula_and_mermin_wagner_closure.py::test_round164_l0010_master_equations_brst_lsz_cs_ww_cm_and_mw
+        - tests/test_255_round164_th02_brst_bv_lsz_callan_symanzik_weinberg_witten_coleman_mandula_and_mermin_wagner_closure.py::test_round164_quarantined_confrontations_and_lean_corpus_integrity
+      lean_ref: formal/VPFTCore.lean::brst_bv_slavnov_taylor_lsz_optical_callan_symanzik_weinberg_witten_coleman_mandula_and_mermin_wagner_structural_closure
+
+

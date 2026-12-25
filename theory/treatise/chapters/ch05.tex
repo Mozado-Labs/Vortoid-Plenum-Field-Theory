@@ -1,0 +1,359 @@
+% =============================================================================
+% Chapter 5 — Topological S^3 Vortex Solitons, BPS-Skyrme, & Quenched Cornell/DGLAP
+% Paired 1:1 with Appendix E (Complete Analytical Proofs)
+% =============================================================================
+\chapter{Topological \texorpdfstring{$S^3$}{S3} Vortex Solitons, BPS-Skyrme, \& Quenched Cornell/DGLAP}\label{ch:05}
+
+\scalelocator{-18}{-14}{\hyperref[ch:03]{Ch.~3}--\hyperref[ch:04]{Ch.~4}}{How do knotted, collective $S^3$ vortex filaments reproduce quantized spin-$1/2$ BPS-Skyrme hadrons, nuclear cluster resonances, linear Cornell quark confinement, and 2-loop DGLAP scaling violations---while cleanly separating pure bottom-up theorems from Clay's 4D Yang--Mills mass gap?}
+
+% -----------------------------------------------------------------------------
+% Beat 2 — Plain-Language Physical Mechanism & Analogy vs. Exact Law
+% -----------------------------------------------------------------------------
+\section{Knotted Vortices as Stable Particles and Color Flux Tubes}\label{sec:ch05-intuition}
+
+Chapters~\ref{ch:03} and~\ref{ch:04} built the quiescent crystalline vacuum: a bipartite 12-center Vortoid foam $\TVor = (2,14,24,12)$ with equilibrium pitch $\xeqStar = \valXeqStar$ supporting isotropic acoustic waves and gapped optical bands. Matter particles cannot be tiny static blemishes jammed into a single Voronoi cell; as we prove first, single-cell locking destroys topological charge identically. Instead, elementary hadrons and topological nuclei emerge as \emph{collective, multi-cell knots} of the fluid's local orientation field $N : \mathbb{R}^3 \to \mathrm{SU}(2) \cong S^3$ spanning core radii $\ellD \ge 2 d_K$~\cite{skyrme1961,kamchatnov1982}.
+
+Four physical mechanisms work together across the hadronic decades ($10^{-18}$--$10^{-14}\,\mathrm{m}$):
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Collective $S^3$ topology and $O(3)$ antimatter symmetry.} Wrapping $\mathbb{R}^3 \cup \{\infty\} \cong S^3$ around the internal $\mathrm{SU}(2)$ frame creates integer-charged defects ($B = Q \in \mathbb{Z}$) with conserved Moffatt--Hopf helicity $\HB = 4\pi^2 B$. Full orthogonal $O(3)$ Procrustes frame gauging makes antimatter ($Q = -1$) strictly degenerate with matter ($Q = +1$).
+  \item \textbf{Hydrodynamic BPS-Skyrme stabilization.} A bare gradient field shrinks to zero size by Derrick's virial theorem~\cite{derrick1964}. Exact 3-Clebsch fluid hydrodynamics supplies both the quartic vorticity term $\mathcal{E}_4$ and the sextic topological-density term $\mathcal{E}_6$~\cite{adam_sanchez_wereszczynski2010}, locking a finite radius, IR-finite rotor inertia $\LamRot$, zero long-range dilaton fifth force, and spin-$1/2$ Finkelstein--Rubinstein quantization~\cite{finkelstein_rubinstein1968,adkins_nappi_witten1983}.
+  \item \textbf{Confined 4D $\mathrm{SU}(3)_c$ gauge dynamics and the mass-gap boundary.} Pure lattice Yang--Mills theory satisfies universal Osterwalder--Seiler reflection positivity at all couplings~\cite{osterwalder_seiler1978}, Vafa--Witten parity conservation~\cite{vafa_witten1984}, and an analytic $V = \infty$ strong-coupling mass gap---while honestly separating that analytic disk from the physical weak-coupling cellular point $\betaUV = \valOSBetaUV$.
+  \item \textbf{Quenched Cornell confinement, quarkonia, and 2-loop DGLAP.} Across large $16^4$ $\mathbb{Z}^4$ lattices and native $2D_4^*$ / $\mathcal{T}_{\mathrm{Kel}}\times\mathbb{Z}_4$ complexes, quenched $\mathrm{SU}(3)_c$ flux tubes produce universal linear confinement ($r_0\sqrt{\sigmaString} = \valUthreeRZerSqrtSig$)~\cite{necco_sommer2002}, Breit--Fermi $c\bar{c}/b\bar{b}$ splittings~\cite{eichten1978}, and 2-loop DGLAP Bjorken scaling violations~\cite{altarelli_parisi1977,curci_furmanski_petronzio1980}.
+\end{enumerate}
+
+\begin{vpftanalogy}[Analogy vs.\ Exact Law: Linked Smoke Rings vs.\ Quantized $S^3$ Skyrmions]
+\textbf{Helpful picture:} Picture two smoke rings passing through each other's holes like links in a chain. Even in a frictionless fluid, the linked configuration cannot unlink without cutting the filaments; its total ``linkedness'' stays locked as an exact topological integer ($\mathrm{Lk} = 1$). Now smooth that linked flow out across several lattice cells into a compact spherical knot whose outer fluid matches the vacuum at infinity.
+
+\medskip
+\noindent\textbf{Where the analogy ends:} Ordinary smoke rings in air drift apart, dissipate via viscosity, and obey classical integer angular momentum. VPFT's $S^3$ soliton is stabilized against both collapse and dissipation by its exact Generalized BPS-Skyrme energy ($\mathcal{E}_2 + \mathcal{E}_4 + \mathcal{E}_6 + V$), carries strictly zero monopole flux ($< \valMQVortMonoMax$), and admits spin-$1/2$ quantization only because the fundamental group $\pi_1(\mathrm{SO}(3)) = \mathbb{Z}_2$ gives a $-1$ phase under a $2\pi$ spatial rotation~\cite{finkelstein_rubinstein1968}.
+\end{vpftanalogy}
+
+Figure~\ref{fig:ch05-3d-hopfion-skyrmion} illustrates the three-dimensional linked tubular geometry of the stereographic $S^3 \to \mathbb{R}^3$ Hopf fibration alongside a $270^\circ$ cutaway of the finite-radius $Q=1$ baryon-density core.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch05_fig01_3d_s3_hopfion_vortex_fibers_and_skyrmion_shell.pdf}
+  \caption{\textbf{Three-dimensional $S^3$ Hopfion vortex fibration and $Q=1$ Skyrmion baryon core.}
+  (a)~Three exact preimage fibers of the stereographic Hopf map $S^3 \to \mathbb{R}^3$ lying on nested Villarceau tori (sky, amber, teal) together with the central straight fiber (navy): every pair links exactly once ($\mathrm{Lk} = 1$), encoding quantized Moffatt--Hopf helicity $\HB = 4\pi^2 B$.
+  (b)~Shaded $270^\circ$ cutaway of the collective $Q=1$ Skyrmion baryon-density core spanning $\ellD \ge 2 d_K$, exposing the smooth radial peak $\Btop(r)$ at the origin.
+  (c)~Radial chiral profile $f(r)/\pi$ and normalized baryon density $\Btop(r)/\Btop(0)$ (Theorem~\ref{thm:ch05-collective-s3-bogomolnyi-and-o3-cpt}).}
+  \label{fig:ch05-3d-hopfion-skyrmion}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 5.2 — Collective S^3 Bogomol'nyi Bound, O(3) CPT, & Multi-Q Hessians
+% -----------------------------------------------------------------------------
+\section{Collective \texorpdfstring{$S^3$}{S3} Defects, \texorpdfstring{$O(3)$}{O(3)} CPT, and Multi-\texorpdfstring{$Q$}{Q} Stability}\label{sec:ch05-collective-s3}
+
+We begin with the sharp uniqueness obstructions that rule out single-cell defects, periodic-torus charge isolation, and unstabilized Derrick collapse~\cite{derrick1964}.
+
+\begin{vpftnogo}[B1]{Single-Cell Pitch Locking, Periodic-$\mathbb{T}^3$ Frustration, \& $\mathcal{E}_2+V$ Collapse}
+\begin{proposition}[Defect Scale, Torus Trace, \& Derrick Obstructions (\texttt{L3.1.2}, \texttt{NG-IV.125a})]\label{prop:ch05-pitch-locking-periodic-and-collapse-nogo}
+\badgeNoGo{B1} \hfill \proofref{proof:prop-ch05-pitch-locking-periodic-and-collapse-nogo}{App.~E.1} \quad
+\ghPy{src/pft5/constrained_3d_hessian} \ghTest{tests/test_03_multiscale_defect} \ghTest{tests/test_19_constrained_3d_hessian_and_cosserat} \ghLean{7437}{L7437}
+
+\medskip
+\noindent Three naive cellular soliton constructions fail strictly:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Single-Cell Pitch Aliasing (\texttt{L3.1.2}):} Setting $\ellD = d_K$ aliases the 24-port Voronoi stencil onto discrete topological degree $Q_h = 0$ (whereas $\ellD \ge 2 d_K$ resolves $Q_h = 1$ cleanly). Likewise, finite-box clamping inflates core energies at $O(1/R_{\mathrm{out}})$.
+  \item \textbf{Periodic-$\mathbb{T}^3$ Frustration:} On a periodic 3-torus of side $L = 16$ ($N = 32$ grid), no nonzero topological charge admits a zero-energy carrier-pitch trace; the exact Cauchy--Schwarz identity yields a strict lower bound $E_{\mathrm{pitch}} \ge \valTorusFrustLB$ (actual energy $\valTorusFrustEnergy > 0$).
+  \item \textbf{No-Skyrme Derrick Collapse (\texttt{NG-IV.125a}):} Dropping both higher-derivative stabilizers ($\mathcal{E}_4 = \mathcal{E}_6 = 0$) leaves $E(\lambda) = \lambda E_2 + \lambda^3 E_V$ under spatial radius dilation $N_\lambda(\mathbf{x}) = N(\mathbf{x}/\lambda)$, so $E'(1) = E_2 + 3 E_V > 0$ strictly (Core Lean~4 \S93) and every finite knot collapses to $\lambda \to 0$~\cite{derrick1964}.
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+Resolving single-cell aliasing by working at collective scale $\ellD \ge 2 d_K$ (and $\ge 4 d_K$ for smooth discrete Hessians) yields the exact 3D Bogomol'nyi bound, full $O(3)$ antimatter degeneracy, and strictly positive-definite tangent Hessians.
+
+\begin{vpfttheorem}{Collective $S^3$ Bogomol'nyi Bound, Discrete $\mathcal{G}_P$ Hessians, \& $O(3)$ CPT}
+\begin{theorem}[Unfrustrated $S^3$ Solitons, Positive Tangent Hessians, \& Exact $E(+1) = E(-1)$]\label{thm:ch05-collective-s3-bogomolnyi-and-o3-cpt}
+\badgePureBU \hfill \proofref{proof:thm-ch05-collective-s3-bogomolnyi-and-o3-cpt}{App.~E.1} \quad
+\ghPy{src/pft5/gauged_defect_lattice} \ghPy{src/pft5/audit_closures_and_photon_uv} \ghTest{tests/test_03_multiscale_defect} \ghTest{tests/test_06_gauged_defect_lattice} \ghTest{tests/test_19_constrained_3d_hessian_and_cosserat} \ghTest{tests/test_34_audit_closures_and_photon_uv}
+
+\medskip
+\noindent For collective $S^3$ fields $N : \mathbb{R}^3 \to \mathrm{SU}(2)$ resolved across $\TVor$ at scale $\ellD \ge 2 d_K$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Global 3D Bogomol'nyi Bound:} The dimensionless single-core BPS energy saturates $e_* = 7/(8\pi^2)$ strictly with exact rest-frame equipartition $E_B = E_V = E_0/2$ and resolved port degree $Q_h = 1$ for all $\ellD/d_K \ge 2$.
+  \item \textbf{3D Kuhn FE \& Port-Graph $\mathcal{G}_P$ Hessians:} At $\ellD = 4 d_K$, constrained Riemannian Newton--CG relaxation on the 3D discrete port graph $\mathcal{G}_P$ ($1{,}008$ tangent DOFs) converges to energy $E = \valGPHessEnergy$ with max port gradient $\valGPHessGrad$, Hessian symmetry residual $\valGPHessSymErr$, and strictly positive lowest eigenvalues $\lambda_{\min}^{\mathrm{mass}} = \valGPHessLamMinMass$ ($\lambda_{\min}^{\mathrm{raw}} = \valGPHessLamMinRaw > 0$); Kuhn FE meshes yield analogous strict stability.
+  \item \textbf{$\mathrm{SO}(3)$ Frame Covariance \& Symbolic $O(3)$ CPT:} On a $180^\circ$-rotated $Q = +1$ core, omitting carrier-pitch alignment leaves an artificial barrier (residual $\valOthreeUngaugedE$), whereas $\mathrm{SO}(3)$ Procrustes gauging ($\det R = +1$, orthogonality error $\valOthreeOrthoErr$) collapses the residual to $\valOthreeGaugedE$, matching the unrotated baseline ($\valOthreeUnrotE$). Extending pitch covariance symbolically to full $O(3)$ ($R_+ = +I_3$ vs.\ $R_- = -I_3$, $\det R = -1$) proves exact $E(+1) = E(-1)$ antimatter degeneracy (0 SymPy residual).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Extending from $Q = 1$ to multi-soliton nuclei ($Q = 2, 3$) confirms both sub-additive Kalb--Ramond--Hopf vorticity binding (with exact zero monopole flux) and positive 3D non-radial Riemannian tangent Hessians.
+
+\begin{vpfttheorem}{Multi-Soliton $Q = 2, 3$ KR--Hopf Vorticity \& 3D Non-Radial Hessians}
+\begin{theorem}[Zero-Monopole $O(r^{-3})$ Vorticity \& Multi-$Q$ Riemannian Stability]\label{thm:ch05-multi-q-kr-vorticity-and-3d-hessians}
+\badgePureBU \hfill \proofref{proof:thm-ch05-multi-q-kr-vorticity-and-3d-hessians}{App.~E.1} \quad
+\ghPy{src/pft5/multi_q_kr_vorticity_hill_envelope_and_hessians} \ghTest{tests/test_83_multi_q_kr_vorticity_hill_envelope_and_hessians} \ghLean{941}{L941}
+
+\medskip
+\noindent For arbitrary topological degree $Q \in \{1, 2, 3\}$ on $\mathbb{R}^3$ (machine-checked jet locks in Core Lean~4 \S8):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Zero-Monopole Coulomb Vorticity:} Radial Coulomb projection annihilates $1/r$ and $1/r^2$ tails identically across all three spherical components for arbitrary $Q$ (max monopole flux residual $\valMQVortMonoMax$). Infinite-$\mathbb{R}^3$ Chebyshev pseudospectral solves ($N_u = 48 \to 64$) match the exact $Q=1$ integral $4\pi^2/3$ to $\valMQVortQoneErr$ and yield pure $O(r^{-3})$ dipolar far-field RMS slopes ($\valMQVortSlopeQone$, $\valMQVortSlopeQtwo$, $\valMQVortSlopeQthree$ for $Q = 1, 2, 3$).
+  \item \textbf{Sub-Additive Binding \& 3D Multi-$Q$ Hessians:} Integrated topological vorticity is strictly sub-additive: $\valMQVortDeficitQtwoPct\%$ deficit for $Q = 2$ and $\valMQVortDeficitQthreePct\%$ for $Q = 3$. On a 169-vertex / 507-DOF graded Fibonacci--Delaunay complex, non-radial $Q = 1, 2, 3$ solitons converge with zero unwinding and strictly positive Lanczos tangent Hessians ($\lambda_{\min} \ge 0.0366 > 0$).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch05-o3-vorticity} contrasts the $\mathrm{SO}(3)$ Procrustes frame-alignment cure on a $180^\circ$-rotated $Q = +1$ core against ungauged mismatch alongside the sub-additive KR--Hopf vorticity binding and dipolar far-field decay slopes across $Q = 1, 2, 3$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch05_fig02_o3_procrustes_cpt_and_multi_q_vorticity.pdf}
+  \caption{\textbf{$\mathrm{SO}(3)$ Procrustes frame alignment and multi-soliton KR--Hopf vorticity.}
+  (a)~Energy residual above the exact BPS floor for an unrotated $Q=+1$ core ($\valOthreeUnrotE$, teal), an ungauged $180^\circ$-rotated $Q=+1$ core ($\valOthreeUngaugedE$, crimson), and the $\mathrm{SO}(3)$ Procrustes-gauged core ($\valOthreeGaugedE$, sky; Theorem~\ref{thm:ch05-collective-s3-bogomolnyi-and-o3-cpt}). Badge notes the positive discrete $\mathcal{G}_P$ Hessian floor ($\lambda_{\min}^{\mathrm{mass}} = \valGPHessLamMinMass$).
+  (b)~Sub-additive topological vorticity binding deficit $I_{\mathrm{vort}}(Q)/[Q\,I_{\mathrm{vort}}(1)] - 1$ for $Q = 1, 2, 3$ ($\valMQVortDeficitQtwoPct\%$ at $Q=2$, $\valMQVortDeficitQthreePct\%$ at $Q=3$) and pure $O(r^{-3})$ far-field dipole slopes (Theorem~\ref{thm:ch05-multi-q-kr-vorticity-and-3d-hessians}).}
+  \label{fig:ch05-o3-vorticity}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 5.3 — Hydrodynamic BPS-Skyrme, Noether D-Term, & S^3 Rotor Spin-1/2
+% -----------------------------------------------------------------------------
+\section{Hydrodynamic BPS-Skyrme, Universal \texorpdfstring{$D$}{D}-Term, and Spin-\texorpdfstring{$1/2$}{1/2} Quantization}\label{sec:ch05-bps-skyrme}
+
+Rather than postulating Skyrme's quartic and sextic terms ad hoc~\cite{skyrme1961,adam_sanchez_wereszczynski2010}, VPFT derives the complete Generalized BPS-Skyrme functional bottom-up from 3-Clebsch / Pauli--Hopf fluid kinematics, establishing exact equivalence between inertial and gravitational mass with zero long-range dilaton fifth force.
+
+\begin{vpfttheorem}{3-Clebsch Hydro-Skyrme Equivalence, Derrick Lock, \& Zero Fifth Force}
+\begin{theorem}[Generalized BPS-Skyrme Action, $\HB = 4\pi^2 B$, \& $m_{\mathrm{in}} = m_{\mathrm{grav}}$]\label{thm:ch05-hydro-skyrme-equivalence-and-derrick-lock}
+\badgePureBU \hfill \proofref{proof:thm-ch05-hydro-skyrme-equivalence-and-derrick-lock}{App.~E.2} \quad
+\ghPy{src/pft5/dag_staged_cert_bu_closures} \ghTest{tests/test_33_matter_foundations_theorems} \ghTest{tests/test_41_audit_remediation_and_bps_skyrme_repairs} \ghTest{tests/test_99_dag_staged_cert_bu_closures}
+
+\medskip
+\noindent From incompressible 3-Clebsch / Pauli--Hopf fluid kinematics coupled to the canonical 4-form ($w = -1$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Bottom-Up Hydro-Skyrme Equivalence:} Curved-tetrad Kalb--Ramond duality ($16/16$ stress components), Pauli--Bohm--Clebsch kinetic tripartition on $\mathbb{C}^2\setminus\{0\}$, and the Kamchatnov--Hopf Euler map~\cite{kamchatnov1982} reproduce the exact 4-term Generalized BPS-Skyrme energy $\mathcal{E}_{\mathrm{sol}} = \mathcal{E}_2 + \mathcal{E}_4 + \mathcal{E}_6 + V$ (zero symbolic residual across all Euler--Lagrange equations) with quantized baryon helicity $\HB = 4\pi^2 B$.
+  \item \textbf{Derrick Lock, IR-Finite Inertia, \& Zero Fifth Force:} The composite action obeys the exact virial balance $E_2 - E_4 - 3 E_6 + 3 E_V = 0$ with positive radial curvature $E''(1) = 2 E_4 + 12 E_6 + 6 E_V = 2 E_2 + 6 E_6 + 12 E_V > 0$. Removing the retired scalar dilaton eliminates any long-range scalar fifth force identically and locks exact relativistic equivalence $m_{\mathrm{inertial}} = E_0/\cop^2 = m_{\mathrm{grav}}$ with zero von Laue anomaly.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Next, we vary the curved-tetrad action $S_{\mathrm{sol}}[N; e]$ directly in 16 components, importing the Adam--Garc\'ia~Mart\'in-Caro--Naya--Wereszczy\'nski Noether stress-moment hierarchy~\cite{adam_garcia_naya_wereszczynski2024} under explicit hypothesis governance and verifying exact dimensionless scale invariance.
+
+\begin{vpfttheorem}{Curved-Tetrad Skyrme Stress, Universal $D$-Term, \& Scale Invariance}
+\begin{theorem}[16-Component Variation, Universal $D$-Term, \& Dimensionless Decoupling]\label{thm:ch05-native-skyrme-noether-dterm-and-scale-invariance}
+\badgeImportBU \hfill \proofref{proof:thm-ch05-native-skyrme-noether-dterm-and-scale-invariance}{App.~E.2} \quad
+\ghPy{src/pft5/single_field_partition_and_native_maxwell_skyrme_closure} \ghTest{tests/test_43_modern_simplicial_and_soliton_closures} \ghTest{tests/test_92_single_field_partition_and_native_maxwell_skyrme_closure} \ghTest{tests/test_160_round70_l320_skyrme_bridge_retirement_buckingham_si_gauge_and_scale_free_bu_promotions} \ghLean{6990}{L6990} \ghLean{7437}{L7437} \ghLean{4528}{L4528}
+
+\medskip
+\noindent\emph{Import contract (\cite{adam_garcia_naya_wereszczynski2024}):} Requires a stationary 3D Skyrme-type soliton in Derrick virial equilibrium with finite spatial stress moments and vanishing boundary flux (verified directly below; machine-checked in Core Lean~4 \S52, \S90, and \S93):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Native 16-Component Curved Variation:} Direct tetrad variation satisfies $e^{-1}\partial\mathcal{L}_{\mathrm{sol}}/\partial e^A{}_\mu = e_A{}^\nu T^{\mathrm{sol}}_\nu{}^\mu$ to $\valSkyrmeStressErr$, off-shell local $\mathrm{SO}^+(1,3)$ symmetry $T^{\mathrm{sol}}_{[AB]} = 0$ to $\valSkyrmeLorentzErr$, and curved diffeomorphism conservation $\nabla_\mu T^\mu{}_\nu = 0$ to $\valSkyrmeDiffeoErr$.
+  \item \textbf{Universal $D$-Term Identity:} On the canonical $\mu_V = 0$ BVP ($M = \valSkyrmeCanonMass$, $D = \valSkyrmeCanonDTerm$), Derrick/von Laue closure holds to $\valSkyrmeDerrickErr$ and the parameter-independent identity $\operatorname{Tr}(\Lambda_{ab}) = 2 M \langle r^2\rangle_{\mathrm{mass}} + 9 D/(2M)$ holds to $\valSkyrmeUnivDTermErr$.
+  \item \textbf{Scale-Free Decoupling \& Hadronic Ratios:} Fixed-mesh 2nd-order finite-difference BVP solves ($N_{\mathrm{fd}} \in \{200, 400, 800\}$) converge at order $p = \valScaleFreeFDBVPOrder$, and four independent dimensionful $(f_\pi, e_S)$ solves share an identical dimensionless ratio $D/(M^2\langle r^2\rangle)$ to spread $\valScaleFreeSpread$---zero empirical MeV input required. Under conditional HLS/KSRF matching ($a_{\mathrm{HLS}} = 2$), $g_\rho$ cancels giving $\epsilon_6 = \valScaleFreeEpsSixWZW$ ($= 9/2$), while 1-loop constituent chiral-quark expansion exposes the destabilizing symmetric ratio $c_{4,\mathrm{sym}}/c_{4,\mathrm{comm}} = \valScaleFreeSymCommRatio$ requiring vector-meson or hydrodynamic stabilization.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Finally, rotating the soliton collectively as $N(\mathbf{x}, t) = A(t) N_0(\mathbf{x}) A(t)^\dagger$ connects the spinor Belinfante--Rosenfeld stress tensor~\cite{belinfante1940} directly to the $S^3$ Laplace--Beltrami rotor and Finkelstein--Rubinstein spin-$1/2$ quantization~\cite{finkelstein_rubinstein1968,adkins_nappi_witten1983}.
+
+\begin{vpfttheorem}{Curved Belinfante--Rosenfeld Stress \& $S^3$ Spin-$1/2$ Rotor}
+\begin{theorem}[Lorentz-Force Closure, $S^3$ Inertia Partition, \& FR Fermion Tower]\label{thm:ch05-belinfante-dirac-stress-and-s3-rotor}
+\badgePureBU \hfill \proofref{proof:thm-ch05-belinfante-dirac-stress-and-s3-rotor}{App.~E.2} \quad
+\ghPy{src/pft5/native_gauged_kd_belinfante_stress_and_s3_rotor_closure} \ghTest{tests/test_93_native_gauged_kd_belinfante_stress_and_s3_rotor_closure}
+
+\medskip
+\noindent Varying the coupled curved-tetrad Dirac action and quantizing collective $S^3$ rotations yield:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Belinfante--Rosenfeld Stress \& Lorentz Force:} The 16-component curved Dirac stress matches the symmetrized Belinfante--Rosenfeld tensor~\cite{belinfante1940} to $\valBelinfSymErr$ (off-shell Rosenfeld identity $\valBelinfRosenErr$; Dirac current identity $\valBelinfCurrErr$), satisfying exact covariant balance $\nabla_\mu T^{\mu\nu}_{\mathrm{Dirac}} = +F^{\nu\alpha} J_\alpha^{\mathrm{Dirac}}$ that cancels the electromagnetic force identically.
+  \item \textbf{$S^3$ Laplace--Beltrami Rotor \& Spin-$1/2$ Tower:} Canonical collective-coordinate quantization yields $H_{\mathrm{rot}} = \mathbf{J}^2/(2\LamRot)$ with exact $\mathrm{SU}(2)_L \times \mathrm{SU}(2)_R$ Casimir spectrum and 3-grid converged canonical inertia partition $\LamRot = \Lambda_2 + \Lambda_4 + \Lambda_6 = \valRotorLamTwo + \valRotorLamFour + \valRotorLamSix = \valRotorLamTot$ (drift $\valRotorGridDrift$). Because $B = 1$ carries Finkelstein--Rubinstein phase $(-1)$ under $2\pi$ rotation~\cite{finkelstein_rubinstein1968}, only half-integer spins $J = I \in \{1/2, 3/2, 5/2, \ldots\}$ survive (nucleon, $\Delta$, multiplicities $4, 16, 36$).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch05-derrick-dterm} compares the Derrick-stabilized BPS-Skyrme potential against the collapsing $\mathcal{E}_2+V$ foil alongside the $O(h^2)$ BVP convergence, scale-invariant $D$-term, and $(\Lambda_2,\Lambda_4,\Lambda_6)$ rotor inertia partition.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch05_fig03_bps_skyrme_derrick_virial_and_universal_dterm.pdf}
+  \caption{\textbf{BPS-Skyrme Derrick stabilization, $O(h^2)$ BVP convergence, and $S^3$ rotor inertia.}
+  (a)~Exact rescaling energy $E(\lambda)/E(1)$: the pure $\mathcal{E}_2 + V$ foil (\texttt{NG-IV.125a}, dashed crimson) has strictly positive slope $E'(1) = E_2 + 3 E_V > 0$ and collapses monotonically to $\lambda \to 0$, whereas the full Generalized BPS-Skyrme functional (teal) locks a convex minimum at $\lambda = 1$ (Proposition~\ref{prop:ch05-pitch-locking-periodic-and-collapse-nogo} and Theorem~\ref{thm:ch05-hydro-skyrme-equivalence-and-derrick-lock}).
+  (b)~Canonical $S^3$ collective rotor inertia partition ($\Lambda_2 = \valRotorLamTwo$, $\Lambda_4 = \valRotorLamFour$, $\Lambda_6 = \valRotorLamSix$; total $\LamRot = \valRotorLamTot$; Theorem~\ref{thm:ch05-belinfante-dirac-stress-and-s3-rotor}). Badge reports 3-grid FD BVP convergence order $p = \valScaleFreeFDBVPOrder$ and 4-scale $D/(M^2\langle r^2\rangle)$ invariance ($\valScaleFreeSpread$; Theorem~\ref{thm:ch05-native-skyrme-noether-dterm-and-scale-invariance}).}
+  \label{fig:ch05-derrick-dterm}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 5.4 — Confined 4D SU(3)_c, Strong CP, & Osterwalder-Seiler Boundary
+% -----------------------------------------------------------------------------
+\section{Confined 4D \texorpdfstring{$\mathrm{SU}(3)_c$}{SU(3)c} Lattice Dynamics and the Mass-Gap Boundary}\label{sec:ch05-su3-massgap}
+
+The microscopic twin-odd $\mathrm{SU}(3)_c$ commutant of Chapter~\ref{ch:03} feeds directly into non-perturbative 4D lattice Yang--Mills dynamics. Here we separate clearly what is proved unconditionally at finite $d_K$ from the open continuum Clay Millennium problem (\texttt{M-01}).
+
+\begin{vpfttheorem}{4D $\mathrm{SU}(3)_c$ Heat-Bath, Microcanonical OR, \& Bipartite Strong-CP Nullity}
+\begin{theorem}[Confined Creutz Ratios, APE $0^{++}$ Glueball, \& CKM $\delta\theta_{\mathrm{QCD}} \approx 0$]\label{thm:ch05-su3-heatbath-overrelaxation-rg-and-strong-cp}
+\badgePureBU \hfill \proofref{proof:thm-ch05-su3-heatbath-overrelaxation-rg-and-strong-cp}{App.~E.3} \quad
+\ghPy{src/pft5/dag_round57_multivolume_su3_overrelaxation_rg_ckm_theta_and_skyrme_clusters} \ghTest{tests/test_139_round49_ns_skyrme_su3_heatbath_strong_cp_and_cluster_closures} \ghTest{tests/test_147_round57_multivolume_su3_overrelaxation_rg_ckm_theta_and_skyrme_clusters} \ghLean{2841}{L2841} \ghLean{3394}{L3394}
+
+\medskip
+\noindent Strictly dimensionless pure bottom-up 4D $\mathrm{SU}(3)_c$ lattice and bipartite-flavor checks (Core Lean~4 \S31 and \S39) verify:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Heat-Bath, Microcanonical OR, \& APE Smearing:} Strong-coupling 1-plaquette Haar quadrature matches $\beta = 1.5$ to $\valRfortyNineScErr\%$. Across confined couplings, Creutz string-tension ratios remain strictly positive ($\chiCreutz = \valRfortyNineChiFourFive$ at $\beta = 4.5$, $\valRfortyNineChiFiveFour$ at $\beta = 5.4$ on $L = 4$, effective $0^{++}$ mass $a m_{0^{++}} = \valRfortyNineMZeroPP$). Exact $\mathrm{SU}(2)$-subgroup microcanonical overrelaxation preserves the Wilson action to $|\Delta S_W| = \valRfiftySevenORdS$, SVD polar projection preserves unitarity to $\valRfiftySevenPolarUnitErr$, and 2-step spatial APE smearing is gauge-invariant to $\valRfiftySevenAPEErr$.
+  \item \textbf{Vafa--Witten Parity \& Bipartite CKM Strong-CP Lock:} In a vector-like Euclidean gauge theory with positive fermion measure at $\theta_{\mathrm{bare}} = 0$, pure-YM 4D clover topology satisfies $Q(P U) = -Q(U)$ to $\valRfortyNineQParityErr$ with strictly positive Vafa--Witten free-energy penalty $\Delta F = \valRfortyNineVWDF > 0$~\cite{vafa_witten1984}. For positive-definite Hermitian bipartite quark Yukawa matrices ($M_u = M_u^\dagger > 0$, $M_d = M_d^\dagger > 0$, with a real parity-symmetric electroweak VEV) reproducing Jarlskog invariant $J_{\mathrm{CKM}} = \valRfiftySevenJCKM$, tree-level $\arg\det(M_u M_d) = 0$ (Hermiticity alone leaves $\{0,\pi\}$; positivity selects $0$) and induced radiative drift stays at $\delta\theta_{\mathrm{QCD}} = \valRfiftySevenDeltaTheta$ (versus $\valRfiftySevenNonHermTheta$ for a non-Hermitian foil).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Osterwalder--Seiler Analytic Mass Gap \& Weak-Coupling Continuation Boundary}
+\begin{theorem}[Strong-Coupling $V = \infty$ Gap, All-$\beta$ OS Positivity, \& $\betaUV$ Boundary]\label{thm:ch05-osterwalder-seiler-mass-gap-and-weak-coupling-nogo}
+\badgePureBU \hfill \proofref{proof:thm-ch05-osterwalder-seiler-mass-gap-and-weak-coupling-nogo}{App.~E.3} \quad
+\ghPy{src/pft5/dag_round65_yang_mills_chiral_smg_and_simplicial_qg_math_postulate_boundaries} \ghTest{tests/test_155_round65_yang_mills_chiral_smg_and_simplicial_qg_math_postulate_boundaries} \ghLean{4172}{L4172}
+
+\medskip
+\noindent Applying the Osterwalder--Seiler lattice cluster expansion~\cite{osterwalder_seiler1978} and exact 3-grid 2D Weyl integration ($N_{\mathrm{Weyl}} \in \{32,64,96\}$; Core Lean~4 \S47) establishes the exact boundary of Clay's 4D Yang--Mills mass gap (\texttt{M-01}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Rigorous Strong-Coupling Analytic Mass Gap ($V = \infty$):} Across $\beta \in \{0.005, 0.010, 0.015\}$, the 4D Koteck\'y--Preiss $L^\infty$ polymer norm satisfies $\KPinf(\beta) = \valOSKPZeroZeroFive, \valOSKPZeroOneZero, \valOSKPZeroOneFive < 1$, proving strict infinite-volume analytic mass-gap lower bounds $a m_{\mathrm{gap}}^{\mathrm{OS}} \ge \valOSGapZeroZeroFive, \valOSGapZeroOneZero, \valOSGapZeroOneFive > 0$.
+  \item \textbf{Universal All-$\beta$ Wilson-Link OS Reflection Positivity:} The Wilson link kernel and Gram matrix remain strictly positive-definite at all couplings up to the cellular bare coupling $\betaUV = \valOSBetaUV$ ($\lambda_{\min}^{\mathrm{Gram}} = \valOSGramMinUV > 0$).
+  \item \textbf{Weak-Coupling Continuation Obstruction:} At $\betaUV = \valOSBetaUV$ (separating the lattice pitch from the confinement scale by $\xiQCD/d_K = \valOSXiQCD$), the strong-coupling polymer norm explodes to $\KPinf(\betaUV) = \valOSKPUV \gg 1$. Hence the strong-coupling theorem does \emph{not} analytically continue to the continuum limit, leaving the general 4D Yang--Mills existence-and-mass-gap theorem honestly open as deferred pure-math postulate \texttt{M-01}.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch05-os-massgap} plots the rigorous Koteck\'y--Preiss analytic mass-gap disk ($\KPinf < 1$) against the weak-coupling continuation wall at $\betaUV = \valOSBetaUV$, together with all-$\beta$ Wilson-link OS positivity and confined 4D $\mathrm{SU}(3)_c$ Creutz ratios.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch05_fig04_osterwalder_seiler_mass_gap_and_su3_overrelaxation.pdf}
+  \caption{\textbf{Osterwalder--Seiler strong-coupling mass-gap disk and all-$\beta$ OS positivity.}
+  (a)~4D Koteck\'y--Preiss polymer norm $\KPinf(\beta)$ (log scale) vs.\ bare inverse coupling $\beta$: the analytic $V = \infty$ mass-gap theorem holds strictly inside $\KPinf < 1$ ($\beta \le 0.015$, shaded teal; $a m_{\mathrm{gap}}^{\mathrm{OS}} \ge \valOSGapZeroZeroFive$--$\valOSGapZeroOneFive$), whereas the physical cellular point $\betaUV = \valOSBetaUV$ lies at $\KPinf = \valOSKPUV \gg 1$ (crimson star), delineating open postulate \texttt{M-01}~\cite{osterwalder_seiler1978}.
+  (b)~All-$\beta$ Wilson-link OS reflection-positivity Gram floor $\lambda_{\min}^{\mathrm{Gram}} > 0$ across $\beta = 0.01, 5.45, \valOSBetaUV$ alongside confined Creutz $\chiCreutz$ benchmarks ($\beta = 4.5, 5.4$; Theorems~\ref{thm:ch05-su3-heatbath-overrelaxation-rg-and-strong-cp} and~\ref{thm:ch05-osterwalder-seiler-mass-gap-and-weak-coupling-nogo}).}
+  \label{fig:ch05-os-massgap}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 5.5 — Governed Skyrme-HLS Hadronic Bridge & Light Nuclear Clusters
+% -----------------------------------------------------------------------------
+\section{Skyrme--HLS Scale Bridge and Light Nuclear Clusters}\label{sec:ch05-clusters}
+
+To confront physical nuclei ($^7\mathrm{Li}$, $^7\mathrm{Be}$, and the $^{12}\mathrm{C}$ Hoyle resonance) in MeV and fm, we wrap the pure bottom-up Skyrme--BPS action inside an explicitly governed effective-field-theory bridge anchored to continuum HLS/KSRF scales and the Roy-equation $\sigmaMeson = f_0(500)$ pole~\cite{caprini_colangelo_leutwyler2006,necco_sommer2002}.
+
+\begin{vpfttheorem}{Governed Skyrme--HLS Bridge \& $A = 7, 12$ Nuclear Cluster BVPs}
+\begin{theorem}[Derrick-Equilibrated $B = 1, 3, 4$ Folding, $^7\mathrm{Li}$/$^7\mathrm{Be}$, \& $^{12}\mathrm{C}$ Hoyle State]\label{thm:ch05-skyrme-hls-bridge-and-nuclear-cluster-bvps}
+\badgeGovEFT{M-01} \hfill \proofref{proof:thm-ch05-skyrme-hls-bridge-and-nuclear-cluster-bvps}{App.~E.4} \quad
+\ghPy{src/pft5/dag_round57_multivolume_su3_overrelaxation_rg_ckm_theta_and_skyrme_clusters} \ghTest{tests/test_147_round57_multivolume_su3_overrelaxation_rg_ckm_theta_and_skyrme_clusters} \ghLean{2841}{L2841} \ghLean{3394}{L3394}
+
+\medskip
+\noindent\emph{Governed EFT contract:} Anchors the dimensionless BPS-Skyrme action strictly through the quarantined hadronic scale dictionary ($F_\pi = 92.2\,\mathrm{MeV}$, $e_S = 5.95$, $M_\omega = 775.82\,\mathrm{MeV}$, $\sigmaMeson$ Roy-equation pole $\operatorname{Re} M_{\sigmaMeson} = 441.0\,\mathrm{MeV}$~\cite{caprini_colangelo_leutwyler2006}, and quenched reference $r_0\sqrt{\sigmaString} = 1.160(6)$~\cite{necco_sommer2002}), conditioned on \texttt{M-01}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Derrick-Equilibrated $B = 1, 3, 4$ Cores:} Radial Generalized BPS-Skyrme solutions settle at $R_{\mathrm{eq}} = \valHLSReqBone, \valHLSReqBthree, \valHLSReqBfour\,\mathrm{fm}$ for $B = 1, 3, 4$, supplying double-folded $\alpha\text{--}\alpha$ and $\alpha\text{--}t$/$^3\mathrm{He}$ potentials with strong short-range repulsive cores driven by $\lambda_6 > 0$.
+  \item \textbf{$A = 7$ Mirror/Spin-Orbit \& $^{12}\mathrm{C}$ $3\alpha$ Hoyle Resonance:} Zero-parameter Thomas--Fermi Pauli blocking plus $1/9$ Dirac--Walecka spin-orbit folding yield $^7\mathrm{Li}$ and $^7\mathrm{Be}$ spin-orbit splittings $\valHLSLiSevenSplit\,\mathrm{MeV}$ and $\valHLSBeSevenSplit\,\mathrm{MeV}$. Complex-scaled 3-$\alpha$ calculations locate the $^{12}\mathrm{C}$ ground state at $\operatorname{Re} E_0 = \valHLSCtwelveEzero\,\mathrm{MeV}$ and the excited $0_2^+$ Hoyle state at $\operatorname{Re} E_1 = \valHLSCtwelveHoyle\,\mathrm{MeV}$, cleanly separated from continuum scattering states by a $\valHLSHoyleWidthRatio\times$ width ratio. Setting $\lambda_6 = 0$ removes sextic repulsion and collapses $^7\mathrm{Li}$ to $\valHLSLiCollapse\,\mathrm{MeV}$ and $^{12}\mathrm{C}$ to $\valHLSCTwelveCollapse\,\mathrm{MeV}$.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch05-hls-clusters} contrasts the physical stabilized $^{7}\mathrm{Li}/^{7}\mathrm{Be}$ and $^{12}\mathrm{C}$ Hoyle cluster spectra against the catastrophic $\lambda_6 = 0$ collapse foil.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch05_fig05_skyrme_hls_nuclear_clusters_a7_and_c12_hoyle.pdf}
+  \caption{\textbf{Skyrme--HLS light nuclear clusters and sextic $\lambda_6$ stabilization.}
+  (a)~Binding-energy catastrophe when sextic repulsion is removed ($\lambda_6 = 0$): $^7\mathrm{Li}$ plunges to $\valHLSLiCollapse\,\mathrm{MeV}$ and $^{12}\mathrm{C}$ plunges to $\valHLSCTwelveCollapse\,\mathrm{MeV}$ (crimson), versus physical stabilized states (teal/sky; Theorem~\ref{thm:ch05-skyrme-hls-bridge-and-nuclear-cluster-bvps}).
+  (b)~Zoomed physical spectrum showing $^{12}\mathrm{C}$ ground state ($\operatorname{Re} E_0 = \valHLSCtwelveEzero\,\mathrm{MeV}$), complex-scaled Hoyle $0_2^+$ resonance ($\operatorname{Re} E_1 = \valHLSCtwelveHoyle\,\mathrm{MeV}$, $\valHLSHoyleWidthRatio\times$ width separation from the continuum), and $A = 7$ spin-orbit splittings ($^7\mathrm{Li}$: $\valHLSLiSevenSplit\,\mathrm{MeV}$, $^7\mathrm{Be}$: $\valHLSBeSevenSplit\,\mathrm{MeV}$).}
+  \label{fig:ch05-hls-clusters}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 5.6 — Quenched SU(3)_c Cornell, Quarkonia, & 2-Loop DGLAP
+% -----------------------------------------------------------------------------
+\section{Quenched Cornell Confinement, Heavy Quarkonia, and 2-Loop DGLAP}\label{sec:ch05-cornell-dglap}
+
+Finally, we confront high-energy QCD under strict dual-track quarantine: strictly dimensionless pure bottom-up pillars (\texttt{L3.2.11}, \texttt{L3.2.11a}) are separated cleanly from SI-anchored GPU and dimensional scale-anchor readouts (\texttt{L7.3.13b\_EFT}) across $16^4$ $\mathbb{Z}^4$ lattices and native simplicial $2D_4^*$ / $\mathcal{T}_{\mathrm{Kel}}\times\mathbb{Z}_4$ complexes, bracketed by three rival-exclusion obstruction walls.
+
+\begin{vpftnogo}[B2]{Unsmeared Wilson Collapse, Pure-Coulomb Compression, \& Abelian DGLAP Foils}
+\begin{proposition}[Confinement, Quarkonium, \& Scaling Obstructions (\texttt{NG-IV.185a/b})]\label{prop:ch05-u03a-wilson-coulomb-dglap-nogo}
+\badgeNoGo{B2} \hfill \proofref{proof:prop-ch05-u03a-wilson-coulomb-dglap-nogo}{App.~E.5} \quad
+\ghPy{src/pft5/dag_round133_u03a_cornell_quarkonia_dglap_closure} \ghTest{tests/test_224_round133_u03a_quenched_su3_cornell_quarkonia_and_2loop_dglap_closure} \ghLean{12660}{L12660}
+
+\medskip
+\noindent Three rival simplifications fail quantitatively against quenched $\mathrm{SU}(3)_c$ and DIS physics (pure-BU dimensionless core \texttt{L3.2.11a}, Core Lean~4 \S115; SI-anchored GPU/dimensional readouts \texttt{L7.3.13b\_EFT} explicitly tagged):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Unsmeared Wilson-Loop Overlap Collapse (\texttt{NG-IV.185a(i)}):} In the pure-BU $6^4$ $\mathbb{Z}^4$ benchmark ($\beta = 5.55$, $(R,T)=(3,3)$), unsmeared links lose ground-state flux-tube overlap relative to spatial APE smearing ($2.22\times$ overlap boost, $1.31\times$ noise reduction). In the SI-anchored $16^4$ GPU readout at $(R,T)=(6,6)$ and $\beta = 6.00$, APE smearing yields $\valUthreeAPEBoostSix\times$ overlap boost and $\valUthreeSNRRedSix\times$ noise reduction (at coarser $\beta = 5.70$, $(6,6)$ noise reduction drops below $1$, whereas $(4,3)$ retains $1.62\times$).
+  \item \textbf{Pure-Coulomb Radial Level Compression (\texttt{NG-IV.185a(ii)}):} Setting the confining string tension $\sigmaString \to 0$ in the Cornell potential~\cite{eichten1978} removes the linear confining wall, compressing the dimensionless pure-BU $2S$--$1S$ splitting by $33.67\times$ (and, in the SI-anchored MeV readout, by $\valUthreeCCCollapse\times$ in $c\bar{c}$ and $\valUthreeBBCollapse\times$ in $b\bar{b}$).
+  \item \textbf{Bjorken Fixed-Scale \& Abelian $C_A = 0$ DGLAP Failures (\texttt{NG-IV.185b}):} Holding parton distributions scale-invariant forces $\dd F_2/\dd\ln Q^2 \equiv 0$, while turning off the non-Abelian triple-gluon color factor ($C_A \to 0$) suppresses dimensionless low-$x$ gluon growth by $6.07\times$ (and by $\valUthreeAbelianSupp\times$ at $x = 10^{-3}$, $Q^2 = 10^4\,\mathrm{GeV}^2$ in the SI-anchored readout).
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+\begin{vpfttheorem}{Quenched Cornell Potential, Breit--Fermi Quarkonia, \& 2-Loop DGLAP}
+\begin{theorem}[Dimensionless Bottom-Up Bounds \& SI-Anchored GPU Readouts]\label{thm:ch05-u03a-quenched-su3-cornell-quarkonia-and-dglap}
+\badgePureBU\ \textbar\ \badgeGovEFT{M-01} \hfill \proofref{proof:thm-ch05-u03a-quenched-su3-cornell-quarkonia-and-dglap}{App.~E.5} \quad
+\ghPy{src/pft5/dag_round133_u03a_cornell_quarkonia_dglap_closure} \ghTest{tests/test_224_round133_u03a_quenched_su3_cornell_quarkonia_and_2loop_dglap_closure} \ghLean{12660}{L12660}
+
+\medskip
+\noindent Strictly separated under dual-track quarantine (Core Lean~4 \S115):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Dimensionless Bottom-Up Results (\badgePureBU, \texttt{L3.2.11}):} Exact symbolic checks (7/7 zero residuals) lock $\mathrm{SU}(3)_c$ Casimirs ($C_F = 4/3$, $C_A = 3$), universal Sommer force collapse $r_0^2 F(xr_0) = \alpha_V/x^2 + (c_S - \alpha_V)$, exact $S$-wave spin-spin and $P$-wave spin-orbit/tensor center-of-gravity cancellations ($0.0$ identically; $14 f_2 - 5 f_1 - 2 f_0 = 0$), and 2-loop DGLAP momentum sum conservation with UV fixed points $f_q^* = 15/31$, $f_g^* = 16/31$ ($N_f = 5$). On $6^4$ $\mathbb{Z}^4$ ($\chiCreutz = 0.409$ vs.\ $0.056$), pure-BU native $2D_4^*$ ($0.415$ vs.\ $0.036$), and pure-BU $\mathcal{T}_{\mathrm{Kel}}\times\mathbb{Z}_4$ ($0.411$ vs.\ $0.023$), confined Creutz ratios separate cleanly from weak coupling; 3-grid RK4 radial and Mellin--Talbot DGLAP solvers converge at 4th order ($p = 4.016$, $f_g \to 0.523$, $x_{\mathrm{pivot}} = 0.161$).
+  \item \textbf{SI-Anchored GPU Lattice Readout (\badgeGovEFT{M-01}, \texttt{L7.3.13b\_EFT}):} On $16^4$ $\mathbb{Z}^4$ lattices ($\beta \in \{5.70, 5.85, 6.00\}$), APE-smeared Wilson loops collapse onto the universal Sommer curve~\cite{necco_sommer2002} with mean $r_0\sqrt{\sigmaString} = \valUthreeRZerSqrtSig$ (continuum $1.160(6)$), $\alpha_V = \valUthreeAlphaV$, and off-axis isotropy $\valUthreeOffAxisPct\%$; native GPU $2D_4^*$ ($\chiCreutz = \valUthreeTwoDFourChi$) and $\mathcal{T}_{\mathrm{Kel}}\times\mathbb{Z}_4$ ($\chiCreutz = \valUthreeTKelChi$, OR $|\Delta S_W| < 2\times 10^{-14}$) confirm confining area-law ratios.
+  \item \textbf{SI-Anchored Quarkonia \& DIS Readout (\badgeGovEFT{M-01}, \texttt{L7.3.13b\_EFT}):} Mapped to physical units with frozen quark-mass ratios~\cite{eichten1978}, quenched charmonium yields $\psi(2S)-J/\psi = \valUthreeCCPsiTwoS\,\mathrm{MeV}$ and $1P$--$1S$ COG $= \valUthreeCCOneP\,\mathrm{MeV}$, and bottomonium yields $2S$--$1S = \valUthreeBBTwoS\,\mathrm{MeV}$ and $3S$--$1S = \valUthreeBBThreeS\,\mathrm{MeV}$. Evolved over $Q^2 \in [2, 10^4]\,\mathrm{GeV}^2$, 2-loop MVV/CFP80 DGLAP~\cite{altarelli_parisi1977,curci_furmanski_petronzio1980} converges at $p = \valUthreeDGLAPOrder$ (Mellin sum rules $\le 10^{-12}$), reaches $f_g = \valUthreeDGLAPFgUV$ (analytic $16/31 \approx 0.5161$), and crosses the HERA pivot at $x_{\mathrm{pivot}} = \valUthreeDGLAPPivot$ (inside $[0.06, 0.22]$).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figures~\ref{fig:ch05-cornell-native} and~\ref{fig:ch05-quarkonia-dglap} display the SI-anchored $16^4$ universal Sommer force collapse, pure-BU $6^4$ vs.\ SI-anchored GPU native $2D_4^*$ and $\mathcal{T}_{\mathrm{Kel}}\times\mathbb{Z}_4$ Creutz ratios, quenched $c\bar{c}/b\bar{b}$ splittings versus PDG 2024 and the pure-Coulomb collapse foil, and 2-loop DGLAP $F_2^p(x,Q^2)$ evolution.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch05_fig06_u03a_quenched_su3_cornell_and_native_confinement.pdf}
+  \caption{\textbf{Quenched $16^4$ $\mathrm{SU}(3)_c$ Sommer force collapse and native complex confinement.}
+  (a)~SI-anchored GPU scaled static force $r_0^2 F(r)$ vs.\ $r/r_0$ across $\beta = 5.70$ (sky), $5.85$ (amber), and $6.00$ (teal), collapsing onto the universal Cornell curve ($r_0\sqrt{\sigmaString} = \valUthreeRZerSqrtSig$, $\alpha_V = \valUthreeAlphaV$; dashed navy: Necco--Sommer 2002~\cite{necco_sommer2002}). Badge notes off-axis isotropy ($\valUthreeOffAxisPct\%$) and \texttt{NG-IV.185a(i)} APE overlap boost ($\valUthreeAPEBoostSix\times$, noise reduction $\valUthreeSNRRedSix\times$ at $\beta=6.00$).
+  (b)~Confined vs.\ weak-coupling Creutz ratios $\chiCreutz$ explicitly separating the pure-BU CPU check ($\mathbb{Z}^4$, $6^4$, $\beta = 5.55$) from the SI-anchored GPU native complexes $2D_4^*$ ($\valUthreeTwoDFourChi$) and $\mathcal{T}_{\mathrm{Kel}}\times\mathbb{Z}_4$ ($\valUthreeTKelChi$; Theorem~\ref{thm:ch05-u03a-quenched-su3-cornell-quarkonia-and-dglap}).}
+  \label{fig:ch05-cornell-native}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch05_fig07_u03a_breit_fermi_quarkonia_and_2loop_dglap.pdf}
+  \caption{\textbf{SI-anchored quenched heavy quarkonia and 2-loop MVV/CFP80 DGLAP scaling violations.}
+  (a)~4th-order RK4 Breit--Fermi $c\bar{c}$ and $b\bar{b}$ splittings (teal) compared with quarantined PDG 2024 benchmarks (navy) and the $\sigmaString \to 0$ pure-Coulomb collapse foil (\texttt{NG-IV.185a(ii)}, crimson; $\valUthreeCCCollapse\times$ / $\valUthreeBBCollapse\times$ compression).
+  (b)~2-loop DGLAP proton structure function $F_2^p(x, Q^2)$ at $Q^2 = 10$ (sky), $100$ (amber), and $10^4\,\mathrm{GeV}^2$ (teal), crossing cleanly at the HERA pivot $x_{\mathrm{pivot}} = \valUthreeDGLAPPivot$ while approaching $f_g \to 16/31$ (Theorem~\ref{thm:ch05-u03a-quenched-su3-cornell-quarkonia-and-dglap} and Proposition~\ref{prop:ch05-u03a-wilson-coulomb-dglap-nogo}).}
+  \label{fig:ch05-quarkonia-dglap}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Beat 6 — Observational & Numerical Confrontation Scorecard
+% -----------------------------------------------------------------------------
+\section{Chapter 5 Verification and Observational Scorecard}\label{sec:ch05-scorecard}
+
+Table~\ref{tab:ch05-scorecard} consolidates the headline pure bottom-up invariants, quenched $\mathrm{SU}(3)_c$ lattice results, nuclear cluster resonances, and quarantined empirical benchmarks across all 22 Chapter~5 nodes.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Summary of Chapter~5 topological soliton, BPS-Skyrme, 4D $\mathrm{SU}(3)_c$, nuclear cluster, and quenched Cornell/DGLAP closures. SI-anchored GPU and empirical values are strictly quarantined under \texttt{L7.3.13b\_EFT}.}
+\label{tab:ch05-scorecard}
+\begin{tabular}{@{}p{3.9cm}p{2.9cm}p{3.0cm}p{4.3cm}@{}}
+\toprule
+\textbf{Observable / Invariant} & \textbf{VPFT Value} & \textbf{Reference / Bound} & \textbf{Status / Scope} \\
+\midrule
+$\mathrm{SO}(3)$ Procrustes rot.\ err. & $\valOthreeGaugedE$ & Ungauged $\valOthreeUngaugedE$ & \badgePureBU\ $180^\circ$ rot.; $O(3)$ CPT exact \\
+$\mathcal{G}_P$ Hessian $\lambda_{\min}^{\mathrm{mass}}$ & $\valGPHessLamMinMass$ & $> 0$ required & \badgePureBU\ grad $\valGPHessGrad$ \\
+Multi-$Q$ KR--Hopf flux & $\le \valMQVortMonoMax$ & $0$ (no monopole) & \badgePureBU\ $Q=2,3$: $\valMQVortDeficitQtwoPct\%$, $\valMQVortDeficitQthreePct\%$ \\
+Skyrme 16-comp. tetrad err. & $\valSkyrmeStressErr$ & $< 10^{-12}$ & \badgeImportBU\ $D$-term err. $\valSkyrmeUnivDTermErr$ \\
+Scale-free $D/(M^2\langle r^2\rangle)$ spread & $\valScaleFreeSpread$ & $4$ indep.\ scales & \badgePureBU\ FD order $p = \valScaleFreeFDBVPOrder$ \\
+$S^3$ rotor total inertia $\LamRot$ & $\valRotorLamTot$ & 3-grid drift $\valRotorGridDrift$ & \badgePureBU\ FR spin $1/2, 3/2, \ldots$ \\
+Osterwalder--Seiler $\KPinf(0.015)$ & $\valOSKPZeroOneFive$ & $< 1$ ($V=\infty$ gap) & \badgePureBU\ $\betaUV$: $\KPinf = \valOSKPUV$ \\
+Bipartite CKM $\delta\theta_{\mathrm{QCD}}$ & $\valRfiftySevenDeltaTheta$ & Non-Herm.\ $\valRfiftySevenNonHermTheta$ & \badgePureBU\ $J_{\mathrm{CKM}} = \valRfiftySevenJCKM$ \\
+$^{12}\mathrm{C}$ $E_0$ / Hoyle $0_2^+$ & $\valHLSCtwelveEzero$ / $\valHLSCtwelveHoyle\,\mathrm{MeV}$ & $\valHLSHoyleWidthRatio\times$ width sep. & \badgeGovEFT{M-01}\ $\lambda_6=0$: $\valHLSCTwelveCollapse\,\mathrm{MeV}$ \\
+$16^4$ Sommer $r_0\sqrt{\sigmaString}$ & $\valUthreeRZerSqrtSig$ & $1.160(6)$~\cite{necco_sommer2002} & \badgeGovEFT{M-01}\ SI-anchored GPU; iso.\ $\valUthreeOffAxisPct\%$ \\
+Quenched $\psi(2S)-J/\psi$ & $\valUthreeCCPsiTwoS\,\mathrm{MeV}$ & $589.2\,\mathrm{MeV}$ (PDG) & \badgeGovEFT{M-01}\ SI-anchored ($\sigmaString=0$: $\valUthreeCCCollapse\times$) \\
+Quenched $\Upsilon(2S)-1S$ & $\valUthreeBBTwoS\,\mathrm{MeV}$ & $563.0\,\mathrm{MeV}$ (PDG) & \badgeGovEFT{M-01}\ SI-anchored ($\sigmaString=0$: $\valUthreeBBCollapse\times$) \\
+2-loop DGLAP pivot $x_{\mathrm{pivot}}$ & $\valUthreeDGLAPPivot$ & $[0.06, 0.22]$ (HERA) & \badgeGovEFT{M-01}\ SI-anchored; $p=\valUthreeDGLAPOrder$, $f_g = \valUthreeDGLAPFgUV$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+% Beat 7 — Synthesis & Honest Epistemic Boundary
+% -----------------------------------------------------------------------------
+\section{Synthesis and Honest Epistemic Boundary}\label{sec:ch05-boundary}
+
+\begin{vpftboundary}[Closed Soliton/QCD Results vs.\ Open Boundaries (\texttt{M-01} and \texttt{F-14})]
+\textbf{Proved in Chapter~5:} Collective $S^3$ knots at $\ellD \ge 2 d_K$ saturate the Bogomol'nyi bound, enjoy exact $O(3)$ CPT symmetry and positive tangent Hessians, carry zero-monopole sub-additive KR--Hopf vorticity, and emerge bottom-up from 3-Clebsch hydrodynamics as Generalized BPS-Skyrme solitons with universal $D$-term mechanics, zero fifth force, and FR spin-$1/2$ quantization. Quenched $\mathrm{SU}(3)_c$ lattice calculations yield universal linear Cornell confinement across $\mathbb{Z}^4$, $2D_4^*$, and $\mathcal{T}_{\mathrm{Kel}}\times\mathbb{Z}_4$, exact $S/P$ Breit--Fermi COG cancellations, and 2-loop DGLAP scaling violations matching the HERA pivot band.
+
+\medskip
+\noindent\textbf{Explicit open boundaries:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Continuum 4D Yang--Mills Mass Gap (\texttt{M-01}):} Theorem~\ref{thm:ch05-osterwalder-seiler-mass-gap-and-weak-coupling-nogo} rigorously proves an infinite-volume mass gap inside the strong-coupling polymer disk $\beta \le 0.015$ and universal OS link positivity at all $\beta$, while leaving analytic weak-coupling continuation across $\betaUV = \valOSBetaUV$ open as a deferred pure-math problem.
+  \item \textbf{Full Unquenched Sea-Quark QCD (\texttt{F-14}):} Quenched $c\bar{c}/b\bar{b}$ splittings differ from unquenched PDG values by the expected $\sim 10$--$15\%$ sea-quark screening margin (e.g., $\psi(2S)-J/\psi = \valUthreeCCPsiTwoS$ vs.\ $589.2\,\mathrm{MeV}$); full unquenched $N_f = 2+1+1$ dynamical quark loops, string breaking, and continuum-limit PDF fits belong to multi-node HPC refinement.
+\end{itemize}
+\end{vpftboundary}
+
+Chapter~\ref{ch:06} now turns from localized hadronic knots inside the crystalline vacuum to the macroscopic gravitational geometry experienced by those knots---deriving universal vortex-clock dilation, emergent Lorentz boosts, and unique $(3+1)$D teleparallel coframe gravity ($\mathrm{TEGR} = \mathrm{GR}$).

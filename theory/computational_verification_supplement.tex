@@ -1,0 +1,467 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,float,array}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figures/vpft/}{figures/vpft/}}
+\emergencystretch=2.2em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45\baselineskip}
+\numberwithin{equation}{section}
+
+% Unified Theory Nomenclature Macros
+\newcommand{\TheoryName}{Vortoid Plenum Field Theory}
+\newcommand{\TheoryShort}{VPFT}
+\newcommand{\UnitSing}{Vortoid}
+\newcommand{\UnitPlur}{Vortoids}
+\newcommand{\dd}{\mathrm{d}}
+
+\newtheorem{remark}{Remark}[section]
+
+\hypersetup{
+  pdftitle={Vortoid Plenum Field Theory (VPFT): Computational Verification, Numerical Solver Diagnostics, and Code Traceability Supplement},
+  pdfauthor={Joshua Adelberg}
+}
+
+\title{\textbf{\TheoryName{} (\TheoryShort):\\Computational Verification, Numerical Solver Diagnostics, and Code Traceability Supplement}\\[0.55em]{\large Standalone Technical Verification Companion}}
+\author{Joshua Adelberg\\[0.25em]\small\texttt{\href{mailto:josh@mozado.com}{josh@mozado.com}}}
+\date{November 23, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This standalone companion technical supplement archives all numerical boundary-value solver configurations, mesh-refinement convergence studies, three-dimensional finite-element Riemannian Newton--CG and Lanczos tangent-Hessian diagnostics, discrete lattice, Brillouin-zone, simplicial holonomy, and cochain machine-precision residual benchmarks, and the complete $105$-suite computational traceability ledger supporting the pure-proof Paper~I foundational monograph (\emph{Vortoid Plenum Field Theory}) and its two companion working papers (\emph{Exploratory Horizons} and \emph{Bottom-Up Proof Tracker}).
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% =============================================================================
+% SECTION 1: LOG-RADIAL BVP SOLVERS & ASYMPTOTIC TAIL DIAGNOSTICS
+% =============================================================================
+\section{Log-Radial Coupled Coframe--Soliton Boundary-Value Solver and Asymptotic Tail Diagnostics}
+\label{sec:bvp-solvers}
+
+\subsection{Coupled Six-State Coframe--Soliton BVP Solver}
+\label{subsec:coupled-bvp-solver}
+For self-consistent coupled backreaction of the unified radial TEGR--$S^3$ soliton action (Paper~I, Eq.~(7.16)), the six-state first-order canonical ODE system $(\mathcal{N}, \Psi, f, p_{\mathcal{N}}, p_\Psi, p_f)$ is integrated in log-radius $u = \ln r \in [\ln(10^{-3}), \ln(1000)]$ via adaptive collocation (\texttt{tol = 1e-10}). Near infinity, curved isotropic Schwarzschild backreaction modifies the flat-space soliton tail $f(r) = \pi - 2/r + O(r^{-3})$ via 3PN metric corrections
+\begin{equation}
+  f(r) = \pi - \frac{2}{r} + \frac{5\,m}{r^2} + \frac{\frac{2}{3} - 15\,m^2}{r^3} + O(r^{-4}),
+  \qquad
+  \mathcal{N}(r) = \mathcal{N}_{\mathrm{schw}}(r) + c_{N,3}\,\frac{m^2}{r^3} + O(r^{-4}),
+  \qquad
+  c_{N,3} = \frac{16\pi\,c_p^2}{3\,E_*},
+\end{equation}
+where setting $p_{\mathcal{N}}, p_\Psi, p_f$ Robin boundary conditions at $r_{\max}$ to match these $O(r^{-3})$ tails (specifically adding $+2 c_{N,3} m^2 / r_{\max}^3$ to the lapse Robin residual) eliminates artificial $O(r^{+1})$ boundary reflections and isolates clean far-field fits across $r \in [70, 850]$.
+
+Three-grid log-radial mesh refinement verifies adaptive collocation drift of $4.04\times 10^{-11}$ and second-order trapezoid integral convergence $p = 2.048$. Because $c_{N,3} = 128\pi^3 c_p^2 / 21 \approx 47.25$ at $c_p = \frac{1}{2}$ enters at $O(m^2/r^3)$, a raw $4$-term inverse-radius fit over $r\in[70,850]$ retains $\sim 2.5\times 10^{-3}$ extended-tail aliasing ($\beta_{\mathrm{PPN}} = 1.002478$ at $\varepsilon_G = 0.05$), whereas a tail-resolved $6$-term scaled fit $(r_0/r)^{1\dots 6}$ over $r\in[42,460]$ tightens $\beta_{\mathrm{PPN}} = 0.999914$ ($|\beta_{\mathrm{PPN}} - 1| = 8.6\times 10^{-5}$). Weak-coupling binding energy reproduces the perturbative Nordtvedt slope $\frac{1}{2}C_{\mathrm{Nord}} = 0.789603$ numerically to $0.789206$ ($C_{\mathrm{Nord}} \approx 1.579206$), spatial $\mathrm{2PN}_{ij}$ converges to $\approx 1.5000$, and the half-mass core contracts monotonically as $r_{1/2} = 0.99776 \to 0.97741 \to 0.94352$ across $\varepsilon_G = 0.002 \to 0.02 \to 0.05$.
+
+Table~\ref{tab:coupled-bvp} records converged observables on both the legacy potential-bearing $c_p$ branch (where at $\varepsilon_G = 0.08$, $s_0 = 1.9123$, $\mathcal{N}_2 = -0.2550 < 0$, and $\mathcal{N}(0) = 1.0244 > 1$ exhibit an SEC-violating central blueshift pocket with $E_{\mathrm{bind}}/M_0$ vs.\ flat normalization and finite tortoise depth $r_* = \int_0^{10\ell_d}(\Psi/\mathcal{N})\,\dd r = 10.3445 < \infty$) and the repaired SEC-monotonic $\mu_V=0$ ($E_2+E_4+E_6$) branch ($\mathcal{N}(0) < 1$ and $\mathcal{N}_2 > 0$ everywhere). Across the solved $\varepsilon_G \le 0.08$ branch:
+\begin{itemize}
+  \item On the $c_p$ benchmark ($\varepsilon_G \in \{0.005, 0.02, 0.05, 0.08\}$), $K(0) = 0.0862 \to 1.2155 \to 6.3080 \to 15.2980$, $|\gamma_{\mathrm{eff}} - 1| \le 3.1\times 10^{-7}$ ($\eta_{\mathrm{BVP}} = 1.1\times 10^{-7}$ at $\varepsilon_G=0.02$), central wave speed slows as $c_{\mathrm{op}}(0)/c_* = 0.9777 \to 0.9223 \to 0.8563 \to 0.8437$, and null geodesics at $\varepsilon_G = 0.08$ ($\min\mathcal{N} = 0.9761$) match Einstein weak-field deflection at $b=120\ell_d$ to $0.13\%$ ($0.0026714$ vs.\ $0.0026748\,\mathrm{rad}$) while passing smoothly through $r=0$ ($0.0251\,\mathrm{rad}$ at $b = 0.05\ell_d$).
+  \item On the repaired $\mu_V = 0$ ($E_2+E_4+E_6$) branch ($\varepsilon_G \in \{0.002, 0.02, 0.05, 0.08\}$), $|\gamma_{\mathrm{eff}}-1| \le 3\times 10^{-8}$, $\beta_{\mathrm{PPN}} \in [0.9999990, 1.0000000]$, origin curvature remains strictly positive ($\mathcal{N}_2 = 0.0052 \to 0.0554 \to 0.1529 \to 0.2727$), and the exterior Schwarzschild ADM mass, Lichnerowicz integral $\int_{\mathbb{R}^3}\Psi^{5/2}\mathcal{E}\,\dd^3 x$, and Komar--Tolman integral $\int_{\mathbb{R}^3}\mathcal{N}\Psi^3(\mathcal{E}+T^i{}_i)\,\dd^3 x$ agree to $\le 2.72\times 10^{-7}$ relative error.
+  \item In pure-scalar Weyl-cured $(p,q)=(0,0)$ BVP runs, numerical integration confirms $\beta_{\mathrm{PPN}} = 1.00000009$ alongside $\mathrm{2PN}_{ij} = 2$.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Converged six-state coupled coframe--$S^3$ soliton BVP diagnostics normalized by flat-space soliton mass $M_0 = E_*/c_*^2$: legacy potential-bearing $c_p$ branch (note $\mathcal{N}(0)=1.0244 > 1$ blueshift at $\varepsilon_G = 0.08$) vs.\ repaired SEC-monotonic $\mu_V=0$ ($E_2+E_4+E_6$) branch ($\mathcal{N}(0) < 1$, origin curvature $\mathcal{N}_2 \in [0.0052, 0.2727] > 0$, and positive static ADM radial eigenvalue $\lambda_{\min}^{\mathrm{ADM}} > 0$ everywhere).}
+\label{tab:coupled-bvp}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$\varepsilon_G$ & $\gamma_{\mathrm{eff}}$ & $\beta_{\mathrm{PPN}}$ & $M_{\mathrm{proper}}/M_0$ & $M_{\mathrm{ADM}}/M_0$ & $E_{\mathrm{bind}}/M_0$ & $\mathcal{N}(0)$ & $K(0)$ & $\lambda_{\min}^{\mathrm{ADM}}$ \\
+\midrule
+$0.002$ ($c_p$) & $1.000000009$ & $1.002739$ & $1.000045$ & $0.998466$ & $0.001579$ & $0.995476$ & $0.0138$ & $+3.188$ \\
+$0.020$ ($c_p$) & $1.000000108$ & $1.002553$ & $1.003959$ & $0.988179$ & $0.015780$ & $0.966421$ & $1.2155$ & $+3.192$ \\
+$0.050$ ($c_p$) & $1.000000267$ & $1.002478$ & $1.025345$ & $0.985235$ & $0.040110$ & $0.963890$ & $6.3080$ & $+3.352$ \\
+$0.080$ ($c_p$) & $1.000000310$ & $1.002680$ & $1.067925$ & $1.001094$ & $0.066831$ & $1.024407$ & $15.2980$ & $+3.771$ \\
+\midrule
+$0.002$ ($\mu_V\!=\!0$) & $0.999999973$ & $1.000000$ & $0.999766$ & $0.998954$ & $0.000812$ & $0.996850$ & $0.0008$ & $+1.109$ \\
+$0.020$ ($\mu_V\!=\!0$) & $0.999999976$ & $1.000000$ & $0.997720$ & $0.989502$ & $0.008218$ & $0.968327$ & $0.0900$ & $+1.068$ \\
+$0.050$ ($\mu_V\!=\!0$) & $0.999999980$ & $0.999999$ & $0.994584$ & $0.973575$ & $0.021009$ & $0.919977$ & $0.6406$ & $+0.985$ \\
+$0.080$ ($\mu_V\!=\!0$) & $0.999999983$ & $0.999999$ & $0.991893$ & $0.957390$ & $0.034503$ & $0.870301$ & $1.8991$ & $+0.883$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Generalized BPS--Skyrme Radial Shooting, Noether Quadratures, and Multi-Mode Tidal Love Convergence}
+\label{subsec:bps-skyrme-love-numerics}
+On the flat-space Generalized BPS--Skyrme action ($E_2 + E_4 + E_6 + E_V$), log-radial collocation BVPs on $s = \ln r \in [\ln 10^{-3}, \ln 300]$ (\texttt{tol = 1e-8}) at $\epsilon_2 = \epsilon_4 \in \{10^{-4}, 10^{-3}\}$ converge to Derrick virial residuals $< 2.4\times 10^{-8}$ and relaxed total energy $E_{\mathrm{tot}} = 0.163400 < E_{\mathrm{pert}} = 0.177482$ (at $\epsilon = 10^{-3}$). On the converged $\mu_V=0$ ($E_2+E_4+E_6$) profile:
+\begin{enumerate}
+  \item Numerical integration verifies the infinite spatial Noether integral hierarchy $\int_{r\le R} r^n(T^i{}_i + n\,\hat{x}_i\hat{x}_j T^{ij})\,\dd^3 x = 4\pi R^{n+3}p_r(R)$ across $n = 0 \dots 4$ to $\le 9.65\times 10^{-8}$.
+  \item Evaluating the universal spin-inertia / $D$-term relation $\operatorname{Tr}\Lambda_{ab} = 2M\langle r^2\rangle_{\mathrm{mass}} + \frac{9D}{2M}$ (with exact $[R_{\max},\infty)$ $O(r^{-2})$ tail quadrature) agrees to $2.49\times 10^{-10}$ relative precision.
+  \item On the auxiliary $c_p = \frac{1}{2}$ Rayleigh--Ritz tidal Love benchmark, expanding from $2$ to $10$ rational basis modes shifts the lower-bound multiplier from $\frac{521}{116} \approx 4.4914$ to a $10$-mode continuum plateau at $4.5062\,\Lambda_{\mathrm{tidal}}^{(c_p),\mathrm{unif}}$, yielding $\Lambda_{\mathrm{tidal}}^{(c_p)}(0.05) = 264.4$ (vs.\ $263.5$) and $\Lambda_{\mathrm{tidal}}^{(c_p)}(0.08) = 40.3$ (vs.\ $40.2$).
+  \item Evaluating Paper~I's canonical flat-space $\mu_V = 0$ ($\lambda_6 = f_\pi = e_S = 1$) baryon equilibrium via four-stage log-radial collocation ($u = \ln r \in [\ln 10^{-4}, \ln 300]$, \texttt{tol = 1e-10}) yields $E_0 = 72.984132$, $R_{1/2} = 0.939516$, $\sqrt{\langle r^2\rangle_B} = 1.060604$ ($\ell_{\mathrm{eff}} = \sqrt{\langle r^2\rangle_B / 3} = 0.612340$), regular origin Coulomb potential $\hat{V}_{\mathrm{sol}}(0)\,\ell_{\mathrm{eff}} = 0.8646$, electrostatic self-energy coefficient $E_{\mathrm{Coul}}\,\ell_{\mathrm{eff}}/(\alpha_{\mathrm{EM}}\hbar_{\mathrm{eff}}c_{\mathrm{op}}) = 0.2946$, and origin magnetic dipole factor $a_{\mathrm{mag}}(0)\,\ell_{\mathrm{eff}}^2 = 0.0140$, confirming order-unity agreement with the closed-form stereographic BPS analytic reference ($4/\pi \approx 1.2732$, $\frac{5}{4\pi} \approx 0.3979$, and $\frac{1}{3\pi^2} \approx 0.0338$).
+\end{enumerate}
+
+% =============================================================================
+% SECTION 2: 3D CLAMPING, L-BFGS & CONSTRAINED RIEMANNIAN HESSIANS
+% =============================================================================
+\section{Finite-Box Clamping, 3D Unconstrained L-BFGS, Constrained Riemannian Newton--CG Hessians, and 9x9x9 Lattice Metrics}
+\label{sec:3d-fe-solvers}
+
+\subsection{Finite-Box Clamping, Compactified Newton, and 3D L-BFGS Diagnostics}
+Evaluating the flat-space soliton action on a finite tapered ball $r \in [0, R_{\mathrm{out}}]$ with smooth quintic boundary clamp $f(R_{\mathrm{out}}) = \pi$ overestimates the true soliton mass $e_* = 7/(8\pi^2)$ (natural core units $\ell_d = 1$) by an asymptotic clamping excess scaling strictly as $O(\ell_d / R_{\mathrm{out}})$: $(E_{\mathrm{taper}} - E_*)/E_* = 3.4688 - 1 = 2.4688$ at $R_{\mathrm{out}} = 6\ell_d$ and $2.6678 - 1 = 1.6678$ at $R_{\mathrm{out}} = 8\ell_d$ (Figure~\ref{fig:appendix-diagnostics}B). On the fixed-pitch locking comparison ($\ell_d \equiv d_K = 1$), $E''_{\mathrm{fixed}}(1) = \frac{63}{8\pi^2} + 10\pi^2 c_p^2 \approx 25.4719$ and $E_{\mathrm{fixed}}(2.2\,d_K) \approx 39.5598$, while on a $32^3$ periodic cell $[-8,8)^3$ the global torus trace obstruction evaluates to $E_{\mathrm{pitch}} = 3.2312 > 0.0990$ ($\int_{\mathbb{T}^3}(1+N_4)(2+N_4)\,\dd^3 x = 98.6370$). Superposing opposite chiralities on $\mathbb{T}^3$ gives $Q_{\mathrm{tot}} = -1.54\times 10^{-18}$ (plot panel residual $-1.6\times 10^{-17}$), localized half-space charges $Q_\pm = \pm 0.9975$, and core+potential energy $E_{\mathrm{BPS}}/(2E_*) = 1.0486$.
+
+Removing box clamping via either compactified angular coordinate $r = \ell_d \tan\theta$ ($\theta \in [0,\pi/2]$) or unconstrained 3D L-BFGS adjoint gradient relaxation on a discrete $24^3$ cubic domain $[-5,5]^3$ ($h = 10/23 \approx 0.435$, outer boundary anchored to exact analytical $Q=1$ BPS) eliminates the clamping artifact:
+\begin{itemize}
+  \item $1\mathrm{D}$ compactified Newton iteration converges from $23.56\,E_*$ to $E_* = 0.0886560354$ ($|\nabla E|_\infty = 2.71\times 10^{-12}$, radial Hessian $\lambda_{\min}(H_{\mathrm{rad}}) = 0.10669 > 0$).
+  \item Unconstrained 3D L-BFGS reduces a non-radially warped core from $1.9313$ down to $0.09189$ in $35$ iterations ($|\nabla E|_\infty = 1.50\times 10^{-5}$, exact adjoint vs.\ finite-difference gradient agreement $1.46\times 10^{-10}$; Figure~\ref{fig:appendix-diagnostics}C). Because algebraic $(1+r^2)^{-3}$ tails extend outside the finite interior integration domain of $[-5,5]^3$, the exact analytical $Q=1$ BPS profile evaluated on the identical $24^3$ grid integrates to $Q_{\mathrm{BPS,2nd}} = 0.8080$ and $Q_{\mathrm{BPS,4th}} = 0.9488$, matching the relaxed 3D field's $Q_{\mathrm{rel,2nd}} = 0.7788$ and $Q_{\mathrm{rel,4th}} = 0.9318$ without topological unwinding.
+  \item On strongly sheared, off-center tri-axial 3D maps evaluated on a $32^3$ quadrature box, De Rham cohomological invariance $\int_{\mathbb{R}^3}\mathcal{B}_0(N)\sqrt{V(N)}\,\dd^3 x = e_* Q$ holds to $2.2\times 10^{-14}$ relative error.
+\end{itemize}
+Figure~\ref{fig:appendix-diagnostics}A additionally plots the subluminal $(3+1)\mathrm{D}$ acoustic phase-speed polar characteristic curves inside $c_{\mathrm{op}}$ at background drifts $v_0 / c_{\mathrm{op}} \in \{0.0, 0.40, 0.75\}$.
+
+\subsection{3D Constrained Riemannian Newton--CG Solvers and Tangent Hessian Spectra}
+\label{subsec:3d-constrained-hessian-app}
+To verify 3D non-radial spectral stability beyond first-order relaxation and eliminate periodic-torus boundary frustration, damped second-order Riemannian Newton--CG on the unit-sphere manifold $(S^3)^{V_{\mathrm{free}}}$ ($|\mathrm{grad}\,E|_\infty < 10^{-12}$ and lumped-mass RMS $< 10^{-12}$) is executed on two three-dimensional complexes, followed by Lanczos extraction of the lowest six tangent-space Hessian eigenvalues $M_L^{-1} H_{\mathrm{Riem}}$ (exact fourth-order geodesic stencil symmetric to $\le 4\times 10^{-14}$):
+\begin{enumerate}
+  \item \textbf{Closed Kuhn FE Complex ($\mathcal{K}_{\mathrm{closed}} \cong S^3$):} $3{,}072$ interior + $768$ infinity-cone tetrahedra ($3{,}840$ total, zero boundary faces, $1{,}029$ constrained $S^3$-tangent DOFs) relaxes a sheared off-center core to $|\mathrm{grad}\,E|_\infty = 3.06\times 10^{-13}$ (lumped-mass RMS $1.29\times 10^{-13}$) with exact integer degree $Q_{\mathrm{FE}} = +1$ on every step (both hemispheres, margin $0.7177$) and strictly positive constrained tangent Hessian ($\lambda_{\min} = +0.04426$, resolving $3$ lattice-pinned translation modes below an $8.2\times$ gap to internal excitations at $0.43188$).
+  \item \textbf{Native 24-Port Complex ($\mathcal{G}_P$):} $35{,}640$ Delaunay tetrahedra (exact $4$-route physical stencil condition number $6.27773$) at resolved collective scale $\ell_d = 4.0\,d_K$ ($1{,}008$ tangent DOFs) preserves $Q_h = +1$ across every iterate ($|\mathrm{grad}\,E|_\infty = 9.96\times 10^{-16}$, mass RMS $1.37\times 10^{-16}$) with $\lambda_{\min} = +0.03385$ (three-fold cubic translational isotropy to $10^{-9}$), contrasted in Table~\ref{tab:3d-hessian-audit} with sub-period discrete unwinding at $\ell_d = 2.4\,d_K$.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Converged 3D non-radial constrained Riemannian Newton--CG and Lanczos tangent-Hessian diagnostics.}
+\label{tab:3d-hessian-audit}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\centering\arraybackslash}p{1.2cm}>{\centering\arraybackslash}p{2.1cm}>{\centering\arraybackslash}p{1.8cm}>{\centering\arraybackslash}p{5.0cm}@{}}
+\toprule
+\textbf{3D Complex / Scale} & \textbf{DOFs ($3V_f$)} & \textbf{Degree $Q$} & \textbf{Max $|\mathrm{grad}|_\infty$} & \textbf{Lowest 4 $\lambda(M_L^{-1}H)$ Eigenvalues} \\
+\midrule
+Closed Kuhn FE $\mathcal{K}_{\mathrm{closed}}$ ($3,840$ tets, $h=0.7$, $\ell_d=1$) & $1{,}029$ & $+1$ (all steps) & $3.06\times 10^{-13}$ & $(0.04426,\allowbreak 0.04426,\allowbreak 0.05262,\allowbreak 0.43188)$ \\
+Native 24-port $\mathcal{G}_P$ ($35,640$ tets, $\ell_d=4.0\,d_K$) & $1{,}008$ & $+1$ (all steps) & $9.96\times 10^{-16}$ & $(0.03385,\allowbreak 0.03385,\allowbreak 0.03385,\allowbreak 0.07821)$ \\
+Native 24-port $\mathcal{G}_P$ ($\ell_d=2.4\,d_K$, sub-period) & $432$ & $1\to 0$ (unwound) & $2.31\times 10^{-15}$ & Unconstrained collapse ($E: 5.15\to 3.36$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{vpft_fig10_numerical_diagnostics.png}
+  \caption{Numerical verification and convergence diagnostics. \textbf{(A)} Subluminal $(3+1)\mathrm{D}$ covariant acoustic polar cones $|v_\pm| \le c_{\mathrm{op}}$ alongside the exact $c_{\mathrm{macro}}^2/c_{\mathrm{micro}}^2 = 1$ bridge. \textbf{(B)} Finite-box Dirichlet boundary-clamping excess converging linearly in $\ell_d / R_{\mathrm{out}}$ toward $E_* = 7/(8\pi^2)$. \textbf{(C)} Full 3D unconstrained L-BFGS adjoint relaxation convergence over 35 iterations on a $24^3$ grid.}
+  \label{fig:appendix-diagnostics}
+\end{figure}
+
+\subsection{3D \texorpdfstring{$9\times 9\times 9$}{9x9x9} Lattice Simulation Metrics}
+\label{subsec:lattice-9x9x9}
+Evaluating the variational metric fields across $729$ nodes ($9\times 9\times 9$ grid, $\ell_d = 1.1$, vacuum baseline $s_{D,\mathrm{horn}} = 1$) gives clean quantitative separation between isolated charges and neutral composite matter:
+\begin{itemize}
+  \item \textbf{Isolated $+1$ / $-1$ Charges:} Mirror internal poloidal share (\texttt{mean\_pol = 0.547070} vs.\ \texttt{0.452930}) while retaining identical gravitational dilation and core compression (\texttt{ctr\_sD = 0.990837}, \texttt{ctr\_clock = 0.976983}).
+  \item \textbf{Neutral $4(+1) + 4(-1)$ Cluster:} Restores exact global $50/50$ baseline (\texttt{mean\_pol = 0.500000}, corner balance \texttt{0.499483}) while constructively compressing the central core deep into Poloidal Hill (\texttt{ctr\_sD = 0.959518}, \texttt{ctr\_clock = 0.920279}) with volume conservation error $\le 3.60\times 10^{-16}$.
+\end{itemize}
+
+% =============================================================================
+% SECTION 3: DISCRETE LATTICE, BRILLOUIN, HOLONOMY & COCHAIN RESIDUALS
+% =============================================================================
+\section{Discrete Lattice, Brillouin-Zone, Simplicial Holonomy, and Cochain Residual Benchmarks}
+\label{sec:lattice-bz-benchmarks}
+
+This section archives the floating-point machine-precision checks, large-supercell matrix solves, and momentum-grid scans supporting the analytical theorems of Paper~I:
+\begin{enumerate}
+  \item \textbf{Crystallography, Moments, \& BZ Gap:} Exhaustive computer enumeration over all $2^{12} = 4{,}096$ bevel sign assignments on $\mathcal{G}_V$ independently confirms exactly four zero-slip eigenstates ($0/24$ mismatches). Constant-volume torus moment quadratures hold to $3.6\times 10^{-16}$, and dense $51^3$ Brillouin-zone momentum scanning paired with Weyl Lipschitz bound $L_\infty = 12$ yields minimum optical gap $> 0.606848$. On $s_D < 1$ legacy spline comparison, the auxiliary meridional ansatz ($k_p = 0.055$) exhibits numerical intercepts $r_{\mathrm{left}} \approx 0.413 < r_{\mathrm{right}} \approx 0.460$ and $s_D^*(0) \approx 0.98695$.
+  \item \textbf{Inhomogeneous $96$-Cell Supercell Braking \& $20{,}736$-Node Poisson CG:} Evaluating Bloch acoustic speed ratios $c_{\mathrm{eff}}/c_0$ on a $96$-\UnitSing{} ($8\times 12$) periodic Kelvin supercell under spatial modulation $k_i \propto e^{-A\cos(k x_i)}$ ($A = 0.3, 0.7, 1.1$, Hessian $\lambda_{\min} \ge 0$) yields harmonic-series slowdowns $0.97787, 0.88786, 0.75405$ vs.\ arithmetic averaging $0.97808, 0.88884, 0.75597$. Solving the $20{,}736$-node ($12^3$ supercell: $41{,}472$ ports, $82{,}944$ routes) discrete disphenoid Poisson equation $K_{\mathrm{port}} L_{\mathcal{G}_V}\varphi = V_{\mathrm{cell}} c_*^2\rho$ via conjugate gradients achieves residual $7.92\times 10^{-13}$, reproducing outer-shell $r^{-1}$ decay (fitted exponent $-0.9889$, max error $1.69\%$), $[100]/[110]/[111]$ isotropy ($0.15\%$ anisotropy), two-soliton attraction discrepancy $0.24\%$ at $\ell_d = 3 d_K$, and $3$-grid ($N\in\{6,9,12\}$) continuum Poisson convergence order $p = 2.68$.
+  \item \textbf{Single-Cell Affine Reconstruction, Symanzik, $O(3)$ Penalties, \& Simplicial Cartan--Regge:} Across each disphenoid cell, facet affine gradient reconstruction achieves residual $5.55\times 10^{-16}$, and the Symanzik $D_h^{(4)}$ stencil at $k d_K = 0.1$ cuts linear dispersion error by $499.9\times$ ($3.33\times 10^{-3} \to 6.66\times 10^{-6}$). Fixed-axis pitch imposes a rotated-core penalty of $32.075$, and $SO(3)$-locked $Q=-1$ minimization inflates to $E_{\min} = 44.85\,E_*$. On curved 4D simplicial complexes: (i)~the second-order $N_4=3$ ($48$-DOF) complex verifies $SO(1,3)^{\Delta_4}$ invariance to $<10^{-13}$, flat Lie-orbit nullity to $<10^{-7}$, and $18$ on-shell Cartesian Hessian zeros to $<10^{-12}$; (ii)~the first-order $10$-simplex Lorentzian $4$-ball ($3$ timelike, $1$ spacelike interior hinges) verifies off-shell gauge invariance to $1.11\times 10^{-16}$ (benchmark $\max\rho = 0.0922 < 1$), Levi-Civita $h_{ij}^{\mathrm{TF}}$ determination to $6.66\times 10^{-16}$, Minkowski bivector closure to $2.22\times 10^{-16}$, Palatini stationarity $\|\nabla_{h_{ij}}S_{\mathrm{ECR}}^{\mathrm{simp}}|_{h^{\mathrm{TF}}}\|_\infty = 4.28\times 10^{-13}$, and Lorentzian Regge action reduction to $8.33\times 10^{-17}$.
+  \item \textbf{$\mathcal{G}_P$ and $\mathcal{T}_{\mathrm{Vor}}$ DEC Maxwell, K\"ahler--Dirac, and Bundle-$d^\nabla$ Residuals:} On $\mathcal{G}_P$ and $\mathcal{T}_{\mathrm{Vor}}$, numerical cochain linear algebra verifies: $|d_1 d_0| < 5\times 10^{-16}$ ($<10^{-14}$ on $\mathcal{G}_P$), $|d_2 d_1| < 2\times 10^{-16}$, Stokes transverse port cancellation $\le 4.4\times 10^{-16}$, Whitney stiffness directional anisotropy $1.0\times 10^{-9}$, exact $\mathcal{D}_{\mathrm{DK}}^2 = -\Delta_{\mathrm{H}}$ identity to $4.44\times 10^{-16}$ ($\mathcal{G}_P$) and $3.55\times 10^{-15}$ ($\mathcal{T}_{\mathrm{Vor}}$), Euler-index resolvent/determinant identities to $1.80\times 10^{-15} / 2.13\times 10^{-14}$ ($\mathcal{G}_P$) and $1.81\times 10^{-16} / 1.64\times 10^{-14}$ ($\mathcal{T}_{\mathrm{Vor}}$, $\sigma_{\min}=0.05364$ across $7^3$ shifted BZ grid, $2.22\times 10^{-16}$ on bounded disphenoid $D^3_{\mathrm{disp}}$), and bundle-$d^\nabla$ gauge covariance ($\le 1.20\times 10^{-15}$), nilpotency ($9.93\times 10^{-16}$), curvature cup-product ($\le 1.26\times 10^{-15}$), multiplicative Bianchi ($6.68\times 10^{-16}$), and twisted additive ($8.47\times 10^{-16}$; Abelian $1.11\times 10^{-16}$) residuals.
+  \item \textbf{UV Brillouin Dispersion, $16^3$ Isotropy, 1-Loop QED, Casimir, and Wallstrom Numerics:} Finite-$k$ Bloch extraction confirms scalar dispersion $[0.111059, 0.111132]$; $\mathcal{T}_{\mathrm{Vor}}$ rational dispersion modes $\frac{5}{24}, \frac{19}{72}, \frac{7}{24}$ and cubic sum rule $\frac{1}{2}$ match Richardson-extrapolated numerical eigensolvers to $|\Delta\zeta_4| < 10^{-10}$ and $7.9\times 10^{-7}$ respectively (with Hermitian inversion asymmetry $<10^{-13}$); $48$-route $\mathcal{G}_P$ gives $[100]=0.046533$, $[111]=0.042780$, $[110]$ $\Delta\zeta_4=0.07770$, $[123]$ $\Delta\zeta_4=0.04728$, $\Sigma_4=0.087436$, $\zeta_{4,\max}^{\mathrm{EM}}=0.082570$, and longitudinal null residual $<10^{-16}$. On a $16^3$ Brillouin quadrature grid, $O_h$ one-loop self-energy velocity tensor $T_{ij}^{(1)}$ confirms off-diagonal $<2.2\times 10^{-19}$ and diagonal spread $<3.5\times 10^{-18}$. In quantized QED/Casimir checks, Schwinger kernel quadrature agrees within $1.9\times 10^{-8}$ ($\epsilon_\ell=0.01$) and $5.7\times 10^{-6}$ ($\epsilon_\ell=0.05$), and $N_{\mathrm{tot}}=400$ discrete Casimir piston summation reaches $6.34\times 10^{-5}$ error at $N_1=160$. In Hopf--Wallstrom checks, skyrmion-disk contour circulation holds to $\le 9.5\times 10^{-11}$, split-step spectral Pauli--Schr\"odinger integration agrees to $2.83\times 10^{-15}$ (spinor) / $4.84\times 10^{-15}$ (density) with $|\|N\|^2-1|\le 1.89\times 10^{-13}$, and 2D $\mathbb{R}^4$ nodal skyrmion--vortex contour quadrature ($|\mathbf{s}-\mathbf{s}_0|<10^{-14}$ on $R_{\mathrm{loop}}=2.0$) matches winding $2$ to $<10^{-14}$ vs.\ non-constant-spin Berry defect $w_{\mathrm{Berry}} = 2\cos^2\beta_{\mathrm{edge}} \approx 1.8776$ at $\beta_{\mathrm{edge}}=0.25$.
+\end{enumerate}
+
+% =============================================================================
+% APPENDIX A: SOFTWARE & 52-SUITE VERIFICATION ARCHITECTURE
+% =============================================================================
+\clearpage
+\appendix
+\section{Reproducible Software Architecture and 105-Suite Traceability Ledger}
+\label{app:verification-suite}
+
+All theorems, variational identities, PDE solutions, empirical dataset benchmarks, dimensional/sign consistency checks, and lattice simulations across Paper~I, its two companion working papers (\emph{Exploratory Horizons} and \emph{Bottom-Up Proof Tracker}), and Sections~1--3 of this supplement are backed by the Python verification package in \texttt{PFT\_5.0/src/pft5/} and verified continuously across $105$ test modules (zero skipped). Tables~\ref{tab:code-map}--\ref{tab:code-map-ext-4} cross-reference each mathematical section against its corresponding verification module and test file.
+
+\begin{remark}[Historical Code Identifier Mapping]
+For continuity across long-running simulation tools and version control, the computational repository retains its initial module prefixes (\texttt{pft5}, \texttt{spinar\_*}) inside code filenames and test scripts. Throughout those software files, \texttt{Spinar} corresponds directly to a \textbf{\UnitSing{}}, and \texttt{PFT 5.x} refers to the present \textbf{\TheoryName{} (\TheoryShort)} specification.
+\end{remark}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.94}
+\caption{Traceability map (Part I: Paper~I Sections~2--9) across foundational modules and automated pytest suites.}
+\label{tab:code-map}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.5cm}@{}}
+\toprule
+\textbf{Section} & \textbf{Verified Content} & \textbf{Implementation Module} & \textbf{Pytest Suite} \\
+\midrule
+Sec.\ 2 & $\mathrm{SDiff}(\mathbb{R}^3)$ fluid, Jeans, helicity & \texttt{base\_\allowbreak action.py} & \texttt{test\_\allowbreak 01\_\allowbreak base\_\allowbreak action.py} \\
+Sec.\ 2, 4 & $(3+1)$D cone \& Hodge-star $c_{\mathrm{macro}}=c_{\mathrm{micro}}$ & \texttt{hyperbolicity\_\allowbreak and\_\allowbreak homogenization.py} & \texttt{test\_\allowbreak 05\_\allowbreak hyperbolicity\_\allowbreak and\_\allowbreak homogenization.py} \\
+Sec.\ 3, 4 & Disphenoid foam, $V$-family, $51^3$ BZ & \texttt{spinar\_\allowbreak cell.py} & \texttt{test\_\allowbreak 02\_\allowbreak spinar\_\allowbreak kelvin\_\allowbreak foam.py} \\
+Sec.\ 3.4 & Zero-slip bevel selection vs.\ SC/BCC/FCC & \texttt{lattice\_\allowbreak selection.py} & \texttt{test\_\allowbreak 14\_\allowbreak lattice\_\allowbreak selection.py} \\
+Sec.\ 5 & $\ell_d \ge 2d_K$ degree, BPS $Q=1$, $Q=2$ & \texttt{topological\_\allowbreak defect.py} & \texttt{test\_\allowbreak 03\_\allowbreak multiscale\_\allowbreak defect.py} \\
+Sec.\ 5 & $O(3)$ Procrustes pitch, CPT mass equality, 3D L-BFGS & \texttt{gauged\_\allowbreak defect\_\allowbreak lattice.py} & \texttt{test\_\allowbreak 06\_\allowbreak gauged\_\allowbreak defect\_\allowbreak lattice.py} \\
+Sec.\ 5, 7, Supp.\ 2 & Torus trace bound, 3D FE/$\mathcal{G}_P$ Hessians, Cosserat & \texttt{constrained\_\allowbreak 3d\_\allowbreak hessian.py} & \texttt{test\_\allowbreak 19\_\allowbreak constrained\_\allowbreak 3d\_\allowbreak hessian\_\allowbreak and\_\allowbreak cosserat.py} \\
+Sec.\ 6 & Bottom-up clocks \& 96-cell braking & \texttt{spinar\_\allowbreak time\_\allowbreak dilation.py} & \texttt{test\_\allowbreak 09\_\allowbreak spinar\_\allowbreak time\_\allowbreak dilation.py} \\
+Sec.\ 6, Supp.\ 2 & 3D $9^3$ engine \& WebGL JSON export & \texttt{variational\_\allowbreak plenum\_\allowbreak sim.py} & \texttt{test\_\allowbreak 08\_\allowbreak variational\_\allowbreak plenum\_\allowbreak sim.py} \\
+Sec.\ 7 & Non-diagonal $\xi>1$ \& 2PN scalar ceiling & \texttt{gravity\_\allowbreak ppn\_\allowbreak gate.py} & \texttt{test\_\allowbreak 04\_\allowbreak gravity\_\allowbreak ppn.py} \\
+Sec.\ 7 & Weyl $(0,0)$ cure \& $(1,2,-4)$ spin-2 & \texttt{coframe\_\allowbreak spin2\_\allowbreak gate.py} & \texttt{test\_\allowbreak 07\_\allowbreak coframe\_\allowbreak spin2\_\allowbreak gate.py} \\
+Sec.\ 7, Supp.\ 1 & Unified TEGR--$S^3$ ($\beta_{\mathrm{PPN}}\equiv 1$, core bounce) & \texttt{unified\_\allowbreak coupled\_\allowbreak action.py} & \texttt{test\_\allowbreak 10\_\allowbreak unified\_\allowbreak coupled\_\allowbreak action.py} \\
+Sec.\ 7.2, 7.4 & Bottom-up Newton, $20{,}736$-node CG \& 3D fluid $(1,2,-4)$ & \texttt{bottom\_\allowbreak up\_\allowbreak gravity.py} & \texttt{test\_\allowbreak 20\_\allowbreak bottom\_\allowbreak up\_\allowbreak gravity.py} \\
+Sec.\ 7.4 & Discrete $(5\oplus 3\oplus 1)$ Schur, Symanzik $O(k^4)$ \& Leibniz & \texttt{discrete\_\allowbreak spin2\_\allowbreak and\_\allowbreak perfect\_\allowbreak action.py} & \texttt{test\_\allowbreak 23\_\allowbreak discrete\_\allowbreak spin2\_\allowbreak and\_\allowbreak perfect\_\allowbreak action.py} \\
+Sec.\ 8 & EM $\pm 1$ vs.\ $50/50$ + RN \& rectification & \texttt{electromagnetic\_\allowbreak tp\_\allowbreak polarity.py} & \texttt{test\_\allowbreak 11\_\allowbreak electromagnetic\_\allowbreak tp\_\allowbreak polarity.py} \\
+Sec.\ 9.2 & Bottom-up 48-route $U(1)$ \& Maxwell homogenization & \texttt{bottom\_\allowbreak up\_\allowbreak maxwell.py} & \texttt{test\_\allowbreak 21\_\allowbreak bottom\_\allowbreak up\_\allowbreak maxwell.py} \\
+Sec.\ 9 & $(3+1)$D Maxwell \& $SU(2)$ spin-$1/2$ dipole & \texttt{maxwell\_\allowbreak and\_\allowbreak spin\_\allowbreak half\_\allowbreak gate.py} & \texttt{test\_\allowbreak 12\_\allowbreak maxwell\_\allowbreak and\_\allowbreak spin\_\allowbreak half\_\allowbreak gate.py} \\
+Sec.\ 9 & Lense--Thirring, $\alpha_{1..3}=0$, $\mathcal{P}_{\mathrm{GW}}$ & \texttt{frame\_\allowbreak dragging\_\allowbreak and\_\allowbreak gw\_\allowbreak gate.py} & \texttt{test\_\allowbreak 13\_\allowbreak frame\_\allowbreak dragging\_\allowbreak and\_\allowbreak gw\_\allowbreak gate.py} \\
+All Secs. & End-to-end math, scale, $\kappa_G$ \& LaTeX audits & \texttt{manuscript\_\allowbreak math\_\allowbreak audit.py} & \texttt{test\_\allowbreak 18\_\allowbreak manuscript\_\allowbreak math\_\allowbreak audit.py} \\
+Baseline & Legacy algebraic identity locks & Reference checkers & \texttt{test\_\allowbreak 00\_\allowbreak legacy\_\allowbreak baseline.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{0.74}
+\caption{Traceability map (Part II: Paper~I Sections~5.3, 7.4, 10--12 Core Monograph \& Audit Extensions).}
+\label{tab:code-map-ext}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{Section / Scope} & \textbf{Verified Content} & \textbf{Implementation Module} & \textbf{Pytest Suite} \\
+\midrule
+Sec.\ 10.2--10.3 & De Broglie / KG kinematics \& $SU(2)$ $J=1/2$ tower & \texttt{semiclassical\_\allowbreak quantum\_\allowbreak bridge.py} & \texttt{test\_\allowbreak 16\_\allowbreak semiclassical\_\allowbreak quantum\_\allowbreak bridge.py} \\
+Sec.\ 10.4 & Emergent Dirac bispinor, Pauli $g=2$, rotor scaling & \texttt{dirac\_\allowbreak spinor\_\allowbreak and\_\allowbreak gyromagnetic.py} & \texttt{test\_\allowbreak 27\_\allowbreak dirac\_\allowbreak spinor\_\allowbreak and\_\allowbreak gyromagnetic.py} \\
+Sec.\ 10.4 & Dirac $Z>137$ regularity, $2P$ (ANW fit in WP) & \texttt{nucleon\_\allowbreak observables\_\allowbreak and\_\allowbreak dirac\_\allowbreak hydrogen.py} & \texttt{test\_\allowbreak 31\_\allowbreak nucleon\_\allowbreak observables\_\allowbreak and\_\allowbreak dirac\_\allowbreak hydrogen.py} \\
+Sec.\ 10.4 & UV Casimir piston $B_4$ (QNM damping in WP) & \texttt{casimir\_\allowbreak lattice\_\allowbreak and\_\allowbreak qnm\_\allowbreak stability.py} & \texttt{test\_\allowbreak 32\_\allowbreak casimir\_\allowbreak lattice\_\allowbreak and\_\allowbreak qnm\_\allowbreak stability.py} \\
+Sec.\ 10.4, 11.3 & $0.13\%$ lensing, $3\sqrt{3}M$, $\hat{V}_{\mathrm{sol}}(r)$ \& $\Gamma_0$ (EHT in WP) & \texttt{shadow\_\allowbreak lensing\_\allowbreak and\_\allowbreak atomic\_\allowbreak circulation.py} & \texttt{test\_\allowbreak 29\_\allowbreak shadow\_\allowbreak lensing\_\allowbreak and\_\allowbreak atomic\_\allowbreak circulation.py} \\
+Sec.\ 10.5 & Baryon FR Pauli, lepton EFT CAR, Callan--Witten $Q_{\mathrm{em}}=e_0(I_3+\frac{1}{2}B)$, $(4,4,4)$ singlet, $m_i=m_g$, $S_z$ & \texttt{matter\_\allowbreak foundations\_\allowbreak theorems.py} & \texttt{test\_\allowbreak 33\_\allowbreak matter\_\allowbreak foundations\_\allowbreak theorems.py} \\
+Sec.\ 10.6 & Hopf--Pauli PDE, Wallstrom lock, $(4Q+2)$ $\mathcal{M}_Q$, $\mathcal{D}_{\mathrm{DK}}$ on $\mathcal{T}_{\mathrm{Vor}}$, Haar & \texttt{hopf\_\allowbreak pauli\_\allowbreak and\_\allowbreak moduli\_\allowbreak qm.py} & \texttt{test\_\allowbreak 37\_\allowbreak hopf\_\allowbreak pauli\_\allowbreak and\_\allowbreak moduli\_\allowbreak qm.py} \\
+Secs.\ 10.4--10.6, 12.1 & $V_+\oplus V_-$ Dirac--Fisher $\frac{1}{8}$, Whitehead $Q_H\equiv Q$, Planck map (KL, $K^P=0^+$, Love, Beltrami in WP) & \texttt{bipartite\_\allowbreak dirac\_\allowbreak and\_\allowbreak frontier\_\allowbreak closures.py} & \texttt{test\_\allowbreak 38\_\allowbreak bipartite\_\allowbreak dirac\_\allowbreak and\_\allowbreak frontier\_\allowbreak closures.py} \\
+Secs.\ 10.4, 10.6, 11.2 & $O(c_{\mathrm{op}}^{-2})$ FW/Darwin, $1057.69\,\mathrm{MHz}$ Lamb, Levi-Civita $b_\mu^{\mathrm{tor}}\!\equiv\!0$, $O_h$ isotropy (WP CPS/$[F_B]^2$, valence/ZB/$P_4$) & \texttt{foldy\_\allowbreak lamb\_\allowbreak liv\_\allowbreak and\_\allowbreak spin\_\allowbreak gravity\_\allowbreak closures.py} & \texttt{test\_\allowbreak 39\_\allowbreak foldy\_\allowbreak lamb\_\allowbreak liv\_\allowbreak and\_\allowbreak spin\_\allowbreak gravity\_\allowbreak closures.py} \\
+Sec.\ 3.4, 5.3, 6.2, 10.3, 11.2--11.3 & Analytic $H(v)=-H(w)$, $O(3)$ CPT, conformal-shear factorization, photon $\zeta_4^{\mathrm{EM}}$, ADM $\lambda_{\min}>0$ & \texttt{audit\_\allowbreak closures\_\allowbreak and\_\allowbreak photon\_\allowbreak uv.py} & \texttt{test\_\allowbreak 34\_\allowbreak audit\_\allowbreak closures\_\allowbreak and\_\allowbreak photon\_\allowbreak uv.py} \\
+Secs.\ 2.3--2.4, 4.2, 7.4, 8.3--11.4 & KR \& $4$-form $\Lambda_{\mathrm{eff}}=0$, DEC $c_{\mathrm{EM}}\equiv c_{\mathrm{op}}$, tuned $\Delta\zeta_4^{\mathrm{EM}}\equiv 0$, $C^3$ Horn, Hopf $U(1)_{\mathrm{em}}$, Cartan--Regge $SO(1,3)$ & \texttt{unified\_\allowbreak cross\_\allowbreak sector\_\allowbreak closures.py} & \texttt{test\_\allowbreak 35\_\allowbreak unified\_\allowbreak cross\_\allowbreak sector\_\allowbreak closures.py} \\
+Sec.\ 11--12 & UV $\zeta_4$/LHAASO, core $K(0)$, $F_B(q)$, scorecard & \texttt{observational\_\allowbreak bounds\_\allowbreak and\_\allowbreak uv.py} & \texttt{test\_\allowbreak 15\_\allowbreak observational\_\allowbreak bounds\_\allowbreak and\_\allowbreak uv.py} \\
+Secs.\ 3.4, 7.4, 10.4, 11.3 & $(2,2,2)$ $V_\pm$ Stokes, Cartan--Regge $6|\Delta_4|$ nullity, 1-loop Schwinger $a_\ell^{(1)}$, \& tidal $\Lambda_{\mathrm{tidal}} > 0$ & \texttt{loop\_\allowbreak tidal\_\allowbreak and\_\allowbreak sublattice\_\allowbreak milestones.py} & \texttt{test\_\allowbreak 36\_\allowbreak loop\_\allowbreak tidal\_\allowbreak and\_\allowbreak sublattice\_\allowbreak milestones.py} \\
+Sec.\ 11.3 & Finite $r_* = 10.34$ depth (unitary GW echoes in WP) & \texttt{compact\_\allowbreak remnants\_\allowbreak and\_\allowbreak gw\_\allowbreak echoes.py} & \texttt{test\_\allowbreak 25\_\allowbreak compact\_\allowbreak remnants\_\allowbreak and\_\allowbreak gw\_\allowbreak echoes.py} \\
+Sec.\ 11.4 & FRW Friedmann eqs, $\rho_{\mathrm{vac}}^{\mathrm{class}}=0$, $a^{-6}$, CC/BAO & \texttt{cosmological\_\allowbreak frw\_\allowbreak closure.py} & \texttt{test\_\allowbreak 17\_\allowbreak cosmological\_\allowbreak frw\_\allowbreak closure.py} \\
+Sec.\ 11.4 & Comoving dilution cure, pure-$\beta$ $z\equiv 0$, continuum Weyl (WP $\chi$, $4$-form bounce) & \texttt{static\_\allowbreak plenum\_\allowbreak weyl\_\allowbreak cosmology.py} & \texttt{test\_\allowbreak 40\_\allowbreak static\_\allowbreak plenum\_\allowbreak weyl\_\allowbreak and\_\allowbreak reformation.py} \\
+Secs.\ 3.4--10.5 & Cell strains, $\mathcal{T}_{\mathrm{Vor}}$ Maxwell, BPS--Skyrme, $+\frac{96}{343}\sin^2\theta$/$V_\pm$, $Q_H\equiv Q$, Lund--Regge \& Sylvester GHP & \texttt{audit\_\allowbreak remediation\_\allowbreak and\_\allowbreak bps\_\allowbreak skyrme\_\allowbreak repairs.py} & \texttt{test\_\allowbreak 41\_\allowbreak audit\_\allowbreak remediation\_\allowbreak and\_\allowbreak bps\_\allowbreak skyrme\_\allowbreak repairs.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{0.72}
+\caption{Traceability map (Part III: Recent Proof Closures, DAG Audit, and Companion Working-Paper Extensions \texttt{test\_42}--\texttt{test\_51}).}
+\label{tab:code-map-ext-2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{Section / Scope} & \textbf{Verified Content} & \textbf{Implementation Module} & \textbf{Pytest Suite} \\
+\midrule
+Secs.\ 2.4, 10.6--11.4, WP/Tracker & KR--Hopf $I_{\mathrm{vort}}=\frac{4\pi^2}{3}$, $4$-form $q\equiv q_0$, $\mu_V=0$ BVP \& $\lambda_{\min}^{\mathrm{ADM}}>0$, $\mathcal{T}_{\mathrm{Vor}}$ $\zeta_4$, $\mathbb{R}^4$ Wallstrom, 3-doc audit (WP Sakharov $c_{\mathrm{ind}}=+\frac{2}{3}$) & \texttt{sakharov\_\allowbreak hopf\_\allowbreak vorticity\_\allowbreak and\_\allowbreak proof\_\allowbreak audit.py} & \texttt{test\_\allowbreak 42\_\allowbreak sakharov\_\allowbreak hopf\_\allowbreak vorticity\_\allowbreak and\_\allowbreak proof\_\allowbreak audit.py} \\
+Secs.\ 5.3, 7.4, 10.6, 11.2--11.3, WP & $1^{\mathrm{st}}$-order $S_{\mathrm{ECR}}^{\mathrm{simp}}$, $\chi=0$ $\mathcal{D}_{\mathrm{DK}}$/SUSY, bundle $d^\nabla$, SHU Rayleigh, $3$-form/membrane, universal $D$-term & \texttt{modern\_\allowbreak simplicial\_\allowbreak and\_\allowbreak soliton\_\allowbreak closures.py} & \texttt{test\_\allowbreak 43\_\allowbreak modern\_\allowbreak simplicial\_\allowbreak and\_\allowbreak soliton\_\allowbreak closures.py} \\
+All Secs. \& Corpus & Schema v1.1 Proof Dependency DAG, YAML~1.2 parser, import/anti-drift gates, AST/LaTeX theorem coupling & \texttt{proof\_\allowbreak dag\_\allowbreak engine.py} & \texttt{test\_\allowbreak 44\_\allowbreak proof\_\allowbreak dag\_\allowbreak audit.py} \\
+Paper~I Eq.~(9.2) \& WP & Canonical/$U(1)$ $\mathcal{T}_{\mathrm{Vor}}$ SUSY, $[1/1]$ Pad\'e/lensing no-go, Fierz EC bounce, $S_{\mathrm{port}}^{\mathrm{Horn}}\equiv d_K^2$/RG, Kramers $\lambda_1$ & \texttt{paper2\_\allowbreak analytical\_\allowbreak closures.py} & \texttt{test\_\allowbreak 45\_\allowbreak paper2\_\allowbreak analytical\_\allowbreak closures.py} \\
+Paper~I Open~Prob.~2 \& WP & Laguerre Power mitosis, $E_{\mathrm{vac}}=0$ birth, Minkowski grain-wall DEC, Option~3A-ii ISW/BAO, triple Weyl/$S^3$ compactification, 10-way no-go ledger & \texttt{power\_\allowbreak mitosis\_\allowbreak weyl\_\allowbreak and\_\allowbreak nogo\_\allowbreak closures.py} & \texttt{test\_\allowbreak 46\_\allowbreak power\_\allowbreak mitosis\_\allowbreak weyl\_\allowbreak and\_\allowbreak nogo\_\allowbreak closures.py} \\
+Paper~II Secs.\ 2.4, 5.4, 6.6 & Coxeter--Beltrami $\lambda_1(T_1)d_K=4.542$, 3D $\tilde{\sigma}_{\mathrm{crit}}^{\mathrm{3D}}$, $\epsilon_{\mathrm{T1}}^{(1,2)}$, Version~1B $\lambda_*$ $108$-Vortoid inflation, wall T1 $(g_1,g_2)$, Branch~A/B, No-Gos~11--14 & \texttt{disphenoid\_\allowbreak beltrami\_\allowbreak and\_\allowbreak t1\_\allowbreak cascade.py} & \texttt{test\_\allowbreak 47\_\allowbreak disphenoid\_\allowbreak beltrami\_\allowbreak and\_\allowbreak t1\_\allowbreak cascade.py} \\
+Paper~II Secs.\ 2.5, 5.4 & Coframe annealing ($\gamma_{\mathrm{PPN}}\equiv 1$), Starobinsky Tweak~B ($T_{\mathrm{reh}}$), $\langle 110\rangle$ $\frac{28}{25}$ Tweak~C ($H_0$, $^{229}\mathrm{Th}$), No-Gos~15--19 & \texttt{plenum\_\allowbreak annealing\_\allowbreak and\_\allowbreak redshift\_\allowbreak nogos.py} & \texttt{test\_\allowbreak 48\_\allowbreak plenum\_\allowbreak annealing\_\allowbreak and\_\allowbreak redshift\_\allowbreak nogos.py} \\
+Paper~I Sec.\ 11.2, II Sec.\ 2.6 & Thm.~11.1 crossover, Nye rigidity, $K_{\mathrm{port}}$ wall, Tweak~B seam accretion, idler $V'_+\oplus V'_-$ anti-clashing, Laws~2--3 \& $\mathcal{D}_{\mathrm{DK}}$ Test~4C & \texttt{seam\_\allowbreak accretion\_\allowbreak and\_\allowbreak traversal\_\allowbreak audit.py} & \texttt{test\_\allowbreak 49\_\allowbreak seam\_\allowbreak accretion\_\allowbreak and\_\allowbreak traversal\_\allowbreak audit.py} \\
+Paper~II Sec.\ 2.7 & Coarse-grained $\hbar_{\mathrm{eff}}(t)\propto s^4$, universal $\dot{\alpha}_{\mathrm{EM}}\equiv 0$, LLR $-2\dot{\hbar}_{\mathrm{eff}}/\hbar_{\mathrm{eff}}$ \& FIRAS caveats, 5-sector $\Theta$-FRW duality, cascade synthesis & \texttt{coarse\_\allowbreak grained\_\allowbreak hbar\_\allowbreak and\_\allowbreak action\_\allowbreak duality.py} & \texttt{test\_\allowbreak 50\_\allowbreak coarse\_\allowbreak grained\_\allowbreak hbar\_\allowbreak and\_\allowbreak action\_\allowbreak duality.py} \\
+Paper~I Sec.\ 11.2, II Sec.\ 2.8 & Law~1 nonlinear TEGR twist/tilt/Regge/Palatini neutrality, Kantorovich 22- \& 23-cell equal-volume relaxation, idler $V'_+\oplus V'_-$ step, rearrangement rate laws R1--R4 vs.\ DESI/SNe/CMB & \texttt{law1\_\allowbreak seam\_\allowbreak tension\_\allowbreak and\_\allowbreak rearrangement\_\allowbreak redshift.py} & \texttt{test\_\allowbreak 51\_\allowbreak law1\_\allowbreak seam\_\allowbreak tension\_\allowbreak and\_\allowbreak rearrangement\_\allowbreak redshift.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}[H]
+\centering
+\fontsize{6.6pt}{7.4pt}\selectfont
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{0.68}
+\caption{Traceability map (Part IV-A: Thermodynamic, Cellular Fluid, Gauge, and CPS/Sakharov Suites \texttt{test\_52}--\texttt{test\_58}).}
+\label{tab:code-map-ext-3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{Section / Scope} & \textbf{Verified Content} & \textbf{Implementation Module} & \textbf{Pytest Suite} \\
+\midrule
+Paper~II Sec.\ 2.9 & Static-box \UnitSing{}-count law, partition cumulants, jerk, $\ddot{S}_H$ concavity, $2.04\,\mathrm{bits/facet}$ bevel holography, Clausius/Padmanabhan, reheating crystallon bound, 3A-ii GSL & \texttt{thermodynamic\_\allowbreak vortoid\_\allowbreak count\_\allowbreak cosmology.py} & \texttt{test\_\allowbreak 52\_\allowbreak thermodynamic\_\allowbreak vortoid\_\allowbreak count\_\allowbreak cosmology.py} \\
+Paper~II Sec.\ 6.7 & $p=5..7$ Piola--Beltrami shear \& collar $\nu$, exact $I_{\mathrm{ZS},\parallel}=32/45\,d_K^5$, $p=4..10$ $I_{\mathrm{ZS},\perp}$, zero-param.\ $\alpha_{\mathrm{EM}}^{-1}$ bracket, $(4,4,4)$ $\eta_6$ BVP, Kibble--Zurek $\xi_{\mathrm{dom}}$ & \texttt{cellular\_\allowbreak euler\_\allowbreak em\_\allowbreak skyrme\_\allowbreak and\_\allowbreak disclination\_\allowbreak bridge.py} & \texttt{test\_\allowbreak 53\_\allowbreak cellular\_\allowbreak euler\_\allowbreak em\_\allowbreak skyrme\_\allowbreak and\_\allowbreak disclination\_\allowbreak bridge.py} \\
+Paper~II Sec.\ 6.8 & Standing-vortex NEC/coframe, inscribed Horn-core flow, 12-cell $\mathrm{RT}_0$ \& tortuosity $\alpha_{\mathrm{EM}}^{-1}\in[132.9,134.0]$, $H_{\mathrm{Wolt}}=\frac{1}{16}L_K^2$ \& bundle law & \texttt{foundational\_\allowbreak fluid\_\allowbreak core\_\allowbreak virial\_\allowbreak and\_\allowbreak 12cell\_\allowbreak em.py} & \texttt{test\_\allowbreak 54\_\allowbreak foundational\_\allowbreak fluid\_\allowbreak core\_\allowbreak virial\_\allowbreak and\_\allowbreak 12cell\_\allowbreak em.py} \\
+Paper~II Sec.\ 6.9 & Infinitely divisible continuum plenum, zero-$N_\Gamma$ Planck-cell SUSY-LR $\alpha_{\mathrm{EM}}^{-1}\in[136.0,137.1]$, 12-cell $\sin^2\theta_W=\frac{3}{8}$, joint $(V_i,\Phi_i)$ convexity \& Hodge invariance & \texttt{continuum\_\allowbreak divisible\_\allowbreak vortoid\_\allowbreak and\_\allowbreak planck\_\allowbreak rg.py} & \texttt{test\_\allowbreak 55\_\allowbreak continuum\_\allowbreak divisible\_\allowbreak vortoid\_\allowbreak and\_\allowbreak planck\_\allowbreak rg.py} \\
+Paper~II Sec.\ 6.10 & Planck-cell $(8,8,8)$ 24-face orthogonal-axis color geometry, exact 2-loop SUSY-LR ($M_S^*=6.95\,\mathrm{TeV}$), $\alpha_s(M_Z) \to 0.1218$, $\Lambda_{\mathrm{QCD}}$ \& Pati--Salam budget & \texttt{strong\_\allowbreak coupling\_\allowbreak 2loop\_\allowbreak and\_\allowbreak color\_\allowbreak geometry.py} & \texttt{test\_\allowbreak 56\_\allowbreak strong\_\allowbreak coupling\_\allowbreak 2loop\_\allowbreak and\_\allowbreak color\_\allowbreak geometry.py} \\
+Paper~II Sec.\ 6.11 & 12-cell periodic $H^1$ FE homogenization ($p=1..5$), 3D Beltrami action/impulse ($\tilde{\eta}_\hbar^{\mathrm{Belt,3D}}$), $\mathcal{T}_{\mathrm{Vor}}$ BZ matching, ab initio VP ($+8.63$), non-circular $\alpha_{\mathrm{EM}}^{-1}(0)\in[138.2,139.8]$ & \texttt{periodic\_\allowbreak 12cell\_\allowbreak homogenization\_\allowbreak and\_\allowbreak ab\_\allowbreak initio\_\allowbreak alpha\_\allowbreak em.py} & \texttt{test\_\allowbreak 57\_\allowbreak periodic\_\allowbreak 12cell\_\allowbreak homogenization\_\allowbreak and\_\allowbreak ab\_\allowbreak initio\_\allowbreak alpha\_\allowbreak em.py} \\
+Paper~II Sec.\ 6.12 & 52-band Hodge trisection, $(3+1)\mathrm{D}$ 1-loop CPS renormalization ($+3.71\times 10^{-4}$ to $+8.34\times 10^{-4}$), 2- vs.\ 4-SUSY dichotomy ($4.91\times 10^{-34}$), cutoff-free Sakharov $d_K/\ell_{\mathrm{Pl}}\in[1.02,1.75]$ \& shear cancellation & \texttt{tvor\_\allowbreak 1loop\_\allowbreak cps\_\allowbreak and\_\allowbreak discrete\_\allowbreak sakharov.py} & \texttt{test\_\allowbreak 58\_\allowbreak tvor\_\allowbreak 1loop\_\allowbreak cps\_\allowbreak and\_\allowbreak discrete\_\allowbreak sakharov.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}[H]
+\centering
+\fontsize{6.6pt}{7.4pt}\selectfont
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{0.64}
+\caption{Traceability map (Part IV-B: Strong-Field, Dirac, Stokes-Collar, Color/Pion-Cloud, Zero-$N_\Gamma$, Cosmological Consolidation, Bell/Holonomy, and Custodial Boost Suites \texttt{test\_59}--\texttt{test\_66}).}
+\label{tab:code-map-ext-3b}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{Section / Scope} & \textbf{Verified Content} & \textbf{Implementation Module} & \textbf{Pytest Suite} \\
+\midrule
+Paper~II Secs.\ 4, 6.5 & Soliton-star fold ($\mathcal{N}_0^*=0.4319$, Komar $<8\times 10^{-9}$), SL pulsation $\omega_0^2$, 6-state $\ell=2$ Love ($\Lambda(0.25)=23.54$, $\Lambda(M_{\max})=8.68$), \& Manton $D^{MN}\!\equiv\!D_{\mathrm{bath}}g_{\mathrm{mod}}^{MN}$ on $\mathcal{M}_2$ & \texttt{relativistic\_\allowbreak love\_\allowbreak pulsation\_\allowbreak and\_\allowbreak moduli\_\allowbreak noise.py} & \texttt{test\_\allowbreak 59\_\allowbreak relativistic\_\allowbreak love\_\allowbreak pulsation\_\allowbreak and\_\allowbreak moduli\_\allowbreak noise.py} \\
+Paper~II Sec.\ 6.13 & $\mathcal{T}_{\mathrm{Vor}}$ $52\to 8$ Bloch--Dirac doublet ($\Delta_{\mathrm{opt}}=\frac{\sqrt{3}}{2}$, $O(k^2)$ SW), bundle-$d^\nabla$ Landau $g\equiv 2$ \& taste bound, $(8,8,8)\oplus U(1)_{B-L}$ $|q_p|=|q_e|$, \& chiral-Skyrme $\Lambda_{\mathrm{QCD}}$ scale reduction & \texttt{tvor\_\allowbreak dirac\_\allowbreak emergence\_\allowbreak and\_\allowbreak charge\_\allowbreak neutrality.py} & \texttt{test\_\allowbreak 60\_\allowbreak tvor\_\allowbreak dirac\_\allowbreak emergence\_\allowbreak and\_\allowbreak charge\_\allowbreak neutrality.py} \\
+Paper~II Sec.\ 6.14 & Converged $p=5..9$ Beltrami $K_{\mathrm{port}}$ ($0.225\%$ drift), $12$-cell $O_h$ crystal positivity, $3\mathrm{D}$ Taylor--Hood Stokes/Euler collar $\nu(\mathrm{Bi}\to 0)=\frac{1}{2}$, nonlinear $O(\varphi^2)$ PPN, \& three-way gravity overlap & \texttt{strained\_\allowbreak disphenoid\_\allowbreak stokes\_\allowbreak collar\_\allowbreak and\_\allowbreak kport.py} & \texttt{test\_\allowbreak 61\_\allowbreak strained\_\allowbreak disphenoid\_\allowbreak stokes\_\allowbreak collar\_\allowbreak and\_\allowbreak kport.py} \\
+Paper~II Sec.\ 6.15 & Dual Kelvin $\mathcal{T}_{\mathrm{Kel}}$ $SU(3)_c$ Wilson--DEC ($w_{\mathrm{sq}}/w_{\mathrm{hex}}=3$, $O(\varepsilon^2)$ YM), 12-cell $H^1$ color homogenization ($\alpha_s(M_Z)=0.1200$, Pure-3D $\alpha_{\mathrm{EM}}^{-1}(0)=137.61$), KR--Skyrme $\frac{2}{9}$ / Yukawa BVP, \& $\omega$-VMD + $\chi\mathrm{PT}$ pion-cloud radii ($r_p\in[0.78,0.92]\,\mathrm{fm}$) & \texttt{wilson\_\allowbreak dec\_\allowbreak color\_\allowbreak and\_\allowbreak chiral\_\allowbreak pion\_\allowbreak cloud.py} & \texttt{test\_\allowbreak 62\_\allowbreak wilson\_\allowbreak dec\_\allowbreak color\_\allowbreak and\_\allowbreak chiral\_\allowbreak pion\_\allowbreak cloud.py} \\
+Paper~II Sec.\ 6.16 & Zero-$N_\Gamma$ parameter reduction ($\det J_{\ln}=-2$), $p=9$ Planck/Sakharov overlap ($10^6\times$ exclusion), 2-loop $\tilde{\eta}_K$ RG invariance ($\alpha_{\mathrm{EM}}^{-1}=137.7\text{--}139.0$), $O(1)$ facet holography, monocrystal GRB pass, \& $6/6$ vs.\ $1/6$ scorecard & \texttt{zero\_\allowbreak ngamma\_\allowbreak continuum\_\allowbreak standardization.py} & \texttt{test\_\allowbreak 63\_\allowbreak zero\_\allowbreak ngamma\_\allowbreak continuum\_\allowbreak standardization.py} \\
+Paper~II Sec.\ 5.5 & Zero-new-field single cosmic chain (Bianchi-I $w_{\mathrm{KR}}=+1$, Tweak~B, $4$-form Option~3A-ii), Sachs curved-void test vs.\ $\le 1.5\%$ Buchert/coarsening, $p=4..9$ disphenoid Laue--Virial $\frac{1}{3}$ \& Gibbs--Duhem NEC, \& $6/6$ scorecard & \texttt{cosmological\_\allowbreak single\_\allowbreak chain\_\allowbreak and\_\allowbreak curved\_\allowbreak void\_\allowbreak nec.py} & \texttt{test\_\allowbreak 64\_\allowbreak cosmological\_\allowbreak single\_\allowbreak chain\_\allowbreak and\_\allowbreak curved\_\allowbreak void\_\allowbreak nec.py} \\
+Paper~II Sec.\ 6.17 & Classical local-field no-go ($\le 2$), $R^0$ KR/Gauss--Whitehead linking ($H_{(3)}^{\mathrm{ext}}=0$), $12\mathrm{D}$ ($6Q$) $S^3\times S^3$ Bohm--Fisher spin torque \& SG/Bohm CHSH ($2\sqrt{2}$), two-wing Born relaxation, \& $5/5$ ($5/6$) scorecard & \texttt{topological\_\allowbreak hopf\_\allowbreak kr\_\allowbreak holonomy\_\allowbreak and\_\allowbreak bell.py} & \texttt{test\_\allowbreak 65\_\allowbreak topological\_\allowbreak hopf\_\allowbreak kr\_\allowbreak holonomy\_\allowbreak and\_\allowbreak bell.py} \\
+Paper~II Sec.\ 6.18 & Kato--Sakamoto--So Leibniz ($\ge 1.02$), SLAC $2\pi$ jump ($6.30$), Ward $\Pi_E\neq\Pi_B$, \& GW overlap ($7.98\times 10^{-4}$) vs.\ $10$-simplex $\mathrm{Spin}^+(1,3)$ boost ($<10^{-15}$), Poisson $T_{\mathrm{cut}}^2$, orbifold $\mathcal{Q}^2\equiv 0$, $4\mathrm{D}$ $D_4/F_4$ $24$-cell ($<10^{-15}$), \& $5/5$ ($5/6$) scorecard & \texttt{custodial\_\allowbreak boost\_\allowbreak foam\_\allowbreak and\_\allowbreak leibniz\_\allowbreak wall.py} & \texttt{test\_\allowbreak 66\_\allowbreak custodial\_\allowbreak boost\_\allowbreak foam\_\allowbreak and\_\allowbreak leibniz\_\allowbreak wall.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.68}
+\caption{Traceability map (Part IV-C: Explorations \texttt{test\_67} through \texttt{test\_71}).}
+\label{tab:code-map-ext-3c}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{5.55cm}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{3.85cm}@{}}
+\toprule
+\textbf{Paper Target} & \textbf{Mathematical / Numerical Claim} & \textbf{Module (\texttt{src/pft5/})} & \textbf{Test Suite (\texttt{tests/})} \\
+\midrule
+Paper~II Sec.\ 6.19 & Dual $\mathrm{D3Q15}$ $w_{\mathrm{hex}}/w_{\mathrm{sq}}\equiv 2$ ($c_s^2=\frac{2}{3}$, $<10^{-15}$), $12$-cell de-aliased NS reconnection ($0.0024\%$ $N\!=\!24\to 32$ drift, Burgers slope $-0.55$), $\mathrm{Bi}_*(\mathrm{Re}_\Gamma)\propto\mathrm{Re}_\Gamma^{-1/2}$ / $\mathrm{Bi}_*^{\mathrm{sat}}=0.196$, dynamic $\tilde{\eta}_K^{\mathrm{dyn}}=0.585\in[0.531,0.633]$ ($0.063\%$ drift), $\nu(\mathrm{Bi}_*^{\mathrm{sat}})=0.49992$, \& $6/6$ scorecard & \texttt{unsteady\_\allowbreak ns\_\allowbreak reconnection\_\allowbreak and\_\allowbreak biot\_\allowbreak selection.py} & \texttt{test\_\allowbreak 67\_\allowbreak unsteady\_\allowbreak ns\_\allowbreak reconnection\_\allowbreak and\_\allowbreak biot\_\allowbreak selection.py} \\
+Paper~II Sec.\ 6.20 & Dual $\mathcal{T}_{\mathrm{Vor}}$ $T_\pm$ BCC Dirac walk, Monomial no-go, \& unsigned $4$-cycle $-i\sigma_y$, equal-$L$ obstruction vs.\ coprime $(L+1,L)$ $O(N_{\mathrm{cell}}^{-2})$ mass ($L_*=1.94\times 10^{11}$), polycrystalline $SO(3)$ $\ell=3$ Crab nulling ($2.4\times 10^{-12}$), $N\ge 3$ ZB-healed GHZ ($M_3\to 4$), $1/r^3$ spin-ice no-go, $O(a/R)$ Bell isotropy, \& $5/6$ \texttt{Q6} scorecard & \texttt{collective\_\allowbreak bcc\_\allowbreak automaton\_\allowbreak fast\_\allowbreak cycle\_\allowbreak and\_\allowbreak ghz.py} & \texttt{test\_\allowbreak 68\_\allowbreak collective\_\allowbreak bcc\_\allowbreak automaton\_\allowbreak fast\_\allowbreak cycle\_\allowbreak and\_\allowbreak ghz.py} \\
+Paper~II Sec.\ 6.21 & Subsonic Landau--Cherenkov lock ($P_{\mathrm{Ch}}\equiv 0$), zero-monopole SG radiation bound ($1.98\times 10^{-81}$), adiabatic $O(\Delta E_{\mathrm{fast}}^{-2})$ / Dykhne $\operatorname{sech}$ SG decoupling ($2.76\times 10^{-56}$), $4$-node BCC Weyl taxonomy ($\Gamma,P_-,H,P_+$) \& Gaussian $\Gamma\!\leftrightarrow\!P_-$ suppression ($7.08\times 10^{-15}$), zone-folded $\mathcal{T}_{\mathrm{Vor}}$ $8\times 8$ unitary K\"ahler--Dirac bridge ($2.39\times 10^{-10}$), \& $5/6$ \texttt{A6} scorecard & \texttt{adiabatic\_\allowbreak radiation\_\allowbreak and\_\allowbreak bcc\_\allowbreak kd\_\allowbreak doubler\_\allowbreak bridge.py} & \texttt{test\_\allowbreak 69\_\allowbreak adiabatic\_\allowbreak radiation\_\allowbreak and\_\allowbreak bcc\_\allowbreak kd\_\allowbreak doubler\_\allowbreak bridge.py} \\
+Paper~II Sec.\ 6.22 & Offline Core Lean~4 (\texttt{v4.28.0}, zero \texttt{sorryAx}/\texttt{Classical.choice}, $10$ theorems, $11$ \texttt{GATE0H} couplings, \texttt{formal/\allowbreak VPFTCore.lean}) proofs of $\mathcal{T}_{\mathrm{Vor}}$ exactness, $\mathrm{D3Q15}$/$\mathcal{T}_{\mathrm{Kel}}$ isotropy, unsigned $4$-cycle $-i\sigma_y$, $\forall L$ coprime $(L+1,L)$, Fine/GHZ, $(4_x,4_y,4_z)$ $8\text{--}8\text{--}8$ $A_4/S_4$ \& Koide--Fierz $\frac{2}{9}$, Alexander--McTague BCC vs.\ $\mathbb{Z}[\phi]$ $\mathrm{Ico}_{30}$ \& $24/24$ bevel lock, $6$-field $\operatorname{STr}=0$ / Route~I partition, $4\mathrm{D}$ $D_4$ OS / KR--Hill jets, \& $6/6$ \texttt{V5} scorecard & \texttt{core\_\allowbreak lean4\_\allowbreak formal\_\allowbreak proofs.py} & \texttt{test\_\allowbreak 70\_\allowbreak core\_\allowbreak lean4\_\allowbreak formal\_\allowbreak proofs.py} \\
+Paper~II Sec.\ 6.23 & Variational composite lepton scale (unscreened collapse vs.\ Weisskopf $<3.4\%$ log shift; coprime beat vs.\ EW shear $R/d_K=5.77\text{--}5.88\times 10^3$ at $c_\epsilon=1$ and exact $m_e$ at $c_\epsilon^*=1.13\text{--}1.16$; $R_{\mathrm{baryon}}/R_{\mathrm{lepton}}\sim 10^{16}$), $n_m$ \& $D_f\in\{3,2,1\}$ no-gos, triaxial $\mathbb{Z}_3$ Koide ($\theta_0=\frac{2}{9}$, $Q=\frac{2}{3}$, $<0.01\%$), \& $5/6$ scorecard & \texttt{variational\_\allowbreak composite\_\allowbreak lepton\_\allowbreak and\_\allowbreak generations.py} & \texttt{test\_\allowbreak 71\_\allowbreak variational\_\allowbreak composite\_\allowbreak lepton\_\allowbreak and\_\allowbreak generations.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.68}
+\caption{Traceability map (Part IV-D: Explorations \texttt{test\_72} through \texttt{test\_76}).}
+\label{tab:code-map-ext-3d}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{5.55cm}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{3.85cm}@{}}
+\toprule
+\textbf{Paper Target} & \textbf{Mathematical / Numerical Claim} & \textbf{Module (\texttt{src/pft5/})} & \textbf{Test Suite (\texttt{tests/})} \\
+\midrule
+Paper~II Sec.\ 6.24 & Koopman $S^2\times\mathbb{Z}_{L+1}\times\mathbb{Z}_L$ Born lifting ($O(1/P)\to 2.66\times 10^{-23}$) \& $M=2..16$ unitary dephasing ($2.49\times 10^{-11}$), obstacle-proof $\mathbb{T}^3$ winding ($\nabla\cdot\mathbf{J}\equiv 0$) vs.\ $\binom{2M}{2}$ KR/Hopf capacity, $75$-bit $P_e$ vs.\ Hall $I_{\min}(2\sqrt{2})=0.0463\,\mathrm{bits}$, Cosmic-Bell $z_{\mathrm{ov}}(84^\circ)=7.95$ vs.\ Tweak~B, \& $7$-layer Vortoid sim audit ($5/6$ \texttt{M5}) & \texttt{koopman\_\allowbreak born\_\allowbreak lifting\_\allowbreak and\_\allowbreak cosmic\_\allowbreak bell.py} & \texttt{test\_\allowbreak 72\_\allowbreak koopman\_\allowbreak born\_\allowbreak lifting\_\allowbreak and\_\allowbreak cosmic\_\allowbreak bell.py} \\
+Paper~II Sec.\ 6.25 & Coupled $5$-layer Vortoid stepper ($<10^{-14}$ \texttt{D3Q15}/coframe/Peierls/DEC invariants), $[0,8d_K)^3$ ($96$-cell) NS vs.\ $12$-cell $K_{\mathrm{port}}$ drift $0.0048\%$ ($\tilde{\eta}_K^{\mathrm{dyn}}=0.5850$, $\mathrm{Bi}_*^{\mathrm{sat}}\le 0.1631$), strained Laguerre $(0,0,0)$ lock vs.\ $1.2855$ $(2,2,2)$ obstruction, $w_{\mathrm{birth}}(\gamma)$, $\nu(96)=0.499918$, \& $5/6$ \texttt{S5} scorecard & \texttt{coupled\_\allowbreak vortoid\_\allowbreak step\_\allowbreak and\_\allowbreak 96cell\_\allowbreak ns.py} & \texttt{test\_\allowbreak 73\_\allowbreak coupled\_\allowbreak vortoid\_\allowbreak step\_\allowbreak and\_\allowbreak 96cell\_\allowbreak ns.py} \\
+Paper~II Sec.\ 6.26 & Dual $\mathcal{T}_{\mathrm{Kel}}\times\mathbb{Z}_T$ $O(4)$ ($w_\tau=4$, $<1.5\times 10^{-14}$), $S^5\times SU(2)$ Haar ($<3\times 10^{-12}$), Weyl $\sigma_{\mathbf{8}}/\sigma_{\mathbf{3}}:1.98\to 2.25$, Wulff $22.47\%$ vs.\ $73.21\%$, $120^\circ$ hex $Y$-junction ($4/3$ vs.\ $\mathbb{Z}^3\equiv 1$, cont.\ $[1,2/\sqrt{3}]$), near-BPS $B=2$ ($\varepsilon_{24}^*=0.0197$) vs.\ $^{3}S_1\text{--}^{3}D_1$ OPEP+$\omega$ ($E_0=-2.210\,\mathrm{MeV}$ at $c_\omega^*=0.5014$), $\sqrt{\sigma_{\mathrm{VPFT}}}\in[419.2,465.8]\,\mathrm{MeV}$, \& $5/6$ \texttt{C5} scorecard & \texttt{dual\_\allowbreak kelvin\_\allowbreak strong\_\allowbreak confinement\_\allowbreak and\_\allowbreak baryon\_\allowbreak binding.py} & \texttt{test\_\allowbreak 74\_\allowbreak dual\_\allowbreak kelvin\_\allowbreak strong\_\allowbreak confinement\_\allowbreak and\_\allowbreak baryon\_\allowbreak binding.py} \\
+Paper~II Sec.\ 6.27 & Full-BZ $D_4$ $G_*$ double cover ($<2\times 10^{-15}$), link-OS ($-3.956$) vs.\ $x_0$ \& $[1,1,1,1]$ site-OS positivity ($\ge -3.5\times 10^{-16}$), Minkowski $D_4$ rank-4 defect ($24.0$) vs.\ bounded Kuhn foam ($120$/vert, $<10^{-13}$ $\mathrm{Spin}^+$), $O_h$ dim-5 shield ($4.91\times 10^{-34}$), $\operatorname{STr}(M^2)=0$ $\delta^4$ shear ($4.00$ vs.\ $2.02$), dynamical $SU(4)$ $\Lambda^{(2)}=4.12\times 10^{13}\,\mathrm{GeV}$ ($c_\kappa^*=0.39\text{--}0.53$), \& $5/6$ \texttt{B5} scorecard & \texttt{os\_\allowbreak positivity\_\allowbreak lorentzian\_\allowbreak foam\_\allowbreak and\_\allowbreak msusy\_\allowbreak audit.py} & \texttt{test\_\allowbreak 75\_\allowbreak os\_\allowbreak positivity\_\allowbreak lorentzian\_\allowbreak foam\_\allowbreak and\_\allowbreak msusy\_\allowbreak audit.py} \\
+Paper~II Sec.\ 5.6 & Weinberg no-go vs.\ $C_{(3)}$ steps, $(M_S^*)^2/M_{\mathrm{Pl}}\in[1.28,2.41]\,\mathrm{meV}$ bracket ($2.253\,\mathrm{meV}$ vs.\ Casimir $w=+\frac{1}{3}$), grain-gated $z_{\mathrm{cross}}\in[1.01,1.53]$ ($\Omega_{\mathrm{wall}}(z_*)\equiv 0$, $\chi^2_{18}=19.62$), $32^3\text{--}64^3$ $3\mathrm{D}$ cosmic-web ($|\delta H/H_0|=1.08\%$, $64$-ray RMS $0.051\%$), \& $5/6$ \texttt{D5} scorecard & \texttt{dynamical\_\allowbreak dark\_\allowbreak energy\_\allowbreak scale\_\allowbreak and\_\allowbreak 3d\_\allowbreak void\_\allowbreak averaging.py} & \texttt{test\_\allowbreak 76\_\allowbreak dynamical\_\allowbreak dark\_\allowbreak energy\_\allowbreak scale\_\allowbreak and\_\allowbreak 3d\_\allowbreak void\_\allowbreak averaging.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.68}
+\caption{Traceability map (Part IV-E: Explorations \texttt{test\_77} through \texttt{test\_81}).}
+\label{tab:code-map-ext-3e}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{5.55cm}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{3.85cm}@{}}
+\toprule
+\textbf{Paper Target} & \textbf{Mathematical / Numerical Claim} & \textbf{Module (\texttt{src/pft5/})} & \textbf{Test Suite (\texttt{tests/})} \\
+\midrule
+Paper~II Sec.\ 6.28 & $O_h$ $(4_x,4_y,4_z)$ $C_3$, Frobenius $N_{\mathrm{gen}}=3$ uniqueness ($+0.293>0$), $I_{\mathrm{vort}}/I_{D,2}=\frac{2}{9}$ ($+0.79\,\mathrm{ppm}$ vs.\ PDG, $m_\tau$ $+0.91\sigma$), $1$-loop QED $Q_{\overline{\mathrm{MS}}}(M_Z)$ drift ($>180\times$), $c_\epsilon=\frac{2}{\sqrt{3}}$ ($m_e\in[0.507,0.528]\,\mathrm{MeV}$), $SU(4)$+REWSB ($m_h=125.25\,\mathrm{GeV}$, $\Delta_{\mathrm{BG}}/\Delta_{\mathrm{Pl}}<10^{-29}$), \& $5/6$ \texttt{L5} scorecard & \texttt{hurwitz\_\allowbreak koide\_\allowbreak phase\_\allowbreak and\_\allowbreak radiative\_\allowbreak ew\_\allowbreak hierarchy.py} & \texttt{test\_\allowbreak 77\_\allowbreak hurwitz\_\allowbreak koide\_\allowbreak phase\_\allowbreak and\_\allowbreak radiative\_\allowbreak ew\_\allowbreak hierarchy.py} \\
+Paper~II Sec.\ 6.29 & Symbolic $2$-loop $C_2^{\mathrm{uni}}, C_2^{\mathrm{VP}}(1)$ ($8.69\times 10^{-9}$), $96^2$ stretched VP (AC $<6\times 10^{-5}$, Elend $<2\times 10^{-6}$, $C_2(\mu)=+0.7659$), Gounaris--Sakurai VMD HVP ($a_\mu^{\mathrm{HVP}}=7.425\times 10^{-8}$), $2$-loop Lamb ($+0.1013\,\mathrm{MHz}$), causal $\Delta(1232)$ decoupling ($\delta a_e=1.86\times 10^{-13}$, $2S$ $0.796\,\mathrm{kHz}$), \& $5/6$ \texttt{R5} scorecard & \texttt{two\_\allowbreak loop\_\allowbreak qed\_\allowbreak and\_\allowbreak spin32\_\allowbreak decoupling.py} & \texttt{test\_\allowbreak 78\_\allowbreak two\_\allowbreak loop\_\allowbreak qed\_\allowbreak and\_\allowbreak spin32\_\allowbreak decoupling.py} \\
+Paper~II Sec.\ 6.30 & Helical--enstrophy $k_* d_K = \frac{\pi}{\sqrt{2}}$, Alexander--McTague BCC triad dominance ($c_3=\frac{2\sqrt{6}}{9}$, $1.581\times$ Ico-$30$), Stage-$2$ $0/24$ chiral bevel lock, $24^3\text{--}32^3$ conserved SH freezing ($99.77\%$ Bragg, drift $1.01\times 10^{-11}$), \& $5/6$ \texttt{N5} scorecard & \texttt{spontaneous\_\allowbreak continuum\_\allowbreak to\_\allowbreak crystal\_\allowbreak nucleation.py} & \texttt{test\_\allowbreak 79\_\allowbreak spontaneous\_\allowbreak continuum\_\allowbreak to\_\allowbreak crystal\_\allowbreak nucleation.py} \\
+Paper~II Sec.\ 6.31 & Zero-noise Landau--Pitchfork single-outcome Born collapse ($O(P^{-1})$ slope $-1.963$, L\"uders $0$), two-wing zero-signaling CHSH ($S_{128}=2.8217$, sig $0.0$), native $6$-field $8=8$ / $52=52$ $\operatorname{STr}=0$, IR aether $1.35\times 10^{-38}$, simplicial foam vs.\ fixed-frame QED CPS dichotomy, \& $5/6$ \texttt{U5} scorecard & \texttt{deterministic\_\allowbreak bistable\_\allowbreak collapse\_\allowbreak and\_\allowbreak 6field\_\allowbreak str\_\allowbreak audit.py} & \texttt{test\_\allowbreak 80\_\allowbreak deterministic\_\allowbreak bistable\_\allowbreak collapse\_\allowbreak and\_\allowbreak 6field\_\allowbreak str\_\allowbreak audit.py} \\
+Paper~II Sec.\ 6.32 & Giudice--Masiero Planck compression vs.\ Static geometric $c_\mu$ no-go ($M_Z\!\ge\!861\,\mathrm{GeV}$), focus-point vs.\ triaxial $\mathbb{Z}_3$-NMSSM ($m_h^{\mathrm{tree}}\!=\!104.23\,\mathrm{GeV}$, $23.1\times$ $M_S^2$ cut), $8\text{--}8\text{--}8$ port $A_4/S_4$ TBM, zero-param $\mathrm{TM}_1(c_\epsilon\theta_0)$ ($\sin^2\theta_{13}\!=\!0.0215$, $\sin^2\theta_{12}\!=\!0.3187$), $\sum m_\nu=0.0598\,\mathrm{eV}$, CKM $\sin(2/9)\!=\!0.2204$ ($-2.05\%$), \& $5/6$ \texttt{F5} scorecard & \texttt{tev\_\allowbreak mu\_\allowbreak lock\_\allowbreak and\_\allowbreak ckm\_\allowbreak pmns\_\allowbreak port\_\allowbreak mixing.py} & \texttt{test\_\allowbreak 81\_\allowbreak tev\_\allowbreak mu\_\allowbreak lock\_\allowbreak and\_\allowbreak ckm\_\allowbreak pmns\_\allowbreak port\_\allowbreak mixing.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.68}
+\caption{Traceability map (Part IV-F: Explorations, Postulate Reduction, Native Paper~I Conversions, Audit Remediation, Sodalite Dual Maxwell/Ice, Symanzik All-Grade/Hill Horizon, \& Kerr/RN/FV-NoGo/BZ-Supertrace \texttt{test\_82}--\texttt{test\_98}).}
+\label{tab:code-map-ext-3f}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{5.55cm}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{3.85cm}@{}}
+\toprule
+\textbf{Paper Target} & \textbf{Mathematical / Numerical Claim} & \textbf{Module (\texttt{src/pft5/})} & \textbf{Test Suite (\texttt{tests/})} \\
+\midrule
+Paper~II Sec.\ 6.33 & Asymptotic $\mathrm{Re}_\Gamma\in[80,1280]$ \& inviscid Euler ($N\!=\!16..24$) $\tilde{\eta}_K^{\mathrm{Euler}}=0.6037$ ($7.58\times 10^{-5}$ Rich.), non-double-counted Route~I Fluid+Sakharov partition ($d_K/\ell_{\mathrm{Pl}}\in[1.240,1.533]$ vs.\ $+15.98\%$ DC bias), zero-$G$-input Route~II Cavendish $G_{\mathrm{pred}}$ (II-A $1.32\text{--}2.01\,G_{\mathrm{obs}}$, II-B $0.74\text{--}1.93\,G_{\mathrm{obs}}$ / $1.52\,G_{\mathrm{obs}}$ Skyrme LO, II-C $m_e$), \& $5$-element \texttt{K5} ($5/6$) scorecard & \texttt{dual\_\allowbreak calibration\_\allowbreak newton\_\allowbreak g\_\allowbreak and\_\allowbreak cavendish\_\allowbreak audit.py} & \texttt{test\_\allowbreak 82\_\allowbreak dual\_\allowbreak calibration\_\allowbreak newton\_\allowbreak g\_\allowbreak and\_\allowbreak cavendish\_\allowbreak audit.py} \\
+Paper~II Sec.\ 6.34 & $N_u=64$ Chebyshev KR--Hopf $Q=1,2,3$ ($I_{\mathrm{vort}}=13.1595,24.5540,27.6200$; $64^3$ pair $|\nabla\cdot\mathbf{B}|\le 8.85\times 10^{-18}$), $3$-grid ($p_{L^2}=2.319$) Euler Hill-to-Norbury branch ($s_D\in[0.9734,1.1612]$), $169$-vtx $S^3$ $Q=1,2,3$ Hessians ($\lambda_{\min}\ge 0.0366$), $\varepsilon=0.35$ torsion uniqueness ($3.73\times 10^{-16}$), \& \texttt{H6} ($6/6$ \texttt{CERTIFIED\_BU}) & \texttt{multi\_\allowbreak q\_\allowbreak kr\_\allowbreak vorticity\_\allowbreak hill\_\allowbreak envelope\_\allowbreak and\_\allowbreak hessians.py} & \texttt{test\_\allowbreak 83\_\allowbreak multi\_\allowbreak q\_\allowbreak kr\_\allowbreak vorticity\_\allowbreak hill\_\allowbreak envelope\_\allowbreak and\_\allowbreak hessians.py} \\
+Paper~II Sec.\ 6.35 & $2$-loop $m_t^{\mathrm{triax}}=169.75\,\mathrm{GeV}$ ($-1.70\%$), $b$--$\tau$ + $\Delta_b$ $m_b\in[4.63,4.90]\,\mathrm{GeV}$, DSE--GMOR ($m_\pi=146.3, m_K=457.9\,\mathrm{MeV}$), bevel $\delta_{\mathrm{CKM}}=67.36^\circ$ ($+0.52\sigma$) \& $C_F=\frac{4}{3}$ Hermitian FX ($|\arg\det|<10^{-12}$), $\mathcal{T}_{\mathrm{Kel}}\times\mathbb{Z}_T$ $\langle\Phi_p^2\rangle=\frac{18}{85}$ ($\Lambda_{\overline{\mathrm{MS}}}/\Lambda_{\mathrm{lat}}\in[10.26,12.67]$), $O_h$ $Q_{\mathrm{top}}$ flip ($0.0$) + $|d_n^{\mathrm{SM}}|=3.8\times 10^{-36}\,e\cdot\mathrm{cm}$, \& \texttt{P5} ($5/6$) & \texttt{quark\_\allowbreak masses\_\allowbreak gmor\_\allowbreak ckm\_\allowbreak tkel\_\allowbreak and\_\allowbreak strong\_\allowbreak cp\_\allowbreak audit.py} & \texttt{test\_\allowbreak 84\_\allowbreak quark\_\allowbreak masses\_\allowbreak gmor\_\allowbreak ckm\_\allowbreak tkel\_\allowbreak and\_\allowbreak strong\_\allowbreak cp\_\allowbreak audit.py} \\
+Paper~II Sec.\ 6.36 & $\omega$-VMD + $\Delta\text{--}N$ + $\chi\mathrm{PT}$ nucleon moments ($\mu_p=+2.679, \mu_n=-1.837$, $\mu_p/\mu_n=-1.4588$ at $0.073\%$), zero-scan Dirac-core $g_A\in[1.242,1.323]$ ($+0.57\%$ mid) \& GT $g_{\pi NN}=12.671$, relativistic Cottingham EM ($-0.914\,\mathrm{MeV}$) + QCD $g_S^{u-d}$ ($m_n-m_p=+1.260\,\mathrm{MeV}$) \& Wilkinson $\tau_n\in[822.8,914.0]\,\mathrm{s}$ ($-1.33\%$ mid), cubic $O_h$ $B=4$ ($\mathcal{I}_4/B^2=1.291$) + $^{4}\mathrm{He}$ crossing ($\varepsilon_{24}^*\approx 0.00425$), \& \texttt{N5} ($5/6$) & \texttt{nucleon\_\allowbreak moments\_\allowbreak ga\_\allowbreak mass\_\allowbreak splitting\_\allowbreak and\_\allowbreak he4\_\allowbreak audit.py} & \texttt{test\_\allowbreak 85\_\allowbreak nucleon\_\allowbreak moments\_\allowbreak ga\_\allowbreak mass\_\allowbreak splitting\_\allowbreak and\_\allowbreak he4\_\allowbreak audit.py} \\
+Paper~II Sec.\ 6.37 & Harvey--Turner sphalerons ($28/79, 8/23$), $0_{\mathrm{IC}}$ bevel leptogenesis ($M_1^*=5.239\times 10^9\,\mathrm{GeV}$) + crystallon $\varphi\to N_1 N_1$ ($\eta_{10}=6.12$), QED+$\nu$ decoupling ($N_{\mathrm{eff}}=3.0466$, $+0.33\sigma$), $6$-species BBN ($Y_p=0.2603$, $\mathrm{D/H}=2.609\times 10^{-5}$, $Q_{np}^*=1.2849\,\mathrm{MeV}$), Planck $\Omega_b h^2=0.02234$ ($-0.17\sigma$), \& \texttt{B5} ($5/6$) & \texttt{baryogenesis\_\allowbreak neff\_\allowbreak and\_\allowbreak bbn\_\allowbreak abundances\_\allowbreak audit.py} & \texttt{test\_\allowbreak 86\_\allowbreak baryogenesis\_\allowbreak neff\_\allowbreak and\_\allowbreak bbn\_\allowbreak abundances\_\allowbreak audit.py} \\
+Paper~I Thms.\ 6.3, 9.6 \& Paper~II Sec.\ 6.38 & Inviscid 3D Euler/Laplace collar $\nu(\mathrm{Bi}\!\to\!0^+)\!=\!\frac{1}{2}$ + $\nu$-invariant PPN/clocks (Paper~1 $18/18$ BU), $E(2)$ Class $N_2$ GWs + $16/16$ Kerr coframes ($\le 1.58\times 10^{-13}$), Cassini/GP-B/PSR + Kerr $1/4$ area, $\omega$-VMD Skyrme-$\mathcal{L}_6$ TOV ($M_{\max}=2.108\,M_\odot$, $R_{1.4}=11.88\,\mathrm{km}$, $\Lambda_{1.4}=519.2$), $3\mathrm{D}$ Cauchy--Crofton $\mathcal{G}_V$ punctures ($0.035\%$), \& \texttt{R5} ($5/6$) & \texttt{paper1\_\allowbreak postulate\_\allowbreak free\_\allowbreak and\_\allowbreak gr\_\allowbreak equivalence\_\allowbreak audit.py} & \texttt{test\_\allowbreak 87\_\allowbreak paper1\_\allowbreak postulate\_\allowbreak free\_\allowbreak and\_\allowbreak gr\_\allowbreak equivalence\_\allowbreak audit.py} \\
+Paper~II Sec.\ 6.39 & Awramik--Sirlin $M_W = 80.3551\,\mathrm{GeV}$ ($-1.06\sigma$ PDG, $-0.51\sigma$ CMS24; $+0.0032\,\mathrm{GeV}$ NMSSM $\to -0.82\sigma$) \& $G_F$ ($8.60\times 10^{-5}$), Peskin--Takeuchi $(S,T,U)$ ($\chi^2_{ST} = 1.292$), zero-EW-input Pati--Salam $\sin^2\hat{\theta}_W(M_Z) \in [0.23059, 0.23138]$, $\mathrm{TM}_1$ $m_{\beta\beta}^{\mathrm{NO}}(0) \in [1.610, 3.760]\,\mathrm{meV}$, \& \texttt{W5} ($5/6$) & \texttt{precision\_\allowbreak electroweak\_\allowbreak mw\_\allowbreak oblique\_\allowbreak and\_\allowbreak majorana\_\allowbreak mbb\_\allowbreak audit.py} & \texttt{test\_\allowbreak 88\_\allowbreak precision\_\allowbreak electroweak\_\allowbreak mw\_\allowbreak oblique\_\allowbreak and\_\allowbreak majorana\_\allowbreak mbb\_\allowbreak audit.py} \\
+Paper~I Thms.\ 2.3(2), 7.9, 10.3, 10.16 & $P_{\mathrm{ext}}=0$ Gibbs--Duhem self-tuning (\texttt{L0.4.0} \texttt{BU}), classical 5-condition $p_7=4$ coframe uniqueness \& emergent local $SO^+(1,3)$ (\texttt{L4.3.1} \texttt{BU}), $52\to 8$ $\mathcal{T}_{\mathrm{Vor}}$ Dirac emergence (\texttt{L6.1.0} \texttt{BU}), Paper~I EFT postulates $6\to 3$ (Paper~3 $3\to 1$), \& $45$-node \texttt{CERTIFIED\_BU} Subgraph & \texttt{paper\_\allowbreak i\_\allowbreak postulate\_\allowbreak reduction\_\allowbreak audit.py} & \texttt{test\_\allowbreak 89\_\allowbreak paper\_\allowbreak i\_\allowbreak postulate\_\allowbreak reduction\_\allowbreak audit.py} \\
+Paper~II Sec.\ 6.40 & $4$-form horizon $g_*=c_*\sqrt{\Lambda}/(2\pi)\in[0.491,1.731]\times 10^{-10}\,\mathrm{m\,s^{-2}}$ ($0.0368\,\mathrm{dex}$ SPARC RAR vs.\ $>30$-decade local-grain failure), Tweak~B $A_s(\pi M_R^*)\in[1.35,3.10]\times 10^{-9}$ \& $M_\varphi/\Lambda_{\mathrm{SYM}}^{(2)}=0.772$, equatorial $S^2\subset S^3$ Hopfion / Bogoliubov ($M_X=2.445\times 10^{13}\,\mathrm{GeV}$) / $\mathbb{Z}_3$-NMSSM ($1.174\,\mathrm{TeV}$) $\Omega_c h^2=0.1200$, \& \texttt{G5} ($5/6$) & \texttt{galactic\_\allowbreak a0\_\allowbreak inflation\_\allowbreak as\_\allowbreak and\_\allowbreak dark\_\allowbreak matter\_\allowbreak audit.py} & \texttt{test\_\allowbreak 90\_\allowbreak galactic\_\allowbreak a0\_\allowbreak inflation\_\allowbreak as\_\allowbreak and\_\allowbreak dark\_\allowbreak matter\_\allowbreak audit.py} \\
+Paper~I Thms.\ 7.12, 9.7, 10.13 & All-orders $16/16$ curved Weitzenb\"ock/superpotential EL = Einstein ($\le 1.04\times 10^{-12}$) \& $4\mathrm{D}$ Bianchi, GHY-free ADM/Komar ($\le 4.33\times 10^{-15}$) \& Euclidean cigar $\frac{1}{4}$ action, periodic $4\mathrm{D}$ Kuhn $S_{\mathrm{ECR}}^{\mathrm{simp}}$ $O(d_K^2)$ limit ($p=1.9945$, $0.3205\%$) \& $\partial\Delta_5$ Bianchi ($2.31\times 10^{-11}$), curved $\omega^{\mathrm{in}}-K\equiv\mathring{\omega}$ ($\le 5.55\times 10^{-17}$) \& Clifford Hermitian torsion cancellation (\texttt{L4.3.5}, \texttt{L4.3.6} \texttt{BU}) & \texttt{native\_\allowbreak tegr\_\allowbreak variational\_\allowbreak boundary\_\allowbreak and\_\allowbreak spinor\_\allowbreak closure.py} & \texttt{test\_\allowbreak 91\_\allowbreak native\_\allowbreak tegr\_\allowbreak variational\_\allowbreak boundary\_\allowbreak and\_\allowbreak spinor\_\allowbreak closure.py} \\
+Paper~I Thms.\ 2.4, 5.6, 9.4 & Clebsch--Hodge--DEC single-field $X^a+\mathcal{T}_{\mathrm{Vor}}$ $6$-sector grade/scale partition ($14=2+0+12$, $52=8+44$, orth $\le 1.86\times 10^{-16}$; \texttt{L0.2.2} \texttt{BU}), $3$-grid $\mathcal{T}_{\mathrm{Vor}}$ DEC Maxwell $O(d_K^2)$ convergence ($p=2.011\text{--}2.017$, $N=4$ sparse/Bloch $2.53\times 10^{-15}$) \& curved $16/16$ stress/Weyl/Lorentz force (\texttt{L5.2.5} \texttt{BU}), native $16/16$ curved Skyrme stress ($5.55\times 10^{-17}$), diffeomorphism conservation, \& first-principles Noether/$D$-term (\texttt{L3.2.3}) & \texttt{single\_\allowbreak field\_\allowbreak partition\_\allowbreak and\_\allowbreak native\_\allowbreak maxwell\_\allowbreak skyrme\_\allowbreak closure.py} & \texttt{test\_\allowbreak 92\_\allowbreak single\_\allowbreak field\_\allowbreak partition\_\allowbreak and\_\allowbreak native\_\allowbreak maxwell\_\allowbreak skyrme\_\allowbreak closure.py} \\
+Paper~I Thms.\ 10.17, 10.18 & Native gauged $52\to 8$ $\mathcal{T}_{\mathrm{Vor}}$ bundle-DEC K\"ahler--Dirac Peierls shift ($2.48\times 10^{-16}$, $SU(2)_{\mathrm{taste}}$ $0.0$, $p=1.9994$) \& $4$-grid Landau $g\to 2$ ($p_{d_K}=2.030$, $3$-pt Rich.\ $2.000040$; \texttt{L6.1.4} \texttt{BU}), native $16/16$ curved Belinfante Dirac stress ($4.98\times 10^{-13}$), off-shell covariant Lorentz-force conservation ($2.48\times 10^{-9}$), \& $S^3$ Laplace--Beltrami rotor + FR $\mathbb{Z}_2$ spin-$\frac{1}{2}$ tower ($0$ SymPy res, $\Lambda_{\mathrm{tot}}=105.414$; \texttt{L6.1.5}) & \texttt{native\_\allowbreak gauged\_\allowbreak kd\_\allowbreak belinfante\_\allowbreak stress\_\allowbreak and\_\allowbreak s3\_\allowbreak rotor\_\allowbreak closure.py} & \texttt{test\_\allowbreak 93\_\allowbreak native\_\allowbreak gauged\_\allowbreak kd\_\allowbreak belinfante\_\allowbreak stress\_\allowbreak and\_\allowbreak s3\_\allowbreak rotor\_\allowbreak closure.py} \\
+Paper~I Thms.\ 9.8, 10.19 & Native $(1,2,-4)$ TEGR canonical TT flux ($\kappa_G=\frac{8\pi G}{c_*^4}$), $S^2$ $\frac{2}{5}$ projector $\frac{G}{5c_*^5}$, \& Binet--Kepler Peters--Mathews $f(e)$ ($0$ SymPy res, $2.85\times 10^{-15}$ GL, PSR $8.73\times 10^{-5}$; \texttt{L4.3.7} \texttt{BU}); native $4\times 4$ Breit $1$-loop QED $F_2(0)=\frac{\alpha}{2\pi}$, $F_1'(0)$, $Z_1=Z_2$, $D$-dim Uehling $-\frac{\alpha}{15\pi}$ \& $+\frac{5\pi\alpha}{48}$ ($-26.887\,\mathrm{MHz}$), \& Lamb $\frac{91}{120}$ ($1057.685\,\mathrm{MHz}$ at $N_{\mathrm{taste}}^{\mathrm{em}}=1$; \texttt{L6.4.3}, $6/6$ Paper~I conversions) & \texttt{native\_\allowbreak 1loop\_\allowbreak qed\_\allowbreak and\_\allowbreak tegr\_\allowbreak quadrupole\_\allowbreak closure.py} & \texttt{test\_\allowbreak 94\_\allowbreak native\_\allowbreak 1loop\_\allowbreak qed\_\allowbreak and\_\allowbreak tegr\_\allowbreak quadrupole\_\allowbreak closure.py} \\
+Paper~I Secs.\ 2--12 & $12$-item Paper~I contradiction remediation audit: $O_h$ $48$-element $SU(2)_{\mathrm{taste}}$ no-go, $Q_{\mathrm{em}}=\mathrm{diag}(0,-e_0)$ ($N_{\mathrm{taste}}^{\mathrm{em}}=1$ vs.\ $2$), universal-cover $\widetilde{\mathcal{T}}_{\mathrm{Vor}}$ $d^\nabla$ ($<10^{-14}$), $U_3(\chi)\Sigma U_3^\dagger$ \& Callan--Witten $Q_{\mathrm{em}}=e_0(I_3+\frac{1}{2}B)$ ($C/P/T/CPT=+1$), Dirac-sea CAR Pauli lock, $e^{-\alpha}$ cell-packing strains, WEP KG redshift, \& fixed-coupling Derrick swelling & \texttt{paper\_\allowbreak i\_\allowbreak contradiction\_\allowbreak remediation\_\allowbreak audit.py} & \texttt{test\_\allowbreak 95\_\allowbreak paper\_\allowbreak i\_\allowbreak contradiction\_\allowbreak remediation\_\allowbreak audit.py} \\
+Paper~I Thm.\ 9.9, Prop.\ 10.20 \& Paper~II Sec.\ 6.41 & Poincar\'e-dual $\mathcal{T}_{\mathrm{Del}}=(12,24,14,2)$ harmonic $\tilde{c}_{\mathrm{EM}}^2=\frac{8r_J}{r_J+1}$ \& universal $\zeta_4^{\mathrm{Del}}(r_J)$ ($r_J=3$ $\frac{5}{24}$ min; $r_J=2$ zero-birefringence $\zeta_4\equiv\frac{2}{9}$, \texttt{L5.2.6} \texttt{BU}); $\mathcal{T}_{\mathrm{Vor}}$ $26\oplus 26$, $\chi_{\mathrm{loc}}(c)\equiv 0$, \& $\mathcal{P}_{\mathrm{ph}}$ bare-mass lock; $W_{12}=546$ \& $8$-bond RK $S_{\mathrm{EE}}=5.8538\,\mathrm{bits}$ ($SO(3)$ $d_K/\ell_{\mathrm{Pl}}=1.037\to 1.192$); Plebanski $\Sigma^{AB}\oplus B_{(2)}$, Fisher $\frac{1}{8}$, \& Proca/$q^{4/3}$ UV guardrails & \texttt{sodalite\_\allowbreak dual\_\allowbreak maxwell\_\allowbreak ice\_\allowbreak and\_\allowbreak tvor\_\allowbreak crystallography.py} & \texttt{test\_\allowbreak 96\_\allowbreak sodalite\_\allowbreak dual\_\allowbreak maxwell\_\allowbreak ice\_\allowbreak and\_\allowbreak tvor\_\allowbreak crystallography.py} \\
+Paper~I Thms.\ 7.15, 11.8 & All-grade lightcone product law $c_0^2 c_{1,\mathrm{trans}}^2\equiv 1$, rescaled $r_1=2$ Symanzik point $(24,\frac{1}{2},1,\frac{3}{16},\frac{9}{64})$ ($c_f=c_\gamma\equiv 1$, $8\times 8$ Clifford $<10^{-12}$, $\tau_{\mathrm{RS}}^2=\frac{4096}{9}$, spherical $\zeta_4\equiv\{\frac{1}{9}^{(2)},\frac{2}{9}^{(4)},\frac{2}{3}^{(2)}\}$), chiral $L_K$ eigenmodes $(4,4,8)$ \& Dirac decoupling (\texttt{L7.1.3} \texttt{BU}); Hayashi--Shirafuji plane ($2c_1+c_2+c_3=0$) \& exact horizon Hill pinch-off ($R_{\mathrm{prop}}(r_s)\equiv 0$, core peak $(2+\sqrt{2})r_s$; \texttt{L4.3.8} \texttt{BU}) & \texttt{symanzik\_\allowbreak all\_\allowbreak grade\_\allowbreak isotropy\_\allowbreak and\_\allowbreak hill\_\allowbreak horizon.py} & \texttt{test\_\allowbreak 97\_\allowbreak symanzik\_\allowbreak all\_\allowbreak grade\_\allowbreak isotropy\_\allowbreak and\_\allowbreak hill\_\allowbreak horizon.py} \\
+Paper~I Prop.\ 7.16, Thms.\ 9.10, 11.9 & Rotating Kerr static ergosphere vs.\ ZAMO horizon Hill pinch-off ($R_{\mathrm{ZAMO}}(2M,\frac{\pi}{2})/R_0=\frac{11+5\sqrt{2}}{71}$ at $\chi=1$) \& RN $\partial_r(R_{\mathrm{prop}}/R_0)|_{r_+}\equiv (2+\sqrt{2})\kappa_H$, extremal double-zero, \& $|Q|/M=\sqrt{2+\sqrt{2}}$ (\texttt{L4.3.10} \texttt{BU}); cell-centered FV coframe no-go ($\|[D_x,D_y]\|_2=\frac{1}{2}$, $\zeta_4^{\mathrm{FV}}=(\frac{2}{3},\frac{1}{3},\frac{2}{9})$, $(2,6,14)$ spurious neg.\ modes; \texttt{L4.3.0\_NOGO\_CELL\_FV\_COFRAME}); full-BZ $\operatorname{STr}(\tilde{\Delta}^m)\equiv 0$ ($m\in\mathbb{Z}$, incl.\ $m=-1$ $<10^{-13}$) \& exact rational $r_1=3,2$ moments (\texttt{L7.1.4} \texttt{BU}) & \texttt{kerr\_\allowbreak rn\_\allowbreak horizon\_\allowbreak pinchoff\_\allowbreak fv\_\allowbreak nogo\_\allowbreak and\_\allowbreak bz\_\allowbreak supertrace.py} & \texttt{test\_\allowbreak 98\_\allowbreak kerr\_\allowbreak rn\_\allowbreak horizon\_\allowbreak pinchoff\_\allowbreak fv\_\allowbreak nogo\_\allowbreak and\_\allowbreak bz\_\allowbreak supertrace.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.68}
+\caption{Traceability map (Part IV-G: Rounds~3--12 \texttt{CERTIFIED\_BU} Closures \texttt{test\_99}--\texttt{test\_104}).}
+\label{tab:code-map-ext-3g}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{5.55cm}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{3.85cm}@{}}
+\toprule
+\textbf{Paper Target} & \textbf{Mathematical / Numerical Claim} & \textbf{Module (\texttt{src/pft5/})} & \textbf{Test Suite (\texttt{tests/})} \\
+\midrule
+Paper~I/II Secs.\ 6.44--6.45 & $26\times 26$ Witten $L_{\mathrm{eo}}$ \& $SU(3)_c$ $78\leftrightarrow 78$ Pauli--Lichnerowicz (\texttt{L7.1.5}), dual-Kelvin Symanzik gluon isotropy \& Ward $m_\gamma\equiv 0$ (\texttt{L5.2.7}), $3\mathrm{D}/4\mathrm{D}$ Kuhn Morse $n_-\equiv 1$ / $B_4$ Gram / $4\mathrm{D}$ tadpoles (\texttt{L4.3.13}), KNdS Zeroth Law (\texttt{L4.3.11}), pp-wave VSI (\texttt{L4.3.12}), curved FLRW (\texttt{L8.1.2}), \& hydro-Skyrme equivalence (\texttt{L3.2.0}) & \texttt{dag\_\allowbreak staged\_\allowbreak cert\_\allowbreak bu\_\allowbreak closures.py} & \texttt{test\_\allowbreak 99\_\allowbreak dag\_\allowbreak staged\_\allowbreak cert\_\allowbreak bu\_\allowbreak closures.py} \\
+Paper~I/II Sec.\ 6.45 & $384$-elem $4\mathrm{D}$ $B_4$ Einstein--Aether $c_{1..4}\equiv 0$, all-loops Ward $Z_E\equiv Z_B$, \& $4\mathrm{D}$ $\mathbb{T}^4$ $8\leftrightarrow 8$ Witten (\texttt{L4.4.2}); cross-species $\hbar_{\mathrm{eff}}$ \& $44$-band UV freeze-out (\texttt{L6.0.0}); curved-FLRW $w\in\{-1,0,\frac{1}{3},+1\}$ \& KNdS $\rho_*=\sqrt{3/2}\,d_K$ (\texttt{L8.1.3}); exact $\mathrm{RT}_0$ port impedance $\eta_K^{\mathrm{pot}}\equiv 1$ (\texttt{L2.2.2}) & \texttt{dag\_\allowbreak round8\_\allowbreak 9\_\allowbreak postulate\_\allowbreak and\_\allowbreak port\_\allowbreak closures.py} & \texttt{test\_\allowbreak 100\_\allowbreak dag\_\allowbreak round8\_\allowbreak 9\_\allowbreak postulate\_\allowbreak and\_\allowbreak port\_\allowbreak closures.py} \\
+Paper~I/II Sec.\ 6.43 & Bipartite $\mathcal{G}_V$ $(\mathbf{3}\oplus\bar{\mathbf{3}})$ Strong-CP $\bar{\theta}_{\mathrm{QCD}}\equiv 0$ \& anomaly $\kappa_{\mathrm{CW}}\equiv\frac{1}{2}, |q_p|\equiv|q_e|$ (\texttt{L5.1.2}); Alexander--McTague BCC nucleation (\texttt{L1.1.4}); $4$-form standing-vortex NEC (\texttt{L0.4.2}); relativistic pulsation $\omega_0^2>0$ \& pp-wave Volkov / EH nullity (\texttt{L7.3.2}) & \texttt{dag\_\allowbreak round10\_\allowbreak frontier\_\allowbreak subclause\_\allowbreak closures.py} & \texttt{test\_\allowbreak 101\_\allowbreak dag\_\allowbreak round10\_\allowbreak frontier\_\allowbreak subclause\_\allowbreak closures.py} \\
+Paper~II Secs.\ 6.43, 6.46 & $16$-Weyl Pati--Salam $\sin^2\theta_W^0=\frac{3}{8}$, $5\mathrm{D}$ Shamir wall, \& $52\times 52$ $4\mathrm{D}$ Neuberger overlap GW (\texttt{L6.1.6}); native $52$-band $\mathcal{T}_{\mathrm{Vor}}$ $1$-loop QED beta ($0.974\times\frac{1}{6\pi^2}$, $2.4\%$ Schwinger, $B^4$, \texttt{L6.4.4}); Dirichlet--Thomson, Biot--Savart--Bernoulli $\eta_K$, \& skew-symmetric Oseen wake (\texttt{L2.2.3}) & \texttt{dag\_\allowbreak round11\_\allowbreak ab\_\allowbreak quantum\_\allowbreak chiral\_\allowbreak and\_\allowbreak kport\_\allowbreak closures.py} & \texttt{test\_\allowbreak 102\_\allowbreak dag\_\allowbreak round11\_\allowbreak ab\_\allowbreak quantum\_\allowbreak chiral\_\allowbreak and\_\allowbreak kport.py} \\
+Paper~II Secs.\ 6.44--6.45, 6.47--6.48 & Exact $16\times 16$ sodalite spin-ice transfer matrix ($W_\infty^{1/12}=1.6206$, \texttt{L0.2.3}); $3^{3/4}$ vacuum cavitation spinodal (\texttt{L0.4.3}); light-nuclear FR ($B=2..4$ \& rigid $B=7$ Irwin--Krusch, \texttt{L3.2.4}); spinning-gyraton VSI, zero-vDVZ $-\frac{1}{2}$ $B_4$-Kuhn residue, \& KNdS inradius (\texttt{L4.3.14}); continuum FEEC $\Delta\zeta_4=\frac{2}{9}$ (\texttt{L5.2.8}) & \texttt{dag\_\allowbreak round11\_\allowbreak c\_\allowbreak and\_\allowbreak cross\_\allowbreak sector\_\allowbreak closures.py} & \texttt{test\_\allowbreak 103\_\allowbreak dag\_\allowbreak round11\_\allowbreak c\_\allowbreak and\_\allowbreak cross\_\allowbreak sector.py} \\
+Paper~II Secs.\ 6.43, 6.46--6.48 & $4+3$ $C_3$ $^7\mathrm{Li}/{}^7\mathrm{Be}$ quartet, $^8\mathrm{Be}$/$^{12}\mathrm{C}$ $\frac{23}{8}$ Hoyle, \& $3\mathrm{D}$ product-ansatz $B_7=6.9938$ (\texttt{L3.2.5}); $2/3$-dealiased $3\mathrm{D}$ NS DNS saturation ($0.023\%$ drift, \texttt{L2.2.4}); $4\mathrm{D}$ $\mathcal{T}_{\mathrm{Vor}}$ ABJ ($4n_{\mathrm{flux}}$) \& gyraton Berry phase (\texttt{L6.4.5}); Szegedy/Trotter automaton ($p=2.0006$, \texttt{L6.3.2}); $4\mathrm{D}$ CDL quenching \& spin-ice horizon entropy (\texttt{L0.4.4}) & \texttt{dag\_\allowbreak round12\_\allowbreak clusters\_\allowbreak dns\_\allowbreak anomaly\_\allowbreak and\_\allowbreak automaton.py} & \texttt{test\_\allowbreak 104\_\allowbreak dag\_\allowbreak round12\_\allowbreak clusters\_\allowbreak dns\_\allowbreak anomaly\_\allowbreak and\_\allowbreak automaton.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{0.75}
+\caption{Traceability map (Part V: Standalone Companion Working-Paper Phenomenology Suites).}
+\label{tab:code-map-ext-4}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{Section / Scope} & \textbf{Verified Content} & \textbf{Implementation Module} & \textbf{Pytest Suite} \\
+\midrule
+Companion WPs & Cumulative-pitch baryogenesis, bounce, DM, CHSH & \texttt{horizon\_\allowbreak mechanisms.py} & \texttt{test\_\allowbreak 22\_\allowbreak horizon\_\allowbreak mechanisms.py} \\
+Companion WP & $19$-probe joint BAO/SNe/$\theta_*$ $\Omega_\Lambda=0$ ($p=2$) & \texttt{void\_\allowbreak cosmology\_\allowbreak joint\_\allowbreak distance\_\allowbreak test.py} & \texttt{test\_\allowbreak 28\_\allowbreak void\_\allowbreak cosmology\_\allowbreak joint\_\allowbreak distance\_\allowbreak test.py} \\
+Companion WP & Virial $p=3$ (fixed $\omega_m$), DESI 2024, RSD \& $H_0$ & \texttt{desi\_\allowbreak void\_\allowbreak tweak\_\allowbreak and\_\allowbreak rsd.py} & \texttt{test\_\allowbreak 30\_\allowbreak desi\_\allowbreak void\_\allowbreak tweak\_\allowbreak and\_\allowbreak rsd.py} \\
+Companion WP & Galactic cored halos, Tully--Fisher, acoustic peaks & \texttt{galactic\_\allowbreak halos\_\allowbreak and\_\allowbreak cmb\_\allowbreak acoustic.py} & \texttt{test\_\allowbreak 24\_\allowbreak galactic\_\allowbreak halos\_\allowbreak and\_\allowbreak cmb\_\allowbreak acoustic.py} \\
+Companion WP & $Q=3$ $T_d$ map, color neutrality, bevel parity, virial & \texttt{multisoliton\_\allowbreak chirality\_\allowbreak and\_\allowbreak generations.py} & \texttt{test\_\allowbreak 26\_\allowbreak multisoliton\_\allowbreak chirality\_\allowbreak and\_\allowbreak generations.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{3D Visualization JSON Snapshot Schema.}
+Calling \texttt{run\_\allowbreak variational\_\allowbreak kelvin\_\allowbreak field(...).\allowbreak to\_\allowbreak snapshot\_\allowbreak dict()} in \texttt{variational\_\allowbreak plenum\_\allowbreak sim.py} serializes per-node coordinates \texttt{pos}, potential \texttt{phi}, operational scalars \texttt{alpha}, \texttt{beta}, local wave transfer speed ratio \texttt{transfer\_\allowbreak speed\_\allowbreak ratio}, local clock rate \texttt{clock\_\allowbreak rate}, normalized aspect \texttt{s\_D}, shape regime classification (\texttt{hill}/\texttt{horn}/\texttt{ring}), Hill exponent \texttt{q\_exp}, inertia moments \texttt{I\_tor}/\texttt{I\_pol}, and conserved cell volume \texttt{volume} for direct browser/WebGL ingestion.
+
+\paragraph{Reproducibility and Archival Code Availability.}
+The complete computational package \texttt{pft5} (distributed under the MIT License inside the companion software archive \texttt{PFT\_5.0/}) reproduces all symbolic proofs, numerical BVP/3D solvers, figures, Proof Dependency DAG audits (\texttt{proof\_\allowbreak graph/\allowbreak vpft\_\allowbreak dag.yaml}), and all five manuscript PDFs directly from source: executing \texttt{pytest} from \texttt{PFT\_5.0/} runs all $105$ automated verification suites, \texttt{python scripts/generate\_standalone\_figures.py} regenerates Figures~1--12 (plus the companion Paper~II cosmology figure) directly from solver outputs, \texttt{python scripts/export\_proof\_views.py --all} exports synchronized Mermaid/WBS/scorecard/narrative/manifest views, and \texttt{scripts/build\_pdf.ps1} compiles all PDFs cleanly via Tectonic.
+
+\end{document}

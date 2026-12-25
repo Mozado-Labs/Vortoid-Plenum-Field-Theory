@@ -1,0 +1,503 @@
+% =============================================================================
+% Chapter 2 — Operational Quantum Foundations & the Prequantized Kelvin Kahler Dipole
+% Paired 1:1 with Appendix B (Complete Analytical Proofs)
+% =============================================================================
+\chapter{Operational Quantum Foundations \& the Prequantized Kelvin K\"ahler Dipole}\label{ch:02}
+
+\scalelocator{-35}{-6}{Chapter~1 ($\SDiff(\mathbb{R}^3)$ plenum, $\TVor$ complex, frozen spine)}{Why must a frictionless fluid continuum obey complex unitary quantum mechanics rather than classical probability, real or quaternionic state spaces, or spontaneous collapse---and how do its operational axioms realize a single prequantized $k=1$ Kelvin K\"ahler dipole?}
+
+% -----------------------------------------------------------------------------
+% Beat 2 — Plain-Language Physical Mechanism & Analogy vs. Exact Law
+% -----------------------------------------------------------------------------
+\section{Why a Classical Fluid Is Not Yet Quantum---and Why Quantum Theory Is Almost Unique}\label{sec:ch02-intuition}
+
+Chapter~\ref{ch:01} established that an incompressible $\SDiff(\mathbb{R}^3)$ continuum supports stress-free stationary vortices, an operational lightcone governed by $\cop = \cstar e^\beta$, and zero classical cosmological tension through four-form self-tuning. Yet a classical fluid---even one stratified into exterior-form grades on $\TVor = (2,14,24,12)$---is \emph{not} automatically a quantum theory. Classical probabilities live on flat simplices whose states can be cloned, read simultaneously, and combined by simple Cartesian products. Quantum amplitudes live on curved complex projective spaces $\mathbb{C}P^{K-1}$ supporting interference, entanglement, Tsirelson-bound Bell correlations, and unitary evolution $U(t) = e^{-iHt/\hbar_0}$.
+
+The central question of Chapter~\ref{ch:02} is therefore twofold:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Operational uniqueness.} What minimal, physically transparent structural axioms on the fluid's cobordism interfaces force finite-dimensional complex quantum mechanics---ruling out classical simplices, real/quaternionic Hilbert spaces, boxworld, and non-local signaling---without smuggling in complex amplitudes or Hilbert spaces by hand?
+  \item \textbf{Fluid-geometric realization and open-system survival.} How does the continuous fluid substrate actually \emph{realize} a single binary quantum unit ($S_2 \cong \CPone$ at prequantization level $k=1$), and why does an open finite-temperature plenum preserve macroscopic quantum coherence through modern macromolecule and space-based nanoparticle interferometry without overheating or saturating?
+\end{enumerate}
+
+A crucial architectural distinction governs the logical order of this chapter. The atomic \textbf{founding axioms} are the five independent operational slots $\{P1, P2, P3a, P3b, P4\}$ unpacked from the single symmetric-monoidal reflection-positive functor $\FVPFT$ (Definition~\ref{def:ch02-vpft0-master-axiom}). Later in the chapter, we prove two \emph{downstream} unification and realization theorems: first, that three dynamical principles (Noether--Wick correspondence, Cartan--Killing capacity scaling, and bipartite chiral factorization) imply $P3b$ and $P4$ and establish a two-way Borel--Weil--Bott / Berezin--Toeplitz duality (Theorem~\ref{thm:ch02-three-principle-noether-wick-bwb}); and second, that on the $\TVor$ complex the entire operational system is equivalent to a single prequantized $k=1$ Kelvin K\"ahler dipole (Theorem~\ref{thm:ch02-kelvin-kahler-dipole-equivalence}). Presenting $\{P1,P2,P3a,P3b,P4\}$ first ensures zero circularity: the reader sees exactly which physical assumptions enter, verifies by a $5\times 5$ countermodel matrix that none is redundant, and then watches them compress cleanly onto the Kelvin vortex geometry.
+
+\begin{vpftanalogy}[Analogy vs.\ Exact Law: Spinning Vortex Dipole vs.\ Classical Bit]
+\textbf{Helpful picture:} Imagine an ideal classical toggle switch (two discrete positions, North or South) versus a gyroscope rotor locked inside a frictionless fluid cell whose orientation wanders continuously over the surface of a sphere $S^2$. You can always find an axis along which ``up'' and ``down'' are cleanly distinguishable ($\CapOp = 2$), yet tilting the analyzer smoothly rotates one state into the other without passing through a forbidden gap. Quantized circulation $k=1$ locks the sphere's symplectic area to a single indivisible quantum $\hbar_0$.
+
+\medskip
+\noindent\textbf{Where the analogy ends:} A single classical spinning top still fails quantum mechanics in two decisive ways. First, a pair of classical tops forms a Cartesian product $S^2 \times S^2$ (dimension $3 + 3 = 6$ local Lie generators) with zero Bell violation ($S \le 2$), whereas two entangled quantum units occupy $\CPone \otimes \CPone \hookrightarrow \mathbb{C}P^3$ with $\dim\mathfrak{su}(4) = 15$ generators and reach $S = 2\sqrt{2}$. Second, a single macroscopic fluid cell described by classical Rayleigh--Jeans equipartition suffers fatal thermal phase scrambling unless the 44 optical K\"ahler--Dirac bands of $\TVor$ obey Bose--Einstein occupation statistics.
+\end{vpftanalogy}
+
+Figure~\ref{fig:ch02-five-slot} previews the chapter's logical cascade alongside the live $5\times 5$ primitive independence matrix verified across all five slots.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch02_fig01_vpft0_five_slot_architecture.pdf}
+  \caption{\textbf{The $5 \to 3 \to 1$ logical architecture and primitive independence.}
+  (a)~Logical hierarchy of Chapter~\ref{ch:02}: the five atomic founding primitives $\{P1, P2, P3a, P3b, P4\}$ of the master functor $\FVPFT$ (Definition~\ref{def:ch02-vpft0-master-axiom}) are presented first without circularity; the three-principle Noether--Wick / Cartan--Killing / bipartite-chiral reduction (Theorem~\ref{thm:ch02-three-principle-noether-wick-bwb}) and the single prequantized $k=1$ Kelvin K\"ahler dipole realization on $\TVor$ (Theorem~\ref{thm:ch02-kelvin-kahler-dipole-equivalence}) follow as \emph{downstream} unification and cellular-realization theorems.
+  (b)~Live $5\times 5$ countermodel independence matrix: dropping any single primitive slot (diagonal crimson cells) breaks the corresponding requirement while leaving the remaining four intact (off-diagonal teal cells), proving zero redundancy among the five atomic slots.}
+  \label{fig:ch02-five-slot}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 2.2 — Atomic VPFT-0 Five-Slot Axiom & Complex Unitary Reconstruction
+% -----------------------------------------------------------------------------
+\section{The Five-Slot Functorial Axiom and Complex Unitary Reconstruction}\label{sec:ch02-axioms}
+
+Following Atiyah's functorial picture of field theory~\cite{atiyah1988tqft}, represent a compact spacetime region with incoming boundary $\Sigma_{\mathrm{in}}$ and outgoing boundary $\Sigma_{\mathrm{out}}$ as a cobordism morphism $M:\Sigma_{\mathrm{in}}\to\Sigma_{\mathrm{out}}$ in the category $\BordRP$ of four-dimensional volume-preserving, reflection-symmetric fluid cobordisms. Boundary operational preparations and transformations live in the real category $\StateRev$ of finite-dimensional convex operational state spaces with continuous reversible automorphisms.
+
+\begin{vpfttheorem}{Master Operational Functor (Atomic Founding Primitives)}
+\begin{definition}[The VPFT-0 Five-Slot Functorial Axiom]\label{def:ch02-vpft0-master-axiom}
+\badgePureBU \hfill \proofref{proof:def-ch02-vpft0-master-axiom}{App.~B.1} \quad
+\ghPy{src/pft5/dag_round44_vpft0_functorial_axiom_and_born_bell_closures} \ghTest{tests/test_134_round44_vpft0_functorial_axiom_and_born_bell_closures} \ghLean{7286}{L7286}
+
+\medskip
+\noindent Postulate a single normalized, symmetric-monoidal, reflection-positive functor
+\begin{equation}
+  \FVPFT : \BordRP \longrightarrow \StateRev
+  \label{eq:ch02-master-functor}
+\end{equation}
+assigning to each compact boundary component $\Sigma$ a finite-dimensional convex state space $S_K = \FVPFT(\Sigma)$ of distinguishability capacity $K = \CapOp(S_K) \in \mathbb{N}$ ($1 < K < \infty$). Unpacking the categorical properties of $\FVPFT$ yields exactly five independent atomic primitives:
+\begin{enumerate}[leftmargin=2.2em,itemsep=3pt]
+  \item[($P1$)] \textbf{4D Reflection Positivity \& Interaction.} Gluing a cobordism $M$ to its time-reflection $\overline{M}$ yields a positive-semidefinite transition pairing $\langle \overline{M}, M\rangle \ge 0$ supporting a non-trivial reversible two-unit interaction (excluding free non-interacting products and indefinite ghost metrics).
+  \item[($P2$)] \textbf{Binary Information Unit \& Multiplicative Capacity.} There exists an elementary binary unit $S_2$ with $\CapOp(S_2) = 2$ obeying No Simultaneous Encoding ($\dim F_+ = \dim F_- = 0$), every finite system $S_K$ embeds reversibly into $n$ units ($2^n \ge K$), and disjoint union maps to tensor composition with multiplicative capacity $K_{AB} = K_A K_B$.
+  \item[($P3a$)] \textbf{Continuous Transitive Reversibility.} The connected identity component $\AutZero(S_K)$ of the reversible automorphism group induced by $\SDiff_0(\mathbb{R}^3)$ acts transitively on the pure states of $S_K$ (no classical superselection barrier), and physical effects transform covariantly under $\AutZero^*$.
+  \item[($P3b$)] \textbf{Local Tomographic Completeness.} The real affine dimension of a composite state space equals the product of its subsystem dimensions,
+  \begin{equation}
+    d(K_A K_B) = d(K_A)\,d(K_B),
+    \label{eq:ch02-local-tomography}
+  \end{equation}
+  so joint states are uniquely determined by local measurement statistics with zero holistic ghost parameters.
+  \item[($P4$)] \textbf{Vacuum Normalization.} The empty 3-boundary $\emptyset$ maps to the trivial one-dimensional unit object $\FVPFT(\emptyset) = \{1\}$ (unit vacuum super-determinant, zero spurious vacuum entropy, and exact probability conservation $\sum_i e_i(\omega) = 1$).
+\end{enumerate}
+\end{definition}
+\end{vpfttheorem}
+
+Crucially, Definition~\ref{def:ch02-vpft0-master-axiom} mentions neither complex numbers $i$, nor Hilbert spaces $\mathcal{H}$, nor the Born rule $\operatorname{Tr}(\rho E)$, nor an \emph{ad hoc} self-duality axiom. Former generalized-probabilistic-theory (GPT) postulate ($P3c$)---cone self-duality $C_K^* = C_K$, No-Restriction effect completeness $\mathcal{E}_K^{\mathrm{phys}} = \mathcal{E}_K^{\mathrm{max}}$, and arbitrary-rank subspace equivalence $F_M \cong S_M$---is \emph{not} assumed; it is derived as an output theorem via the following governed import contract~\cite{jvnw1934,masanes2011njp,muller2012prl,masanes2013pnas,wigner_bargmann_stone}.
+
+\begin{vpftboundary}[Governed Import Contract (\badgeImportBU): GPT Reconstruction \& Wigner--Bargmann--Stone]
+\textbf{Step 1 --- External Source \& Scope:} Jordan, von Neumann \& Wigner~\cite{jvnw1934}, Koecher--Vinberg homogeneous self-dual cone classification, Masanes \& M\"uller~\cite{masanes2011njp}, M\"uller \& Ududec~\cite{muller2012prl}, Masanes, M\"uller, Augusiak \& P\'erez-Garc\'ia~\cite{masanes2013pnas}, and Wigner--Bargmann--Stone~\cite{wigner_bargmann_stone}.
+
+\medskip
+\noindent\textbf{Step 2 --- Verified VPFT Hypotheses ($H_1$--$H_3$):}
+\emph{($H_1$) Finite binary capacity:} satisfied by ($P2$) and non-trivial interaction ($P1$) of Definition~\ref{def:ch02-vpft0-master-axiom}.
+\emph{($H_2$) Continuous pure-state transitivity:} satisfied by ($P3a$) with $\AutZero^*$-covariant physical effects.
+\emph{($H_3$) Local tomographic completeness:} satisfied by Eq.~\eqref{eq:ch02-local-tomography} in ($P3b$).
+
+\medskip
+\noindent\textbf{Step 3 --- Prose Permission \& Non-Contamination:} Under strictly $H_1$--$H_3$ (with zero circular assumption of Hilbert spaces or complex phases), these external classification theorems derive cone self-duality $C_K^* = C_K$, No-Restriction completeness, interior homogeneity, and subspace equivalence $F_M \cong \mathcal{D}(\mathbb{C}^M)$ as output consequences alongside unique finite-dimensional complex density-matrix state spaces $S_\Omega = \mathcal{D}(\mathbb{C}^K)$ and unitary flows $U(t) = e^{-itH/\hbar_0}$. All finite-dimensional constructive checks, countermodel foils, the $5\times 5$ independence matrix, and non-diagonal $\mathrm{SU}(2)$ Bargmann--Stone lifts are verified independently below without semantic contamination.
+\end{vpftboundary}
+
+\begin{vpfttheorem}{Complex Unitary Quantum Mechanics From Five Operational Slots}
+\begin{theorem}[Unitary Complex Reconstruction, Self-Duality, \& Bell--GHZ Entanglement]\label{thm:ch02-five-slot-quantum-reconstruction}
+\badgeImportBU \hfill \proofref{proof:thm-ch02-five-slot-quantum-reconstruction}{App.~B.1} \quad
+\ghPy{src/pft5/dag_round48_vpft0_physical_primitive_reconstruction_and_unitary_uniqueness} \ghTest{tests/test_138_round48_vpft0_physical_primitive_reconstruction_and_unitary_uniqueness} \ghLean{6990}{L6990}
+
+\medskip
+\noindent Any operational functor $\FVPFT$ satisfying the five primitives ($P1$)--($P4$) of Definition~\ref{def:ch02-vpft0-master-axiom} satisfies the following uniquely:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Derived Self-Duality \& Subspace Equivalence:} The positive cone $C_K = \mathbb{R}_{\ge 0} S_K$ is strongly self-dual ($C_K^* = C_K$), symmetric (homogeneous under $\AutZero(S_K)$), and satisfies No-Restriction ($\mathcal{E}_K^{\mathrm{phys}} = \mathcal{E}_K^{\mathrm{max}}$) and subspace equivalence ($F_M \cong S_M$ for all $1 \le M \le K$), discharging former axiom ($P3c$) as a theorem.
+  \item \textbf{Unique Complex State Space \& Dimension:} Among the formally real Euclidean Jordan algebras~\cite{jvnw1934} ($\mathbb{R}, \mathbb{C}, \mathbb{H},$ spin factors, and the exceptional $3\times 3$ octonionic algebra $H_3(\mathbb{O})$), local tomography $d(K_A K_B) = d(K_A)d(K_B)$ uniquely selects complex Hermitian matrices $S_K = \mathcal{D}(\mathbb{C}^K)$ with real state dimension $d_{\mathbb{C}}(K) = K^2$ and Bloch dimension $d_{\mathrm{Bloch}} = K^2 - 1$ ($=3$ for $K=2$, $S_2 \cong \CPone$).
+  \item \textbf{Unitary Dynamics, Born Rule, \& Bell Violation:} Connected automorphisms act as $\FVPFT(M) = \mathrm{Ad}_{U(M)}$ with strongly continuous unitary lift $U(t) = \exp(-itH/\hbar_0)$~\cite{wigner_bargmann_stone}, and every generalized POVM effect $E \in \mathcal{E}_K$ yields the unique Born probability $p(E|\rho) = \operatorname{Tr}(\rho E)$~\cite{busch2003}. Two composed binary units support entangled states with $\dim\mathfrak{su}(4) = 15$ (versus $6$ separable) and saturate the Tsirelson CHSH bound $S = 2\sqrt{2} = \valChshTsirelson$.
+  \item \textbf{Formal Automaton \& Super-Determinant Closure:} The empty-boundary normalization ($P4$) forces unit vacuum super-determinant, and the discrete crystal automaton, $\TVor=(2,14,24,12)$ chain exactness, and Bell inequality bounds are machine-checked without \texttt{sorry} in Core Lean~4.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch02-bloch-chsh} illustrates the geometric elimination of non-quantum convex cones and non-complex division algebras, while Figure~\ref{fig:ch02-bell-chsh} displays the resulting entanglement and Bell--CHSH gap separating quantum mechanics from every local-hidden-variable fluid model.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch02_fig02_bloch_cone_selfduality_vs_foils.pdf}
+  \caption{\textbf{Cone self-duality and local tomography uniquely isolate $\mathbb{C}$ quantum theory.}
+  (a)~Two-dimensional cross-sections of convex state spaces and their dual effect cones: only the Euclidean $L^2$ Bloch disk $B^2$ is self-dual ($C^* = C$, teal), whereas boxworld $L^\infty$ ($[-1,1]^2$) maps to the inequivalent $L^1$ diamond (crimson) and the $L^4$ ball maps to $L^{4/3}$ (sky vs.\ amber).
+  (b)~Composite local-tomography ratio $d(K^2)/d(K)^2$ across single-system capacities $K = 2,\dots,5$: real quantum theory $\mathbb{R}$ ($d=K(K+1)/2$) exhibits holistic excess parameters ($>1$, crimson), quaternionic theory $\mathbb{H}$ ($d=K(2K-1)$) exhibits a local-tomography deficit ($<1$, amber), and only complex quantum theory $\mathbb{C}$ ($d=K^2$) hits unity identically for all $K$ (teal).}
+  \label{fig:ch02-bloch-chsh}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch02_fig03_bell_chsh_classical_impossibility.pdf}
+  \caption{\textbf{Bell--CHSH violation and exponential Lie-algebra growth.}
+  (a)~CHSH correlation $|S(\theta)| = |3\cos\theta - \cos 3\theta|$ evaluated on the $k=1$ singlet state: the VPFT unit attains $|S(\pi/4)| = 2\sqrt{2} = \valChshTsirelson$, cleanly violating the classical local-hidden-variable ceiling $S \le 2$ (dashed crimson) throughout the shaded teal band.
+  (b)~Entangled generator dimension $\dim\mathfrak{su}(2^n) = 4^n - 1$ (teal) compared with separable classical product dimension $3n$ (gray) on a logarithmic scale for $n = 1,\dots,4$ binary units (rising from $15$ vs.\ $6$ at $n=2$ to $255$ vs.\ $12$ at $n=4$).}
+  \label{fig:ch02-bell-chsh}
+\end{figure}
+
+Table~\ref{tab:ch02-5x5-matrix} records the explicit countermodels establishing the pairwise independence of all five atomic slots of Definition~\ref{def:ch02-vpft0-master-axiom}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Countermodel witnesses proving the $5\times 5$ pairwise independence of the atomic VPFT-0 primitives $\{P1,P2,P3a,P3b,P4\}$. Each row drops exactly one slot while preserving the remaining four (matching Figure~\ref{fig:ch02-five-slot}(b)).}
+\label{tab:ch02-5x5-matrix}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{2.3cm}p{4.3cm}p{6.5cm}@{}}
+\toprule
+\textbf{Dropped Slot} & \textbf{Countermodel Witness} & \textbf{Why the Remaining 4 Hold \& What Breaks} \\
+\midrule
+Drop $P1$ (4D-RP) & Krein indefinite-metric witness & Preserves binary units, reversibility, tomography, and normalization, but breaks reflection positivity (negative probability $p_{\min} = \valKreinMinProb$, unitary leak $\valKreinUnitaryLeak$; compare pseudo-K\"ahler Foil~1 in Prop.~\ref{prop:ch02-monopole-multidipole-triad-nogo}). \\
+Drop $P2$ (Binary) & Trivial $K=1$ or $K=3$-only / boxworld-free limit & Preserves 4D-RP, reversibility, tomography, and vacuum unity, but forfeits universal reversible binary encoding into $S_2$ units. \\
+Drop $P3a$ (Rev.) & Classical $K$-simplex $\Delta_{K-1}$ ($\mathrm{Aut} = S_K$) & Finite discrete permutation symmetry only: satisfies $P1,P2,P3b,P4$ yet blocks continuous superposition and quantum interference. \\
+Drop $P3b$ (Tom.) & Real $\mathbb{R}$ ($d=K(K+1)/2$) or quaternionic $\mathbb{H}$ & Satisfies $P1,P2,P3a,P4$ with self-dual cones, yet fails $d(K_A K_B) = d(K_A)d(K_B)$ (holistic excess or deficit; Figure~\ref{fig:ch02-bloch-chsh}(b)). \\
+Drop $P4$ (Vac.) & Sub-normalized / leaky empty boundary & Satisfies $P1,P2,P3a,P3b$ on non-empty boundaries, yet breaks $\FVPFT(\emptyset) = \{1\}$, unit vacuum super-determinant, and probability conservation. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+% Section 2.3 — Comprehensive Classical & 3D-PDE No-Go Wall + 4D-RP CTP
+% -----------------------------------------------------------------------------
+\section{Classical Impossibility Wall and Two-Sheeted 4D Reflection Positivity}\label{sec:ch02-nogo-wall}
+
+Before showing how the continuum fluid realizes $\FVPFT$, honesty demands documenting why \emph{simpler} classical, stochastic, retrocausal, and local-bath mechanisms fail to generate quantum mechanics from a 3D fluid PDE. Rather than treating these failures as embarrassments, VPFT elevates them into a sharp elimination wall: if you keep classical simplex ontology or local hidden variables, you hit an exact mathematical barrier.
+
+\begin{vpftnogo}[B2]{Classical Simplices, Local Hidden Variables, \& 3D Fluid PDEs (\texttt{NG-IV.51}--\texttt{IV.148})}
+\begin{proposition}[Elimination of Classical, Local-Bath, \& Unaveraged Two-Sheeted Routes]\label{prop:ch02-classical-simplex-and-3d-pde-nogo}
+\badgeNoGo{B2} \hfill \proofref{proof:prop-ch02-classical-simplex-and-3d-pde-nogo}{App.~B.2} \quad
+\ghPy{src/pft5/core_lean4_formal_proofs} \ghTest{tests/test_187_round97_vpft0_classical_nogo_and_schwinger_keldysh_bvp} \ghLean{6420}{L6420}
+
+\medskip
+\noindent Twelve distinct classical or semiclassical attempts to derive quantum mechanics from a single classical 3D fluid PDE without the full $\FVPFT$ structure fail strictly:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
+  \item \textbf{Classical Simplex \& Unaveraged Post-Selection:} A $K$-outcome classical simplex $\Delta_{K-1}$ has finite automorphism group $\mathrm{Aut}(\Delta_{K-1}) = S_K$, prohibiting continuous unitary transduction into superpositions; unaveraged post-selection across two time-symmetric sheets permits retrocausal signaling.
+  \item \textbf{3D-PDE Entanglement, Koopman, \& Local-Bath Barriers:} Standard 3D classical fields obey product-separable phase spaces, failing to generate non-factorizable $R=2$ entanglement; classical Koopman--von Neumann lifting, Kapitza averaging, unconstrained Wallstrom phases, reversible permutation automata on $\TKel$, and local thermal baths all fail either Born-rule uniqueness~\cite{busch2003}, non-contextuality, or $S^3$-moduli stability.
+  \item \textbf{Gauge, Signaling, \& Wigner-Negativity Walls:} Classical retarded Kalb--Ramond forces and Bohr--van Leeuwen diamagnetism cancel equilibrium magnetic moments; elliptic or Gisin--Bohm nonlinear modifications permit superluminal signaling; joint Bell non-locality requires negative Wigner quasi-probability beyond classical phase-space densities.
+  \item \textbf{Spacetime-Markov, Fine-Tuning, \& Stochastic Audits:} Spacetime Markovian local-hidden-variable models hit the Bell dichotomy; nonlinear time-symmetric causal models require measure-zero fine-tuning~\cite{wood_spekkens2015}; classical MSRJD/diffusive Fokker--Planck relaxations, commuting Gelfand--Naimark algebras, real-space $J$-conjugation superselection, Lie--Poisson classical limits, post-Palmer Lyapunov/tolerance models, retrocausal zigzag/Doob bridges, un-projected Adler trace dynamics, Barandes indivisible stochastic maps without Hilbert lift, optical-guidance thermal swamping (Callen--Welton FDT), and classical bit-flip/pitchfork loophole models all fail to reproduce all five slots of Definition~\ref{def:ch02-vpft0-master-axiom} simultaneously.
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+Proposition~\ref{prop:ch02-classical-simplex-and-3d-pde-nogo} explains \emph{why} VPFT separates two cleanly distinct levels: a classical fluid PDE cannot fake entanglement on $\mathbb{R}^3$, whereas a \emph{reflection-positive} two-sheeted 4D Schwinger--Keldysh closed-time-path (CTP) cobordism directly enforces ($P1$) without retrocausal signaling.
+
+\begin{vpfttheorem}{Two-Sheeted 4D Reflection Positivity \& Schwinger--Keldysh Equivalence}
+\begin{theorem}[4D-RP Boundary, Rank-3 Buckingham Kernel, \& Unweighted CTP Equivalence]\label{thm:ch02-4drp-boundary-and-ctp-equivalence}
+\badgePureBU \hfill \proofref{proof:thm-ch02-4drp-boundary-and-ctp-equivalence}{App.~B.2} \quad
+\ghPy{src/pft5/core_lean4_formal_proofs} \ghTest{tests/test_187_round97_vpft0_classical_nogo_and_schwinger_keldysh_bvp} \ghLean{6420}{L6420}
+
+\medskip
+\noindent Let $M_+ \cup_\Sigma M_-$ be a time-symmetric two-sheeted 4D spacetime cobordism glued across a spacelike slice $\Sigma$ (with sodalite spin-ice port gluing on the discrete cellular boundary). Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Unweighted Retarded CTP Equivalence:} Averaging symmetrically over all future boundary conditions on the upper sheet collapses the two-sheeted Schwinger--Keldysh stationary-action boundary-value problem strictly onto the causal, retarded, no-signaling quantum propagator, with Parseval unitarity uniquely fixing the quadratic Born probability exponent ($p=2$).
+  \item \textbf{Global K\"ahler LLL Worldtube \& Capacity:} Under lowest-Landau-level (LLL) projection on the global K\"ahler phase space coupled to the cosmic reservoir, the effective Yasue variational action reproduces exact complex Schr\"odinger capacity while exposing the monolithic crowding ceiling $N_{\max} = 606$ analyzed in Section~\ref{sec:ch02-gksl}.
+  \item \textbf{Exact $3\times 5$ Dimensional Kernel:} The $[M,L,T]$ dimensional matrix of the 4D-RP scale quintet has exact rank $3$, yielding a two-dimensional dimensionless invariant subspace and fixing the single global unit-scaling freedom (consistent with Chapter~\ref{ch:01}'s rank-1 SI gauge).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+% -----------------------------------------------------------------------------
+% Section 2.4 — Hopf-Madelung, Wallstrom, KKS-Hoppe, & Arnold-Helmholtz Bridge
+% -----------------------------------------------------------------------------
+\section{Fluid-Geometric Quantum Bridges: Hopf, KKS--Hoppe, and Arnold--Helmholtz}\label{sec:ch02-bridges}
+
+Having proved what operational axioms are needed (Section~\ref{sec:ch02-axioms}) and what classical shortcuts fail (Section~\ref{sec:ch02-nogo-wall}), we now exhibit the exact differential-geometric bridges linking the incompressible fluid plenum to quantum kinematics and to the single universal action quantum $\hbar_0$.
+
+\begin{vpfttheorem}{Dirac--Hopf--Takabayasi Identity \& Osmotic Fisher Lock}
+\begin{theorem}[Hopf--Madelung Rewriting, Wallstrom $\mathbb{R}^4$ Quantization, \& Biot--Savart Fisher Lock]\label{thm:ch02-hopf-madelung-wallstrom-fisher}
+\badgePureBU \hfill \proofref{proof:thm-ch02-hopf-madelung-wallstrom-fisher}{App.~B.2} \quad
+\ghPy{src/pft5/dag_round33_cramer_rao_osmotic_fisher_and_takabayasi_closures} \ghTest{tests/test_123_round33_cramer_rao_osmotic_fisher_and_takabayasi_closures} \ghLean{1843}{L1843}
+
+\medskip
+\noindent Let $\Phi = (\Phi_0,\Phi_1,\Phi_2,\Phi_3)^T \in \mathbb{R}^4$ be a unit-rescaled fluid-spinor envelope mapped to a two-component Pauli spinor $\Psi = \sqrt{\rho}\,\chi \in \mathbb{C}^2$ via the Hurwitz--Fierz--Hopf projection $\chi^\dagger\chi = 1$. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Invertible Hopf--Takabayasi Equivalence:} The Dirac kinetic Lagrangian admits an exact invertible rewriting into hydrodynamic density $\rho$, velocity, spin vector $\mathbf{s} = \chi^\dagger\sigmaPauli\chi$, and quantum pressure, with the $1/8$ Fisher information term emerging by Schur reduction of the axial gradient sector.
+  \item \textbf{Resolution of the Wallstrom Circulation Obstruction:} Whereas an unconstrained single scalar Madelung phase fails to quantize vortex circulation~\cite{wallstrom1994}, the smooth $\mathbb{R}^4 \cong \mathbb{C}^2$ spinor bundle carries single-valued $\mathrm{SU}(2)$ phase windings enforcing $\oint \mathbf{v}\cdot\dd\mathbf{l} = 2\pi n\,\hbar_0/m$ ($n\in\mathbb{Z}$) identically.
+  \item \textbf{Cram\'er--Rao / Biot--Savart Osmotic Lock:} Balancing osmotic Fisher information pressure against Biot--Savart vortex diffusion locks the universal quantum diffusion coefficient strictly to the elementary vortex circulation $\Gamma_0$:
+  \begin{equation}
+    \DVPFT \equiv \frac{\Gamma_0}{4\pi} = \frac{\hbar_0}{2m},
+    \label{eq:ch02-dvpft-lock}
+  \end{equation}
+  verified on a 128-site BCC Madelung bijection, while the Takabayasi--Liouville boundary marks the exact classical limit where $\mathbf{s}$-gradient quantum pressure vanishes.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Next, we connect the Lie algebra $\mathrm{SDiff}(S^2)$ of incompressible surface flows to finite-$K$ Hermitian matrix mechanics via the Kirillov--Kostant--Souriau (KKS) symplectic form, the Hoppe matrix regularization, and Arnold's geometric Euler hydrodynamics~\cite{arnold1966}.
+
+\begin{vpfttheorem}{KKS--Hoppe Matrix Fluid, Arnold--Helmholtz Reduction, \& $\hbar_0$ Lock}
+\begin{theorem}[Zero-Grassmann KKS Action, Curved TEGR Equivalence, \& Circulation Action Ratio]\label{thm:ch02-kks-hoppe-arnold-helmholtz-hbar}
+\badgePureBU \hfill \proofref{proof:thm-ch02-kks-hoppe-arnold-helmholtz-hbar}{App.~B.2} \quad
+\ghPy{src/pft5/dag_round43_bridge2_collision_jump_hbar_and_gl4_measure_closures} \ghTest{tests/test_133_round43_bridge2_collision_jump_hbar_and_gl4_measure_closures} \ghLean{2443}{L2443}
+
+\medskip
+\noindent Regularizing the incompressible fluid phase space on $\mathrm{SDiff}(S^2)$ by $\mathfrak{su}(K)$ Hermitian matrices (the Hoppe--Adler matrix fluid) yields four coupled exact structural results with zero auxiliary Grassmann variables:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Zero-Grassmann Tension Cancellation \& Clifford Spinar Stability:} The BKSF--Hoppe matrix fluid cancels bare membrane tension identically without supersymmetric Grassmann partners, eliminates the forbidden classical diagonal sector ($[X_i,X_j] = 0$ collapses to zero phase-space commutator weight), stabilizes Clifford spinars under $4$-Vortoid local saturation, and embeds via the Pl\"ucker map into the Grassmannian LLL phase space $\Gr(N,2N)$.
+  \item \textbf{Curved-TEGR Consistency \& DeWitt Ordering:} Embedding the large-$K$ Hoppe crystal into curved Weitzenb\"ock coframe gravity matches the $(1,2,-4)$ TEGR scaling from Chapter~\ref{ch:01} with zero one-loop $1/r$ gravity double-counting, a hard-core cellular separation wall above $d_K$, Spinar weak equivalence principle (WEP) preservation, unequal-lapse Bell consistency, and $\mathrm{U}(K)$-covariant DeWitt matrix ordering.
+  \item \textbf{Arnold--Helmholtz Single-Axiom Formulation:} Arnold's characterization of ideal Euler flow as geodesic motion on $\SDiff$~\cite{arnold1966} paired with Helmholtz vortex-line transport yields a single classical geometric principle governing $N=1$ BPS confinement-versus-deconfinement bounds and resolving dual-curvature obstructions.
+  \item \textbf{Ab Initio Circulation Action Ratio \& Convergent Simplicial Measure:} Evaluating the geometric circulation action integral yields the exact dimensionless ratio
+  \begin{equation}
+    \etaHbarCirc = \frac{8}{3\pi} = \valEtaHbarCirc,
+    \label{eq:ch02-eta-hbar-circ}
+  \end{equation}
+  while pairwise versus tensor-product rank auditing confirms exact rectification ($\text{pair}(3,4)=48 < 64$, $\text{pair}(6,2)=60 < 64$) and Picard--Lefschetz thimble deformation renders the non-compact $\mathrm{GL}(4,\mathbb{R})/\mathrm{SO}^+(1,3)$ simplicial measure convergent.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+% -----------------------------------------------------------------------------
+% Section 2.5 — Downstream Unification (3 Principles) & Kelvin Kahler Dipole (1 Object)
+% -----------------------------------------------------------------------------
+\section{Downstream Unification: Three Principles and the Prequantized Kelvin Dipole}\label{sec:ch02-unification}
+
+We now show---strictly \emph{downstream} of the five atomic founding axioms in Definition~\ref{def:ch02-vpft0-master-axiom}---how the operational theory compresses first from five primitives to three dynamical principles, and finally onto a single geometric object on the Voronoi disphenoid complex $\TVor$. Before stating each positive theorem, we record the exact obstruction wall that prevents premature or over-ambitious simplifications.
+
+\begin{vpftnogo}[B1]{Non-Complex Noether--Wick Generators \& Higher-Rank Weyl Polytopes (\texttt{NG-IV.164a/b})}
+\begin{proposition}[Obstruction of Real/Quaternionic Wick Flow \& Rank $r \ge 2$ Weyl Ceilings]\label{prop:ch02-noncomplex-noether-wick-weyl-nogo}
+\badgeNoGo{B1} \hfill \proofref{proof:prop-ch02-noncomplex-noether-wick-weyl-nogo}{App.~B.3} \quad
+\ghPy{src/pft5/core_lean4_formal_proofs} \ghTest{tests/test_203_round112_noether_wick_correspondence_cartan_killing_interlock_and_vpfta0_bwb_duality_closure} \ghLean{8064}{L8064}
+
+\medskip
+\noindent Two algebraic obstructions block non-complex or higher-rank alternatives to the complex single-qubit Noether--Wick structure:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Real-Symmetric Generator Mismatch:} Replacing skew-Hermitian unitary generators $iH$ by real-symmetric matrices $S$ destroys orthogonality under analytic continuation (Wick rotation), producing a Frobenius non-orthogonality defect $\|(e^{TS})^T e^{TS} - I_4\|_F = \valRealSymBlowup$ while the orthogonal $\mathfrak{so}(K)$ projection vanishes to machine precision.
+  \item \textbf{Higher-Rank Weyl Capacity Ceiling:} For Cartan rank $r \ge 2$ compact Lie groups (such as $A_2$ fundamental/adjoint or $A_1 \times A_1$), every proper face of the Weyl weight polytope is capped below full ambient state capacity (e.g.\ $\Gr(2,4)$ has Pl\"ucker dimension $6$ yet $\CapOp = 2$; $\Gr(2,5)$ has $\CapOp = 5/2$), failing maximal symmetric distinguishability.
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+\begin{vpfttheorem}{Downstream Three-Principle Unification \& BWB/BT Duality}
+\begin{theorem}[Noether--Wick, Cartan--Killing, \& Bipartite Chiral Reduction of ($P3b, P4$)]\label{thm:ch02-three-principle-noether-wick-bwb}
+\badgePureBU \hfill \proofref{proof:thm-ch02-three-principle-noether-wick-bwb}{App.~B.3} \quad
+\ghPy{src/pft5/core_lean4_formal_proofs} \ghTest{tests/test_203_round112_noether_wick_correspondence_cartan_killing_interlock_and_vpfta0_bwb_duality_closure} \ghLean{8064}{L8064}
+
+\medskip
+\noindent \emph{Downstream Unification Theorem (derived from, not replacing, Definition~\ref{def:ch02-vpft0-master-axiom}):} Imposing the three interlocking dynamical principles of (i)~Noether--Wick real-to-imaginary time correspondence, (ii)~Cartan--Killing capacity completeness, and (iii)~bipartite chiral factorization yields:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Derivation of ($P3b$) and ($P4$):} The Noether--Wick interlock isolates the complex Bloch root ($d_{\mathrm{Bloch}}=3$) with fourth-order RK4 unitary/Euclidean flow convergence ($p = \valNoetherWickRKFourOrder$), Cartan--Killing capacity classification derives local tomography ($P3b$) uniquely, and bipartite chiral factorization derives vacuum normalization ($P4$) with exact spectral pairing and a verified $3\times 3$ core independence matrix.
+  \item \textbf{Two-Way Borel--Weil--Bott $\leftrightarrow$ Berezin--Toeplitz Duality:} In the forward direction, $k=1$ Borel--Weil--Bott (BWB) geometric quantization of the complex Grassmannians $\Gr(M,2M)$ produces Hilbert spaces of exact dimension $\binom{2M}{M} \in \{2, 6, 20, \dots\}$ ($M=1,2,3$) whose $M=1$ singlet saturates CHSH at $S = \valChshTsirelson$. In the reverse direction, the semiclassical Berezin--Toeplitz ladder recovers classical K\"ahler observables at exact quadratic rate $O(1/k^2)$ on both $S^2$ ($p = \valBTSphereOrder$) and $\Gr(2,4)$ ($p = \valBTGrTwoFourOrder$).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch02-bwb-cp2} plots both directions of this geometric quantization duality together with the Wu--Yang Chern-number integral and curved $\CPtwo$ K\"ahler flow.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch02_fig04_kelvin_kahler_dipole_and_bwb_duality.pdf}
+  \caption{\textbf{Forward BWB quantization, reverse Berezin--Toeplitz limit, and Wu--Yang / $\CPtwo$ convergence.}
+  (a)~Reverse Berezin--Toeplitz quadratic symbol error decays strictly as $O(1/k^2)$ on both $S^2$ ($p = \valBTSphereOrder$, teal/sky) and $\Gr(2,4)$ ($p = \valBTGrTwoFourOrder$, amber). The inset displays the exact forward $k=1$ BWB Hilbert-space dimensions $\binom{2M}{M} = \{2, 6, 20\}$ for $M = 1,2,3$.
+  (b)~Numerical convergence on the prequantized K\"ahler triad: Wu--Yang magnetic-monopole Chern integral converging to $c_1 = 1$ at $O(h^2)$ ($p = \valWuYangChernOrder$, teal), paired with fourth-order RK4 Hamiltonian ($p = \valCPTwoHamOrder$, sky) and Wick ($p = \valCPTwoWickOrder$, dashed amber) flows on curved $\CPtwo$.}
+  \label{fig:ch02-bwb-cp2}
+\end{figure}
+
+Can one simplify even further---from three principles down to a single cellular vortex object? Three candidate foils fail immediately: odd-$K$ magnetic monopoles (which violate discrete Stokes flux conservation on $\TVor$), higher multi-dipoles $\Gr(M,2M)$ for $M \ge 2$ (which waste Pl\"ucker dimensions without raising distinguishability capacity above $2$), and dropping any single leg of the K\"ahler triad $(g, \omega, J)$.
+
+\begin{vpftnogo}[B1]{Monopoles, Multi-Dipoles, \& K\"ahler Triad Collapse (\texttt{NG-IV.166a/b})}
+\begin{proposition}[Odd-$K$ Monopole, $\Gr(M,2M)$ Deficit, \& Three-Leg Triad Collapse]\label{prop:ch02-monopole-multidipole-triad-nogo}
+\badgeNoGo{B1} \hfill \proofref{proof:prop-ch02-monopole-multidipole-triad-nogo}{App.~B.3} \quad
+\ghPy{src/pft5/core_lean4_formal_proofs} \ghTest{tests/test_205_round114_kelvin_dipole_uniqueness_and_prequantized_kahler_triad_equivalence_closure} \ghLean{8502}{L8502}
+
+\medskip
+\noindent Breaking either dipole balance or any single leg of the K\"ahler triad $(g, \omega, J)$ destroys consistency:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{DEC Stokes Monopole \& Multi-Dipole Deficit:} On the closed $\TVor$ complex ($\chiEuler = 0$, exact $\dd_1\dd_0 = \dd_2\dd_1 = 0$), every odd-$K$ charge configuration has minimal nonzero net flux $|Q_{\mathrm{net}}| \ge 1$ violating Stokes' theorem. For balanced multi-dipoles $\Gr(M,2M)$, the Pl\"ucker dimension grows rapidly as $\binom{2M}{M} \in \{2, 6, 20, 70\}$ while distinguishability capacity remains clamped at $\CapOp = 2$, leaving $0, 2, 4, 6$ wasted modes for $M = 1,2,3,4$ respectively.
+  \item \textbf{Three-Leg K\"ahler Triad Collapse:} Dropping positive-definiteness of the metric $g$ (Foil~1: indefinite metric with $\lambda_{\min} = \valFoilOneMinEig$) drives norm blow-up of $\valFoilOneBlowup\times$. Dropping integer integrality of the symplectic form $\omega$ (Foil~2: fractional $k \in \{0.5, 1.5\}$) causes an $O(1)$ Wu--Yang transition gluing discontinuity ($|g_{NS}(2\pi)-1| = 2.0$, versus machine precision $\sim 10^{-16}$ at integer $k \in \{1,2,3\}$). Dropping integrability of the complex structure $J$ breaks Hamiltonian--Wick compatibility.
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch02_fig05_three_leg_kahler_triad_collapse.pdf}
+  \caption{\textbf{Multi-dipole capacity deficit, Dirac quantization, and indefinite-metric collapse.}
+  (a)~For balanced Grassmannian multi-dipoles $\Gr(M,2M)$, the Pl\"ucker dimension $\binom{2M}{M}$ climbs through $2, 6, 20, 70$ while distinguishability capacity stays fixed at $\CapOp = 2$ (amber), isolating the unique zero-waste dipole $\Gr(1,2) \cong \CPone$ ($M=1$).
+  (b)~Wu--Yang bundle transition mismatch $|g_{NS}(2\pi) - 1|$ on a logarithmic scale: fractional levels $k = 0.5, 1.5$ suffer maximal $2.0$ antipodal discontinuity (crimson), while integer levels $k = 1, 2, 3$ glue smoothly to $\sim 10^{-16}$ (teal). Inset box summarizes Foil~1's indefinite-metric failure ($\lambda_{\min} = \valFoilOneMinEig$, norm blow-up $\valFoilOneBlowup\times$).}
+  \label{fig:ch02-triad-collapse}
+\end{figure}
+
+\begin{vpfttheorem}{Downstream Cellular Realization: The Single Prequantized $k=1$ Kelvin Dipole}
+\begin{theorem}[Kelvin Circulation Dipole Uniqueness \& K\"ahler Triad Equivalence]\label{thm:ch02-kelvin-kahler-dipole-equivalence}
+\badgePureBU \hfill \proofref{proof:thm-ch02-kelvin-kahler-dipole-equivalence}{App.~B.3} \quad
+\ghPy{src/pft5/core_lean4_formal_proofs} \ghTest{tests/test_205_round114_kelvin_dipole_uniqueness_and_prequantized_kahler_triad_equivalence_closure} \ghLean{8502}{L8502}
+
+\medskip
+\noindent \emph{Downstream Cellular Realization Theorem:} On the complete Voronoi disphenoid complex $\TVor = (2,14,24,12)$ with periodic 12-center alternating-handedness Vortoid graph $\GV = (12,24,6,6)$, the five-primitive system $\FVPFT$ of Definition~\ref{def:ch02-vpft0-master-axiom} is strictly equivalent to a \emph{single} prequantized $k=1$ Kelvin K\"ahler dipole equipped with the compatible triad $(g, \omega, J)$ on $\CPone \cong S^2$ (with $c_1(\mathcal{O}(1)) = 1$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{DEC Stokes Kelvin Balance:} Zero-net-circulation balance on $\TVor$ requires equal and opposite vortex ends ($M = 1$), eliminating both odd-$K$ monopoles and $M \ge 2$ multi-dipoles uniquely (Proposition~\ref{prop:ch02-monopole-multidipole-triad-nogo}).
+  \item \textbf{Exact Curved $\CPone$ and $\CPtwo$ K\"ahler Triad:} Symbolic verification confirms identically vanishing K\"ahler compatibility residuals on both $\CPone$ and $\CPtwo$, exact unit Chern class $c_1 = 1$, and convergent fourth-order RK4 Hamiltonian/Wick trajectories ($p = \valCPTwoHamOrder$ and $p = \valCPTwoWickOrder$).
+  \item \textbf{Minimal Atomic Unit:} At prequantization level $k=1$, the holomorphic line bundle $\mathcal{O}(1) \to \CPone$ yields $\dim H^0(\CPone,\mathcal{O}(1)) = 2$, recovering the elementary binary quantum unit $S_2$ of ($P2$) with zero wasted modes.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+% -----------------------------------------------------------------------------
+% Section 2.6 — Open-System GKSL Decoherence Floors & Macroscopic Interferometry
+% -----------------------------------------------------------------------------
+\section{Open-System GKSL Decoherence and Macroscopic Interferometry}\label{sec:ch02-gksl}
+
+Any realistic fluid-substrate theory must confront a devastating experimental challenge: \emph{even if} closed isolated cells obey exact unitary quantum mechanics, a physical nanoparticle in a finite-temperature plenum interacts continuously with the surrounding vacuum lattice. Does that open-system coupling wipe out interference fringes in laboratory experiments such as OTIMA ($\valOTIMAMassAmu\,\mathrm{amu}$), KDTLI ($\valKDTLIMassAmu\,\mathrm{amu}$)~\cite{fein2019kdtli}, LISA Pathfinder~\cite{armano2018lisa}, or proposed space interferometers such as MAQRO~\cite{kaltenbaek2023maqro}?
+
+Again, we first isolate the naive failures before proving the surviving open-system theorem.
+
+\begin{vpftnogo}[B2]{Classical Rayleigh--Jeans Blow-Up, White CSL Heating, \& Monolithic $606$ (\texttt{NG-IV.176a/b})}
+\begin{proposition}[Failure of Classical Thermal Equipartition, White Collapse Noise, \& Monolithic Crowding]\label{prop:ch02-rayleigh-jeans-csl-welch-nogo}
+\badgeNoGo{B2} \hfill \proofref{proof:prop-ch02-rayleigh-jeans-csl-welch-nogo}{App.~B.4} \quad
+\ghPy{src/pft5/core_lean4_formal_proofs} \ghTest{tests/test_215_round124_u08_open_system_decoherence_floors_and_macroscopic_nanoparticle_interferometry_closure} \ghLean{10563}{L10563}
+
+\medskip
+\noindent Three naive open-system prescriptions fail violently against modern interferometry and free-fall limits:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Classical Rayleigh--Jeans 44-Band Blow-Up:} Treating the 44 optical K\"ahler--Dirac modes of $\TVor$ with classical equipartition ($\rho_{\mathrm{RJ}} = \frac{44}{64}\,T_{\mathrm{BU}}$) instead of the exact 44-band Brillouin-zone-averaged Bose--Einstein energy density $\rho_{\mathrm{QM}}(T_{\mathrm{BU}})$ overestimates thermal optical energy by factors of $(\valQMOverRJLowT)^{-1}$ at $T_{\mathrm{BU}} = 0.02$ and $(\valQMOverRJUltraLowT)^{-1}$ at $T_{\mathrm{BU}} = 0.01$, destroying macroscopic phase coherence.
+  \item \textbf{White-Noise Spontaneous Heating:} Flat white-spectrum continuous spontaneous localization (CSL) noise lacks the natural colored Lorentzian cutoff of the plenum, producing excessive anomalous heating and violating LISA Pathfinder acceleration-noise limits~\cite{armano2018lisa} (e.g.\ Adler's CSL benchmark is excluded by a factor of $\valAdlerLISAExcl$).
+  \item \textbf{Monolithic Single-Center Welch Crowding:} Cramming $N$ constituent atoms into one monolithic single-center frame hits the Welch bound ceiling at $N_{\max} = 606$: attempting $N = 1024$ produces a rank deficit of $\valMonoRankDeficit$ and Welch coherence floor $\mu(1024,606) = \valWelchMuThousand$. The observed KDTLI molecule ($\valKDTLIMassAmu\,\mathrm{amu}$) exceeds this ceiling by a factor of $\valKDTLIOverSixOhSix\times$~\cite{fein2019kdtli}, proving that real macroscopic matter \emph{must} assemble as modular multi-center clusters.
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+\begin{vpfttheorem}{Open-System GKSL Evolution, 44-Band Suppression, \& Modular Interferometry}
+\begin{theorem}[CPTP GKSL Decoherence Floors, Modular GNS Clusters, \& MAQRO/QPPF Predictions]\label{thm:ch02-open-system-gksl-interferometry}
+\badgePureBU \hfill \proofref{proof:thm-ch02-open-system-gksl-interferometry}{App.~B.4} \quad
+\ghPy{src/pft5/core_lean4_formal_proofs} \ghTest{tests/test_215_round124_u08_open_system_decoherence_floors_and_macroscopic_nanoparticle_interferometry_closure} \ghLean{10563}{L10563}
+
+\medskip
+\noindent Treating the finite-temperature plenum as a gapped, colored-noise open quantum reservoir coupled to modular multi-center Skyrme/GNS clusters establishes three results:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{CPTP GKSL Talbot--Lau Evolution:} Spatial-localization evolution obeys a completely positive trace-preserving (CPTP) Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) master equation with rate $\GammaGKSL(x-x')$. Strang-splitting Talbot--Lau integration preserves trace and Hermiticity to machine precision and converges at exact temporal order $p = \valGKSLTalbotOrder$ toward $V_{\mathrm{exact}} = \valGKSLVisExact$.
+  \item \textbf{44-Band Optical Gap Suppression:} On the standalone 52-cochain $\TVor$ complex ($\dd_1\dd_0 = \dd_2\dd_1 = 0$), the 44 optical K\"ahler--Dirac modes carry an exact combinatorial Witten $\Gamma$-point singular-value (frequency) gap $\omega_{\mathrm{Witten}} = \sqrt{2/3} = \valTvorWittenGap$ (distinct from the Hodge-weighted continuum optical gap $\sqrt{3}/2 = \valKDOpGap$ of Chapter~\ref{ch:01}) and a Brillouin-zone minimum frequency $\omega_{\min}^{\mathrm{BZ}} = \valTvorBZMinGap$. On the converged $n_k=12$ BZ quadrature, quantum Bose--Einstein statistics suppress the 44-band energy-density ratio $\rho_{\mathrm{QM}}/\rho_{\mathrm{RJ}}$ to $\valQMOverRJLowT$ at $T_{\mathrm{BU}} = 0.02$ and $\valQMOverRJUltraLowT$ at $T_{\mathrm{BU}} = 0.01$. Colored Lorentzian noise suppresses anomalous heating relative to white CSL by $\valHeatColOverWhite$ (Simpson order $p = \valSimpLorentzOrder$) and X-ray spontaneous emission by $\valLorentzXRaySupp$.
+  \item \textbf{Modular Multi-Center GNS Scaling \& Experimental Confrontation:} Modular multi-center Skyrme/GNS clusters scale tensorially as $2^N$ ($=4096$ at $N=12$, vs.\ monolithic ceiling $606$), cleanly accommodating both OTIMA ($\valOTIMAMassAmu\,\mathrm{amu}$) and KDTLI ($\valKDTLIMassAmu\,\mathrm{amu}$)~\cite{fein2019kdtli} with unit excess visibility ratio ($V_{\mathrm{VPFT}}/V_{\mathrm{env}} = 1.000$). Against LISA Pathfinder~\cite{armano2018lisa}, the intrinsic VPFT noise floor sits $\valLISAMarginOrders$ orders of magnitude below the empirical bound. For MAQRO ($10^8$--$10^{10}\,\mathrm{amu}$)~\cite{kaltenbaek2023maqro} and QPPF gold nanoparticles ($R = \valQPPFAuRadiusNm\,\mathrm{nm}$), VPFT predicts $V/V_{\mathrm{env}} = 1.000$---sharply distinguishing itself from GRW collapse and from Di\'osi--Penrose ($V_{\mathrm{DP}}/V_{\mathrm{env}} = \valVDPQPPFRatio$ at QPPF Au).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figures~\ref{fig:ch02-gksl-44band} and~\ref{fig:ch02-modular-maqro} visualize the GKSL convergence, the exponential 44-band Bose--Einstein suppression, and the clean experimental separation between VPFT, GRW, Adler CSL, and Di\'osi--Penrose across modern and proposed interferometers.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch02_fig06_gksl_44band_optical_suppression.pdf}
+  \caption{\textbf{Open-system GKSL Talbot--Lau convergence and 44-band optical freeze-out.}
+  (a)~Strang-splitting temporal error $|V_N - V_{\Delta t \to 0}|$ relative to the Richardson-extrapolated temporal limit ($p = \valGKSLTalbotOrder$, matching the dashed $O(\Delta t^2)$ reference slope precisely). The residual gap between the finest run and $V_{\mathrm{exact}} = \valGKSLVisExact$ reflects the finite spatial grid floor.
+  (b)~Exact 44-band Brillouin-zone-averaged quantum-to-classical energy-density ratio $\rho_{\mathrm{QM}}(T_{\mathrm{BU}})/\rho_{\mathrm{RJ}}(T_{\mathrm{BU}})$ on the $n_k=12$ quadrature (solid teal) alongside the steeper single-mode $\Gamma$-gap factor $(\omega_{\mathrm{Witten}}/T_{\mathrm{BU}})/(e^{\omega_{\mathrm{Witten}}/T_{\mathrm{BU}}} - 1)$ at $\omega_{\mathrm{Witten}} = \sqrt{2/3} = \valTvorWittenGap$ (dashed sky). Annotated points lie directly on the 44-band BZ-averaged curve: $\valQMOverRJLowT$ at $T_{\mathrm{BU}}=0.02$ and $\valQMOverRJUltraLowT$ at $T_{\mathrm{BU}}=0.01$.}
+  \label{fig:ch02-gksl-44band}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch02_fig07_modular_gns_vs_monolithic_606_interferometry.pdf}
+  \caption{\textbf{Modular multi-center GNS scaling and macroscopic interferometry discriminants.}
+  (a)~Monolithic single-center Welch crowding ceiling ($N_{\max}=606$, crimson) contrasted with observed interferometry masses OTIMA ($\valOTIMAMassAmu\,\mathrm{amu}$) and KDTLI ($\valKDTLIMassAmu\,\mathrm{amu}$, $\valKDTLIOverSixOhSix\times$ above $606$)~\cite{fein2019kdtli} using the nucleon-mode comparison $1\,\mathrm{amu} \approx 1\,\text{nucleon}$, and with modular $N=12$ GNS tensor capacity ($2^{12}=4096$, teal).
+  (b)~Predicted visibility ratios $V/V_{\mathrm{env}}$ across MAQRO ($10^8, 10^9, 10^{10}\,\mathrm{amu}$)~\cite{kaltenbaek2023maqro} and QPPF gold nanoparticles ($R = \valQPPFAuRadiusNm\,\mathrm{nm}$): VPFT predicts zero excess decoherence floor ($1.000$, teal), clearly separated from Di\'osi--Penrose ($\valVDPQPPFRatio$ at QPPF Au, amber) and GRW collapse (crimson, suppressed to $\sim 0$). Upper badge highlights the $\valLISAMarginOrders$-decade LISA Pathfinder margin~\cite{armano2018lisa} and $\valAdlerLISAExcl\times$ Adler CSL exclusion.}
+  \label{fig:ch02-modular-maqro}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 2.7 — Quantum Information, Path Integrals, Topological Phases, & Thermodynamics
+% -----------------------------------------------------------------------------
+\section{Quantum Information, Path Integrals, Topological Phases, \& Thermodynamics}\label{sec:ch02-fp-pillars}
+
+Four foundational quantum pillars follow directly from the prequantized $k=1$ $\CPone$ K\"ahler dipole and the discrete $\mathbb{Z}_T \times \TVor$ complex without adding a single new postulate or parameter: quantum information speed and correlation limits, the discrete-to-continuum Feynman and Schwinger--Keldysh path integral, gauge-invariant Aharonov--Bohm holonomy and integer quantum Hall quantization, and fluctuation-dissipation quantum thermodynamics on the 44-band $\TVor$ optical bath.
+
+\begin{vpfttheorem}{Theorem 2.13 --- K\"ahler Quantum Information, Tsirelson, QSL, \& Holevo}
+\begin{theorem}[No-Cloning, Tsirelson $2\sqrt{2}$, Unified MT/ML Speed Limit, SSA/DPI, \& Holevo Closure]\label{thm:ch02-fp02-kahler-quantum-info-qsl-holevo}
+\badgePureBU \hfill \proofref{proof:thm-ch02-fp02-kahler-quantum-info-qsl-holevo}{App.~B.5} \quad
+\ghPy{src/pft5/dag_round141_fp02_kahler_quantum_information_no_cloning_tsirelson_qsl_and_ssa_holevo_closure} \ghTest{tests/test_232_round141_fp02_kahler_quantum_information_no_cloning_tsirelson_qsl_and_ssa_holevo_closure} \ghLean{\valLeanLineFPTwo}{\S123}
+
+\medskip
+\noindent On the prequantized $k=1$ $(\CPone, \mathcal{O}(1))$ K\"ahler geometry and Segre tensor space $(\mathbb{C}^2)^{\otimes N}$ (\texttt{L6.2.25} / \texttt{L6.2.25a\_NOGO}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{No-Cloning, No-Broadcasting, \& Tsirelson $2\sqrt{2}$:} Unitary inner-product preservation enforces $c^2 - c = 0 \Rightarrow c \in \{0,1\}$, yields the optimal Buzek--Hillery universal cloner fidelity $F = 5/6$, forbids broadcasting non-commuting density matrices ($\|[\rho_0,\rho_+]\|_F^2 = 1/2$), and proves the exact Landau sum-of-squares certificate $B^2 = 4I - [A_0,A_1][B_0,B_1] \preceq 8I$, locking $|S_{\mathrm{CHSH}}| \le 2\sqrt{2}$.
+  \item \textbf{Robertson--Schr\"odinger, Unified QSL, \& SSA/Holevo:} Exact Fubini--Study geodesic evolution yields the Robertson--Schr\"odinger uncertainty inequality, the unified Mandelstam--Tamm and Margolus--Levitin quantum speed limit $\tau \ge \max\{\arccos|\langle\psi_0|\psi_\tau\rangle|/\Delta E,\, \arccos|\langle\psi_0|\psi_\tau\rangle|/(\langle E\rangle - E_0)\}$, strong subadditivity (SSA), data-processing monotonicity (DPI), Coffman--Kundu--Wootters monogamy, and the Holevo capacity ceiling $\chi(\mathcal{E}) \le S(\bar{\rho}) - \sum_i p_i S(\rho_i)$.
+  \item \textbf{Obstructions} (\textsc{NG-IV.193a/b})\textbf{:} Linear CNOT copying collapses $|+\rangle$ to a maximally mixed marginal ($F=1/2$), nonlinear cloning induces superluminal parity signaling, PR-box super-Tsirelson correlations ($S=4$) violate the Landau SOS bound by $4 - 2\sqrt{2}$, and non-CPTP partial-transpose channels fail positivity.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 2.14 --- Discrete $\mathbb{Z}_T$ Path Integral, CTP, \& Schwinger--Dyson}
+\begin{theorem}[Stroboscopic Coherent-State Path Integral, Schwinger--Keldysh CTP, \& SD Hierarchy]\label{thm:ch02-fp03-discrete-zt-path-integral-ctp-sd}
+\badgePureBU \hfill \proofref{proof:thm-ch02-fp03-discrete-zt-path-integral-ctp-sd}{App.~B.5} \quad
+\ghPy{src/pft5/dag_round144_fp03_discrete_zt_feynman_path_integral_and_schwinger_dyson_closure} \ghTest{tests/test_235_round144_fp03_discrete_zt_feynman_path_integral_and_schwinger_dyson_closure} \ghLean{\valLeanLineFPThree}{\S126}
+
+\medskip
+\noindent Composing stroboscopic $\mathbb{Z}_T$ unitary slices with the $\CPone$ coherent-state resolution of the identity (\texttt{L6.2.26} / \texttt{L6.2.26a\_NOGO}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Coherent-State Action \& Strang Convergence:} The $\CPone$ Berry connection $A_\phi = \sin^2(\theta/2)$ and quantum geometric tensor $Q_{\theta\phi} = \frac{i}{2}\omega_{\mathrm{FS}}$ generate the continuum phase-space path integral; symmetric Strang splitting attains $O(\varepsilon^3)$ local error (exact Gaussian Chapman--Kolmogorov semigroup, discrete Gel'fand--Yaglom determinant, and real-time Mehler kernel).
+  \item \textbf{Schwinger--Keldysh CTP \& Schwinger--Dyson:} Doubling the contour onto $(\phi_r, \phi_a)$ enforces exact Keldysh causality ($Z[\phi_a=0]\equiv 1$, odd-$\phi_a$ quartic vertex $4\phi_r^3\phi_a + \phi_r\phi_a^3$) and derives the full non-perturbative Schwinger--Dyson hierarchy from time-slice translation invariance.
+  \item \textbf{Obstructions} (\textsc{NG-IV.196a/b})\textbf{:} Smooth $C^1$ paths have zero quadratic variation and breach the Feynman--Hibbs commutator identity identically; explicit Euler evolution blows up non-unitarily; dropping the Gaussian slice factor $(2\pi\varepsilon)^{-N/2}$ causes exponential measure divergence; and post-selected CTP weights break causality.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 2.15 --- Aharonov--Bohm Holonomy, Berry--Chern, \& IQHE}
+\begin{theorem}[DEC Holonomy, Wu--Yang $\CPone$ Berry Curvature, FHS Chern, \& IQHE on $\TVor$]\label{thm:ch02-fp04-aharonov-bohm-berry-fhs-iqhe}
+\badgePureBU \hfill \proofref{proof:thm-ch02-fp04-aharonov-bohm-berry-fhs-iqhe}{App.~B.5} \quad
+\ghPy{src/pft5/dag_round145_fp04_aharonov_bohm_holonomy_berry_curvature_and_iqhe_quantization_closure} \ghTest{tests/test_236_round145_fp04_aharonov_bohm_holonomy_berry_curvature_and_iqhe_quantization_closure} \ghLean{\valLeanLineFPFour}{\S127}
+
+\medskip
+\noindent Coupling discrete exterior calculus $U(1)$ link holonomies to $\CPone$ spinors on $\TVor$ (\texttt{L6.2.27} / \texttt{L6.2.27a\_NOGO}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{DEC Aharonov--Bohm \& Wu--Yang Berry Curvature:} Nilpotency $\dd_1\dd_0 = 0$ makes exterior magnetic flux vanish ($B_z = 0$) while preserving gauge-invariant loop holonomy $\oint A = \Phi$ and destructive interference $I(\pi/q) = 0$. Wu--Yang transition gluing $A_N - A_S = \dd\phi$ on $\CPone$ locks unit Chern number $c_1 = +1$.
+  \item \textbf{Fukui--Hatsugai--Suzuki (FHS) Chern, St\v{r}eda, \& IQHE:} Lattice gauge-invariant FHS plaquette curvature matches the Kubo--TKNN Hall conductance to machine precision across QWZ topological phases $C \in \{0,-1,+1\}$, Harper--Hofstadter magnetic bands, Laughlin flux pumping, and $2+1\mathrm{D}$ Chern--Simons edge anomaly inflow.
+  \item \textbf{Obstructions} (\textsc{NG-IV.197a/b})\textbf{:} Classical Lorentz dynamics predicts zero AB phase shift; omitting the Wu--Yang equatorial patch leaves a unit Dirac-string deficit; naive unwrapped finite-difference Berry sums fail under random Bloch phases; and time-reversal symmetry or strong disorder exceeding the spectral gap collapses integer Hall quantization.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 2.16 --- Quantum Thermodynamics, Landauer, Spohn, \& ETH}
+\begin{theorem}[Jarzynski/Crooks, Landauer--Reeb--Wolf, Spohn Production, 44-Band Bath, \& ETH]\label{thm:ch02-fp05-quantum-thermodynamics-landauer-eth}
+\badgePureBU \hfill \proofref{proof:thm-ch02-fp05-quantum-thermodynamics-landauer-eth}{App.~B.5} \quad
+\ghPy{src/pft5/dag_round148_fp05_quantum_thermodynamics_jarzynski_crooks_landauer_and_eth_closure} \ghTest{tests/test_239_round148_fp05_quantum_thermodynamics_jarzynski_crooks_landauer_and_eth_closure} \ghLean{\valLeanLineFPFive}{\S130}
+
+\medskip
+\noindent Coupling finite-dimensional unitary quantum subsystems to the 44-band optical $\TVor$ reservoir (\texttt{L6.2.28} / \texttt{L6.2.28a\_NOGO}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Fluctuation Theorems \& Landauer--Reeb--Wolf:} Two-point-measurement (TPM) dynamics satisfies the exact Jarzynski equality $\langle e^{-\beta W}\rangle = e^{-\beta\Delta F}$, Crooks fluctuation ratio, exact Landauer--Reeb--Wolf erasure bound $\beta\Delta Q \ge \Delta S + D(\rho'_B\|\rho_B)$, and non-negative GKSL Spohn entropy production under KMS detailed balance (plus Hatano--Sasa for non-DB steady states).
+  \item \textbf{Passive Gibbs States, Carnot Bound, \& ETH:} Passive thermal states carry zero extractable ergotropy, quantum Otto cycles obey $\eta_{\mathrm{Otto}} \le \eta_{\mathrm{Carnot}}$, and non-integrable interacting Hamiltonians obey the eigenstate thermalization hypothesis (ETH) with Wigner--Dyson level-spacing statistics against the Poisson baseline $2\ln 2 - 1$.
+  \item \textbf{Obstructions} (\textsc{NG-IV.200a/b})\textbf{:} Breaking KMS detailed balance breaches Crooks symmetry; unitary-only 1-bit erasure leaves an uncompensated $\ln 2$ entropy deficit; fast finite-time erasure overshoots Landauer's floor; restoring integrability breaks ETH; and classical Rayleigh--Jeans overcounting of the 44 optical bands violates quantum passivity.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+% -----------------------------------------------------------------------------
+% Beat 6 — Quantitative Verification Scorecard
+% -----------------------------------------------------------------------------
+\section{Chapter 2 Quantitative Verification Scorecard}\label{sec:ch02-scorecard}
+
+Table~\ref{tab:ch02-scorecard} separates dimensionless pure bottom-up invariants (top block) from quarantined empirical interferometry and free-fall confrontations (bottom block). Every number is populated automatically from the live verification suite.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Chapter~2 verification scorecard separating dimensionless pure bottom-up invariants (upper block) from quarantined empirical confrontations (lower block).}
+\label{tab:ch02-scorecard}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{4.95cm}p{2.95cm}p{2.45cm}p{2.85cm}@{}}
+\toprule
+\textbf{Observable / Convergence Metric} & \textbf{VPFT Value} & \textbf{Ref.\ / Foil} & \textbf{Status / Note} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Pure Bottom-Up Invariants \& Numerical Convergence (\badgePureBU{} / \badgeImportBU)}} \\
+\midrule
+$k=1$ BWB singlet CHSH $|S(\pi/4)|$ & $\valChshTsirelson$ & Classical $\le 2$ & Tsirelson $2\sqrt{2}$ \\
+Circulation action ratio $\etaHbarCirc$ & $\valEtaHbarCirc$ & Exact $8/(3\pi)$ & Thm.~\ref{thm:ch02-kks-hoppe-arnold-helmholtz-hbar} \\
+Noether--Wick RK4 order $p$ & $\valNoetherWickRKFourOrder$ & Exact $4$ & Defect $\valRealSymBlowup$ \\
+Berezin--Toeplitz $S^2$/$\Gr(2,4)$ order & $\valBTSphereOrder$ / $\valBTGrTwoFourOrder$ & Exact $2$ & Reverse BWB limit \\
+Wu--Yang Chern integral order $p$ & $\valWuYangChernOrder$ & Exact $2$ & $c_1 = 1$, $k\in\mathbb{Z}$ \\
+$\CPtwo$ K\"ahler RK4 (Ham./Wick) & $\valCPTwoHamOrder$ / $\valCPTwoWickOrder$ & Exact $4$ & Foil~1: $\valFoilOneBlowup\times$ \\
+Witten $\Gamma$-gap on $\TVor$ & $\valTvorWittenGap$ & Exact $\sqrt{2/3}$ & BZ-min $\valTvorBZMinGap$ \\
+GKSL Talbot--Lau temporal order & $\valGKSLTalbotOrder$ & Exact $2$ & $V_{\mathrm{exact}} = \valGKSLVisExact$ \\
+$\rho_{\mathrm{QM}}/\rho_{\mathrm{RJ}}$ ($T_{\mathrm{BU}}=0.02,\,0.01$) & $\valQMOverRJLowT$ / $\valQMOverRJUltraLowT$ & Classical RJ $=1$ & 44-band BZ avg. \\
+Colored/white CSL heating ratio & $\valHeatColOverWhite$ & White CSL $=1$ & Simpson $p=\valSimpLorentzOrder$ \\
+Welch $\mu(1024,606)$ / deficit & $\valWelchMuThousand$ / $\valMonoRankDeficit$ & Mod.\ $2^{12}=4096$ & Excludes monolith \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Quarantined Empirical Interferometry \& Free-Fall Confrontation (SI Anchored)}} \\
+\midrule
+OTIMA / KDTLI mass & $\valOTIMAMassAmu$ / $\valKDTLIMassAmu$~amu & $N_{\max}=606$ & $\valKDTLIOverSixOhSix\times$ cap \\
+LISA Pathfinder noise margin & $\valLISAMarginOrders$~decades & Empirical bound & Adler $\valAdlerLISAExcl\times$ \\
+Lorentzian X-ray suppression & $\valLorentzXRaySupp$ & White CSL $=1$ & Sub-threshold \\
+QPPF Au ($R=\valQPPFAuRadiusNm\,\mathrm{nm}$) $V/V_{\mathrm{env}}$ & $1.000$ (VPFT) & DP: $\valVDPQPPFRatio$ & Decisive future test \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+% Beat 7 — Synthesis & Honest Epistemic Boundary
+% -----------------------------------------------------------------------------
+\section{Synthesis and Honest Epistemic Boundary}\label{sec:ch02-boundary}
+
+Chapter~\ref{ch:02} establishes the quantum operating system of VPFT cleanly from first principles: five independent operational slots on $\BordRP$ force unique finite-dimensional complex unitary quantum mechanics ($S_K = \mathcal{D}(\mathbb{C}^K)$, Born rule, $S = 2\sqrt{2}$); twelve classical/3D-PDE shortcuts are eliminated explicitly; Hopf--Madelung, KKS--Hoppe, and Arnold--Helmholtz connect fluid vorticity to $\hbar_0$; downstream unification theorems compress $\{P1,P2,P3a,P3b,P4\}$ first to three dynamical principles and then to a single prequantized $k=1$ Kelvin K\"ahler dipole on $\TVor$; open-system GKSL evolution with gapped 44-band Bose--Einstein statistics survives every present macromolecule and space-based free-fall test while predicting zero excess decoherence floor in MAQRO and QPPF; and Theorems~\ref{thm:ch02-fp02-kahler-quantum-info-qsl-holevo}--\ref{thm:ch02-fp05-quantum-thermodynamics-landauer-eth} close quantum information, discrete $\mathbb{Z}_T$ path integrals, Aharonov--Bohm/IQHE topology, and fluctuation-dissipation thermodynamics strictly bottom-up.
+
+\begin{vpftboundary}[Honest Scope Boundary: Axiom Origin of 4D-RP \& $k=1$ Quantization]
+Three exact epistemic boundaries remain open and are stated explicitly rather than concealed:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Foundational Status of 4D Reflection Positivity ($P1$) and $k=1$:} While Theorems~\ref{thm:ch02-three-principle-noether-wick-bwb} and~\ref{thm:ch02-kelvin-kahler-dipole-equivalence} prove exact equivalences \emph{among} the five operational slots, the three dynamical principles, and the prequantized $k=1$ Kelvin K\"ahler dipole, they do not derive 4D reflection positivity or integer $k=1$ from a purely classical 3D Navier--Stokes equation without a reflection-positive two-sheeted cobordism boundary. That irreducible classical-to-quantum boundary is consistent with Proposition~\ref{prop:ch02-classical-simplex-and-3d-pde-nogo} and remains an explicit foundational frontier of the theory.
+  \item \textbf{Governing External Reconstruction Theorems:} Complex unitary uniqueness (Theorem~\ref{thm:ch02-five-slot-quantum-reconstruction}) depends on the peer-reviewed GPT, Koecher--Vinberg, and Wigner--Bargmann--Stone classification theorems~\cite{jvnw1934,masanes2011njp,muller2012prl,masanes2013pnas,wigner_bargmann_stone} under verified hypotheses $H_1$--$H_3$. Every finite-dimensional constructive witness is independently verified inside this volume, while full infinite-dimensional constructive QFT remains outside Chapter~\ref{ch:02}'s scope (see Chapter~\ref{ch:14}).
+  \item \textbf{Continuum Limit of Numerical GKSL Verification:} The open-system Talbot--Lau benchmark confirms exact $O(\Delta t^2)$ temporal convergence ($p = \valGKSLTalbotOrder$) and sub-$10^{-4}$ agreement with the exact visibility limit $V_{\mathrm{exact}} = \valGKSLVisExact$ (Figure~\ref{fig:ch02-gksl-44band}(a)). All physical predictions for MAQRO and QPPF rest on exact analytic formulas for the gapped Bose--Einstein and Lorentzian colored-noise spectra.
+\end{enumerate}
+\end{vpftboundary}

@@ -1,0 +1,414 @@
+% =============================================================================
+% Chapter 3 — BCC-Kelvin Spinodal Crystallization & the 4-Facet Voronoi Disphenoid
+% Paired 1:1 with Appendix C (Complete Analytical Proofs)
+% =============================================================================
+\chapter{BCC-Kelvin Spinodal Crystallization \& the 4-Facet Voronoi Disphenoid}\label{ch:03}
+
+\scalelocator{-35}{-30}{\hyperref[ch:01]{Ch.~1}--\hyperref[ch:02]{Ch.~2}}{How does spinodal turbulence in a frictionless fluid continuum crystallize into a unique space-filling 4-facet Voronoi disphenoid lattice whose grain boundaries remain transparent to light, spin, and vorticity?}
+
+% -----------------------------------------------------------------------------
+% Beat 2 — Plain-Language Physical Mechanism & Analogy vs. Exact Law
+% -----------------------------------------------------------------------------
+\section{Why a Frictionless Fluid Selects a Very Specific Foam}\label{sec:ch03-intuition}
+
+Chapters~\ref{ch:01} and~\ref{ch:02} established the continuum $\SDiff(\mathbb{R}^3)$ plenum and the operational rules that force complex unitary quantum mechanics on its cobordism interfaces. Yet a featureless, uniform fluid has no intrinsic lattice spacing $d_K$, no discrete cell walls carrying electromagnetism or chiral fermions, and no natural distinction between orthogonal spatial directions. To build a physical vacuum capable of hosting light, gravity, and elementary particles, the plenum must \emph{crystallize}---much as a supercooled liquid or convection layer spontaneously locks into a regular periodic pattern~\cite{kelvin1887,swift_hohenberg1977}.
+
+Not just any crystal will survive. A vortex lattice faces four brutal geometric and dynamical filters simultaneously:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Zero-slip vortex contact.} Adjacent vortex tori cannot spin past each other along parallel axes without generating violent counter-streaming shear. Their axes must interlock orthogonally across matched $45^\circ$ bevel ports so that tangential velocities match identically on every face.
+  \item \textbf{Spontaneous nucleation from isotropic turbulence.} Rather than being glued together by hand, the winning crystal must emerge directly from random, equal-variance perturbations of the fluid through resonant triad wave coupling~\cite{alexander_mctague1978,brazovskii1975}.
+  \item \textbf{A finite, subsonic lattice pitch $d_K$.} A purely incompressible Euler fluid with quantized circulation is scale-free and coarsens indefinitely ($d_K \to \infty$). Only compressibility, Biot--Savart osmotic dispersion, and finite-area bevel-port stiffness lock a unique subsonic, globally convex equilibrium pitch $d_K/\ell_{\mathrm{Pl}}$.
+  \item \textbf{Seamless polycrystalline grain boundaries.} If different regions of the early universe crystallize along differently rotated crystal axes, the resulting grain walls must neither trap spurious light modes nor scramble photon polarization over cosmological distances.
+\end{enumerate}
+
+\begin{vpftanalogy}[Analogy vs.\ Exact Law: Interlocking Bevel Gears vs.\ Rigid Atomic Crystals]
+\textbf{Helpful picture:} Think of a 3D lattice of frictionless bevel gears meshing at $45^\circ$ inside a minimal-area soap foam~\cite{kelvin1887}. Where two perpendicular gears kiss, their teeth travel together at the same speed with zero sliding friction. Because adjacent gears must turn with alternating handedness, the whole 3D mesh self-organizes into a perfectly balanced checkerboard of right- and left-handed cells.
+
+\medskip
+\noindent\textbf{Where the analogy ends:} Unlike a solid crystal of atoms held together by fixed spring bonds, the Kelvin disphenoid lattice is a \emph{hydrodynamic Voronoi partition} of a single continuous fluid. Its cell faces are constant-volume flux ports, not rigid solid plates; its grain boundaries relax via Brenier--Kantorovich optimal transport~\cite{brenier1991} to conserve uniform cell volumes with zero classical gravitational surface tension ($\sigmaGB = 0$).
+\end{vpftanalogy}
+
+The chapter moves through this four-stage architecture in order: bevel-slip elimination and the complete disphenoid complex $\TVor$ (Section~\ref{sec:ch03-disphenoid}), zero-slip chirality and the twin-odd $\mathrm{SU}(3)_c$ commutant (Section~\ref{sec:ch03-chirality}), Alexander--McTague selection, compressible Mach locking, and 3D NS--Madelung crystallization (Section~\ref{sec:ch03-nucleation}), sodalite spin ice and Power mitosis (Section~\ref{sec:ch03-spinice}), and polycrystalline grain-seam transparency including the diagnostic Micius polarization test (Section~\ref{sec:ch03-seams}).
+
+% -----------------------------------------------------------------------------
+% Section 3.2 — Bevel-Slip No-Go & Space-Filling Voronoi Disphenoid Complex
+% -----------------------------------------------------------------------------
+\section{Bevel-Port Selection and the Complete Voronoi Disphenoid Complex}\label{sec:ch03-disphenoid}
+
+Before constructing the winning 12-center Vortoid lattice $\GV$, we eliminate standard 3D crystal candidates whose adjacent vortex axes fail coplanar zero-slip matching.
+
+\begin{vpftnogo}[B1]{SC, Parallel BCC, and FCC ($K_4$) Bevel-Slip Obstructions (\texttt{L1.2.0})}
+\begin{proposition}[Failure of SC, Parallel-Axis, and FCC Crystal Packings]\label{prop:ch03-sc-fcc-parallel-bevel-nogo}
+\badgeNoGo{B1} \hfill \proofref{proof:prop-ch03-sc-fcc-parallel-bevel-nogo}{App.~C.1} \quad
+\ghPy{src/pft5/lattice_selection} \ghTest{tests/test_14_lattice_selection}
+
+\medskip
+\noindent Consider unit-radius vortex tori packed on standard 3D periodic Bravais lattices with toroidal circulation along their local symmetry axes $\mathbf{A}_v$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Parallel-Axis Counter-Stream Shear:} Two co-rotating parallel vortex tori ($\mathbf{A}_v = \mathbf{A}_w = \hat{\mathbf{e}}_3$) touching across $\hat{\mathbf{e}}_1$ carry opposite surface velocities $\mathbf{u}_v = +\hat{\mathbf{e}}_2$ and $\mathbf{u}_w = -\hat{\mathbf{e}}_2$, giving irreducible slip $|\mathbf{u}_v - \mathbf{u}_w|^2 = 4 > 0$. Consequently, simple cubic (SC) and parallel-axis BCC packings admit $0\%$ coplanar $45^\circ$ bevel ports ($100\%$ slip failure).
+  \item \textbf{FCC $K_4$ Clique Frustration:} Because the face-centered cubic nearest-neighbor graph contains mutually adjacent $K_4$ tetrahedra while $\mathbb{R}^3$ supplies only three orthogonal coordinate axes $(\hat{\mathbf{e}}_1,\hat{\mathbf{e}}_2,\hat{\mathbf{e}}_3)$, by the pigeonhole principle at least one pair in every tetrahedron shares a parallel axis (tripartite-cut distinct-axis bound $\le 5/6$), and enforcing coplanar $45^\circ$ bevel matching ($\boldsymbol{\delta} \in \operatorname{span}(\mathbf{A}_i,\mathbf{A}_j)$) across all $3^4 = 81$ sublattice axis assignments caps zero-slip bevel contacts at $\le 3/6 = 50\%$.
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+Only a bipartite, triangle-free, 4-regular orthogonal network avoids both parallel shear and $K_4$ frustration. That unique minimal cubic orbit is the 12-center Vortoid graph $\GV$ on the periodic torus $\mathbb{T}_4^3$.
+
+\begin{vpfttheorem}{12-Center Vortoid Graph, $45^\circ$ Bevel Packing, \& Complete $\TVor$ Complex}
+\begin{theorem}[Orthogonal $\GV$ Graph, Clash-Free Bevel Packing, \& 4-Facet Disphenoid Foam]\label{thm:ch03-gv-bevel-disphenoid-complex}
+\badgePureBU \hfill \proofref{proof:thm-ch03-gv-bevel-disphenoid-complex}{App.~C.1} \quad
+\ghPy{src/pft5/spinar_cell} \ghTest{tests/test_02_spinar_kelvin_foam}
+
+\medskip
+\noindent Let $V_K = \mathcal{O}(0,1,2) \bmod 4\mathbb{Z}^3$ be the signed-permutation orbit of $(0,1,2)$ in the periodic cube $[0,4)^3$ scaled by the cellular pitch $d_K$. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Periodic 4-Regular Orthogonal Graph $\GV$:} The nearest-neighbor graph at bond length $\sqrt{2}\,d_K$ has $|V| = 12$ vertices, $|E| = 24$ edges, is strictly bipartite ($6 + 6$ sublattices $V_+ \sqcup V_-$), isotropic with bond-tensor sum $\sum_e \boldsymbol{\delta}_e \boldsymbol{\delta}_e^T = 16\,d_K^2\,I_3$, and assigns pairwise orthogonal spin axes $\mathbf{A}_v \perp \mathbf{A}_w$ (directed along the odd coordinate of each vertex) across all $24/24$ edges.
+  \item \textbf{Clash-Free $45^\circ$ Bevel Packing:} Placing identical vortex tori of major radius $R$ and minor radius $r$ at center separation $h = R + \sqrt{2}\,r$ produces unique external $45^\circ$ bevel contacts ($\mathbf{n}_v + \mathbf{n}_w = \mathbf{0}$) on all $24$ nearest-neighbor bonds while preserving a strictly positive clearance gap $\ge 2(\sqrt{2}-1)r > 0$ between every non-adjacent pair.
+  \item \textbf{Complete 4-Facet Voronoi Disphenoid Complex $\TVor$:} The exact 3D Voronoi tessellation of $d_K V_K$ partitions $[0,4d_K)^3$ (total volume $64\,d_K^3$) with zero gaps and zero secondary facets into $12$ congruent 4-facet Voronoi disphenoids, each of volume $V_{\mathrm{cell}} = \frac{16}{3}d_K^3$ and primary facet area $A_{\mathrm{face}} = 4\sqrt{2}\,d_K^2$, assembling into the complete cellular 3-complex $\TVor = (V_0, E_1, F_2, C_3) = (2, 14, 24, 12)$ with exact Euler characteristic $\chiEuler = 2 - 14 + 24 - 12 = 0$.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch03-bevel-disphenoid} contrasts the bevel-slip filter across 3D Bravais lattices against the clash-free $45^\circ$ bevel geometry and summarizes the exact Voronoi disphenoid invariants.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch03_fig01_bevel_slip_vs_disphenoid_geometry.pdf}
+  \caption{\textbf{Eliminating bevel shear and constructing the 4-facet Voronoi disphenoid.}
+  (a)~Fraction of nearest-neighbor contacts admitting coplanar $45^\circ$ zero-slip bevel ports: SC and parallel-axis BCC fail completely ($0\%$, crimson), FCC is frustrated by $K_4$ cliques ($\le 50\%$, amber), and the bipartite 12-Vortoid graph $\GV$ achieves $100\%$ ($24/24$, teal; Proposition~\ref{prop:ch03-sc-fcc-parallel-bevel-nogo} and Theorem~\ref{thm:ch03-gv-bevel-disphenoid-complex}).
+  (b)~Cross-section through an orthogonal $45^\circ$ bevel contact between $\mathbf{A}_v = \hat{\mathbf{e}}_1$ (sky) and $\mathbf{A}_w = \hat{\mathbf{e}}_2$ (amber) at separation $h = R + \sqrt{2}\,r$, yielding opposed normals $\mathbf{n}_v + \mathbf{n}_w = \mathbf{0}$, positive non-neighbor clearance $\ge 2(\sqrt{2}-1)r$, and the complete $\TVor = (2,14,24,12)$ disphenoid complex ($\chiEuler = 0$).}
+  \label{fig:ch03-bevel-disphenoid}
+\end{figure}
+
+Figure~\ref{fig:ch03-3d-disphenoid-bevel} renders this exact three-dimensional geometry directly: the 24-vertex cubic cell surrounding its distinct central BCC site $\mathcal{G}_B$, a single space-filling 4-facet Voronoi disphenoid $\TVor$ enclosing its exact tangent Horn Vortoid ($R = r = (\sqrt{2}-1)d_K$), and an orthogonal $V_+ \perp V_-$ pair kissing at a shared $45^\circ$ bevel port.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch03_fig08_3d_kelvin_disphenoid_and_bevel_pair.pdf}
+  \caption{\textbf{Three-dimensional Kelvin cell, 4-facet Voronoi disphenoid, and clash-free $45^\circ$ bevel pair.}
+  (a)~Exact 24-vertex orbit colored by owner spin axis ($\hat{\mathbf{e}}_1$ sky, $\hat{\mathbf{e}}_2$ amber, $\hat{\mathbf{e}}_3$ teal) enclosing the distinct central BCC site $\mathcal{G}_B$ (navy diamond).
+  (b)~Single Voronoi disphenoid cell $\TVor$ around $(0,1,2)$ ($V_{\mathrm{cell}} = \frac{16}{3}d_K^3$) computed directly from the periodic 12-center tessellation, containing its tangent Horn Vortoid ($R = r = (\sqrt{2}-1)d_K$) with crimson stars marking all four $45^\circ$ face-center ports.
+  (c)~Analytic ray-marched orthogonal Vortoid pair ($\mathbf{A}_v \perp \mathbf{A}_w$) at exact spacing $h = R + \sqrt{2}\,r = d_K$ ($R = 0.58\,d_K$, $r = 0.42\,d_K/\sqrt{2}$), showing the shared $45^\circ$ bevel port $\mathcal{G}_P$ and positive non-neighbor clearance $\ge 2(\sqrt{2}-1)r$ (Theorem~\ref{thm:ch03-gv-bevel-disphenoid-complex}).}
+  \label{fig:ch03-3d-disphenoid-bevel}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 3.3 — Zero-Slip Chirality & Kronecker SU(3)_c Commutant
+% -----------------------------------------------------------------------------
+\section{Zero-Slip Chirality and the Twin-Odd \texorpdfstring{$\mathrm{SU}(3)_c$}{SU(3)c} Commutant}\label{sec:ch03-chirality}
+
+Remarkably, the discrete geometry of $\GV$ carries built-in handedness balance and an exact continuous $\mathrm{SU}(3)_c \times \mathrm{SU}(2)_{\mathrm{bip}}$ symmetry before any gauge field is even introduced.
+
+\begin{vpfttheorem}{Zero-Slip Eigenstates, Alternating Handedness, \& $\GV$ Kronecker Commutant}
+\begin{theorem}[Closed-Form Zero-Slip Flow, $(2,2,2)$ Balance, \& Twin-Odd $\mathrm{SU}(3)_c$ Commutant]\label{thm:ch03-zero-slip-chirality-and-su3-commutant}
+\badgePureBU \hfill \proofref{proof:thm-ch03-zero-slip-chirality-and-su3-commutant}{App.~C.1} \quad
+\ghPy{src/pft5/dag_staged_cert_bu_closures} \ghTest{tests/test_99_dag_staged_cert_bu_closures}
+
+\medskip
+\noindent Equip each vertex $v \in V(\GV)$ (with unique odd-coordinate index $a(v)\in\{0,1,2\}$) with bipartition parity $\chi(v) = +1$ if $v_{(a(v)+1)\bmod 3}\equiv 2$ (else $-1$) and axis-orientation sign $o(v) = +1$ if $v_{a(v)}\equiv 1$ (else $-1$, modulo $4$). Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Closed-Form Zero-Slip Eigenstates \& Alternating Handedness:} The toroidal and poloidal sign assignments $s_T(v) = \eta_T \chi(v) o(v)$ and $s_P(v) = \eta_P o(v)$ ($\eta_T, \eta_P \in \{+1,-1\}$) achieve exact $0/24$ toroidal slip and $0/24$ poloidal slip across all $24$ bevel ports, force alternating handedness $H(v) = -H(w)$ across every edge, and maintain exact $(2,2,2)$ coordinate-axis equipartition on both sublattices $V_+$ and $V_-$.
+  \item \textbf{Exact Kronecker Factorization of $\GV$:} Ordering the $12$ vertices by $(\text{bipartition}, \text{director axis}, \text{twin coordinate})$ yields the zero-residual identity
+  \begin{equation}
+    A_{\GV} \equiv \sigmaPauli_x \otimes (J_3 - I_3) \otimes J_2,
+    \label{eq:ch03-gv-kronecker}
+  \end{equation}
+  where $J_n$ denotes the $n\times n$ all-ones matrix.
+  \item \textbf{Twin-Odd $\mathrm{SU}(3)_c \times \mathrm{SU}(2)_{\mathrm{bip}}$ Commutant \& Anomaly Cancellation:} On the $6$-dimensional twin-odd dipole subspace $P_-^{\mathrm{twin}}$, the continuous group $\mathrm{SU}(3)_c \times \mathrm{SU}(2)_{\mathrm{bip}}$ commutes identically with the Kelvin Laplacian $L_K$ (error $< 10^{-15}$), whereas on the twin-symmetric subspace $P_+^{\mathrm{twin}}$ it is broken with norm $2\sqrt{6} = \valGVTwinSymBreak$. Moreover, the bipartite $(\mathbf{3} \oplus \bar{\mathbf{3}})$ color dressing cancels all $512$ cubic $\mathrm{SU}(3)_c^3$ triangle anomalies to machine precision ($\le \valGVAnomalyMax$), in sharp contrast to a single chiral $\mathbf{3}$ ($|d_{888}| = 1/(2\sqrt{3})$).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Visualizing the full three-dimensional crystal makes the bipartite alternating handedness $V_+ \sqcup V_-$ and open interstitial channels immediately transparent: Figure~\ref{fig:ch03-3d-plenum-perspectives} renders a $2\times 2\times 2$ periodic supercell ($96$ complete orthogonal Vortoids) along both the cubic $[100]$ axis and the body-diagonal $[111]$ symmetry axis.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch03_fig09_3d_periodic_vortoid_plenum_perspectives.pdf}
+  \caption{\textbf{Three-dimensional periodic orthogonal Vortoid plenum ($2\times 2\times 2$ supercell, $96$ Vortoids).}
+  Exact analytic ray-marched realizations using the 12-center Kelvin basis vertices with clash-free $45^\circ$ bevel tangency ($R + \sqrt{2}\,r = d_K$; $R = 0.52\,d_K$, $r = 0.48\,d_K/\sqrt{2}$), colored by exact bipartite chirality: $V_+$ ($+H$, sky) and $V_-$ ($-H$, amber; Theorem~\ref{thm:ch03-zero-slip-chirality-and-su3-commutant}).
+  (a)~Cubic $[100]$ axis perspective revealing aligned orthogonal interstitial flow channels running unimpeded through the lattice.
+  (b)~Body-diagonal $[111]$ perspective displaying the exact $3$-fold rotational symmetry of the interlocking chiral toroidal foam.}
+  \label{fig:ch03-3d-plenum-perspectives}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 3.4 — Alexander-McTague, Compressible Mach, & 3D NS-Madelung DNS
+% -----------------------------------------------------------------------------
+\section{Spinodal Nucleation, Compressible Mach Lock, and 3D DNS}\label{sec:ch03-nucleation}
+
+We next prove that the BCC/Kelvin reciprocal lattice nucleates spontaneously from isotropic fluid fluctuations, and we resolve the central scale-selection problem: what prevents the crystal pitch $d_K$ from running away to infinity?
+
+\begin{vpfttheorem}{Alexander--McTague Resonant-Triad Nucleation Selection}
+\begin{theorem}[BCC-Kelvin 12-Star Resonant-Triad Selection ($c_3^2/c_4 = 16/45$)]\label{thm:ch03-alexander-mctague-bcc-selection}
+\badgePureBU \hfill \proofref{proof:thm-ch03-alexander-mctague-bcc-selection}{App.~C.2} \quad
+\ghPy{src/pft5/dag_round10_frontier_subclause_closures} \ghTest{tests/test_101_dag_round10_frontier_subclause_closures}
+
+\medskip
+\noindent Consider the Brazovskii / Swift--Hohenberg Landau free-energy functional on the isotropic instability shell $|\mathbf{k}| = k_*$~\cite{alexander_mctague1978,brazovskii1975,swift_hohenberg1977}. Among the five candidate periodic density-wave states (lamellar, 2D hexagonal rolls, SC $6$-star, FCC $8$-star, and BCC/Kelvin $12$-star $\langle 110\rangle$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Only wavevector stars containing equilateral closed triads $\mathbf{G}_a + \mathbf{G}_b + \mathbf{G}_c = \mathbf{0}$ possess a non-vanishing cubic term $c_3 \neq 0$ driving first-order crystallization: SC, FCC, and lamellar stars host $0$ triads, 2D hexagonal rolls host $2$ triads ($c_3^2/c_4 = 4/15$), and the $12$-vector BCC/Kelvin $\langle 110\rangle$ star uniquely hosts $8$ equilateral triads.
+  \item Its exact rational Landau mode couplings are $(c_3^2, c_4, c_3^2/c_4) = (4/3, 15/4, 16/45)$---strictly $\frac{4}{3}\times$ above 2D hexagons---driving spontaneous crystallization exclusively into the BCC/Kelvin Voronoi lattice at period $d_K = \pi/(\sqrt{2}\,k_*)$ (achieving $\valSHBccBraggPct\%$ BCC Bragg fraction in $24^3$ Swift--Hohenberg evolution).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch03-am-su3} displays both the Alexander--McTague nucleation dominance of the BCC/Kelvin $\langle 110\rangle$ star and the exact twin-odd $\mathrm{SU}(3)_c \times \mathrm{SU}(2)_{\mathrm{bip}}$ commutant and anomaly cancellation on $\GV$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch03_fig02_alexander_mctague_triads_and_su3_commutant.pdf}
+  \caption{\textbf{Spontaneous BCC nucleation selection and built-in twin-odd $\mathrm{SU}(3)_c$ symmetry.}
+  (a)~Exact Alexander--McTague cubic-to-quartic Landau ratio $c_3^2/c_4$ across five competing density-wave lattices: SC, FCC, and lamellar stars vanish identically ($0$ resonant triads), 2D hexagonal rolls attain $4/15$ ($2$ triads), and the $12$-star BCC/Kelvin lattice peaks at $16/45$ ($8$ triads, exactly $\frac{4}{3}\times$ above 2D hexagons; Theorem~\ref{thm:ch03-alexander-mctague-bcc-selection}).
+  (b)~Live $\GV$ Kronecker commutant and cubic anomaly norms on a logarithmic scale (Theorem~\ref{thm:ch03-zero-slip-chirality-and-su3-commutant}): $\mathrm{SU}(3)_c$ is broken with norm $2\sqrt{6} = \valGVTwinSymBreak$ on $P_+^{\mathrm{twin}}$ (crimson) and a single chiral $\mathbf{3}$ carries $|d_{888}| = 1/(2\sqrt{3})$ (amber), whereas on the $6$-dimensional twin-odd sector $P_-^{\mathrm{twin}}$ the commutator vanishes identically ($0$, teal) and bipartite $\mathbf{3}\oplus\bar{\mathbf{3}}$ cancels all $512$ anomalies to $\valGVAnomalyMax$ (sky).}
+  \label{fig:ch03-am-su3}
+\end{figure}
+
+Before proving how $d_K$ locks to a finite, subsonic value, we isolate four exact obstructions showing why simpler scale-selection and grain-seam recipes fail.
+
+\begin{vpftnogo}[B1]{Incompressible Coarsening, UV Blow-Up, Supersonic Overshoot, \& Laguerre DOF Exhaustion}
+\begin{proposition}[Scale-Selection \& Rigid-Seam Obstructions (\texttt{NG-IV.35}, \texttt{NG-IV.92}, \texttt{NG-IV.96a/b/c})]\label{prop:ch03-incompressible-coarsening-and-seam-dof-nogo}
+\badgeNoGo{B1} \hfill \proofref{proof:prop-ch03-incompressible-coarsening-and-seam-dof-nogo}{App.~C.2} \quad
+\ghPy{src/pft5/dag_round41_ab_initio_compressible_ns_madelung_nucleation_closures} \ghTest{tests/test_131_round41_ab_initio_compressible_ns_madelung_nucleation_closures} \ghLean{2099}{L2099} \ghLean{2336}{L2336}
+
+\medskip
+\noindent Four simpler crystal-scale and grain-seam models fail strictly:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Incompressible Scale-Freeness (\texttt{NG-IV.92}):} The $[M,L,T]$ dimensional matrix of $(\rho_0, \Gamma_0)$ has rank $2$ (nullity $0$), while augmenting by length $[L]$ raises the rank to $3 > 2$. Hence a purely incompressible Euler fluid with quantized circulation has zero intrinsic length scale, and its kinetic energy density $e_{\mathrm{kin}}(d_K) = c_{\mathrm{kin}}\rho_0\Gamma_0^2 d_K^{-2}$ satisfies $\dd e_{\mathrm{kin}}/\dd d_K < 0$, forcing monotonic coarsening $d_K \to \infty$.
+  \item \textbf{Zero-Osmotic UV Hadamard Blow-Up (\texttt{NG-IV.96a}):} Setting the Biot--Savart osmotic diffusivity $\DVPFT = 0$ removes the stabilizing $-k^4$ cutoff in the linearized dispersion, producing unbounded UV growth (3D linearized $16^3$ UV/BCC ratio $\valNGNinetySixAUVRatio$ at $D=0$, versus bounded $\valOsmoticUVRatio$ with osmotic $\DVPFT$).
+  \item \textbf{Pure Osmotic Overshoot \& Chiral Segregation (\texttt{NG-IV.96b/c}):} Omitting the 2D Hoppe bevel-port stiffness ($\gamma_{\mathrm{Hoppe}} = 0$) drives supersonic overshoot $\MaGamma \ge \valNGNinetySixBMaMin > 1$. Setting the cubic triad term $w_3 = 0$ cuts crystallization skewness by $4\times$ ($\valNSSkewBcc \to \valNSSkewSym$), while breaking bipartite $\GV$ balance incurs a chiral-segregation penalty.
+  \item \textbf{Laguerre Seam DOF Exhaustion (\texttt{NG-IV.35}):} In 3D periodic Brenier--Kantorovich optimal transport~\cite{brenier1991} across a rotated bicrystal ($23$-cell benchmark, Fiedler convexity $\lambda_{\min}^\perp = \valLaguerreLamMinTwentyThree > 0$), enforcing uniform cell volumes $V_i(w^*) = V_0$ uniquely exhausts all $N-1$ Laguerre weight degrees of freedom. Holding circulation rigidly quantized ($\Gamma_i \equiv \Gamma_0$) therefore leaves an irreducible shape mismatch ($\delta_{\mathrm{shape},Q} = \valLaguerreDShapeQ$, $C_{\mathrm{mom}} = \valLaguerreDShapeM$, $C_{\mathrm{DEC}} = \valLaguerreDShapeD$).
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+Adding compressibility, Biot--Savart osmotic pressure from Chapter~\ref{ch:02}, and Hoppe bevel-port stiffness resolves \texttt{NG-IV.92} and \texttt{NG-IV.96a/b/c} completely, culminating in spontaneous 3D compressible NS--Madelung crystallization directly into the BCC/Kelvin lattice.
+
+\begin{vpfttheorem}{Compressible $\hbar$-TEGR Mach Lock, Global Convexity, \& Ab Initio 3D DNS}
+\begin{theorem}[Parameter-Free Nucleation Pitch \& Spontaneous 3D BCC Crystallization]\label{thm:ch03-compressible-mach-and-ab-initio-nucleation}
+\badgePureBU \hfill \proofref{proof:thm-ch03-compressible-mach-and-ab-initio-nucleation}{App.~C.2} \quad
+\ghPy{src/pft5/dag_round41_ab_initio_compressible_ns_madelung_nucleation_closures} \ghTest{tests/test_131_round41_ab_initio_compressible_ns_madelung_nucleation_closures} \ghLean{2099}{L2099} \ghLean{2336}{L2336}
+
+\medskip
+\noindent Coupling the incompressible $\SDiff$ vortex lattice to 4-form compressibility ($\frac{1}{2}K_q q^2$), Biot--Savart osmotic diffusivity $\DVPFT = \Gamma_0/(4\pi)$ (Theorem~\ref{thm:ch02-hopf-madelung-wallstrom-fisher}), and 2D area-preserving Hoppe bevel-port stiffness ($\gamma_{\mathrm{Hoppe}} q^{-1/3}$) yields three exact closures (machine-checked in Core Lean~4 \S19 and \S23):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Compressible $\hbar$-TEGR Mach Lock:} Eliminating $(\rho_0, \hbar, \cstar)$ between cellular action quantization and macroscopic TEGR torsion stiffness fixes the circulation Mach number in terms of $x = d_K/\ell_{\mathrm{Pl}}$:
+  \begin{equation}
+    \MaGamma(x) \equiv \frac{\Gamma_0}{\cstar d_K} = \frac{x^2}{3\pi^2 c_{\mathrm{port}}},
+    \qquad
+    \xSonic = \sqrt{3\pi^2 c_{\mathrm{port}}} = \valXSonicCportOne \;\;(c_{\mathrm{port}}=1).
+    \label{eq:ch03-mach-lock}
+  \end{equation}
+  With circulation and Korteweg terms at $P_0 = 0$, the reduced pressure $F(y) = 3K_q y^4 - 2\alpha_{\mathrm{circ}} - 4\beta_{\mathrm{Kort}}/y$ ($y = q^{1/3}$) is strictly monotone, achieving cavitation margin $q_{\mathrm{eq}}/q_{\mathrm{spin}} = \valMachSpinodalRatio$ within $(3^{3/4}, 6^{3/5} = \valMarginKortOnly)$, subsonic Mach $\MaGamma = \valMachCportOne$ ($c_{\mathrm{port}}=1$) / $\valMachCportQuarter$ ($c_{\mathrm{port}}=1/4$), and RK4 relaxation order $p = \valMachRKFourOrder$.
+  \item \textbf{Zero-$\kappa_q$ Osmotic Dispersion \& 7th-Degree Global Convexity:} From $\DVPFT = \Gamma_0/(4\pi)$, the osmotic capillary energy $\varepsilon_{\mathrm{cap}} = \frac{\Gamma_0^2}{8\pi^2}|\nabla\sqrt{\rho}|^2$ removes any free gradient stiffness, produces the exact stabilizing dispersion $\gamma^2(k) = c_{\mathrm{sp}}^2 k^2 - \frac{\Gamma_0^2}{16\pi^2}k^4$ peaking at $k_* = \pi/(\sqrt{2}\,d_K)$, and supports a bipartite Bogomol'nyi nodal wall $\psi(z) = \sqrt{\rho_0}\tanh(2\pi\cstar z/\Gamma_0)$ with exact tension $\sigmaOsmBPS = \frac{2}{3\pi}\rho_0\cstar\Gamma_0$. Including $\gamma_{\mathrm{Hoppe}} q^{-1/3}$ preserves exact $\rho_X + p_X \equiv 0$, renders the 7th-degree reduced pressure $3K_q y^7 - 2\alpha_{\mathrm{circ}} y^3 - 4\beta_{\mathrm{osm}} y^2 - 8\gamma_{\mathrm{Hoppe}} = 0$ globally convex ($\min_{q\in[10^{-4},10^4]}\varepsilon_{\mathrm{tot}}''(q)/K_q = \valNucleationMinHess > 0$ normalized to $K_q=1$, $0$ spinodal violations, RK4 order $p = \valNucleationRKFourOrder$), and locks the ab initio nucleation pitch $\xeqNucZero = 4\pi/9 = \valXEqFuzzyZero \to \xeqNucFull = \valXEqHoppeFull$ ($\MaGamma = \valMaEqHoppeFull \ll 1$), strictly above the hard-core floor $\xHardcore = 3\sqrt{2}/4 = \valXHardcore$ and inside the Symanzik Sakharov window $[1.0149, 1.7561]$.
+  \item \textbf{3-Grid 3D Compressible NS--Madelung DNS:} Unseeded equal-variance $\langle 100\rangle/\langle 110\rangle/\langle 111\rangle$ perturbations evolved on $16^3, 24^3, 32^3$ dealiased spectral grids with zero net helicity (in the sense of Woltjer's global helicity invariant~\cite{woltjer1958}) converge monotonically (energy drift $\valNSDriftSixteenTwentyFour$ for $16^3\to 24^3$ and $\valNSDriftTwentyFourThirtyTwo$ for $24^3\to 32^3$, positive density $\rho \in [\valNSRhoMin, \valNSRhoMax]$) to $\valNSBccBraggPct\%$ BCC $\langle 110\rangle$ Bragg concentration versus $\valNSScBraggPct\%$ SC and $\valNSFccBraggPct\%$ FCC ($>2{,}200\times$ selectivity).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figures~\ref{fig:ch03-mach-hoppe} and~\ref{fig:ch03-ns-dns} plot the compressible Mach lock, the globally convex 7th-degree pressure curve, the bounded Biot--Savart osmotic dispersion, and the live $32^3$ spontaneous BCC crystallization DNS.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch03_fig03_compressible_mach_and_hoppe_osmotic_equilibrium.pdf}
+  \caption{\textbf{Compressible $\hbar$-TEGR Mach lock and globally convex 7th-degree equilibrium.}
+  (a)~Exact circulation Mach number $\MaGamma(x) = x^2/(3\pi^2 c_{\mathrm{port}})$ for $c_{\mathrm{port}} = 1$ (solid sky) and $c_{\mathrm{port}} = 1/4$ (dashed amber) versus the sonic ceiling $\MaGamma = 1$ ($\xSonic = \valXSonicCportOne$, dotted crimson). Both the pre-FSI ab initio nucleation pitch $\xeqNucFull = \valXEqHoppeFull$ (teal dot, $\MaGamma = \valMaEqHoppeFull$) and the frozen FSI spine pitch $\xeqStar = \valXeqStar$ from Chapter~\ref{ch:01} (dotted navy) sit deep in the subsonic interior above $\xHardcore = \valXHardcore$ (dash-dot gray) and inside the shaded Symanzik Sakharov window $[1.015, 1.756]$.
+  (b)~Normalized balanced-coefficient reduced pressure $F_7(u)$ ($u = y/y_{\mathrm{eq}}$, solid teal; $\alpha = \beta = \gamma = 1$, $K_q = 14/3$) contrasted with the $\gamma_{\mathrm{Hoppe}} = 0$ osmotic-only foil (dashed crimson; matched $K_q = 2$ to pin the root at $u = 1$). The inset badge reports the live parameter-free inscribed-disphenoid normalized global bulk Hessian ($\min_{q\in[10^{-4},10^4]}\varepsilon_{\mathrm{tot}}''(q)/K_q = \valNucleationMinHess$ at $K_q = 1$, zero spinodal violations) and the \texttt{NG-IV.96b} supersonic bound ($\MaGamma \ge \valNGNinetySixBMaMin$).}
+  \label{fig:ch03-mach-hoppe}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch03_fig04_ab_initio_ns_madelung_bcc_dns.pdf}
+  \caption{\textbf{Biot--Savart osmotic dispersion and spontaneous $32^3$ BCC crystallization.}
+  (a)~Dimensionless growth rate $\gamma^2(\kappa)/\gamma_{\max}^2$ ($\kappa = k/k_*$): osmotic diffusivity $\DVPFT = \Gamma_0/(4\pi)$ yields $2\kappa^2 - \kappa^4$ (solid teal), peaking sharply at $k_* = \pi/(\sqrt{2}\,d_K)$ and damping UV modes, whereas $\DVPFT = 0$ suffers unbounded Hadamard blow-up (dashed crimson, \texttt{NG-IV.96a}; 3D UV/BCC ratio $\valNGNinetySixAUVRatio$ vs.\ $\valOsmoticUVRatio$).
+  (b)~Live $32^3$ 3D compressible NS--Madelung DNS Bragg energy fraction (log scale): BCC/Kelvin $\langle 110\rangle$ dominates at $\valNSBccBraggPct\%$ versus $\valNSScBraggPct\%$ SC and $\valNSFccBraggPct\%$ FCC. Inset shows rapid spectral energy-drift decay from $\valNSDriftSixteenTwentyFour$ ($16^3\to 24^3$) to $\valNSDriftTwentyFourThirtyTwo$ ($24^3\to 32^3$).}
+  \label{fig:ch03-ns-dns}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 3.5 — Sodalite Spin Ice & Power Mitosis
+% -----------------------------------------------------------------------------
+\section{Sodalite Spin Ice, Emergent Monopoles, and Laguerre Cell Mitosis}\label{sec:ch03-spinice}
+
+Beyond uniform crystallization, the 4-regular bipartite $\GV$ lattice naturally supports two classic statistical-geometric structures: a Pauling-type 2-in/2-out spin-ice Coulomb phase~\cite{pauling1935,castelnovo2008}, and a kinematically admissible Power-diagram cell-birth mechanism.
+
+\begin{vpfttheorem}{Exact $16\times 16$ Sodalite Spin-Ice Transfer Matrix \& Coulomb Phase}
+\begin{theorem}[Sodalite Spin-Ice Entropy, Entropic Monopole Attraction, \& $U(1)$ Coulomb Phase]\label{thm:ch03-sodalite-spin-ice-coulomb-phase}
+\badgePureBU \hfill \proofref{proof:thm-ch03-sodalite-spin-ice-coulomb-phase}{App.~C.3} \quad
+\ghPy{src/pft5/dag_round11_c_and_cross_sector_closures} \ghTest{tests/test_103_dag_round11_c_and_cross_sector}
+
+\medskip
+\noindent Orient the $24$ edges of the $12$-vertex sodalite lattice $\GV$ subject to the local 2-in/2-out ice rule. Building the exact $16\times 16$ integer $z$-seam transfer matrix $\Tice$ ($k_{\mathrm{cut}} = 4$ boundary edges) yields:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Exact State Counts \& Residual Entropy:} Matrix traces give $W_{12} = 546$, $W_{24} = 127{,}794$, and $W_{36} = 37{,}358{,}874$. The dominant eigenvalue is $\lambda_1 = \valSpinIceLamOne$ (with exact integer subleading eigenvalue $\lambda_2 = 100$), yielding thermodynamic residual entropy per vertex $W_\infty^{1/12} = \valSpinIceWInfPerVtx > 3/2$ (Pauling's estimate~\cite{pauling1935}) and $z$-seam correlation length $\xiIce = \valSpinIceXiZ$ cells.
+  \item \textbf{Entropic Monopole--Antimonopole Attraction:} Inserting a $(3\text{-out}, 1\text{-out})$ defect pair yields strictly decreasing microstate counts $W(d=1) = 305 > W(d=2,\text{nontwin}) = 262 > W(d=3) = 248$, proving an entropic attraction $\Delta F = F(3) - F(1) = +\valSpinIceDeltaF\,k_B T$~\cite{castelnovo2008}.
+  \item \textbf{Deconfined 3D Emergent $U(1)$ Coulomb Phase:} Divergence-free directed-loop worm sampling on periodic $L\times L\times L$ lattices ($L=2,3$; $\max|\nabla\cdot\mathbf{B}| = 0$) measures non-vanishing topological flux variance $\chi_{\mathrm{flux}} = \valSpinIceChiLTwo$ ($L=2$) and $\valSpinIceChiLThree$ ($L=3$), establishing a deconfined 3D emergent $U(1)$ Coulomb phase.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch03-spin-ice} visualizes the exact transfer-matrix trace growth, the Pauling bound comparison, the entropic monopole attraction, and the directed-loop Coulomb flux variance.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch03_fig05_sodalite_spin_ice_and_monopole_attraction.pdf}
+  \caption{\textbf{Exact $16\times 16$ sodalite spin-ice thermodynamics and emergent Coulomb phase.}
+  (a)~Exact integer traces $W_{12} = 546$, $W_{24} = 127{,}794$, and $W_{36} = 37{,}358{,}874$ of $\Tice$ (solid teal) approaching the asymptotic $\lambda_1^{N/12}$ scaling (dashed navy, $\lambda_1 = \valSpinIceLamOne$), strictly exceeding Pauling's $(3/2)^N$ estimate (dotted amber; $W_\infty^{1/12} = \valSpinIceWInfPerVtx > 1.5$, Theorem~\ref{thm:ch03-sodalite-spin-ice-coulomb-phase}).
+  (b)~Exact monopole--antimonopole microstate counts showing monotonic entropic attraction $W(1)=305 > W(2,\text{nontwin})=262 > W(3)=248$ ($\Delta F = F(3) - F(1) = +\valSpinIceDeltaF\,k_B T$). Inset shows non-zero topological flux variance $\chi_{\mathrm{flux}} = \valSpinIceChiLTwo$ ($L=2$) and $\valSpinIceChiLThree$ ($L=3$) from divergence-free worm sampling.}
+  \label{fig:ch03-spin-ice}
+\end{figure}
+
+When a new cell center is nucleated inside the BCC interstitial void via a shifted Laguerre (Power) weight, discrete mesh topology remains smooth and free of collisions:
+
+\begin{vpfttheorem}{Catalan Tetrakis-Hexahedron Birth \& Kinematic Power Mitosis}
+\begin{theorem}[Laguerre Power Mitosis, Coxeter Gliding, \& Grain-Wall DEC Admissibility]\label{thm:ch03-power-mitosis-and-catalan-birth}
+\badgePureBU \hfill \proofref{proof:thm-ch03-power-mitosis-and-catalan-birth}{App.~C.3} \quad
+\ghPy{src/pft5/power_mitosis_weyl_and_nogo_closures} \ghTest{tests/test_46_power_mitosis_weyl_and_nogo_closures}
+
+\medskip
+\noindent Introducing a newborn site at the BCC interstitial center with Laguerre power weight $w_{\mathrm{new}} = -5d_K^2 + \varepsilon$ ($0 < \varepsilon < 8d_K^2$) yields:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Catalan Tetrakis-Hexahedron Birth:} The newborn cell is an exact $O_h$-symmetric $(14, 36, 24)$ Catalan tetrakis hexahedron undergoing clean topological $T_1$ transitions at $\varepsilon_{T_1}^{(1)} = 8d_K^2$ and $\varepsilon_{T_1}^{(2)} = 6d_K^2$, with shared-wall disconnection thresholds at $\varepsilon_{\mathrm{disc}}^{(B1)} = (12 - 4\sqrt{2})d_K^2$ and $\varepsilon_{\mathrm{disc}}^{(B2)} = (4 + 4\lambda_*)d_K^2$ where $\lambda_* = (3 - \sqrt{2})/7 = 1/(3 + \sqrt{2})$.
+  \item \textbf{Collision-Free 108-Vortoid Inflation \& Mesh Transparency:} Under 108-Vortoid inflation across $\lambda_p \in [1/3, 1]$, Coxeter gliding avoids torus intersection while preserving Minkowski electromagnetic transparency ($c_{\mathrm{EM}} = \cop$) across the resulting grain wall.
+\end{enumerate}
+\noindent\emph{Cosmological baseline note:} While Power mitosis is \emph{kinematically and DEC-mesh admissible}, gradual ongoing Vortoid mitosis during cosmic expansion is mechanically disfavored relative to fixed-$N_{\mathrm{cell}}$ expansion (addressed in Chapter~\ref{ch:12}).
+\end{theorem}
+\end{vpfttheorem}
+
+% -----------------------------------------------------------------------------
+% Section 3.6 — Polycrystalline Grain-Seam Transparency & Micius Clearance
+% -----------------------------------------------------------------------------
+\section{Polycrystalline Grain-Seam Cohomology and Adiabatic Transparency}\label{sec:ch03-seams}
+
+If two regions of the early plenum crystallize with different orientations $\theta$, they meet along a rotated bicrystal grain boundary containing irregular non-Kelvin seam polyhedra ($10$ to $21$ faces). Two theorems prove that VPFT's topology, electromagnetism, Kalb--Ramond linking, and photon polarization remain completely intact across those seams.
+
+\begin{vpfttheorem}{Polycrystalline Cohomology, TEGR Neutrality, \& Cross-Seam KR Linking}
+\begin{theorem}[Bicrystal Cohomology, $\mathbb{Z}_2$ Bianchi Closure, \& Cross-Seam KR Invariance]\label{thm:ch03-polycrystalline-cohomology-and-kr-seam}
+\badgePureBU \hfill \proofref{proof:thm-ch03-polycrystalline-cohomology-and-kr-seam}{App.~C.4} \quad
+\ghPy{src/pft5/dag_round21_3d_shamir_bicrystal_and_spacetime_bell_closures} \ghTest{tests/test_113_auto_sweep_v1_8_and_round21_closures}
+
+\medskip
+\noindent Across genuine 3D periodic rotated BCC Voronoi--Delaunay bicrystals ($N_c \in \{16,32,64\} \times \theta \in \{0.35, 0.65, 1.05\}\,\mathrm{rad}$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Continuum TEGR Neutrality \& $L_0$ Idler Relief:} Across twist and tilt grain walls, the $(1,2,-4)$ TEGR grain-boundary surface tension vanishes identically ($\sigmaGB = 0$, versus positive solid mismatch tension), while introducing continuum-divisible $L_0$ idler circulation with unique analytical root $\gamma_i^* = \sqrt{C_{\mathrm{bulk}}/C_i}$ removes the rigid-$\Gamma_0$ Laguerre shape mismatch of \texttt{NG-IV.35} to machine precision ($\delta_{\mathrm{shape},Q} \le \valLaguerreMatchedResQ$).
+  \item \textbf{Exact 3-Torus Cohomology \& $\mathbb{Z}_2$ Bianchi Closure:} All $9/9$ bicrystal configurations maintain $\chiEuler \equiv 0$, coboundary nilpotency $\|\dd_1\dd_0\|_\infty = \|\dd_2\dd_1\|_\infty \equiv 0$, exact 3-torus Betti numbers $(1,3,3,1)$ over both $\mathbb{R}$ and $\mathbb{F}_2$, $\valBicrystalIrregClosed$ irregular seam polyhedra closed under $\mathbb{Z}_2$ 2-form Bianchi syzygies, and discrete Hodge bystander orthogonality $\le \valBicrystalHodgeOrth$.
+  \item \textbf{Cross-Seam Kalb--Ramond Linking vs.\ Local Dipole Decay:} Across rotated corrugated loops crossing a grain seam, Gauss--Whitehead linking converges at fourth-order Gauss--Legendre accuracy ($p \in [\valBicrystalLinkOrderMin, \valBicrystalLinkOrderMax]$, error $\le \valBicrystalLinkErr$ at $N_{\mathrm{seg}}=256$) with exact $R^0$ scale invariance, sharply distinguished from local exterior dipole decay ($R^{\valBicrystalDipoleSlope}$).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Laguerre Idler Gap, Adiabatic Transparency, \& $\mathrm{SO}(3)$ Haar Averaging}
+\begin{theorem}[Roller-Bearing Idler Gap, Unitary Transparency, \& Micius Clearance]\label{thm:ch03-idler-gap-adiabatic-transparency-and-so3-haar}
+\badgePureBU \hfill \proofref{proof:thm-ch03-idler-gap-adiabatic-transparency-and-so3-haar}{App.~C.4} \quad
+\ghPy{src/pft5/dag_round24_25_seam_idler_and_post_palmer_closures} \ghTest{tests/test_116_auto_sweep_v1_11_and_round24_25_closures}
+
+\medskip
+\noindent On a 3D two-grain rotated ($\theta = 0.65\,\mathrm{rad}$) periodic Voronoi bicrystal (unrelaxed and Lloyd-relaxed):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Cycle Bipartition \& Maxwell Lightcone:} Roller-bearing idler subdivision eliminates all $131 \to 0$ frustrated odd-cycle seam contacts, preserving $\chiEuler \equiv 0$, zero trapped nonzero-$\mathbf{k}$ K\"ahler--Dirac surface zero-modes, and isotropic cross-seam Maxwell lightcone speed $c^2 \ge \valIdlerMaxwellCsqMin$.
+  \item \textbf{Gaussian Adiabatic Suppression:} Unitary coupled idler dynamics satisfy the exact Gaussian transition bound $P_{\mathrm{id}} = 2\sqrt{\pi}g^2\tau e^{-(\Omega_{\mathrm{id}}-\omega_0)^2\tau^2}$, verified by Crank--Nicolson integration at order $p = \valIdlerCNOrder$ ($400 \to 800$ steps). Raising the idler gap from $\Omega_{\mathrm{id}}/\omega_0 = 1 \to 8$ suppresses transferred energy quanta by $\valIdlerSuppression\times$ (down to $\Delta n_H = \valIdlerGappedDnH$).
+  \item \textbf{Exact $\mathrm{SO}(3)$ Haar Averaging \& Diagnostic Micius Bound:} Averaging $O_h$ quartic anisotropy over $\mathrm{SO}(3)$ Haar orientations yields exact zero mean and variance $\operatorname{Var}(Q) = \operatorname{Var}(U) = 1/945$, producing random-walk suppression slope $\valIdlerRandomWalkSlope$ across uncorrelated grains. In the \emph{diagnostic comparison model} confronted with Micius's $1{,}203\,\mathrm{km}$ polarization bound ($\delta\phi_{\mathrm{seam}} \le \valMiciusDeltaPhiRad\,\mathrm{rad}$)~\cite{yin2017micius}, seam perturbations clear the bound by $\valMiciusClearanceLhaasoKtwo$ (LHAASO) to $\valMiciusClearancePlanckKtwo$ (Planck) decades at $O((kd_K)^2)$ and $\valMiciusClearanceLhaasoKthree$ to $\valMiciusClearancePlanckKthree$ decades at $O((kd_K)^3)$.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figures~\ref{fig:ch03-laguerre-kr} and~\ref{fig:ch03-idler-micius} present the Brenier--Kantorovich seam shape relief, cross-seam Kalb--Ramond linking invariance, adiabatic idler gap suppression, and the diagnostic Micius polarization clearance margins.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch03_fig06_laguerre_seam_shape_obstruction_and_bicrystal_cohomology.pdf}
+  \caption{\textbf{Laguerre seam DOF exhaustion, $L_0$ idler relief, and bicrystal KR linking.}
+  (a)~23-cell rotated bicrystal shape mismatch on a logarithmic scale (Proposition~\ref{prop:ch03-incompressible-coarsening-and-seam-dof-nogo}): rigid quantized circulation $\Gamma_i \equiv \Gamma_0$ leaves finite mismatches ($\delta_{\mathrm{shape},Q} = \valLaguerreDShapeQ$, $C_{\mathrm{mom}} = \valLaguerreDShapeM$, $C_{\mathrm{DEC}} = \valLaguerreDShapeD$, crimson), whereas the continuum $L_0$ idler root $\gamma_i^* = \sqrt{C_{\mathrm{bulk}}/C_i}$ drives every residual to machine precision ($\sim 10^{-16}$, teal).
+  (b)~Cross-seam Gauss--Whitehead Kalb--Ramond linking $\mathrm{Lk}$ remains scale-invariant ($R^0$, teal; GL order $p \in [\valBicrystalLinkOrderMin, \valBicrystalLinkOrderMax]$) across rotated corrugated loops, whereas exterior local dipoles decay as $R^{\valBicrystalDipoleSlope}$ (dashed amber). Badge summarizes $9/9$ bicrystal configurations ($\valBicrystalIrregClosed$ irregular seam cells $\mathbb{Z}_2$-Bianchi closed).}
+  \label{fig:ch03-laguerre-kr}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch03_fig07_idler_gap_adiabatic_transparency_and_micius.pdf}
+  \caption{\textbf{Adiabatic idler-gap suppression and diagnostic Micius polarization clearance.}
+  (a)~Live Duhamel linear-response transfer contrasting resonant ($\Omega_{\mathrm{id}}/\omega_0 = 1$, crimson) versus gapped ($\Omega_{\mathrm{id}}/\omega_0 = 8$, teal) Laguerre seam idlers: transferred quanta $\Delta n_H$ drop by $\valIdlerSuppression\times$ to $\valIdlerGappedDnH$, and diagnostic which-path contrast $D_{\mathrm{which}}$ vanishes to machine precision (Crank--Nicolson order $p = \valIdlerCNOrder$).
+  (b)~Diagnostic Micius $1{,}203\,\mathrm{km}$ polarization clearance margins (orders of magnitude)~\cite{yin2017micius} at LHAASO and Planck scales for both $O((kd_K)^2)$ and $O((kd_K)^3)$ dispersion. Badge records exact $\mathrm{SO}(3)$ Haar variance $1/945$ and multi-grain random-walk slope $\valIdlerRandomWalkSlope$.}
+  \label{fig:ch03-idler-micius}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 3.6b — G_V Wilczek-Zee Curvature & Independent SU(3)_c Link Fiber
+% -----------------------------------------------------------------------------
+\subsection{Wilczek--Zee \texorpdfstring{$\GV$}{GV} Curvature \& the Independent \texorpdfstring{$\mathrm{SU}(3)_c$}{SU(3)c} Link-Fiber Boundary}\label{sec:ch03-uv02}
+
+Because Theorem~\ref{thm:ch03-zero-slip-chirality-and-su3-commutant} derives an exact twin-odd $\mathrm{SU}(3)_c$ commutant on the $12$-vertex Vortoid graph $\GV$, a natural foundational question is whether dynamical $\mathrm{SU}(3)_c$ gluons themselves can emerge as composite Wilczek--Zee / Berry connections from geometric or elastic modulations of $\GV$, or whether $\mathrm{SU}(3)_c$ link holonomies constitute an irreducible UV fiber. Theorem~\ref{thm:ch03-uv02-gv-wilczek-zee-su3-link-fiber-boundary} settles this cleanly bottom-up.
+
+\begin{vpfttheorem}{Theorem 3.11 --- $\GV$ Wilczek--Zee $\mathfrak{so}(3)$ Truncation \& Independent $\mathrm{SU}(3)_c$ Link Fiber}
+\begin{theorem}[6-Band $\GV$ Bloch Curvature, Inversion-Strain Neutrality, \& $\mathrm{SU}(3)_c$ Fiber Boundary]\label{thm:ch03-uv02-gv-wilczek-zee-su3-link-fiber-boundary}
+\badgePureBU \hfill \proofref{proof:thm-ch03-uv02-gv-wilczek-zee-su3-link-fiber-boundary}{App.~C.5} \quad
+\ghPy{src/pft5/_round155_gv_wilczek_zee_su3_holonomy_and_link_fiber_boundary_closure} \ghTest{tests/test_246_round155_gv_wilczek_zee_su3_holonomy_and_link_fiber_boundary_closure} \ghLean{\valLeanLineUVTwo}{\S137}
+
+\medskip
+\noindent Evaluating the full $12$-vertex $\GV$ Bloch Hamiltonian in the twin-adapted basis (\texttt{L1.2.5} / \texttt{L1.2.5a\_NOGO}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Exact $144/144$ Bloch Entries \& $\TKel$ Acoustic Cone:} The $6\times 6$ twin-even block satisfies $\det A_{++}(0) = -256$ and $G_{++}(0)^2 = \frac{1}{16}I_6$, while the dual-Kelvin $\TKel$ gluon dispersion is strictly isotropic at $O(k^2)$ ($c=1$) with quartic coefficient $\zetaFour = 2/9$.
+  \item \textbf{Inversion-Strain Neutrality \& $\mathfrak{so}(3)_{\mathrm{diag}}$ Truncation} (\textsc{NG-IV.207a})\textbf{:} All $6/6$ uniform symmetric metric-strain perturbations $\delta_a\delta_b$ vanish identically in the off-diagonal parity block ($\|H_{-+}\| \sim 10^{-17}$), and all $18$ periodic strain gradients close strictly inside real compact $\mathfrak{so}(3)_{\mathrm{diag}}$ (rank $3$, annihilating $5/8$ Gell-Mann generators $\{T_1, T_3, T_4, T_6, T_8\}$), proving composite geometric modulations cannot span $\mathfrak{su}(3)_c$.
+  \item \textbf{Induced-YM Shortfall \& Independent UV Fiber} (\textsc{NG-IV.207b})\textbf{:} Purely induced fermionic Yang--Mills stiffness fails both asymptotic-freedom sign and UV coupling magnitude, sealing dynamical $\mathrm{SU}(3)_c$ link variables ($U_{\mathrm{SU}(3),\mathrm{color}}$) as an irreducible internal UV fiber over the geometric $\GV$ twin-odd color commutant.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+% -----------------------------------------------------------------------------
+% Beat 6 — Quantitative Verification Scorecard
+% -----------------------------------------------------------------------------
+\section{Chapter 3 Quantitative Verification Scorecard}\label{sec:ch03-scorecard}
+
+Table~\ref{tab:ch03-scorecard} separates dimensionless pure bottom-up invariants (upper block) from the explicitly tagged diagnostic Micius comparison model (lower block). All live numbers are populated deterministically from the verification suite.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Chapter~3 verification scorecard separating pure bottom-up structural invariants (upper block) from the quarantined diagnostic Micius polarization comparison (lower block).}
+\label{tab:ch03-scorecard}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{4.95cm}p{2.95cm}p{2.45cm}p{2.85cm}@{}}
+\toprule
+\textbf{Observable / Metric} & \textbf{VPFT Value} & \textbf{Ref.\ / Foil} & \textbf{Status / Note} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Pure Bottom-Up Geometry, Nucleation, Spin Ice, \& Seam Invariants (\badgePureBU)}} \\
+\midrule
+$\GV$ zero-slip bevel ports & $24/24$ ($100\%$) & SC $0\%$, FCC $\le 50\%$ & $\TVor=(2,14,24,12)$ \\
+$\GV$ $P_+^{\mathrm{twin}}$ breaking / $\mathbf{3}\oplus\bar{\mathbf{3}}$ anom. & $\valGVTwinSymBreak$ / $\valGVAnomalyMax$ & $P_-^{\mathrm{twin}}$: $0.0$ & $512$ channels \\
+Alexander--McTague $c_3^2/c_4$ & $16/45$ ($8$ triads) & 2D Hex $4/15$ & $\frac{4}{3}\times$ Hex \\
+Sonic ceiling $\xSonic$ ($c_{\mathrm{port}}=1$) & $\valXSonicCportOne$ & $\xHardcore = \valXHardcore$ & Sakharov $[1.015,1.756]$ \\
+Mach-lock $q_{\mathrm{eq}}/q_{\mathrm{spin}}$ / RK4 order & $\valMachSpinodalRatio$ / $\valMachRKFourOrder$ & $3^{3/4}$--$\valMarginKortOnly$ & $\MaGamma = \valMachCportOne$ \\
+Ab initio pitch $\xeqNucZero \to \xeqNucFull$ & $\valXEqFuzzyZero \to \valXEqHoppeFull$ & $\xeqStar = \valXeqStar$ & $\MaGamma = \valMaEqHoppeFull$ \\
+7th-deg.\ $\min\varepsilon''/K_q$ / RK4 order & $\valNucleationMinHess$ / $\valNucleationRKFourOrder$ & $\gamma_H=0$: $\valNGNinetySixBMaMin$ & $K_q=1$, $0$ viol. \\
+$32^3$ DNS BCC / SC / FCC Bragg & $\valNSBccBraggPct\%$ / $\valNSScBraggPct\%$ / $\valNSFccBraggPct\%$ & Unseeded ICs & $>2{,}200\times$ select. \\
+Spin-ice $W_\infty^{1/12}$ / $\xiIce$ & $\valSpinIceWInfPerVtx$ / $\valSpinIceXiZ$ & Pauling $1.500$ & $\lambda_1 = \valSpinIceLamOne$ \\
+Spin-ice $\Delta F / (k_B T)$ / $\chi_{\mathrm{flux}}$ ($L=3$) & $+\valSpinIceDeltaF$ / $\valSpinIceChiLThree$ & $W$: $305,262,248$ & $U(1)$ Coulomb \\
+23-cell $\delta_{\mathrm{shape},Q}$ (rigid vs.\ $L_0$) & $\valLaguerreMatchedResQ$ ($L_0$) & Rigid $\valLaguerreDShapeQ$ & $\lambda_{\min}^\perp = \valLaguerreLamMinTwentyThree$ \\
+Bicrystal $\mathbb{Z}_2$ Bianchi / Hodge orth. & $\valBicrystalIrregClosed$ / $\valBicrystalHodgeOrth$ & $9/9$ configs & $\chiEuler \equiv 0$ \\
+KR linking GL order / dipole slope & $[\valBicrystalLinkOrderMin,\valBicrystalLinkOrderMax]$ / $\valBicrystalDipoleSlope$ & Exact $R^0$ vs.\ $R^{-3}$ & Err $\valBicrystalLinkErr$ \\
+Idler Maxwell $c^2$ / CN order & $\valIdlerMaxwellCsqMin$ / $\valIdlerCNOrder$ & Exact $(1,1)$ / $2$ & $131 \to 0$ frust. \\
+Idler gap supp.\ ($1\to 8$) / $\Delta n_H$ & $\valIdlerSuppression\times$ / $\valIdlerGappedDnH$ & Resonant $1\times$ & RW slope $\valIdlerRandomWalkSlope$ \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Quarantined Diagnostic Comparison Model (\texttt{DIAGNOSTIC\_COMPARISON\_MODEL})}} \\
+\midrule
+Micius $1{,}203\,\mathrm{km}$ bound $\delta\phi_{\mathrm{seam}}$ & $\le \valMiciusDeltaPhiRad\,\mathrm{rad}$ & Obs.\ bound & Diagnostic~\cite{yin2017micius} \\
+Clearance $(kd_K)^2$: LHAASO / Planck & $\valMiciusClearanceLhaasoKtwo$ / $\valMiciusClearancePlanckKtwo$~dec. & $\ge 0$ required & $\mathrm{SO}(3)$ Haar $1/945$ \\
+Clearance $(kd_K)^3$: LHAASO / Planck & $\valMiciusClearanceLhaasoKthree$ / $\valMiciusClearancePlanckKthree$~dec. & $\ge 0$ required & $\mathrm{SO}(3)$ Haar $1/945$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+% Beat 7 — Synthesis & Honest Epistemic Boundary
+% -----------------------------------------------------------------------------
+\section{Synthesis and Honest Epistemic Boundary}\label{sec:ch03-boundary}
+
+Chapter~\ref{ch:03} builds the complete cellular stage of VPFT from first principles: orthogonal $45^\circ$ bevel ports uniquely select the 12-center bipartite Vortoid graph $\GV$ and its complete Voronoi disphenoid complex $\TVor = (2,14,24,12)$ ($\chiEuler = 0$) carrying built-in alternating handedness and a twin-odd $\mathrm{SU}(3)_c \times \mathrm{SU}(2)_{\mathrm{bip}}$ commutant; Alexander--McTague resonant triads ($c_3^2/c_4 = 16/45$) and unseeded $32^3$ 3D compressible NS--Madelung DNS nucleate the BCC/Kelvin lattice spontaneously at $\valNSBccBraggPct\%$ selectivity; sodalite spin ice sustains a deconfined 3D $U(1)$ Coulomb phase; polycrystalline grain walls preserve exact cohomology, $\mathbb{Z}_2$ Bianchi closure, Kalb--Ramond linking, and gapped adiabatic polarization transparency; and Theorem~\ref{thm:ch03-uv02-gv-wilczek-zee-su3-link-fiber-boundary} proves that dynamical $\mathrm{SU}(3)_c$ gluons reside on an irreducible UV link fiber rather than composite $\mathfrak{so}(3)$ strain holonomies.
+
+\begin{vpftboundary}[Honest Scope Boundary: Pre-FSI Nucleation Pitch, Mitosis, $\mathrm{SU}(3)_c$ Link Fiber, \& Diagnostic Micius]
+Four exact scope distinctions are flagged explicitly before proceeding to Chapter~\ref{ch:04}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Pre-FSI Nucleation Pitch vs.\ Frozen Spine Pitch:} The ab initio 7th-degree Hoppe--Osmotic--4-Form nucleation root $\xeqNucFull = \valXEqHoppeFull$ (derived here prior to coupled cell-wave fluid--structure interaction and Seeley--DeWitt vacuum polarization) refines in Chapter~\ref{ch:04} to the single canonical frozen spine pitch $\xeqStar = \valXeqStar$ used across all later quantitative predictions.
+  \item \textbf{Kinematic Admissibility vs.\ Physical Vortoid Mitosis:} Although Laguerre Power mitosis (Theorem~\ref{thm:ch03-power-mitosis-and-catalan-birth}) proves clean Catalan birth and mesh-level DEC admissibility, ongoing physical cell mitosis during late-time cosmic expansion is mechanically disfavored, keeping fixed-$N_{\mathrm{cell}}$ expansion as the cosmological baseline (Chapter~\ref{ch:12}).
+  \item \textbf{Irreducible $\mathrm{SU}(3)_c$ Link Fiber:} While $\GV$'s twin-odd commutant fixes the color representation algebra geometrically, Theorem~\ref{thm:ch03-uv02-gv-wilczek-zee-su3-link-fiber-boundary} proves that strain-induced Wilczek--Zee holonomies truncate to $\mathfrak{so}(3)_{\mathrm{diag}}$, establishing dynamical $\mathrm{SU}(3)_c$ link variables as one of VPFT's three irreducible internal UV fibers (paired with $U_{\mathrm{EW}}^{\mathrm{chiral}}$ and $\Psi_{\OhD,\mathrm{BCC}}$ in Chapter~\ref{ch:10}).
+  \item \textbf{Diagnostic Status of Micius Polarization Clearance:} The Micius $1{,}203\,\mathrm{km}$ clearance margins in Theorem~\ref{thm:ch03-idler-gap-adiabatic-transparency-and-so3-haar} and Table~\ref{tab:ch03-scorecard} are explicitly tagged as a \texttt{DIAGNOSTIC\_\allowbreak{}COMPARISON\_\allowbreak{}MODEL} translating classical unitary idler-gap suppression into photon-phase bounds, rather than a full quantum-optical channel simulation (developed in Chapter~\ref{ch:09}).
+\end{enumerate}
+\end{vpftboundary}

@@ -1,0 +1,54 @@
+# Python & pytest caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.testmondata*
+*.egg-info/
+build/
+dist/
+
+# Virtual environments & local secrets
+.venv/
+venv/
+.env
+.env.*
+
+# LaTeX build intermediates
+theory/*.aux
+theory/*.log
+theory/*.out
+theory/*.toc
+theory/*.fdb_latexmk
+theory/*.fls
+theory/*.synctex.gz
+theory/**/*.aux
+theory/**/*.log
+theory/**/*.out
+theory/**/*.toc
+theory/**/*.lof
+theory/**/*.lot
+theory/**/*.fdb_latexmk
+theory/**/*.fls
+theory/**/*.synctex.gz
+
+# Compiled manuscript PDFs (stored in Google Drive: VPFT_Drive_Data/manuscript_pdfs/)
+/*.pdf
+/theory/*.pdf
+/theory/treatise/*.pdf
+!figures/**/*.pdf
+
+# Archived scratchpad probes (stored in Google Drive: VPFT_Drive_Data/archive/) & excluded legacy exploration
+scripts/scratchpad/
+vpft_exploration/
+
+# Large Colab / HPC checkpoints & binary archives (stored in Google Drive: VPFT_Drive_Data/colab_runs/)
+colab_runs/
+*.zip
+*.tar.gz
+*.npz
+*.h5
+*.hdf5
+*.ckpt
+*.pt
+*.safetensors

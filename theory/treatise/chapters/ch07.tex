@@ -1,0 +1,367 @@
+% =============================================================================
+% Chapter 7 — 4D Simplicial Gravity, Sakharov Induced G, & 2D_4* UV Lorentz Isotropy
+% Paired 1:1 with Appendix G (Complete Analytical Proofs)
+% =============================================================================
+\chapter{4D Simplicial Gravity, Sakharov Induced \texorpdfstring{$G$}{G}, \& \texorpdfstring{$2D_4^*$}{2D4*} UV Lorentz Isotropy}\label{ch:07}
+
+\scalelocator{-35}{-20}{\hyperref[ch:06]{Ch.~6}}{How does 4D $\twoDfour$ hyperoctahedral symmetry eliminate $O(\Lambda_{\mathrm{UV}}^2)$ aether terms, suppress radiative Lorentz violation, stabilize simplicial gravity, and induce Newton's constant $G$ without mixing UV and IR limits?}
+
+% -----------------------------------------------------------------------------
+% Beat 2 — Plain-Language Physical Mechanism & Analogy vs. Exact Law
+% -----------------------------------------------------------------------------
+\section{Putting Curved Spacetime on a 4D Lattice Without Breaking Relativity}\label{sec:ch07-intuition}
+
+Chapter~\ref{ch:06} proved that the continuum $(3+1)$D cellular coframe satisfies $\mathrm{TEGR} = \mathrm{GR}$ identically. Chapter~\ref{ch:07} faces the hardest structural question confronting any discrete theory of spacetime: \emph{if the vacuum is a cellular crystal at the Planck scale $d_K$, why does it not leak preferred-frame drag, radiative Lorentz violation, or crumpled simplicial geometry into low-energy physics?}
+
+The answer splits cleanly into four mechanisms:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Simplicial Cartan--Regge instead of cell-centered finite volumes.} Naively putting coframes on 3D cell centers breaks derivative commutativity and triggers spurious negative modes. Lifting gravity to first-order edge/holonomy variables on the 48-simplex $\TVor\times\mathbb{Z}_T$ prism preserves exact discrete Bianchi closure~\cite{regge1961,yan2026} and second-order convergence ($p \approx 2$).
+  \item \textbf{Bounded 4D $\mathbb{T}^4$ quantum geometry.} On periodic 4-tori of volume $V \in \{16, 64, 256\}$ ($384$--$6{,}144$ 4-simplices), diffeomorphism-invariant Cartan--Regge Monte Carlo maintains bounded curvature per vertex and flows smoothly from a sub-dimensional UV spectral dimension $\dsSpec^{\mathrm{UV}} = \valFTwelveDsUVBig$ toward $\dsSpec^{\mathrm{IR}} = \valFTwelveDsIRBig$~\cite{ambjorn_jurkiewicz_loll2005}—in sharp contrast to bare Gibbons--Hawking--Perry (GHP) collapse.
+  \item \textbf{Why 4D $\twoDfour$ ($\Bfour$) beats every 3D lattice.} The 384-element 4D hyperoctahedral group $\Bfour$ annihilates all $O(\Lambda_{\mathrm{UV}}^2)$ Einstein--Aether operators ($c_1 = c_2 = c_3 = c_4 \equiv 0$)~\cite{jacobson_mattingly2001}, enforces exact $Z_E \equiv Z_B$ speed locking against radiative Collins--Perez--Sudarsky (CPS) fine-tuning~\cite{collins_perez_sudarsky2004,chadha_nielsen1983}, and achieves \emph{exact} zero 4th-moment $O(4)$ tensor anisotropy on the 24-cell $\twoDfour$ lattice.
+  \item \textbf{Positive-energy Sakharov induced $G$.} Summing the 1-loop Seeley--DeWitt $a_1$ coefficients~\cite{sakharov1967,dewitt1965,visser2002} of VPFT's strictly positive-energy lattice spectrum (including the Obukhov Kalb--Ramond 2-form ghost tower~\cite{obukhov1982}) yields $\cind^{\mathrm{VPFT}} = +2/3 > 0$, fixing $d_K/\ell_{\mathrm{Pl}} = \sqrt{2\pi/3} = \valSakDkOverLpl$ without postulating negative bare springs.
+\end{enumerate}
+
+\begin{vpftanalogy}[Analogy vs.\ Exact Law: Round Cut Diamonds vs.\ 4D $\twoDfour$ Isotropy]
+\textbf{Helpful picture:} A cubic wire mesh pulls harder along its three axes than along its diagonals, distorting circular ripples into slightly square patterns. A 24-cell $\twoDfour$ lattice in 4D is the hyper-dimensional analogue of a perfectly symmetric cut diamond: its 24 nearest-neighbor directions cancel not only quadratic but also quartic directional bias identically.
+
+\medskip
+\noindent\textbf{Where the analogy ends:} Passive crystal isotropy alone cannot protect quantum loops from Lorentz violation. In VPFT, exact 4D $\Bfour$ symmetry must be paired with \emph{stroboscopic discrete-time reflection positivity} (eliminating 3D KMS modular anisotropy and continuous-time $\mathbb{Z}^3\times\mathbb{R}$ radiative splitting), and continuum simplicial convergence ($d_K \to 0$) must stay strictly quarantined from finite-cutoff UV heat-kernel calculations ($d_K > 0$) by the section-level cutoff fence below.
+\end{vpftanalogy}
+
+Figure~\ref{fig:ch07-3d-24cell} visualizes both core geometric structures of this chapter in 3D: the stereographic/orthogonal 3D projection of the 24-vertex $\twoDfour$ 24-cell lattice and a single disphenoid $\TVor\times\mathbb{Z}_T$ prism triangulated across time slices, alongside the exact 4D Alexander--McTague cubic-triad ratios selecting the 24-cell over rival 4D lattices.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch07_fig01_3d_24cell_2d4star_and_48simplex_prism.pdf}
+  \caption{\textbf{Three-dimensional projections of the 24-cell $\twoDfour$ lattice and $\TVor\times\mathbb{Z}_T$ prism.}
+  (a)~3D projection of the 24-cell $\twoDfour$ polytope ($8$ axis vertices $(\pm 2,0,0,0)$, amber; $16$ spinor vertices $(\pm 1,\pm 1,\pm 1,\pm 1)$, teal; $96$ nearest-neighbor edges, sky) generating exact zero 4th-moment $O(4)$ anisotropy (Theorem~\ref{thm:ch07-2d4star-fourth-moment-isotropy-and-sakharov-induced-tegr}).
+  (b)~Single 4-facet Voronoi disphenoid cell extruded across one stroboscopic tick $\mathbb{Z}_T$ into a 4D prism slice (bottom base, sky; top slice, teal; dashed vertical time struts and diagonal simplicial subdivisions, navy), representing the 48-simplex $\TVor\times\mathbb{Z}_T$ complex (Theorem~\ref{thm:ch07-tvor4d-48simplex-morse-zero-vdvz-and-symplectic-cfl}).
+  (c)~4D Alexander--McTague cubic-triad selection ratios~\cite{alexander_mctague1978}: the 24-cell ($64/141$, teal) beats $A_4$ ($12/31$), 3D BCC ($16/45$), prism ($192/805$), and $\mathbb{Z}^4$ ($0$; Theorem~\ref{thm:ch07-b4-24cell-aether-nullity-ctau-lock-and-am-selection}).}
+  \label{fig:ch07-3d-24cell}
+\end{figure}
+
+% =============================================================================
+% PART I — CONTINUUM-LIMIT (d_K -> 0) SIMPLICIAL CARTAN-REGGE GRAVITY
+% =============================================================================
+\section{Part~I (\texorpdfstring{$d_K \to 0$}{dK -> 0}): Simplicial Cartan--Regge Gravity}\label{sec:ch07-fv-nogo}
+
+Sections~\ref{sec:ch07-fv-nogo}--\ref{sec:ch07-f12-qg} work strictly in the \textbf{continuum-limit regime ($d_K \to 0$)} of piecewise-flat Cartan--Regge geometry. First, we establish why naive cell-centered finite volumes, circumcentric curved DEC shear, and unregularized local septic NLS fail identically.
+
+\begin{vpftnogo}[B1]{Cell-Centered FV Coframe, Circumcentric DEC, \& Septic NLS Walls}
+\begin{proposition}[Why Edge/Holonomy Cartan--Regge Is Mandatory]\label{prop:ch07-fv-coframe-circumcentric-septic-nogo}
+\badgeNoGo{B1} \hfill \proofref{proof:prop-ch07-fv-coframe-circumcentric-septic-nogo}{App.~G.1} \quad
+\ghPy{src/pft5/kerr_rn_horizon_pinchoff_fv_nogo_and_bz_supertrace} \ghPy{src/pft5/dag_round108_import_hypothesis_discharge_curved_dec_and_septic_gp_domain_closure} \ghTest{tests/test_98_kerr_rn_horizon_pinchoff_fv_nogo_and_bz_supertrace} \ghTest{tests/test_198_round108_import_hypothesis_discharge_curved_dec_and_septic_gp_domain_closure} \ghLean{6990}{L6990}
+
+\medskip
+\noindent Three naive discretizations or local PDE extensions fail rigorously:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Cell-Centered Finite-Volume Coframe (\texttt{L4.3.0\_NOGO\_CELL\_FV\_COFRAME}):} Putting 3D $(1,2,-4)$ TEGR on cell-centered 12-Vortoid facet gradients $D_a(\mathbf{k})$ yields exact $\det(\mathbf{T}) = 27/32$ locally, yet breaks derivative commutativity at $\mathbf{k} = 0$ on the optical sublattice ($\|[D_x(0), D_y(0)]\|_2 = \valFVCommZero$) and at $O(k^2)$ on the acoustic mode (scaling exponent $\valFVCommSlope$). It destroys $O(k^4)$ scalar isotropy ($\zetaFour^{\mathrm{FV}} = 2/3, 1/3, 2/9$; error $\valFVZetaErr$) and unleashes spurious direction-dependent low-$k$ negative/positive branches ($(2,4)$ on $[100]$, $(6,8)$ on $[110]$, $(14,16)$ on $[111]$).
+  \item \textbf{Curved-Coframe Circumcentric DEC Shear (\texttt{NG-IV.160a}):} Beyond the critical shear radius, circumcentric dual-edge lengths flip sign, breaking Hodge-star positive-definiteness on curved simplicial meshes (Core Lean~4 \S90).
+  \item \textbf{Local Septic NLS $H^1$ Supercriticality (\texttt{NG-IV.160b}):} An unregularized local septic ($p = 7 > 5$) scalar NLS violates 3D $H^1$ subcriticality, requiring the cubic/GP regularization proved in Theorem~\ref{thm:ch07-simplicial-cartan-regge-continuum-bianchi-and-import-discharge}.
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+With cell-centered finite volumes excluded, we lift $(1,2,-4)$ coframe gravity to first-order simplicial Cartan--Regge variables obeying discrete Bianchi identities~\cite{regge1961,yan2026} and discharge all eight non-Sakharov Tier-1 import hypotheses.
+
+\begin{vpfttheorem}{Simplicial Cartan--Regge, Discrete Bianchi, \& Import Discharge}
+\begin{theorem}[$O(d_K^2)$ Continuum Limit, $6|\Delta_4|$ Nullity, \& All-8 Import Discharge]\label{thm:ch07-simplicial-cartan-regge-continuum-bianchi-and-import-discharge}
+\badgeImportBU \hfill \proofref{proof:thm-ch07-simplicial-cartan-regge-continuum-bianchi-and-import-discharge}{App.~G.1} \quad
+\ghPy{src/pft5/discrete_spin2_and_perfect_action} \ghPy{src/pft5/native_tegr_variational_boundary_and_spinor_closure} \ghPy{src/pft5/dag_round108_import_hypothesis_discharge_curved_dec_and_septic_gp_domain_closure} \ghTest{tests/test_23_discrete_spin2_and_perfect_action} \ghTest{tests/test_91_native_tegr_variational_boundary_and_spinor_closure} \ghTest{tests/test_198_round108_import_hypothesis_discharge_curved_dec_and_septic_gp_domain_closure} \ghLean{6990}{L6990}
+
+\medskip
+\noindent\emph{Import contract (\cite{regge1961,yan2026}):} Piecewise-flat 4D simplicial Regge calculus and first-order Cartan--Regge area-hinge variables preserve discrete Bianchi and local $\mathrm{SO}^+(1,3)$ frame invariance for $d_K \ll L_{\mathrm{curv}}$. Required hypotheses are discharged natively: ($H_1$) periodic 4-facet Voronoi disphenoid complex $\TVor$ (Ch.~3); ($H_2$) continuum $(3+1)$D $(1,2,-4)$ coframe uniqueness and emergent local $\mathrm{SO}^+(1,3)$ symmetry (Ch.~6).
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Discrete Schur Flow \& First-Order Holonomies (\texttt{L4.3.3}):} The discrete $(5+3+1)$ Schur flow preserves $6|\Delta_4|$ simplicial Cartan--Regge gauge nullity and exact first-order area-hinge holonomies $\SECR[e,\omega]$.
+  \item \textbf{$O(d_K^2)$ Continuum Convergence \& Non-Abelian Bianchi (\texttt{L4.3.6}):} Across $N \in \{8, 16, 32\}$ periodic 4D Kuhn refinements, $\SECR$ converges to exact continuum TEGR/EH density at second order $p = \valECROrderP$, with torsion-free residual $\valECRTorsionErr$ and exact non-Abelian 6-simplex $\partial\Delta_5$ Bianchi closure $\valECRBianchiErr$.
+  \item \textbf{All-8 Non-Sakharov Import Hypothesis Discharge (\texttt{L4.3.20}, Core Lean~4 \S90):} Closes GPT tomographic exclusion, curved-DEC Hodge positivity radius, septic-to-cubic GP domain regularization, $\mathrm{SU}(3)$ Weyl-torus Koteck\'y--Preiss disk, 2-angle Weitzenb\"ock divergence identity, and pointwise $\mathrm{SO}^+(1,3)$-covariant St\"uckelberg TEGR closure.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch07-fv-ecr} contrasts the failing cell-centered finite-volume commutator and isotropy breakdown against the clean second-order $O(d_K^2)$ continuum convergence of first-order simplicial Cartan--Regge gravity.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch07_fig02_fv_coframe_nogo_and_simplicial_ecr_convergence.pdf}
+  \caption{\textbf{Cell-centered FV coframe failure vs.\ simplicial Cartan--Regge convergence.}
+  (a)~Cell-centered 12-Vortoid finite-volume commutator norm $\|[D_x,D_y]\|_2$: the optical sublattice breaks commutativity at $k=0$ ($\valFVCommZero$, crimson), while the acoustic mode violates commutativity at $O(k^2)$ (scaling slope $\valFVCommSlope$, amber; Proposition~\ref{prop:ch07-fv-coframe-circumcentric-septic-nogo}).
+  (b)~First-order simplicial Cartan--Regge action $\SECR$ convergence across 4D Kuhn grids $N \in \{8, 16, 32\}$ (teal) compared to reference $O(N^{-2})$ slope (dashed navy): measured order $p = \valECROrderP$, 6-simplex Bianchi residual $\valECRBianchiErr$ (Theorem~\ref{thm:ch07-simplicial-cartan-regge-continuum-bianchi-and-import-discharge}).}
+  \label{fig:ch07-fv-ecr}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\section{48-Simplex \texorpdfstring{$\TVor\times\mathbb{Z}_T$}{TVor x ZT} Prism, Morse Index, and Symplectic Evolution}\label{sec:ch07-48simplex}
+
+Next, we verify that the conforming 48-simplex $\TVor\times\mathbb{Z}_T$ triangulation is doubler-free, preserves exact symplectic evolution up to its Brillouin-zone Courant--Friedrichs--Lewy (CFL) limit, and recovers second-order planar gravitational-wave and weak-field Schwarzschild convergence.
+
+\begin{vpfttheorem}{48-Simplex $\TVor\times\mathbb{Z}_T$ Mesh, Global Morse Index, \& Zero-vDVZ Propagator}
+\begin{theorem}[Doubler-Free Kuhn/$\Bfour$ Gram Matrix, CFL Limit, \& $O(d_K^2)$ Waves]\label{thm:ch07-tvor4d-48simplex-morse-zero-vdvz-and-symplectic-cfl}
+\badgePureBU \hfill \proofref{proof:thm-ch07-tvor4d-48simplex-morse-zero-vdvz-and-symplectic-cfl}{App.~G.2} \quad
+\ghPy{src/pft5/dag_staged_cert_bu_closures} \ghPy{src/pft5/dag_round11_c_and_cross_sector_closures} \ghPy{src/pft5/dag_round13_auto_sweep_closures} \ghPy{src/pft5/dag_round14_tier_s_closures} \ghPy{src/pft5/dag_round15_frontier_closures} \ghTest{tests/test_99_dag_staged_cert_bu_closures} \ghTest{tests/test_103_dag_round11_c_and_cross_sector} \ghTest{tests/test_105_operator_bank_auto_sweep_and_round13} \ghTest{tests/test_106_auto_sweep_v1_1_and_round14_tier_s} \ghTest{tests/test_107_auto_sweep_v1_2_and_round15_closures}
+
+\medskip
+\noindent Across the 3D/4D Kuhn and 48-simplex $\TVor\times\mathbb{Z}_T$ simplicial complexes:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Global Morse Index \& 1-Loop Tadpoles (\texttt{L4.3.13}):} Both 3D and 4D Kuhn simplicial TEGR are doubler-free with global Morse index $n_-(\mathbf{k}) \equiv 1$ ($12$ St\"uckelberg zero modes), exact closed-form $\Bfour$ Gram error $\valKuhnBFourErr$, 4D scalar Watson tadpole $\valKuhnWatson$, GHP conformal tadpole $\valKuhnGHPTad$, TT5 graviton tadpole $\valKuhnTTFiveTad$, and exact $r_1 = 2$ vs.\ $r_1 = 3$ Symanzik invariance~\cite{symanzik1983}.
+  \item \textbf{Gyraton VSI, Zero-vDVZ Propagator, \& KNdS Inradius (\texttt{L4.3.14}):} Spinning gyratons preserve VSI torsion nullity and nilpotent Dirac coupling in nonlinear TEGR; the 4D $\Bfour$-Kuhn graviton propagator carries the exact massless GR residue $-1/2$ (zero vDVZ discontinuity); and Kerr--Newman--de~Sitter horizons pinch off at the universal disphenoid inradius (developed further in Chapter~\ref{ch:08}).
+  \item \textbf{48-Simplex Prism \& Symplectic Causal Waves (\texttt{L4.3.15}, \texttt{L4.3.9a}, \texttt{L4.3.16}):} Extruding $\TVor$ across $\mathbb{Z}_T$ yields the $(2, 16, 38, 36, 12)$ prism complex with conforming 48-simplex triangulation, 4D Ray--Singer torsion unity~\cite{ray_singer1971}, and $288$ $\mathrm{SO}^+(1,3)$ gauge nullities. Leapfrog evolution remains stable up to exact BZ CFL limit $c_{\mathrm{CFL}} = \sqrt{2(\sqrt{13}+1)} = \valTVFourCFL$ with symplectic unitarity error $\valTVFourSympErr$, 200-step shadow energy drift $\valTVFourShadow$, planar GW $L^2$ order $\valTVFourGWP$, and weak-field Schwarzschild $L^2$ order $\valTVFourSchwP$.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+% -----------------------------------------------------------------------------
+\section{Variational 4D Horizons, \texorpdfstring{$\mathbb{T}^4$}{T4} Diffeo-MC, and Constructive Boundary \texttt{M-02}}\label{sec:ch07-f12-qg}
+
+Moving from kinematic meshes to full dynamical variational evolution and non-perturbative 4D $\mathbb{T}^4$ Monte Carlo, we verify gauge-invariant curvature boundedness and spectral dimension flow while keeping the constructive $d_K \to 0$ continuum-limit postulate \texttt{M-02} honestly isolated.
+
+\begin{vpfttheorem}{Variational 4D Simplicial MC, Harrison Electrovacuum, \& \texttt{M-02} Boundary}
+\begin{theorem}[$\mathbb{T}^4$ Diffeo-Invariant MC, Spectral Dimension Flow, \& Bare-GHP Wall]\label{thm:ch07-variational-4d-simplicial-horizon-diffeo-mc-and-qg-boundary}
+\badgePureBU\ \textbar\ \badgeGovEFT{M-02} \hfill \proofref{proof:thm-ch07-variational-4d-simplicial-horizon-diffeo-mc-and-qg-boundary}{App.~G.2} \quad
+\ghPy{src/pft5/dag_round53_nonperturbative_4d_simplicial_cartan_regge_evolution_closures} \ghPy{src/pft5/dag_round63_variational_4d_simplicial_cartan_regge_horizon_harrison_electrovacuum_and_diffeo_mc} \ghPy{src/pft5/dag_round65_yang_mills_chiral_smg_and_simplicial_qg_math_postulate_boundaries} \ghTest{tests/test_143_round53_nonperturbative_4d_simplicial_cartan_regge_evolution_closures} \ghTest{tests/test_153_round63_variational_4d_simplicial_cartan_regge_horizon_harrison_electrovacuum_and_diffeo_mc} \ghTest{tests/test_155_round65_yang_mills_chiral_smg_and_simplicial_qg_math_postulate_boundaries} \ghLean{3089}{L3089} \ghLean{3967}{L3967} \ghLean{4172}{L4172}
+
+\medskip
+\noindent Across coupled variational Cartan--Regge solvers and 3-volume GPU $\mathbb{T}^4$ Monte Carlo (Core Lean~4 \S35, \S45, \S47):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Variational Horizons \& Two-Way Harrison Electrovacuum (\texttt{L4.3.17}, \texttt{L4.3.18}):} Polarized Gowdy $\mathbb{T}^3$, Lema\^itre--Schwarzschild congruences, and variational $\delta\SECR/\delta e = 0$ horizons remain non-crumpling across 48 Lorentzian simplices, while coupled $\TVor$ DEC Maxwell + ECR reproduces exact two-way Harrison electrovacuum (EM residual $\valHarrEMRes$).
+  \item \textbf{3-Volume Diffeo-Invariant $\mathbb{T}^4$ MC (\texttt{L4.3.9\_OPEN\_4D\_CONVERGENCE}):} With zero background foliation spring ($k_{\mathrm{fol}} = 0$), exact 4-vector diffeomorphism and 6-generator $\mathrm{SO}(4)$ invariance hold at $V = 256$ to $\valFTwelveDiffeoErr$ and $\valFTwelveSOfourErr$. Intensive curvature $R^2/V$ stays flat across $V \in \{16, 64, 256\}$ ($\valFTwelveRTwoSixteen$, $\valFTwelveRTwoSixtyFour$, $\valFTwelveRTwoBig$; spread $\valFTwelveSpread$) as the heat-kernel spectral dimension~\cite{ambjorn_jurkiewicz_loll2005} flows from $\dsSpec^{\mathrm{UV}} = \valFTwelveDsUVBig$ to $\dsSpec^{\mathrm{IR}} = \valFTwelveDsIRSixteen, \valFTwelveDsIRMid, \valFTwelveDsIRBig$. Removing curvature stabilization triggers the bare-GHP explosion (\texttt{NG-IV.172a}): $R^2/V = \valFTwelveGHPBlow$ and simplex collapse $\min V_{\mathrm{rel}} = \valFTwelveGHPMinV$.
+  \item \textbf{Finite-Volume Partition Bound \& \texttt{M-02} Boundary (\texttt{L4.3.19}, \badgeGovEFT{M-02}):} Compactified simplicial QG is bounded below at finite $V$ with non-contaminating sub-Planckian dispersion, while higher-derivative $R^2$ terms introduce OS negative-norm ghosts and non-compact Lorentzian $\mathrm{SO}^+(1,3)$ Haar measure convergence remains isolated in deferred pure-math postulate \texttt{M-02}.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch07-f12-mc} summarizes the 3-volume diffeo-invariant $\mathbb{T}^4$ Cartan--Regge Monte Carlo run alongside the bare-GHP collapse wall.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch07_fig03_f12_diffeo_t4_simplicial_qg_mc_and_ds_flow.pdf}
+  \caption{\textbf{3-volume diffeo-invariant $\mathbb{T}^4$ simplicial Cartan--Regge Monte Carlo vs.\ bare-GHP collapse.}
+  (a)~Intensive curvature $R^2/V$ across $V \in \{16, 64, 256\}$ ($384$--$6{,}144$ 4-simplices, teal: $\valFTwelveRTwoSixteen, \valFTwelveRTwoSixtyFour, \valFTwelveRTwoBig$, spread $\valFTwelveSpread$) contrasted against bare-GHP collapse ($R^2/V = \valFTwelveGHPBlow$, $\min V_{\mathrm{rel}} = \valFTwelveGHPMinV$, crimson; \texttt{NG-IV.172a}).
+  (b)~Heat-kernel spectral dimension flow $\dsSpec$~\cite{ambjorn_jurkiewicz_loll2005}: UV sub-dimensional regime ($\dsSpec^{\mathrm{UV}} = \valFTwelveDsUVBig$, amber) rising smoothly to the IR peak ($\valFTwelveDsIRSixteen \to \valFTwelveDsIRMid \to \valFTwelveDsIRBig$, teal; dashed navy denotes classical $d=4$; Theorem~\ref{thm:ch07-variational-4d-simplicial-horizon-diffeo-mc-and-qg-boundary}).}
+  \label{fig:ch07-f12-mc}
+\end{figure}
+
+% =============================================================================
+% EXPLICIT SECTION-LEVEL UV/IR CUTOFF FENCE
+% =============================================================================
+\begin{vpftboundary}[Section-Level UV/IR Cutoff Fence: Continuum $d_K \to 0$ vs.\ Finite $d_K > 0$]
+\textbf{Regime quarantine:} Sections~\ref{sec:ch07-fv-nogo}--\ref{sec:ch07-f12-qg} (Part~I: \texttt{L4.3.0}--\texttt{L4.3.20}, \texttt{IMP.GR.YAN\_CARTAN\_REGGE}) take the \emph{continuum simplicial limit $d_K \to 0$}. Sections~\ref{sec:ch07-symanzik-witten}--\ref{sec:ch07-sakharov} (Part~II: \texttt{L7.1.1}--\texttt{L7.1.6}, \texttt{L4.4.0}--\texttt{L4.4.18}, \texttt{IMP.GR.SAKHAROV\_HEAT\_KERNEL}) hold a \emph{finite physical cellular UV cutoff $d_K > 0$}. No theorem, ancestor cone, or loop integral mixes the two regimes.
+\end{vpftboundary}
+
+% =============================================================================
+% PART II — FINITE-CUTOFF (d_K > 0) 2D_4* UV ISOTROPY & SAKHAROV INDUCED G
+% =============================================================================
+\section{Part~II (Finite \texorpdfstring{$d_K > 0$}{dK > 0}): Symanzik Isotropy, Witten Supertraces, and Optical UV Gap}\label{sec:ch07-symanzik-witten}
+
+We now work strictly at a \textbf{finite physical UV cutoff $d_K > 0$}. On the complete 52-cochain $\TVor = (2,14,24,12)$ complex, exact Hodge duality and rescaled Symanzik weights erase directional birefringence across all 8 acoustic modes, cancel quadratic vacuum tadpoles pointwise across the Brillouin zone, and keep all 44 optical bands thermally frozen out.
+
+\begin{vpfttheorem}{Symanzik All-Grade Isotropy, Witten Supertraces, \& 44-Band Optical Gap}
+\begin{theorem}[Zero Linear LIV, $r_1 = 2$ Isotropy, Ray--Singer Unity, \& UV Non-Thermalization]\label{thm:ch07-symanzik-allgrade-isotropy-witten-supertrace-and-optical-uv}
+\badgePureBU \hfill \proofref{proof:thm-ch07-symanzik-allgrade-isotropy-witten-supertrace-and-optical-uv}{App.~G.3} \quad
+\ghPy{src/pft5/observational_bounds_and_uv} \ghPy{src/pft5/symanzik_all_grade_isotropy_and_hill_horizon} \ghPy{src/pft5/kerr_rn_horizon_pinchoff_fv_nogo_and_bz_supertrace} \ghPy{src/pft5/dag_staged_cert_bu_closures} \ghPy{src/pft5/dag_round66_postulate_retirement_native_bcc_tvor_matching_optical_uv_coarsening_and_halo_aqual} \ghTest{tests/test_15_observational_bounds_and_uv} \ghTest{tests/test_97_symanzik_all_grade_isotropy_and_hill_horizon} \ghTest{tests/test_98_kerr_rn_horizon_pinchoff_fv_nogo_and_bz_supertrace} \ghTest{tests/test_99_dag_staged_cert_bu_closures} \ghTest{tests/test_156_round66_postulate_retirement_native_bcc_tvor_matching_optical_uv_coarsening_and_halo_aqual} \ghLean{4243}{L4243}
+
+\medskip
+\noindent On the complete 3D $\TVor = (2,14,24,12)$ complex (Core Lean~4 \S48):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Zero Linear LIV \& Exact $\mathrm{SO}(3)$ Averaging (\texttt{L7.1.1}):} Hermitian inversion forces $\zeta_3 \equiv 0$ (no dimension-5 linear LIV; $E_{\mathrm{QG},1} = \infty$). Unprojected geometric $\TVor$ carries exact $O_h$ quartic sum rules $(5/24, 7/24, 19/72)$ whose $\mathrm{SO}(3)$ Haar average vanishes identically ($\langle\Delta\zetaFour\rangle = 0$). LHAASO GRB~221009A quadratic bounds~\cite{cao2024lhaaso} ($E_{\mathrm{QG},2} \ge \valLHAASOEtwo\,\mathrm{GeV}$) yield $d_K \le \valLIVdKMaxM\,\mathrm{m}$.
+  \item \textbf{Rescaled $r_1 = 2$ Symanzik All-Grade Isotropy (\texttt{L7.1.3}):} Across all 4 cochain grades, $c_0^2 c_{1,\mathrm{trans}}^2 \equiv 1$ ($r_1 = 3$ is the unique unrescaled universal lightcone, with anisotropy spread $\valSymRThreeSpread$). Rescaling Hodge stars at $r_1 = 2$ to $(24, \frac{1}{2}, 1, \frac{3}{16}, \frac{9}{64})$ preserves unit speed across all 8 acoustic modes, exact $8\times 8$ Dirac Clifford algebra ($\valSymCliffordErr$), Ray--Singer torsion $\tau_{\mathrm{RS}}^2 = 4096/9 = \valSymRaySinger$ (error $\valSymRSErr$)~\cite{ray_singer1971}, and zero $O(k^4 d_K^2)$ directional anisotropy ($\valSymIsoErr$) with exact chiral decoupling.
+  \item \textbf{Pointwise BZ Supertrace \& Witten Factorization (\texttt{L7.1.4}, \texttt{L7.1.5}):} Alternating cochain supertraces vanish pointwise across the entire 3D BZ ($\STr(\Delta^m(\mathbf{k})) \equiv 0$, max error $\valBZStrErr$; $r_1 = 2$ supertrace $\STr(\Delta^{-1}) = \valBZStrRTwo$; exact rational moment error $\valBZMomentErr$). The square $26\times 26$ Witten factorization $L_{eo}$~\cite{witten1982} guarantees $26\leftrightarrow 26$ isospectrality ($\valWitIsoErr$), gauged $\mathrm{SU}(3)_c$ $78\leftrightarrow 78$ Pauli--Lichnerowicz isospectrality ($\valWitSUIsoErr$; Schwinger--Bochner $\valWitBochnerErr$), zero X/M/R doublers (floor $\valWitXMRFloor$), and global 44-band optical gap $\DeltaOpt = \valWitOptGap$.
+  \item \textbf{Quantum UV Non-Thermalization \& FLRW Coarsening (\texttt{L7.1.6}):} Quantum Bose/Fermi statistics exponentially freeze out all 44 optical bands ($\rho_{\mathrm{opt}}/\rho_{\mathrm{ac}} = 6.48\times 10^{-27}$ at $\tilde{T} = 0.01$, avoiding classical Rayleigh--Jeans equipartition \texttt{NG-IV.121a}), while FLRW Lifshitz--Allen--Cahn grain coarsening places domain scale $\xiDom \sim \sqrt{d_K R_H} = 10^{30} d_K$ simultaneously $16$ decades above $\lambda_{\mathrm{PeV}}$ and $30$ decades below $R_H$ (avoiding pinned stasis \texttt{NG-IV.121b}).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch07-symanzik-witten} displays the collapse of $O(k^4 d_K^2)$ directional anisotropy at rescaled $r_1 = 2$ alongside the full-BZ 44-band optical gap and exact $26\leftrightarrow 26$ Witten isospectrality.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch07_fig04_symanzik_allgrade_isotropy_and_witten_optical_gap.pdf}
+  \caption{\textbf{Rescaled $r_1 = 2$ Symanzik isotropy and 44-band $\TVor$ optical gap.}
+  (a)~Log-scale comparison across the 4-grade $\TVor$ complex: geometric $r_1 = 3$ quartic anisotropy spread ($\valSymRThreeSpread$, crimson) versus rescaled Symanzik $r_1 = 2$ residual ($\valSymIsoErr$, teal), Ray--Singer torsion error relative to $4096/9$ ($\valSymRSErr$, sky), and $8\times 8$ Dirac Clifford error ($\valSymCliffordErr$, purple; Theorem~\ref{thm:ch07-symanzik-allgrade-isotropy-witten-supertrace-and-optical-uv}).
+  (b)~Full-BZ frequency hierarchy: zero X/M/R Dirac doublers (boundary floor $\valWitXMRFloor$, sky), global 44-band optical gap ($\DeltaOpt = \valWitOptGap$ on the $5^3$ BZ grid, vs.\ finer-BZ minimum $\valTvorBZMinGap$, teal), and sub-threshold 3-wave acoustic Umklapp sum ($\max\sum\omega_{\mathrm{ac}} = 0.4499 < \DeltaOpt$ for $|\mathbf{k}_i| < \DeltaOpt/3$, amber), locking in exponential Bose/Fermi UV freeze-out ($\rho_{\mathrm{opt}}/\rho_{\mathrm{ac}} = 6.48\times 10^{-27}$ at $\tilde{T}=0.01$; \texttt{NG-IV.121a}).}
+  \label{fig:ch07-symanzik-witten}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\section{Why Continuous-Time Foams, Smooth Filters, and Multi-Tick OS Fail}\label{sec:ch07-b4-nogo}
+
+Before locking down the 4D $\Bfour$ / $\twoDfour$ stroboscopic regulator, Proposition~\ref{prop:ch07-continuous-time-foam-filter-and-multitick-os-nogo} eliminates three tempting shortcuts that break Lorentz invariance or Osterwalder--Schrader (OS) reflection positivity~\cite{osterwalder_schrader1973}.
+
+\begin{vpftnogo}[B1]{3D Foam LIV, Continuous-Time $\mathbb{Z}^3\times\mathbb{R}$, \& Multi-Tick OS Walls}
+\begin{proposition}[Radiative LIV and Reflection-Positivity Obstructions]\label{prop:ch07-continuous-time-foam-filter-and-multitick-os-nogo}
+\badgeNoGo{B1} \hfill \proofref{proof:prop-ch07-continuous-time-foam-filter-and-multitick-os-nogo}{App.~G.4} \quad
+\ghPy{src/pft5/dag_round15_frontier_closures} \ghPy{src/pft5/dag_round21_3d_shamir_bicrystal_and_spacetime_bell_closures} \ghPy{src/pft5/dag_round99_os_regulator_universality_and_redheffer_echo_cavity} \ghTest{tests/test_107_auto_sweep_v1_2_and_round15_closures} \ghTest{tests/test_113_auto_sweep_v1_8_and_round21_closures} \ghTest{tests/test_189_round99_os_regulator_universality_and_redheffer_echo_cavity} \ghLean{6533}{L6533}
+
+\medskip
+\noindent Three naive temporal or spatial regulator choices are strictly excluded:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{3D $\mathrm{SO}(3)$ Foam \& 1-Loop SQED (\texttt{L4.4.3}, \texttt{NG-IV.38/39}):} Purely spatial 3D $\mathrm{SO}(3)$ grain averaging cannot cancel temporal-spatial 1-loop photon/scalar velocity splittings; full 4D $\Bfour$ spacetime symmetry is required.
+  \item \textbf{Continuous-Time $\mathbb{Z}^3\times\mathbb{R}$ QED LIV (\texttt{L4.4.6}, \texttt{NG-IV.58}):} Embedding the zero-extra-spatial-dimension $L_s = 12$ intra-cell 12-Vortoid Furman--Shamir domain-wall operator~\cite{furman_shamir1995} inside continuous time $\mathbb{Z}^3\times\mathbb{R}$ fails to protect against 1-loop QED radiative LIV (or smooth sideband Floquet leakage).
+  \item \textbf{Multi-Tick Site Reflection \& Symanzik Rhombus OS (\texttt{L4.4.17a}, \texttt{NG-IV.150a/b}):} Site-centered reflection on the 48-simplex lattice and Symanzik rhombus kernels violate Hankel OS positivity (min eigenvalues $\valOSTSiteNegEig$ and $\valOSSymNegEig$, respectively; Core Lean~4 \S81), whereas 1-tick link-shifted reflection passes $24/24$ $O_h$ checks. Naive product echo amplitudes likewise underpredict passive Redheffer cavity reflections.
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+% -----------------------------------------------------------------------------
+\section{4D \texorpdfstring{$\Bfour$}{B4} / \texorpdfstring{$\twoDfour$}{2D4*} Aether Nullity, \texorpdfstring{$\ctau = 1$}{ctau = 1} Lock, and Stroboscopic Clocks}\label{sec:ch07-b4-clocks}
+
+We now assemble the full 4D hyperoctahedral $\Bfour$ regulator, proving that Einstein--Aether terms vanish identically, radiative CPS speed splittings cancel to all loop orders under Ward + $\Bfour$ symmetry, and 4D reflection-symmetric cobordism (\texttt{P1}) permanently retires the former UV kinematic postulate.
+
+\begin{vpfttheorem}{$\Bfour$ Aether Nullity, $Z_E \equiv Z_B$ CPS Lock, \& 24-Cell Selection}
+\begin{theorem}[384-Element $\Bfour$ Symmetry, Chiral $\ctau = 1$, \& 4D Alexander--McTague]\label{thm:ch07-b4-24cell-aether-nullity-ctau-lock-and-am-selection}
+\badgePureBU \hfill \proofref{proof:thm-ch07-b4-24cell-aether-nullity-ctau-lock-and-am-selection}{App.~G.4} \quad
+\ghPy{src/pft5/dag_round8_9_postulate_and_port_closures} \ghPy{src/pft5/dag_round14_tier_s_closures} \ghPy{src/pft5/dag_round19_master_key_closures} \ghPy{src/pft5/dag_round20_chiral_ctau_2loop_kerr_and_bell_closures} \ghPy{src/pft5/dag_round37_qhopfion_stroboscopic_shamir_and_weber_dk_closures} \ghPy{src/pft5/dag_round61_conservative_floquet_nogo_zeroproxy_offunity_ctau_unquenched_b4_mc_and_4aether} \ghPy{src/pft5/dag_round68_4d_24cell_selection_curved_redshift_lorentzian_unitarity_and_shamir_matching} \ghTest{tests/test_100_dag_round8_9_postulate_and_port_closures} \ghTest{tests/test_111_auto_sweep_v1_6_and_round19_closures} \ghTest{tests/test_112_auto_sweep_v1_7_and_round20_closures} \ghTest{tests/test_127_round37_qhopfion_stroboscopic_shamir_and_weber_dk_closures} \ghTest{tests/test_151_round61_conservative_floquet_nogo_zeroproxy_offunity_ctau_unquenched_b4_mc_and_4aether} \ghTest{tests/test_158_round68_4d_24cell_selection_curved_redshift_lorentzian_unitarity_and_shamir_matching} \ghLean{2099}{L2099} \ghLean{3863}{L3863} \ghLean{4433}{L4433}
+
+\medskip
+\noindent Under the 384-element 4D hyperoctahedral group $\Bfour$ (Core Lean~4 \S19, \S43, \S50):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Exact Aether Nullity \& All-Loops CPS Lock (\texttt{L4.4.2}, \texttt{L4.4.9a}):} $\Bfour$ Reynolds projectors have ranks $(0, 1, 0, 2)$ on $(1, 2, 3, 4_{\mathrm{sym}})$-tensors, annihilating all $O(\Lambda_{\mathrm{UV}}^2)$ Einstein--Aether couplings ($c_1 = c_2 = c_3 = c_4 \equiv 0$)~\cite{jacobson_mattingly2001} and all dim-5 linear LIV. Paired with Ward transversality, $\Pi_{\mu\nu}^{(2)}(q) \equiv b(q^2\delta_{\mu\nu} - q_\mu q_\nu)$ locks $Z_E \equiv Z_B$ to all orders ($N=6$ Wilson--Dirac error $\valBFourIsoZEZB$; rainbow fermion error $\valBFourIsoZPsi$ vs.\ preferred-frame $\ctau = 1.2$ splittings $\valBFourAnisoZEZB$ and $\valBFourAnisoZPsi$~\cite{collins_perez_sudarsky2004}), with 4D $\mathbb{T}^4$ $8\times 8$ Witten isospectrality $\valBFourWittenErr$.
+  \item \textbf{Regulator Pareto, Stroboscopic $\ctau = 1$, \& 4-Aether Inversion (\texttt{L4.4.4}, \texttt{L4.4.5}, \texttt{L4.4.7}, \texttt{L4.4.10}):} Unimodular ($\det e \equiv 1$) DeWitt spin-2 + $L_s = 12$ intra-cell Furman--Shamir DW--PV~\cite{furman_shamir1995} paired with the intrinsic $2\Omega_0$ breathing stroboscopic tick $\mathbb{Z}_T$ resolves all four obstructions (\texttt{NG-IV.34/36/50/58}) and beats the smooth Gaussian temporal filter (\texttt{NG-IV.91}; \S19). Zero-proxy off-unity 4-coupling Einstein--Aether inversion confirms isotropic residual $\valAetherIsoMax$ vs.\ anisotropic floor $\valAetherAnisoMin$ (\S43).
+  \item \textbf{4D 24-Cell Crystallization (\texttt{L4.4.11}, \S50):} 4D Alexander--McTague cubic-triad selection~\cite{alexander_mctague1978} picks the 24-cell $\twoDfour$ ($64/141$) uniquely above $A_4$ ($12/31$), 3D BCC ($16/45$), prism ($192/805$), and $\mathbb{Z}^4$ ($0$), alongside 2-step dimer OS positivity, curved Schwarzschild redshift lock ($r f^* \to 1$), and Lorentzian 1-tick transfer unitarity.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{4D RP Cobordism (\texttt{P1}), Retired UV Postulate, \& Creutz $E \leftrightarrow B$ Symmetry}
+\begin{theorem}[Retirement of \texttt{L4.4.0b\_EFT}, Chadha--Nielsen RG, \& Creutz Character Transfer]\label{thm:ch07-4d-rp-cobordism-l440b-retirement-and-creutz-eb-symmetry}
+\badgePureBU\ \textbar\ \badgeGovEFT{M-02} \hfill \proofref{proof:thm-ch07-4d-rp-cobordism-l440b-retirement-and-creutz-eb-symmetry}{App.~G.4} \quad
+\ghPy{src/pft5/dag_round52_dynamical_stroboscopic_b4_and_nonperturbative_boost_closures} \ghPy{src/pft5/dag_round76_dual_unitary_lightcone_nogo_and_exact_creutz_character_eb_symmetry} \ghPy{src/pft5/dag_round78_kms_modular_anisotropy_nogo_and_4d_rp_p1_cobordism_l440b_retirement} \ghTest{tests/test_142_round52_dynamical_stroboscopic_b4_and_nonperturbative_boost_closures} \ghTest{tests/test_166_round76_dual_unitary_lightcone_nogo_and_exact_creutz_character_eb_symmetry} \ghTest{tests/test_168_round78_kms_modular_anisotropy_nogo_and_4d_rp_p1_cobordism_l440b_retirement} \ghLean{3034}{L3034} \ghLean{4853}{L4853} \ghLean{5033}{L5033} \ghLean{7499}{L7499}
+
+\medskip
+\noindent Four structural closures unify reflection positivity~\cite{osterwalder_schrader1973,osterwalder_seiler1978} with non-perturbative boost symmetry:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{4D RP Cobordism (\texttt{P1}) Retires \texttt{L4.4.0b\_EFT} (\texttt{L4.4.16}, \S60, \S93):} Ruling out 3D real-time KMS modular anisotropy (\texttt{NG-IV.130a}), quantum-free 4D reflection-symmetric cobordism (\texttt{P1}) proves arbitrary-$N$ Gram positivity and permanently promotes the former discrete stroboscopic postulate \texttt{L4.4.0b\_EFT} to \texttt{CERTIFIED\_BU} (\texttt{NON\_CONTAMINATION\_CHECK}).
+  \item \textbf{Chadha--Nielsen RG \& Creutz $E \leftrightarrow B$ (\texttt{L4.4.8}, \texttt{L4.4.15}, \S34, \S58):} Hypercubic $\mathbb{Z}^4$ $\Bfour$ invariance verifies pure-BU Chadha--Nielsen infrared Lorentz attraction~\cite{chadha_nielsen1983} (\texttt{NON\_CONTAMINATION\_CHECK}). While real-time dual-unitary circuits hit the light-cone wall (\texttt{NG-IV.129a}), exact Creutz cosine-character transfer matrices~\cite{creutz1977,luscher1977} preserve non-perturbative $E \leftrightarrow B$ equality (vs.\ Gaussian KS breaking \texttt{NG-IV.129b}).
+  \item \textbf{Conditional Campaign Status (\texttt{L4.4.9\_OPEN\_BOOST\_CPS}):} Remains \texttt{CONDITIONAL\_EFT} solely on deferred constructive QFT ancestors (\texttt{M-02} / \texttt{L5.3.0b\_EFT}), with zero open kinematic postulates inside VPFT.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Page--Wootters Nyquist Clocks, Sagnac Holonomy, \& 4-Regulator OS Universality}
+\begin{theorem}[Distributed Nyquist Equivalence, Sagnac Vortices, \& $O(a^2)/O(a^4)$ OS Decay]\label{thm:ch07-page-wootters-nyquist-sagnac-and-four-regulator-os}
+\badgePureBU \hfill \proofref{proof:thm-ch07-page-wootters-nyquist-sagnac-and-four-regulator-os}{App.~G.4} \quad
+\ghPy{src/pft5/dag_round71_2d4star_bgfield_d6_ps_hierarchy_s9_pngb_and_page_wootters_nyquist_qca} \ghPy{src/pft5/dag_round72_l440b_vacuum_nyquist_retirement_sakharov_bu_and_level6_decoupling} \ghPy{src/pft5/dag_round74_sagnac_clock_vortex_confinement_interacting_creutz_transfer_and_local_nyquist} \ghPy{src/pft5/dag_round99_os_regulator_universality_and_redheffer_echo_cavity} \ghTest{tests/test_161_round71_2d4star_bgfield_d6_ps_hierarchy_s9_pngb_and_page_wootters_nyquist_qca} \ghTest{tests/test_162_round72_l440b_vacuum_nyquist_retirement_sakharov_bu_and_level6_decoupling} \ghTest{tests/test_164_round74_sagnac_clock_vortex_confinement_interacting_creutz_transfer_and_local_nyquist} \ghTest{tests/test_189_round99_os_regulator_universality_and_redheffer_echo_cavity} \ghLean{4573}{L4573} \ghLean{4636}{L4636} \ghLean{4754}{L4754} \ghLean{6533}{L6533}
+
+\medskip
+\noindent Four operational clock theorems link relational Page--Wootters evolution~\cite{page_wootters1983} to discrete $\Bfour$ stroboscopic ticks:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Nyquist Equivalence \& Clock-Phase $\mathrm{U}(1)$ Gauge (\texttt{L4.4.12}, \texttt{L4.4.13}, \S53, \S54):} Finite-capacity bandlimited Page--Wootters clocks equal stroboscopic Margolus QCA updates with exact spacelike foliation commutation, $\mathrm{U}(1)$ phase-gauge invariance, pointwise-unimodular tick convexity, and $O(1/N_T)$ irrational-clock convergence (ruling out non-unitary 2-tick $\ctau$ rescaling, \texttt{NG-IV.127a}).
+  \item \textbf{Sagnac Holonomy \& 4D Compact-Clock Confinement (\texttt{L4.4.14}, \S56):} Non-curl-free gravitomagnetic Sagnac holonomy drives 4D compact-clock XY vortex confinement alongside interacting Creutz--L\"uscher transfer positivity~\cite{creutz1977,luscher1977} (\texttt{NG-IV.128a/b/c}).
+  \item \textbf{4-Regulator OS Universality (\texttt{L4.4.17}, \S81):} All four link-reflection-positive regulators converge in the continuum with $\mathbb{Z}^4$ order $\valOSZFourOrder$ and Symanzik order $\valOSSymOrder$~\cite{symanzik1983}, accompanied by extensive local Margolus clock scaling and passive 2-interface Redheffer echo cavities (used in Chapter~\ref{ch:08}).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch07-b4-cps} shows the exact all-loops $Z_E \equiv Z_B$ CPS lock and 4-aether nullity on isotropic $\Bfour$ versus the immediate symmetry-breaking splittings at $\ctau = 1.2$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch07_fig05_b4_aether_nullity_ward_cps_and_regulator_pareto.pdf}
+  \caption{\textbf{4D $\Bfour$ radiative CPS speed lock, 4-aether nullity, and OS continuum orders.}
+  (a)~Log-scale symmetry-breaking residuals comparing isotropic 4D $\Bfour$ ($\ctau = 1$, teal: $|Z_E - Z_B| = \valBFourIsoZEZB$, $|Z_{\psi,0}-Z_{\psi,1}| = \valBFourIsoZPsi$, 4-aether $\valAetherIsoMax$) against preferred-frame $\ctau = 1.2$ (crimson: $\valBFourAnisoZEZB$, $\valBFourAnisoZPsi$, $\valAetherAnisoMin$; Theorems~\ref{thm:ch07-b4-24cell-aether-nullity-ctau-lock-and-am-selection}--\ref{thm:ch07-4d-rp-cobordism-l440b-retirement-and-creutz-eb-symmetry}).
+  (b)~4-regulator OS continuum convergence orders ($\mathbb{Z}^4$: $p = \valOSZFourOrder$, sky; Symanzik: $p = \valOSSymOrder$, teal) versus multi-tick site/rhombus OS violations ($\lambda_{\min} < 0$, crimson inset; Proposition~\ref{prop:ch07-continuous-time-foam-filter-and-multitick-os-nogo}, Theorem~\ref{thm:ch07-page-wootters-nyquist-sagnac-and-four-regulator-os}).}
+  \label{fig:ch07-b4-cps}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\section{\texorpdfstring{$\twoDfour$}{2D4*} 4th-Moment Isotropy and Sakharov Induced \texorpdfstring{$G$}{G}}\label{sec:ch07-sakharov}
+
+Finally, we discharge all hypotheses of the imported Sakharov--DeWitt 1-loop heat-kernel expansion~\cite{sakharov1967,dewitt1965,visser2002} at finite UV cutoff $d_K > 0$ and compute the positive-energy induced Newton constant directly from VPFT's lattice field content.
+
+\begin{vpfttheorem}{$\twoDfour$ 4th-Moment Isotropy \& Positive-Energy Sakharov Induced TEGR}
+\begin{theorem}[Exact Zero 4th-Moment Anisotropy, $\cind^{\mathrm{VPFT}} = +2/3$, \& $d_K/\ell_{\mathrm{Pl}}$]\label{thm:ch07-2d4star-fourth-moment-isotropy-and-sakharov-induced-tegr}
+\badgeImportBU \hfill \proofref{proof:thm-ch07-2d4star-fourth-moment-isotropy-and-sakharov-induced-tegr}{App.~G.5} \quad
+\ghPy{src/pft5/sakharov_hopf_vorticity_and_proof_audit} \ghPy{src/pft5/dag_round108_import_hypothesis_discharge_curved_dec_and_septic_gp_domain_closure} \ghTest{tests/test_42_sakharov_hopf_vorticity_and_proof_audit} \ghTest{tests/test_198_round108_import_hypothesis_discharge_curved_dec_and_septic_gp_domain_closure} \ghLean{4243}{L4243} \ghLean{5033}{L5033} \ghLean{6990}{L6990}
+
+\medskip
+\noindent\emph{Import contract (\cite{sakharov1967,dewitt1965,visser2002,obukhov1982}):} In 4D Euclidean signature at finite UV cutoff $\Lambda_{\mathrm{UV}} \sim \pi/d_K$, the 1-loop heat-kernel coefficient $a_1$ induces $\cind\,\RLC$ at $O(\Lambda_{\mathrm{UV}}^2)$ weighted by signed bosonic, ghost, and Grassmann degrees of freedom. Required hypotheses are discharged natively: ($H_1$) periodic $\TVor$ complex (Ch.~3); ($H_2$) continuum $(1,2,-4)$ torsion target (Ch.~6); ($H_3$) finite $\Bfour$-covariant cutoff scale \texttt{L4.4.0\_EFT} (promoted to \texttt{CERTIFIED\_BU} \texttt{NON\_CONTAMINATION\_CHECK} via \texttt{L4.4.16}; Core Lean~4 \S48, \S60) and exact $\twoDfour$ 4th-moment isotropy \texttt{L4.4.18} (\S90).
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Exact 24-Vector $\twoDfour$ 4th-Moment Isotropy (\texttt{L4.4.18}, \S90):} Constructing the $24$ integer vectors of $\twoDfour$ ($8$ axis vectors $(\pm 2,0,0,0)$ and $16$ spinor vertices $(\pm 1,\pm 1,\pm 1,\pm 1)$, norm$^2 = 4$) gives exact 2nd-moment isotropy $M_2 = 24\,I_4$ and identically \emph{zero} 256-component $O(4)$ 4th-moment anisotropy ($\max|\Delta_{abcd}(\twoDfour)| = 0$), versus $\max|\Delta_{abcd}(3\mathbb{Z}^4)| = 48$ on the 2nd-moment-matched hypercubic baseline.
+  \item \textbf{Positive-Energy Induced TEGR (\texttt{L4.4.1}):} Summing exact 4D Hodge--de~Rham $a_1(\Delta_{(p)})/\RLC = (\frac{1}{6}, -\frac{1}{3}, -1, -\frac{1}{3}, \frac{1}{6})$ (McKean--Singer supertrace $= 0$) over VPFT's strictly positive-energy spectrum—$3$ $S^3$ scalars ($3\times\frac{1}{12}$), $1$ Obukhov Kalb--Ramond 2-form tower~\cite{obukhov1982} ($+\frac{1}{12}$), $4$ K\"ahler--Dirac tastes ($4\times\frac{1}{6}$), and $1$ Maxwell tower ($-\frac{1}{3}$)—yields net positive coupling
+  \[
+    \cind^{\mathrm{VPFT}} = \frac{1}{4} + \frac{1}{12} + \frac{2}{3} - \frac{1}{3} = +\frac{2}{3} > 0,
+  \]
+  single-Dirac positivity floor $+1/6 > 0$, and lattice spacing $d_K/\ell_{\mathrm{Pl}} = \sqrt{\pi\,\cind^{\mathrm{VPFT}}} = \valSakDkOverLpl$—inducing TEGR with \emph{zero} negative bare springs.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch07-sakharov} compares the 256-component 4th-moment anisotropy of $\twoDfour$ against $3\mathbb{Z}^4$ alongside the additive positive-energy Sakharov--Volovik~\cite{volovik2003} induced-TEGR ledger summing to $\cind^{\mathrm{VPFT}} = +2/3$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch07_fig06_2d4star_fourth_moment_and_sakharov_induced_tegr.pdf}
+  \caption{\textbf{Exact $\twoDfour$ 4th-moment isotropy and Sakharov--Volovik induced TEGR budget.}
+  (a)~Maximum entry of the 256-component $O(4)$ 4th-moment anisotropy tensor $\Delta_{abcd}$: the 2nd-moment-matched $3\mathbb{Z}^4$ lattice retains $\max|\Delta| = 48$ (crimson), whereas the 24-cell $\twoDfour$ lattice vanishes identically ($\max|\Delta| = 0$, teal; Theorem~\ref{thm:ch07-2d4star-fourth-moment-isotropy-and-sakharov-induced-tegr}).
+  (b)~Species-by-species 1-loop Seeley--DeWitt $\cind$ contributions~\cite{sakharov1967,obukhov1982}: $3$ $S^3$ scalars ($+1/4$), Kalb--Ramond 2-form ($+1/12$), $4$ Dirac tastes ($+2/3$), Maxwell ($-1/3$, crimson), and total VPFT sum $\cind^{\mathrm{VPFT}} = +2/3$ (navy; $d_K/\ell_{\mathrm{Pl}} = \valSakDkOverLpl$).}
+  \label{fig:ch07-sakharov}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 7.6b — Weinberg Soft Theorems, BMS Memory, & Nonlinear 4D TEGR
+% -----------------------------------------------------------------------------
+\subsection{Weinberg Soft Theorems, BMS Memory, \& Nonlinear 4D Dirac--Bergmann TEGR}\label{sec:ch07-fp07}
+
+In the covariant infrared ($d_K \to 0$) limit of $(1,2,-4)$ TEGR, three fundamental gravitational consistency locks---Weinberg's soft photon/graviton Ward identities, BMS supertranslation memory protected by VPFT's Wigner--Seitz dielectric bandpass, and non-perturbative nonlinear 4D Dirac--Bergmann constraint closure---hold simultaneously without introducing extra propagating degrees of freedom.
+
+\begin{vpfttheorem}{Theorem 7.11 --- Weinberg Soft Theorems, BMS Memory, \& Nonlinear 4D TEGR}
+\begin{theorem}[Soft Ward Identities, BMS Dielectric Screening, \& Nonlinear 4D TEGR 2-DOF Closure]\label{thm:ch07-fp07-weinberg-soft-bms-memory-4d-db-tegr}
+\badgePureBU \hfill \proofref{proof:thm-ch07-fp07-weinberg-soft-bms-memory-4d-db-tegr}{App.~G.6} \quad
+\ghPy{src/pft5/dag_round143_fp07_weinberg_soft_theorems_bms_memory_and_nonlinear_dirac_bergmann_closure} \ghTest{tests/test_234_round143_fp07_weinberg_soft_theorems_bms_memory_and_nonlinear_dirac_bergmann_closure} \ghLean{\valLeanLineFPSeven}{\S125}
+
+\medskip
+\noindent In the $d_K \to 0$ covariant $(1,2,-4)$ TEGR sector (\texttt{L4.3.21} / \texttt{L4.3.21a\_NOGO}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Weinberg Soft Theorems \& BMS Supertranslation Memory:} Gauge invariance of the leading soft-photon and subleading Low angular-momentum poles locks charge conservation, while soft-graviton invariance enforces universal Equivalence Principle coupling and excludes massless spin-$3$ mediators. BMS supertranslation elliptic eigenvalues $\lambda_\ell = (\ell-1)\ell(\ell+1)(\ell+2)/4$ vanish for $\ell = 0,1$ and remain strictly positive for $\ell \ge 2$, matching the Fourier soft-pole step-memory residue and Christodoulou--Thorne angular factor $\sin^2\iota\,(17+\cos^2\iota)/24$, while VPFT's baryonic Wigner--Seitz IR factor $K_{\mathrm{master}}(k) \sim (k\RWS)^2$ screens asymptotic BMS memory cleanly ($10^8\times$ IR protection at $k\RWS = 10^{-4}$).
+  \item \textbf{Nonlinear 4D Dirac--Bergmann 2-DOF Closure \& No-Gos} (\textsc{NG-IV.195a/b})\textbf{:} On fully nonlinear curved, boosted, and sheared 4D coframes, exact $(1,2,-4)$ TEGR preserves all $6$ local-Lorentz primary first-class constraints, leaving strictly $2$ propagating tensor degrees of freedom. Perturbing $(1/4, 1/2, -1)$ breaks local-Lorentz constraint closure immediately (unleashing extra ghostly modes), just as non-universal EP couplings, massless spin-$3$ exchange, or unscreened IR dielectric constants violate soft Ward invariance.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+% -----------------------------------------------------------------------------
+% Beat 6 — Observational & Numerical Confrontation Scorecard
+% -----------------------------------------------------------------------------
+\section{Chapter 7 Verification and Confrontation Scorecard}\label{sec:ch07-scorecard}
+
+Table~\ref{tab:ch07-scorecard} consolidates the headline results across all 45 Chapter~7 nodes, keeping Part~I ($d_K \to 0$) and Part~II (finite $d_K > 0$) rows explicitly segregated.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Summary of Chapter~7 continuum simplicial ($d_K \to 0$) and finite-cutoff UV isotropy / Sakharov ($d_K > 0$) closures.}
+\label{tab:ch07-scorecard}
+\begin{tabular}{@{}p{4.0cm}p{2.9cm}p{3.0cm}p{4.2cm}@{}}
+\toprule
+\textbf{Observable / Invariant} & \textbf{VPFT Value} & \textbf{Baseline / Bound} & \textbf{Regime / Status} \\
+\midrule
+FV $[D_x(0),D_y(0)]$ norm & $\valFVCommZero$ & $0$ (req.) & $d_K\to 0$ \badgeNoGo{B1}\ \texttt{L4.3.0} \\
+Simplicial $\SECR$ order / Bianchi & $p = \valECROrderP$ & $\valECRBianchiErr$ & $d_K\to 0$ \badgeImportBU\ \texttt{L4.3.6} \\
+48-simplex CFL / GW $L^2$ order & $\valTVFourCFL$ / $\valTVFourGWP$ & Schw.\ $\valTVFourSchwP$ & $d_K\to 0$ \badgePureBU\ \texttt{L4.3.16} \\
+$\mathbb{T}^4$ MC $R^2/V$ spread & $\valFTwelveSpread$ & GHP $\valFTwelveGHPBlow$ & $d_K\to 0$ \badgeGovEFT{M-02}\ \texttt{NG-IV.172a} \\
+$\mathbb{T}^4$ MC $\dsSpec^{\mathrm{UV}} \to \dsSpec^{\mathrm{IR}}$ & $\valFTwelveDsUVBig \to \valFTwelveDsIRBig$ & $d=4$ IR & $d_K\to 0$ \badgeGovEFT{M-02}\ $V=256$ \\
+4D nonlinear TEGR / BMS memory & $2$ TT DOF; $10^8\times$ IR & Spin-$3$/non-TEGR fail & $d_K\to 0$ \badgePureBU\ \texttt{L4.3.21} \\
+\midrule
+Symanzik $r_1=2$ $\zetaFour$ err. & $\valSymIsoErr$ & $r_1=3$: $\valSymRThreeSpread$ & $d_K>0$ \badgePureBU\ \texttt{L7.1.3} \\
+Witten $26$-iso / 44-band gap & $\valWitIsoErr$ / $\valWitOptGap$ & $\mathrm{SU}(3)$ $\valWitSUIsoErr$ & $d_K>0$ \badgePureBU\ \texttt{L7.1.5} \\
+$\Bfour$ $|Z_E - Z_B|$ ($N=6$) & $\valBFourIsoZEZB$ & $\ctau=1.2$: $\valBFourAnisoZEZB$ & $d_K>0$ \badgePureBU\ \texttt{L4.4.2} \\
+$\Bfour$ 4-aether residual & $\valAetherIsoMax$ & aniso $\valAetherAnisoMin$ & $d_K>0$ \badgePureBU\ \texttt{L4.4.10} \\
+$\twoDfour$ $\max|\Delta_{abcd}|$ & $0$ (exact) & $3\mathbb{Z}^4$: $48$ & $d_K>0$ \badgePureBU\ \texttt{L4.4.18} \\
+Sakharov $\cind^{\mathrm{VPFT}}$ / $d_K/\ell_{\mathrm{Pl}}$ & $+2/3$ / $\valSakDkOverLpl$ & floor $+1/6 > 0$ & $d_K>0$ \badgeImportBU\ \texttt{L4.4.1} \\
+LHAASO $E_{\mathrm{QG},2}$ / $d_K^{\max}$ & $E_{\mathrm{QG},1} = \infty$ & $\valLHAASOEtwo\,\mathrm{GeV}$~\cite{cao2024lhaaso} & $d_K>0$ \badgePureBU\ $\le \valLIVdKMaxM\,\mathrm{m}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+% Beat 7 — Synthesis & Honest Epistemic Boundary
+% -----------------------------------------------------------------------------
+\section{Synthesis and Honest Epistemic Boundary}\label{sec:ch07-boundary}
+
+\begin{vpftboundary}[Closed Simplicial \& UV Isotropy Theorems vs.\ Deferred Constructive QG (\texttt{M-03})]
+\textbf{Proved in Chapter~7:} Cell-centered FV coframes fail while edge/holonomy Cartan--Regge converges at $O(d_K^2)$ with exact 6-simplex Bianchi closure; the 48-simplex $\TVor\times\mathbb{Z}_T$ prism is doubler-free with zero vDVZ discontinuity; Theorem~\ref{thm:ch07-fp07-weinberg-soft-bms-memory-4d-db-tegr} closes Weinberg soft theorems, dielectric-screened BMS memory, and non-perturbative nonlinear 4D Dirac--Bergmann 2-DOF TEGR closure; 3-volume $\mathbb{T}^4$ diffeo-invariant MC maintains bounded curvature and flows to $\dsSpec^{\mathrm{IR}} = \valFTwelveDsIRBig$; rescaled $r_1 = 2$ $\TVor$ cancels $O(k^4 d_K^2)$ anisotropy and gaps all 44 optical bands; 384-element $\Bfour$ + \texttt{P1} cobordism eliminates Einstein--Aether terms, locks $Z_E \equiv Z_B$, and retires \texttt{L4.4.0b\_EFT}; and exact $\twoDfour$ 4th-moment isotropy paired with VPFT's positive-energy spectrum induces $\cind^{\mathrm{VPFT}} = +2/3$ ($d_K/\ell_{\mathrm{Pl}} = \valSakDkOverLpl$).
+
+\medskip
+\noindent\textbf{Explicit open boundary (\texttt{M-03}):} Non-perturbative continuum existence of the Lorentzian $\mathrm{SO}^+(1,3)$ simplicial quantum-gravity path integral (\texttt{L4.3.0b\_EFT}) and unquenched continuum constructive QFT limit (\texttt{L4.4.9\_OPEN\_BOOST\_CPS}) remain honestly isolated as deferred pure-math frontiers.
+\end{vpftboundary}
+
+Chapter~\ref{ch:08} turns these discrete horizon inradius and Redheffer stretched-horizon tools directly onto strong-field astrophysics: nonsingular black-hole cores, quiet GW echoes, dynamical Hawking/Unruh radiation, and supranuclear / \texttt{QHC-CFL} neutron stars.

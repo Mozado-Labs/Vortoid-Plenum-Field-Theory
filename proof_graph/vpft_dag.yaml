@@ -1,0 +1,370 @@
+# Master Single-Source-of-Truth Complete-Theory Proof DAG — Vortoid Plenum Field Theory (Schema v1.2, VPFT 5.32.0)
+schema_version: "1.2"
+release: 5.32.0
+include_files:
+  - levels/00_level0_plenum.yaml
+  - levels/01_levels1_2_crystal_waves.yaml
+  - levels/02_level3_solitons.yaml
+  - levels/03_level4_gravity.yaml
+  - levels/04_level5_maxwell.yaml
+  - levels/05_level6_quantum_matter.yaml
+  - levels/06_levels7_8_uv_stars_cosmo.yaml
+  - levels/07_extended_sectors.yaml
+theory_field_registry:
+  description: Unified Complete-Theory field ontology across L0-L8 (decoupled from per-paper action silos).
+  fields:
+    e_A_mu:
+      kind: 1-form coframe
+      rep: SO+(1,3)
+      sector: plenum_core
+      ontology_class: uv_generating
+      reduced_from: []
+      role: Operational spacetime geometry & (1,2,-4) TEGR gravity
+    B_munu:
+      kind: 2-form potential
+      rep: U(1)_KR
+      sector: plenum_core
+      ontology_class: uv_generating
+      reduced_from: []
+      role: Kalb-Ramond-Hopf vorticity & stiff w=+1 fluid
+    C_nurhosig:
+      kind: 3-form potential
+      rep: U(1)_4F
+      sector: plenum_core
+      ontology_class: uv_generating
+      reduced_from: []
+      role: 4-form vacuum compressibility, Gibbs-Duhem neutrality, & dark energy
+    N_S3:
+      kind: 0-form map to S^3
+      rep: SU(2)
+      sector: plenum_core
+      ontology_class: composite_collective
+      reduced_from: [Psi_OhD_BCC, U_SU3_color]
+      role: Generalized BPS-Skyrme baryons (mu_V=0, E2+E4+E6) & soliton stars
+    A_mu:
+      kind: 1-form connection / 1-cochain
+      rep: U(1)_em
+      sector: plenum_core
+      ontology_class: ir_projection
+      reduced_from: [U_SU3_color, U_EW_chiral]
+      role: Zero-flat-band T_Vor DEC Maxwell electrodynamics
+    Psi_D:
+      kind: 8-component 2-taste Kahler-Dirac spinor doublet
+      rep: SL(2,C) x SU(2)_taste
+      sector: plenum_core
+      ontology_class: ir_projection
+      reduced_from: [Psi_OhD_BCC, e_A_mu]
+      role: Homogenized 52->8 T_Vor Kahler-Dirac fermions (Q_em = q_em I_2 benchmark; internal-fiber chiral lift in L5.3.1)
+    Psi_OhD_BCC:
+      kind: projective O_h^D spin-1/2 BCC Wilson / 5D Shamir domain-wall fermion
+      rep: O_h^D = 2O x Z_2^P -> SL(2,C) (N_taste^em = 1)
+      sector: chiral_internal_fiber
+      ontology_class: uv_generating
+      reduced_from: []
+      role: Single-taste (N_taste^em = 1) projective double-cover spin-1/2 fermion bundle on BCC sublattice V_0 bypassing NG-IV.36 (irreducible UV projective spinor fiber boundary sealed in L6.1.10 / UV-04)
+    U_SU3_color:
+      kind: non-Abelian 1-cochain link holonomy
+      rep: SU(3)_c
+      sector: chiral_internal_fiber
+      ontology_class: uv_generating
+      reduced_from: []
+      role: Dual-Kelvin T_Kel Wilson-DEC strong gauge links & G_V twin-odd (3+3bar) color bundle (irreducible UV cellular link-holonomy fiber boundary sealed in L1.2.5 / UV-02)
+    U_EW_chiral:
+      kind: internal chiral gauge bundle
+      rep: SU(2)_L x U(1)_Y / Pati-Salam
+      sector: chiral_internal_fiber
+      ontology_class: uv_generating
+      reduced_from: []
+      role: O_h-invariant internal electroweak / Catterall SMG chiral fermion fiber (unique minimal rank<=5 Pati-Salam irreducible UV chiral link-holonomy fiber boundary sealed in L5.3.11 / UV-03)
+    Phi_S9_mirror:
+      kind: auxiliary 10-component S^9 Hubbard-Stratonovich mirror Yukawa order parameter
+      rep: SO(10) vector S^9
+      sector: chiral_internal_fiber
+      ontology_class: auxiliary_constraint
+      reduced_from: [Psi_OhD_BCC]
+      role: Auxiliary 10-component SO(10) vector S^9 order parameter (Pati-Salam branching 10 = (6,1,1) + (1,2,2)) serving both 16-Weyl Spin(10) SMG mirror Yukawa gapping (L5.3.8 / L5.3.1) and the non-SUSY composite (1,2,2) electroweak Higgs bidoublet (L5.2.14 / L5.2.15 / L5.2.0b_EFT / L5.2.9_OPEN_ALPHA_EM)
+    h_simp_4d:
+      kind: 4D simplicial Lorentz connection
+      rep: SO+(1,3)
+      sector: simplicial_4d
+      ontology_class: auxiliary_constraint
+      reduced_from: [e_A_mu, Psi_OhD_BCC]
+      role: First-order simplicial Einstein-Cartan-Regge holonomies on T_Vor x R / 4D Kuhn complexes
+    chi_condensate:
+      kind: 0-form order parameter
+      rep: R_+
+      sector: extended_eft
+      ontology_class: composite_collective
+      reduced_from: [e_A_mu, B_munu]
+      role: Collective inter-cell bevel coherence order parameter chi(eta,x) (weak-quartic / Palatini crystallization boundary sealed in L8.1.32 / UV-06)
+    phi_3form_membrane:
+      kind: 3-form throat/wall potential
+      rep: U(1)_mem
+      sector: extended_eft
+      ontology_class: composite_collective
+      reduced_from: [C_nurhosig, e_A_mu]
+      role: Coarse-grained 3-form Simpson-Visser throats & Kaloper membranes
+    Delta_R_majorana:
+      kind: composite symmetric Majorana bilinear
+      rep: (10_s, 1, 3_R) ~ Sym^2(Psi_R)
+      sector: extended_eft
+      ontology_class: composite_collective
+      reduced_from: [Psi_OhD_BCC, U_SU3_color, U_EW_chiral]
+      role: Composite right-handed Pati-Salam Majorana & SU(4)_c -> SU(3)_c x U(1)_{B-L} condensate
+    Psi_moose_3site:
+      kind: 3-site deconstructed composite resonance multiplet
+      rep: SO(5)_L x [SO(5)_1 x SO(4)_2] / SO(4)
+      sector: extended_eft
+      ontology_class: composite_collective
+      reduced_from: [Psi_OhD_BCC, U_SU3_color, U_EW_chiral]
+      role: Deconstructed 3-site bipartite WSR/MCHM5 vector/axial/top-partner composite resonances
+    Phi_meson_RHF:
+      kind: composite hadronic OBEP meson multiplet
+      rep: (pi, rho, omega, f0_500_2pi_corr)
+      sector: extended_eft
+      ontology_class: composite_collective
+      reduced_from: [Psi_OhD_BCC, U_SU3_color]
+      role: Composite WZW/KSRF/Roy-equation chiral & vector meson exchange fields in relativistic Hartree-Fock and A=7 folding
+    e_hat_aux_qumond:
+      kind: auxiliary teleparallel coframe 1-form
+      rep: SO+(1,3) x Diff(M^4)
+      sector: extended_eft
+      ontology_class: auxiliary_constraint
+      reduced_from: [e_A_mu]
+      role: Auxiliary TEGR coframe e_hat^A_mu for 4D relative-torsion zero-slip Helmholtz-QUMOND dielectric completion
+    e_bar_ref_flrw:
+      kind: flat Weitzenbock Stueckelberg reference coframe 1-form
+      rep: Diff(M^4) Stueckelberg flat coframe d xi^A
+      sector: extended_eft
+      ontology_class: auxiliary_constraint
+      reduced_from: [e_A_mu]
+      role: Covariant flat Weitzenbock reference coframe e_bar^A_mu = a(tau) d xi^A decoupling background FLRW Hubble expansion
+    Psi_helmholtz_qumond:
+      kind: auxiliary double-Helmholtz & Yukawa seam-compliance scalar tuple
+      rep: R^3 scalar auxiliary sector
+      sector: extended_eft
+      ontology_class: auxiliary_constraint
+      reduced_from: [e_A_mu, C_nurhosig]
+      role: Auxiliary Yukawa-filtered seam-compliance & mesoscopic double-Helmholtz QUMOND screening fields
+  explicitly_retired_fields:
+    - X_a_bare_Kn_penalty
+    - sigma_dilaton
+    - u_mu_JB_comoving
+    - psi_duplicate_scalar
+    - G_P_incomplete_2skeleton
+symbol_registry:
+  q_em:
+    canonical_definition: Universal U(1)_em gauge charge on T_Vor / A_mu (Q_em = e_0(I_3 + B/2) for S^3 hadrons; O_h-invariant vector-like Q_em = q_em I_2 on flat-space T_Vor Dirac doublets; internal chiral fiber Q_em in L5.3.1).
+    defining_node: L5.1.1
+    deprecated_aliases:
+      - eta_em_linear_horn_tilt
+  k_eff:
+    canonical_definition: sigma_eff * (A_prim / d_prim) with inviscid potential-flow theorem sigma_eff ~ R_prop r_prop / h_prop^2 (nu(Bi -> 0^+) = 1/2) and all-orders nu-invariance.
+    defining_node: L4.1.0
+    deprecated_aliases:
+      - bare_R_times_r_without_h_bridge
+  kappa_G:
+    canonical_definition: Universal TEGR gravitational coupling kappa_G = 8 pi G / c_*^4 across static, gravitomagnetic, BVP, and FRW sectors.
+    defining_node: L4.3.1
+    deprecated_aliases:
+      - sixteen_pi_G_kappa_mismatch
+  ell_d:
+    canonical_definition: Collective hadronic scale ell_d = (lambda_6 / mu_V)^(1/3) >= 4 d_K (discrete) / ~fm (baryons).
+    defining_node: L3.1.1
+    deprecated_aliases:
+      - single_cell_pitch_lock_elld_eq_dK
+  c_op:
+    canonical_definition: Operational signal speed c_op = c_* sqrt(R_prop / r_prop) = c_* e^beta under coordinate rescaling Psi^-1.
+    defining_node: L4.1.1
+    deprecated_aliases:
+      - unrescaled_Psi_plus_one_dilation
+  hbar_eff:
+    canonical_definition: Calibrated quantum of action hbar_eff = E_0 / omega_0 locking Compton/de Broglie dispersion.
+    defining_node: L6.0.1_EFT
+    deprecated_aliases: []
+  Lambda_eff:
+    canonical_definition: Effective 4-form cosmological term Lambda_eff(q) = eps_vac(q) - q eps'_vac(q) = 0 at equilibrium q = q_0.
+    defining_node: L0.4.1
+    deprecated_aliases:
+      - minus_Kn_C0_a_minus_3_dust
+regime_rules:
+  mutually_exclusive_cutoffs:
+    -
+      - dK_to_0_covariant_EFT
+      - finite_dK_physical_UV_cutoff
+  dimension_slot_locks:
+    4D_loop_regulator:
+      - 4D_Lorentzian
+      - 4D_Euclidean
+hardware_frontiers:
+  - id: F-06
+    tier: COLAB_SINGLE_GPU
+    status: "CLOSED_COLAB_L4_R113"
+    sector: L8_Cosmology
+    budget: "10-30 min (256^3-512^3 L4/A100)"
+    target: "scripts/colab/f06_triaxial_qumond_nbody.py"
+    summary: "CLOSED (NVIDIA L4, Round 113 / L8.1.25 & L8.1.25a_NOGO): Full 3D triaxial cosmological N-body + sequential double-Helmholtz QUMOND + grain-wall evolution (z = 10 -> 0) using L8.1.24's unified zero-parameter, zero-L_LSS 3-scale baryon-sourced Master Dielectric Susceptibility Operator for nonlinear S_8* (0.7528 box / 0.7620 stitched / 0.7955 RSD, BOSS chi2=1.68), 6-halo triaxial Hills hierarchy (DDO154 0.07% -> A1795 75.37%), ab initio cosmic-web e_tot KiDS-1000 (LTG chi2=0.37, 2.43x/3.56x clust EFE), and Coma DF44 infall hysteresis (3.47 km/s)."
+    anchor_nodes:
+      - L8.1.9_DIMENSIONLESS_QHOPFION_COLEMAN_BIFURCATION_3D_PDE_MULTIPOLE_BOLTZMANN_AND_3D_PM_VOID_CLOSURE
+      - L8.1.15_OORT_SADDLE_LOCAL_MU_NOGO_HELMHOLTZ_COHERENCE_DIELECTRIC_ACTION_AND_LOG_POTENTIAL_JEANS_TRAPPING_BIFURCATION_CLOSURE
+      - L8.1.18_POLYCRYSTALLINE_4FORM_COHERENCE_LENGTH_VARIATIONAL_AUDIT_MINIHALO_HILLS_EVAPORATION_AND_KIDS1000_COSMIC_EFE_ABEL_LENSING_CLOSURE
+      - L8.1.20_EXACT_3D_DOUBLE_HELMHOLTZ_EFE_GREEN_CONVOLUTION_CASSINI_GAIA_CLOSURE_AND_THAW_GATED_QUMOND_S8_CLOSURE
+      - L8.1.22_FRUSTRATED_PI_FOUR_FORM_GROUND_STATE_KUBO_CLUSTER_DECOHERENCE_AND_DELTA_R_HARVEY_TURNER_COGENESIS_CLOSURE
+      - L8.1.23_NONLINEAR_CURVED_DIRAC_BERGMANN_ELLIPTICITY_ZERO_PARAM_BAO_WIGNER_SEITZ_S8_AND_LOW_L_ISW_CLOSURE
+      - L8.1.24_UNIFIED_THREE_SCALE_ZERO_PARAMETER_MASTER_DIELECTRIC_SUSCEPTIBILITY_OPERATOR_AND_SIX_REGIME_CLOSURE
+      - L8.1.25_TRIAXIAL_3D_COSMOLOGICAL_QUMOND_NBODY_COSMIC_WEB_EFE_HILLS_EVAPORATION_AND_DF44_HYSTERESIS_CLOSURE
+  - id: F-07
+    tier: COLAB_SINGLE_GPU
+    status: "CLOSED_COLAB_L4_R115"
+    sector: L5_Strong_Electroweak
+    budget: "1-3 hrs (12^4-16^4 L4/A100, ~200 MB)"
+    target: "scripts/colab/f07_su4_2d4star_quenched.py"
+    summary: "CLOSED (NVIDIA L4, Round 115 / L5.2.27 & L5.2.27a_NOGO): Track B (P4b, Part 1) quenched 4D SU(4)_c Cabibbo-Marinari MC + RK3 Wilson flow on (8^4, 12^4, 16^4) 2D_4^* Symanzik (1, -1/12) (1263.65 s, 12/12 gates PASS, SHA-256 7f5120bd..., Drive folder 1tcH7T4_rq1YFZRTVEayNuFODbMouTCni) yielding p_bloch = 3.9995, Sym_TI 3/3 CODATA/PDG enclosure (c_2^tri = 0.02186, c_2^rho = -0.05134, |c_2/c_1| = 0.05324), p_wf = 3.1461, sigma_4(16^4) = 0.36510 (0.15% FV drift), kappa_chi = 0.20103 (chi_top = 2.177e-4, pure-gauge Lambda_DE = 0.2055 meV), and 12-bond Wilson-Dirac spectroscopy (R_{A/V}^chiral = 1.6138, two-species KSRF R_{dm/b} = 5.5419 enclosing Omega_c h^2 = 0.1200)."
+    anchor_nodes:
+      - L5.2.21_SU4_CABIBBO_MARINARI_2D4STAR_MC_OH_DELTAR_ALIGNMENT_FIERZ_PORTAL_AND_3SITE_WSR_DYNAMICAL_EWSB_CLOSURE
+      - L5.2.9_OPEN_ALPHA_EM
+      - L8.1.16_WEYL_KR_CRYSTALLIZATION_BOGOLIUBOV_KINATION_ONSET_ALL_K_DECONSTRUCTED_QHOPFION_SCREENING_AND_4FORM_SEESAW_CHARGE_CLOSURE
+      - L8.1.17_FOUR_FORM_WITTEN_VENEZIANO_PORTAL_GRAIN_WALL_KINETIC_JEANS_ODE_AND_YUKAWA_SEAM_COMPLIANCE_SCREENING_CLOSURE
+      - L8.1.22_FRUSTRATED_PI_FOUR_FORM_GROUND_STATE_KUBO_CLUSTER_DECOHERENCE_AND_DELTA_R_HARVEY_TURNER_COGENESIS_CLOSURE
+      - L5.2.27a_NOGO_UNCOOLED_DISLOCATION_BETA16_TOPOLOGICAL_FREEZING_AND_SINGLE_SPECIES_QHOPFION_COLEMAN_INSTABILITY
+      - L5.2.27_QUENCHED_4D_SU4_2D4STAR_SYMANZIK_WILSON_FLOW_STRING_TENSION_CHITOP_AND_MESON_SPECTROSCOPY_CLOSURE
+  - id: F-08
+    tier: COLAB_SINGLE_GPU
+    status: "CLOSED_COLAB_T4_R116"
+    sector: L8_Cosmology
+    budget: "15-45 min (128^3-256^3 T4/L4/A100)"
+    target: "scripts/colab/f08_3d_preheating_grainwall.py"
+    summary: "CLOSED (Tesla T4, Round 116 / L8.1.26 & L8.1.26a_NOGO): 3+1D non-perturbative Weyl-waterfall preheating on 64^3/128^3/256^3 + 11-component 128^3 symplectic radiation + 3D 48-grain KZ homogenization + 1536^2 zero-proxy SPARC dressing + unseeded 256^3 IMEX-SBDF2 NS-Madelung coarsening (1153.32 s, 12/12 gates PASS, SHA-256 2d9936bcb0cd..., Drive folder 10clUdqwA7HvvdJ7N_6T1SQwbVBANYHZi, manifest scripts/colab/manifests/f08_preheating_grainwall_summary.json) yielding p_preheat = 2.0121, eps_m(256^3) = 2.238e-20, Delta N_eff^PGW = 0.1554/0.1482 (N=11 vs N=1 1.7094), kap_coh_hom = 0.93174 (ell_4F = 2.6113 pc, 6/6 L8.1.24 regimes PASS), alpha_weber = 0.5174, max |r_phi| <= 1.759e-11 rad, p_nsm_xi = 1.9481, xi_ratio = 3.2535, and NG-IV.168a/b retired."
+    anchor_nodes:
+      - L1.1.9a_OPEN_SEAM_SHAPE_AND_BRAZOVSKII_KSTAR
+      - L6.0.4_MASTER_ACTION_19_TO_5_ONTOLOGICAL_REDUCTION_AND_FROZEN_L0_TO_L8_PARAMETER_SPINE_CLOSURE
+      - L8.1.11_KALB_RAMOND_KINATION_STAROBINSKY_NS_SHIFT_NONSUSY_4FORM_NEC_THAWING_BOUND_AND_POLYCRYSTAL_BIREFRINGENCE_CLOSURE
+      - L8.1.16_WEYL_KR_CRYSTALLIZATION_BOGOLIUBOV_KINATION_ONSET_ALL_K_DECONSTRUCTED_QHOPFION_SCREENING_AND_4FORM_SEESAW_CHARGE_CLOSURE
+      - L8.1.18_POLYCRYSTALLINE_4FORM_COHERENCE_LENGTH_VARIATIONAL_AUDIT_MINIHALO_HILLS_EVAPORATION_AND_KIDS1000_COSMIC_EFE_ABEL_LENSING_CLOSURE
+      - L8.1.19_COVARIANT_FLRW_WEYL_TORSION_RELATIVE_QUMOND_SPIN_DRESSING_AND_STRONG_COUPLING_CLOSURE
+      - L8.1.24_UNIFIED_THREE_SCALE_ZERO_PARAMETER_MASTER_DIELECTRIC_SUSCEPTIBILITY_OPERATOR_AND_SIX_REGIME_CLOSURE
+      - L8.1.26a_NOGO_UNPINNED_REVERSIBLE_SCALAR_PREHEATING_KINATION_SPOILING_AND_BARE_NODAL_TOROIDAL_CAUSTIC_DIVERGENCE
+      - L8.1.26_NONPERTURBATIVE_3D_WEYL_CRYSTALLIZATION_PREHEATING_SYMPLECTIC_RADIATION_KIBBLE_ZUREK_GRAINWALL_HOMOGENIZATION_ZERO_PROXY_DRESSING_AND_NS_MADELUNG_COARSENING_CLOSURE
+  - id: F-09
+    status: "CLOSED_COLAB_T4_R117"
+    tier: COLAB_SINGLE_GPU
+    sector: L7_UV_StrongField
+    budget: "63.9 s actual (`Tesla T4`, `2.462 GB` peak VRAM, `FP64/C128`, `12/12` PASS)"
+    target: "scripts/colab/f09_a7_nonlocal_rgm_3nf.py"
+    manifest: "scripts/colab/manifests/f09_a7_nonlocal_rgm_3nf_summary.json"
+    drive_folder_id: "1RhtCuU5sPJdkS_yGpipVvPqRB55mCBQr"
+    checkpoint_sha256: "6bde6ab240a6a20cabe8533bb7420fe2da1a9239657027c160e42cb31271abd3"
+    summary: "CLOSED (Round 117, Tesla T4): Fully nonlocal 7-nucleon antisymmetrized RGM/GCM Slater exchange (5040 S_7 perms, 15 rows, diff_GCM_RGM = 0.00050 MeV, (539,809,1079) p_Be = 2.003, ovlp_0p = 4.90e-15, 1 node) + 30-triad 6D spherical GL N2LO Fujita-Miyazawa 2pi-3NF (drift = 4.62e-14, restoring dSO_Be = +0.4987/+0.7277 MeV, dSO_Li = +0.5198 MeV) + outgoing Coulomb Hankel S_34(0) in [0.3224, 0.6103] keV b (enclosing 0.56 +- 0.03), C_ANC^2 in [21.87, 56.92] fm^-1 (enclosing 27.2), S_{t alpha}(0) in [0.0838, 0.1688] keV b (enclosing 0.098), NG-IV.169a 2S intruder eliminated (9.79x -> 0.989x), & 3-grid (1000,2000,4000) IRK4 BBN (p_irk4 = 3.863, Y_p = 0.24709, D/H = 2.531e-5, ^7Li/H = 4.632e-10)."
+    anchor_nodes:
+      - L3.2.9_OPEN_NS_SKYRME
+      - L7.3.13_NLO_OPE_RHO_QUARTET_TENSOR_A7_CLUSTER_FOLDING_RADIAL_E1_CAPTURE_AND_COUPLED_IRK4_BBN_CLOSURE
+      - L7.3.16_NONLOCAL_SAITO_OCM_PAULI_PROJECTION_FUJITA_MIYAZAWA_3NF_SO_AND_VPFT_RATE_BBN_CLOSURE
+      - L7.3.17a_NOGO_PARITY_BLIND_LOCAL_KNOCKON_2S_INTRUDER_RESONANCE_UNSCREENED_YUKAWA_FOCK_COLLAPSE_AND_2N_ONLY_SO_COMPRESSION
+      - L7.3.17_NONLOCAL_SEVEN_NUCLEON_SLATER_RGM_GCM_EXCHANGE_6D_FUJITA_MIYAZAWA_2PI_3NF_PERIPHERAL_ANC_S34_AND_IRK4_BBN_CLOSURE
+  - id: F-10
+    status: "CLOSED_COLAB_T4_R118"
+    tier: COLAB_SINGLE_GPU
+    sector: L7_UV_StrongField
+    budget: "78.4 s actual (`Tesla T4`, `0.059 GB` peak VRAM, `FP64/C128`, `12/12` PASS)"
+    target: "scripts/colab/f10_supranuclear_dbhf_skyrmion_eos.py"
+    manifest: "scripts/colab/manifests/f10_supranuclear_dbhf_skyrmion_eos_summary.json"
+    drive_folder_id: "1TQSz0-jn1a338OrXr8Xsgbv-oc6H2dZH"
+    checkpoint_sha256: "3d27fcd336af13d3c3af96ce289be36209ab9a9a260a532d21e6724eb0b84564"
+    summary: "CLOSED (Round 118, Tesla T4): 8-partial-wave N_q=(16,24,32) split-shell Pauli DBHF G-matrix + Chew-Low r_CL=72/25 N*Delta(1232) box (diff_fm=1.37e-5 MeV, g_H===g_F gap<=2.72e-13, K0=240.23/251.45, J=34.54/36.89, L=61.86/63.05 MeV) + (16^3,24^3,32^3) 3D periodic B=4 Half-Skyrmion KS crystal (p_sk3d=3.981, B_fin=3.99907, u_half=2.3674, c4_hs=0.07238) + 5-phase RPW WS pasta (p_ws=2.001, P_cc=0.44464 MeV/fm^3, virial=0) + 3-grid (120..480) 7-comp TOV/Hinderer/Hartle (p_tov=4.269/4.339, Step M_max=2.1493/R1.418=12.098 km/Lam=357.5/dI=3.92%, Gauss M_max=2.1281/R=11.984/Lam=316.9/dI=3.84% vs pure-DBHF 2.046 M_sun), retiring NG-IV.170a/b."
+    anchor_nodes:
+      - L3.2.9_OPEN_NS_SKYRME
+      - L7.3.11_WZW_KSRF_DIRAC_RMF_HUGENHOLTZ_VAN_HOVE_NUCLEAR_EOS_AND_OH_TRIAXIAL_TM1_KOIDE_SEESAW_HIERARCHY_CLOSURE
+      - L7.3.12_BETHE_GOLDSTONE_GPRIME_ONE_THIRD_DERIVATION_POINT_RHF_OVERSTIFFENING_NOGO_AND_SKYRME_CORRELATED_RHF_NEUTRON_STAR_CLOSURE
+      - L7.3.15_SINGLE_SIGMA_RHF_VARIATIONAL_CONSISTENCY_AND_CALIBRATED_NUCLEAR_TOV_CLOSURE
+      - L7.3.18a_NOGO_UNPROJECTED_GMATRIX_RIGID_B1_JAMMING_AND_SPHERICAL_DROPLET_CRUST
+      - L7.3.18_SUPRANUCLEAR_DBHF_GMATRIX_3D_HALF_SKYRMION_CRYSTAL_AND_WIGNER_SEITZ_PASTA_EOS_CLOSURE
+  - id: F-11
+    status: "CLOSED_COLAB_T4_R119"
+    tier: COLAB_SINGLE_GPU
+    sector: L8_Cosmology
+    budget: "382.8 s actual (`Tesla T4`, `0.470 GB` peak VRAM, `FP64`, `12/12` PASS)"
+    target: "scripts/colab/f11_gaia_wide_binary_mcmc.py"
+    manifest: "scripts/colab/manifests/f11_gaia_wide_binary_mcmc_summary.json"
+    drive_folder_id: "1SK3PLQSMb29kXbxlLrJzw1JAXWnAktRe"
+    checkpoint_sha256: "b6cdcbc90e4f777d324576a35bb17bd1ad62846a31746295dcf4e98c0825e80b"
+    summary: "CLOSED (Round 119, Tesla T4): Forward 3D Kepler-EFE (62500, 250000, 1000000) 4x QMC + 64-pt GL EFE (eta_unscr=1.05323, +2.63%, F_2H(15kAU)=1.4028e-6) + 10^6 inner-triple RUWE<1.4 hierarchical photocentre + 2D Rice Bayesian MCMC (32 chains, 1000/2000/4000 steps, R_hat=1.0125, ESS=2601) jointly on verified Zenodo Gaia DR3 PS23 (73,087 rows -> 8,611 WBT + 14,677 anchor) & Chae (81,880 rows -> 7,101 wide RUWE<1.2): WBT alpha_grav = +0.1614 +/- 0.0835 (f_multi=0.3393, Banik 1.72 sigma), fixed-cut +0.0588 +/- 0.1028, Chae RUWE<1.2 -0.1962 +/- 0.0679, Simple QUMOND excluded at 9.20 sigma (VPFT_2H pull 1.93 sigma), Gaia DR4 66-month forecast sigma=0.0402 (SNR=3.39 sigma), retiring NG-IV.171a/b."
+    anchor_nodes:
+      - L8.1.12_AXISYMMETRIC_AQUAL_EFE_GREEN_BOOST_THEOREM_MPC_WEAK_LENSING_HALO_OVERSHOOT_NOGO_AND_SUPERFLUID_CLUSTER_PHASE_DICHOTOMY_CLOSURE
+      - L8.1.18_POLYCRYSTALLINE_4FORM_COHERENCE_LENGTH_VARIATIONAL_AUDIT_MINIHALO_HILLS_EVAPORATION_AND_KIDS1000_COSMIC_EFE_ABEL_LENSING_CLOSURE
+      - L8.1.20_EXACT_3D_DOUBLE_HELMHOLTZ_EFE_GREEN_CONVOLUTION_CASSINI_GAIA_CLOSURE_AND_THAW_GATED_QUMOND_S8_CLOSURE
+      - L8.1.24_UNIFIED_THREE_SCALE_ZERO_PARAMETER_MASTER_DIELECTRIC_SUSCEPTIBILITY_OPERATOR_AND_SIX_REGIME_CLOSURE
+      - L8.1.26_NONPERTURBATIVE_3D_WEYL_CRYSTALLIZATION_PREHEATING_SYMPLECTIC_RADIATION_KIBBLE_ZUREK_GRAINWALL_HOMOGENIZATION_ZERO_PROXY_DRESSING_AND_NS_MADELUNG_COARSENING_CLOSURE
+      - L8.1.27a_NOGO_UNPROJECTED_CIRCULAR_WIDE_BINARY_VELOCITY_ESTIMATOR_AND_ZERO_TRIPLE_PHOTOCENTRE_SPURIOUS_BOOST_NOGO
+      - L8.1.27_FORWARD_3D_PROJECTED_GAIA_DR3_WIDE_BINARY_HIERARCHICAL_TRIPLE_BAYESIAN_MCMC_DOUBLE_HELMHOLTZ_SCREENING_AND_DR4_FORECAST_CLOSURE
+  - id: F-12
+    status: "CLOSED_COLAB_L4_R120"
+    tier: COLAB_SINGLE_GPU
+    sector: L7_UV_StrongField
+    budget: "1318.4 s actual (`NVIDIA L4`, `7.266 GB` peak VRAM, `FP64/C128`, `12/12` PASS)"
+    target: "scripts/colab/f12_cross_sector_box_upgrades.py"
+    manifest: "scripts/colab/manifests/f12_cross_sector_box_upgrades_summary.json"
+    drive_folder_id: "1Lvin_XglLUKgPJZxY-_hxfz2TPg3DawU"
+    checkpoint_sha256: "fea871fcef2a6b8f384acbef1198ae7dad605f7478d5e6971352b4a881f4fab3"
+    summary: "CLOSED (Round 120, NVIDIA L4 — 7/7 Tier-2 Colab Frontiers Complete): Block A (F-12a) 3+1D wave-zone (L=16.0, R_ext=5.0) (64^3, 96^3, 128^3) B=2 BSSN/Z4c + sextic Skyrme-RHF merger (p_ricci=3.9529, B_init=-1.99928, p_merger=3.8743, Z4c/BSSN H_end=0.01164/0.01267, sextic/quartic w_core=-0.000145/-0.11337); Block B (F-12b) diffeo-invariant (k_fol===0) periodic T^4 V=[16, 64, 256] (6,144 simplices) coupled SO(4) MC + covariant dual-simplex d_s(sigma)->4 (spread=1.0045, ds_IR=4.1900, bare-GHP blow-up 55.84x); Block C (F-12c) unquenched 16-Weyl Spin(10)->G_SM x S^9 5D Shamir-SMG Woodbury Pfaffian MC (V=[16, 32, 64], L_s=[6, 8, 12], <cos theta_Pf>=0.99999999, 37.10x wall suppression) + 4D (4^4..8^4) matrix-free PMS & GPR mirror mass gap (m_GPR=3.795 vs weak 0.792); Block D (F-12d) (16^4, 24^4, 32^4) 4D-FFT 2-loop TM-QED rainbow Ward (7.06e-14), APBC VP Ward (2.22e-16), Blum C_2^{VP,extrap}=0.015773 (0.547% vs cont), 12.79x Wilson O(a) suppression, & (12^4..20^4) quenched TM CG TMR HVP (0.736% drift), retiring NG-IV.172a/b."
+    anchor_nodes:
+      - L6.0.4_MASTER_ACTION_19_TO_5_ONTOLOGICAL_REDUCTION_AND_FROZEN_L0_TO_L8_PARAMETER_SPINE_CLOSURE
+      - L4.3.18_VARIATIONAL_4D_SIMPLICIAL_CARTAN_REGGE_HORIZON_EVOLUTION_TWO_WAY_HARRISON_ELECTROVACUUM_AND_DIFFEO_INVARIANT_MC_CLOSURE
+      - L4.3.19_FINITE_VOLUME_SIMPLICIAL_QG_PARTITION_BOUND_SUBPLANCKIAN_DISPERSION_AND_HIGHER_DERIVATIVE_OS_LORENTZIAN_MEASURE_NOGO
+      - L5.3.9_UNQUENCHED_CHIRAL_SMG_PFAFFIAN_PHASE_GPR_COMPOSITE_MIRROR_AND_PMS_SHAMIR_CLOSURE
+      - L5.3.10_COMPACT_SMG_FINITE_VOLUME_MEASURE_ENTIRETY_ALL_ANOMALY_CLOSURE_AND_OVERLAP_TOPOLOGICAL_PHASE_NOGO
+      - L6.4.11_NATIVE_TWISTED_MASS_MAGNETIC_VERTEX_2LOOP_WARD_AND_3X3_PS_RG_CLOSURE
+      - L7.3.8_MICROSCOPIC_3D_VORONOI_DISPHENOID_SPIN2_REFLECTIVITY_COMPLEX_KERR_QNM_AND_ARBITRARY_N_PAGE_TURNOVER
+      - L7.3.12_BETHE_GOLDSTONE_GPRIME_ONE_THIRD_DERIVATION_POINT_RHF_OVERSTIFFENING_NOGO_AND_SKYRME_CORRELATED_RHF_NEUTRON_STAR_CLOSURE
+      - L7.3.18_SUPRANUCLEAR_DBHF_GMATRIX_3D_HALF_SKYRMION_CRYSTAL_AND_WIGNER_SEITZ_PASTA_EOS_CLOSURE
+      - L7.3.19a_NOGO_UNDAMPED_BSSN_BARE_GHP_SIMPLICIAL_COLLAPSE_WEAK_YUKAWA_MIRROR_GAP_LOSS_AND_UNIMPROVED_WILSON_OA_MAGNETIC_CONTAMINATION_NOGO
+      - L7.3.19_CROSS_SECTOR_WAVEZONE_BSSN_Z4C_SEXTIC_MERGER_COVARIANT_SIMPLICIAL_SPECTRAL_FLOW_4D_CHIRAL_SMG_GPR_AND_TWOLOOP_TM_QED_BOX_UPGRADE_CLOSURE
+  - id: F-13
+    tier: SUPERCOMPUTER_HPC
+    sector: L5_Strong_Electroweak
+    budget: "10^4-10^5 GPU-hrs (64-512 GPUs)"
+    target: "Track_B_P4b_HPC_Spec"
+    summary: "Track B (P4b, Part 2): Full unquenched dynamical-fermion 24^4-32^4 (L_s = 12 Shamir) 4D SU(4)_c HMC on 2D_4^* for < 1% f_PS/Lambda_SU4, chimera T1 spectrum (M_T1/f_EW), (y_t, y_tau), (c_Delta^NP, c_3^NP) Yukawa form factors, chi_top, and the dynamical SU(4)_c confinement scale-anomaly parameters (b_tilde, A_pref) interpolating between U-05's decihertz DECIGO and millihertz LISA+DECIGO GW branches. Narrowed by Pathway D (L5.2.35: WSR1+WSR2 locks g_{rho,4}=pi*sqrt(3) eliminating a_HLS=2, 2-stage Buras locks M_int^hi in [26.91, 31.65] PeV), UV-06 (L8.1.32a_NOGO NG-IV.210a removes xi_chi/sqrt(lambda_chi) from F-13), and ALL 3/3 CPU/Colab precursors: F-13a-1 (L5.2.37 / L5.2.37a_NOGO: continuum SU(4)_c Maris-Tandy & Schwinger-CI DSE + BSE + coupled 3x3 Faddeev chimera-baryon spectrum M_{5_F}/M_{V,4}=1.401, M_{10_F}/M_{V,4}=1.252, M_{3/2^+}/M_{V,4}=1.657, Z_B/F_4^3=0.413 [71.5% RL spread], NG-IV.212a/b), F-13a-2 (L5.2.38 / L5.2.38a_NOGO: quenched 12^4-16^4 SU(4)_c/SO(6) valence Wilson + 5D Furman-Shamir DWF spectroscopy, Drive 1JpnygnZUkMzVDCoZQTduHogskIH1MfUt, SHA-256 da63f593..., sigma_6/sigma_4=1.3353 [+0.15% vs 4/3], f_6/f_4=1.3501 [-0.37% vs MT], M_{V,6}/M_{V,4}=1.0720, M_{5_F}/m_{V,4}=1.8747, M_{10_F}/m_{V,4}=1.8345, M_{3/2^+}/m_{V,4}=1.9363, M_{10_F}/M_{5_F}=0.9724 [Wilson 16^4] vs 0.9698 [Shamir 12^4 L_s=8, 0.26%], 8^4/12^4 Shamir m_res decay 965.5x / 924.2x below Wilson |m_crit|, NG-IV.213a/b), and F-13a-3 (L5.2.39 / L5.2.39a_NOGO: exploratory small-volume 8^4-12^4 dynamical SU(4)_c [N_f^(4)=2 + N_f^(6)=3 SO(6)] n_stout=2 rho=0.08 18-plane Wilson-clover c_SW=1.0 RHMC, Drive 1ehs9GXYon48F-9W05v_PT7MbM-C8SRR5, SHA-256 fbd74656..., ~28sigma sea screening at beta=8.70, scale-matched beta_dyn=8.45, sigma_6/sigma_4=1.3361 [+0.21% vs 4/3], chi_top=1.927e-6 [1.91x quenched], f_6/f_4=1.3442 [-0.17% unq, -0.43% vs F-13a-2], M_{V,6}/M_{V,4}=1.1789, R_{A/V}^{(4)}=1.5401 [1.6212 light-val], M_{5_F}/m_{V,4}=1.9324, M_{10_F}/M_{5_F}=0.9865, heavy-pion m_{P,4}/m_{V,4}=0.9875 near-degenerate M_{10_F}<M_{3/2^+}<M_{5_F}, M_{3/2^+}/M_{10_F}=1.0053, bare Z_B/F_4^3=24.7728, NG-IV.214a/b); all CPU/Colab precursors are complete and only Tier-3 exascale HPC F-13 remains."
+    anchor_nodes:
+      - L5.2.0b_EFT_SPLIT_MULTIPLET_UV_THRESHOLD_AND_ELECTROWEAK_HIGGS_SECTOR_POSTULATE
+      - L5.2.9_OPEN_ALPHA_EM
+      - L5.2.21_SU4_CABIBBO_MARINARI_2D4STAR_MC_OH_DELTAR_ALIGNMENT_FIERZ_PORTAL_AND_3SITE_WSR_DYNAMICAL_EWSB_CLOSURE
+      - L5.2.25_TRUE_MIDPOINT_RICCATI_FEW_RECONCILIATION_AND_COLOR_SINGLET_UP_QUARK_2LOOP_QCD_CLOSURE
+      - L5.2.26_OPEN_CHAIN_STRONG_CP_INVARIANCE_LIGHT_QUARK_RATIO_AND_SPONTANEOUS_COGENESIS_CP_SIGN_CLOSURE
+      - L5.2.27_QUENCHED_4D_SU4_2D4STAR_SYMANZIK_WILSON_FLOW_STRING_TENSION_CHITOP_AND_MESON_SPECTROSCOPY_CLOSURE
+      - L5.2.28_CUSTODIAL_PLR_MCHM5_PARTIAL_COMPOSITENESS_FCNC_BARR_ZEE_EDM_GLOBAL_EWPO_AND_LOW_Q2_WEAK_MIXING_CLOSURE
+      - L5.2.29_COMPOSITE_MCHM5_DAISY_RESUMMED_EW_CROSSOVER_SPHALERON_COGENESIS_PRESERVATION_O3_BOUNCE_AND_LISA_DECIGO_GW_CLOSURE
+      - L5.2.32_TWOLOOP_YUKAWA_NORMALIZATION_BOUNDS_HARMONIC_TOP_PARTNER_CEILING_STABILITY_BRACKET_AND_ALPHA_GE_FACTORIZATION_CLOSURE
+      - L5.2.33_TWOLOOP_2D4STAR_SUNSET_TI_MATCHING_3LOOP_RG_AB_INITIO_MW_AND_RICCATI_ALPHA_GEW_CLOSURE
+      - L5.2.35_EXACT_BURAS_FIERZ_PENGUIN_EIGENVECTOR_WSR_AXIAL_BOOTSTRAP_3SITE_CAUCHY_RESIDUE_SU4_DSE_AND_2D4STAR_CHARACTER_MF_CLOSURE
+      - L5.2.37_CONTINUUM_SU4_RL_DSE_MARIS_TANDY_CI_MESON_DIQUARK_BSE_AND_COUPLED_3X3_FADDEEV_CHIMERA_BARYON_CLOSURE
+      - L5.2.38_VALENCE_12_TO_16_SU4_SO6_LATTICE_MESON_CHIMERA_BARYON_AND_5D_SHAMIR_DWF_CLOSURE
+      - L5.2.39_DYNAMICAL_8_TO_12_SU4_SO6_STOUT_CLOVER_RHMC_UNQUENCHING_AND_SPECTROSCOPY_CLOSURE
+      - L8.1.22_FRUSTRATED_PI_FOUR_FORM_GROUND_STATE_KUBO_CLUSTER_DECOHERENCE_AND_DELTA_R_HARVEY_TURNER_COGENESIS_CLOSURE
+      - L8.1.32_CHI_CRYSTALLIZATION_WEAK_QUARTIC_PALATINI_BOUNDARY_AND_SIX_SECTOR_AMY_LPM_KINETIC_BARYOGENESIS_CLOSURE
+  - id: F-14
+    tier: SUPERCOMPUTER_HPC
+    sector: L3_Solitons
+    budget: "10^5+ GPU-hrs (128-512 GPUs)"
+    target: "Lattice_QCD_QED_HPC_Spec"
+    summary: "Physical-pion-mass unquenched 4D dynamical Lattice QCD+QED (SU(3)_c + u,d,s,c) on 2D_4^*/T_Kel x Z_T for F_pi/Lambda_QCD, m_p/Lambda_QCD (Route II Cavendish G), L_3 = -3 L_2 cancellation, sub-percent HVP + HLbL, Track-2 U-02b (nonperturbative U(1)_A eta-eta' topological susceptibility, chiral anomaly pi^0 -> gamma gamma, and B_had = (1/3) Tr_3(B-L) equivalence), U-03b (ab-initio 3-nucleon forces V_NNN and nuclear matter saturation), and retirement of L6.4.13 (U-04) empirical nucleon charge-radius (r_p, r_d) and nuclear-polarizability TPE calibrations."
+    anchor_nodes:
+      - L3.2.0_EFT
+      - L3.2.10_CHIRAL_QUARK_WZW_DIMENSIONLESS_SKYRME_RATIOS_AND_DERRICK_DTERM_SCALE_INVARIANCE
+      - L1.1.11_SEELEY_DEWITT_GOLDSTONE_FSI_PITCH_AND_DUAL_BELTRAMI_IMPEDANCE_RECONCILIATION
+      - L6.4.10_SKYRME_KSRF_HLS_DISPERSIVE_HVP_HLBL_AND_4LOOP_QED_EFT_CLOSURE
+      - L6.4.13_CORE_REGULAR_DIRAC_COULOMB_KAMCHATNOV_HOPF_EXOTIC_ATOMS_CLOSED_SHELL_DHF_AND_SUPERCRITICAL_Z173_DIVING_CLOSURE
+      - L7.3.22_QUENCHED_SU3_THERMAL_DECONFINEMENT_NATIVE_2D4STAR_TKEL_Z3_CENTER_TRANSITION_AND_QHC_CFL_CROSSOVER_CLOSURE
+      - L3.2.11_QUENCHED_SU3_CORNELL_STATIC_POTENTIAL_NATIVE_2D4STAR_TKEL_CONFINEMENT_BREIT_FERMI_QUARKONIA_AND_2LOOP_DGLAP_PDF_CLOSURE
+      - L6.9.2_OPEN_2LOOP_QED
+  - id: F-15
+    tier: SUPERCOMPUTER_HPC
+    sector: L7_UV_StrongField
+    budget: "10^4+ GPU-hrs (64-256 GPUs)"
+    target: "AMR_GRMHD_Echo_HPC_Spec"
+    summary: "Multi-level AMR (256^3+) 3+1D GRMHD/BSSN binary collapse into nonlinear Voronoi disphenoid + KMS stretched-horizon ringdown echo templates for 3G CE+ET."
+    anchor_nodes:
+      - L7.3.8_MICROSCOPIC_3D_VORONOI_DISPHENOID_SPIN2_REFLECTIVITY_COMPLEX_KERR_QNM_AND_ARBITRARY_N_PAGE_TURNOVER
+      - L7.3.9_OPEN_LOVE_3D
+      - L7.3.10_TM1_BEVEL_OCTANT_CP_SUM_RULE_MCHM5_MUON_DIPOLE_DECOUPLING_CAUSAL_L6_TOV_SCALING_AND_KERR_DISPHENOID_ECHO_CLOSURE
+      - L7.3.14_FOUR_REGULATOR_OS_AND_REDHEFFER_KMS_VORONOI_ECHO_CAVITY_CLOSURE
+nodes: []

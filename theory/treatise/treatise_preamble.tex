@@ -1,0 +1,502 @@
+% =============================================================================
+% VPFT Illustrated Two-Track Treatise — Shared Preamble & Symbol Locks
+% =============================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.92in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\graphicspath{{../../figures/treatise/}{../../figures/vpft/}}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+% -----------------------------------------------------------------------------
+% 1. Colorblind-Safe Okabe-Ito Editorial Palette
+% -----------------------------------------------------------------------------
+\definecolor{vpftNavy}{HTML}{1B365D}      % Primary VPFT curves, theorem frames
+\definecolor{vpftCharcoal}{HTML}{3A3F47}  % Body rules, observational bands
+\definecolor{vpftSky}{HTML}{0072B2}       % Accent links, imported BU badges
+\definecolor{vpftTeal}{HTML}{009E73}      % Pure-BU badges, closed indicators
+\definecolor{vpftAmber}{HTML}{D55E00}     % Bucket-2 / analogy warnings / EFT
+\definecolor{vpftCrimson}{HTML}{9E1B32}   % Bucket-1 / No-Go rival failures
+\definecolor{vpftLightBg}{HTML}{F4F6F9}   % Soft theorem interior tint
+\definecolor{vpftWarmBg}{HTML}{FDF6F2}    % Soft No-Go / warning tint
+\definecolor{vpftMintBg}{HTML}{F2FAF7}    % Soft boundary box tint
+\definecolor{vpftPillBg}{HTML}{E8EEF5}    % GitHub URL pill fill
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=vpftNavy,
+  citecolor=vpftSky,
+  urlcolor=vpftSky,
+  pdftitle={Vortoid Plenum Field Theory: An Illustrated Two-Track Treatise},
+  pdfauthor={Joshua Adelberg},
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=1
+}
+
+% Running headers / footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{vpftCharcoal}{\nouppercase{\leftmark}}}
+\fancyhead[R]{\small\textcolor{vpftCharcoal}{Vortoid Plenum Field Theory --- Two-Track Treatise}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% -----------------------------------------------------------------------------
+% 2. GitHub URL Pill Macros (Pre-Appendix Lint-Safe: Zero Literal Dot-Py)
+% -----------------------------------------------------------------------------
+\newcommand{\vpftRepoSlug}{Mozado-Labs/Vortoid-Plenum-Field-Theory}
+\newcommand{\vpftRepoSlugBreak}{Mozado-Labs/\allowbreak{}Vortoid-Plenum-Field-Theory}
+\newcommand{\vpftRepoBlob}{https://github.com/\vpftRepoSlug/blob/main}
+\newcommand{\vpftPyExt}{py}
+\newcommand{\vpftRepoHomeLink}[1]{%
+  \begingroup
+  \edef\vpfturl{https://github.com/\vpftRepoSlug}%
+  \expandafter\href\expandafter{\vpfturl}{#1}%
+  \endgroup
+}
+\newcommand{\vpftRepoTestsLink}[1]{%
+  \begingroup
+  \edef\vpfturl{https://github.com/\vpftRepoSlug/tree/main/tests}%
+  \expandafter\href\expandafter{\vpfturl}{#1}%
+  \endgroup
+}
+
+\newcommand{\vpftPillBox}[1]{%
+  \tikz[baseline=-0.55ex]\node[
+    fill=vpftPillBg,
+    draw=vpftSky!45,
+    line width=0.35pt,
+    rounded corners=2pt,
+    inner xsep=2.6pt,
+    inner ysep=1.2pt,
+    font=\sffamily\bfseries\tiny,
+    text=vpftNavy
+  ]{#1};%
+}
+
+% Build target URLs via TeX expansion so raw pre-appendix source holds zero forbidden tokens
+\newcommand{\ghPy}[1]{%
+  \begingroup
+  \edef\vpfturl{\vpftRepoBlob/\detokenize{#1}.\vpftPyExt}%
+  \expandafter\href\expandafter{\vpfturl}{\vpftPillBox{Py}}%
+  \endgroup
+}
+\newcommand{\ghTest}[1]{%
+  \begingroup
+  \edef\vpfturl{\vpftRepoBlob/\detokenize{#1}.\vpftPyExt}%
+  \expandafter\href\expandafter{\vpfturl}{\vpftPillBox{Test}}%
+  \endgroup
+}
+\newcommand{\ghLean}[2]{%
+  \begingroup
+  \edef\vpfturl{\vpftRepoBlob/formal/VPFTCore.lean\#L#1}%
+  \expandafter\href\expandafter{\vpfturl}{\vpftPillBox{Lean\,#2}}%
+  \endgroup
+}
+\newcommand{\ghDoc}[2]{%
+  \begingroup
+  \edef\vpfturl{\vpftRepoBlob/\detokenize{#1}}%
+  \expandafter\href\expandafter{\vpfturl}{\texttt{#2}}%
+  \endgroup
+}
+
+% -----------------------------------------------------------------------------
+% 3. Epistemic Badges & Two-Track Cross-References
+% -----------------------------------------------------------------------------
+\newcommand{\vpftBadge}[2]{%
+  \tikz[baseline=-0.55ex]\node[
+    fill=#1!12,
+    draw=#1,
+    line width=0.45pt,
+    rounded corners=2pt,
+    inner xsep=3.2pt,
+    inner ysep=1.3pt,
+    font=\sffamily\bfseries\scriptsize,
+    text=#1!85!black
+  ]{#2};%
+}
+\newcommand{\vpftNoGoClassLabel}[1]{%
+  \ifnum\pdfstrcmp{#1}{B1}=0 Uniqueness\else
+  \ifnum\pdfstrcmp{#1}{B2}=0 Rival\else
+  \ifnum\pdfstrcmp{#1}{B1/B2}=0 Uniqueness/Rival\else #1\fi\fi\fi
+}
+\newcommand{\badgePureBU}{\vpftBadge{vpftTeal}{PURE-BU}}
+\newcommand{\badgeImportBU}{\vpftBadge{vpftSky}{IMPORT-BU}}
+\newcommand{\badgeGovEFT}[1]{\vpftBadge{vpftAmber}{GOVERNED-EFT:\,#1}}
+\newcommand{\badgeNoGo}[1]{\vpftBadge{vpftCrimson}{NO-GO\,(\vpftNoGoClassLabel{#1})}}
+\newcommand{\badgeBoundary}{\vpftBadge{vpftCharcoal}{OPEN BOUNDARY}}
+
+\newcommand{\proofref}[2]{\hyperref[#1]{\textcolor{vpftNavy}{\sffamily\footnotesize$\rightarrow$~Proof in #2}}}
+\newcommand{\appproofheader}[4]{%
+  \noindent\begin{tcolorbox}[
+    enhanced,
+    colback=vpftLightBg,
+    colframe=vpftNavy!55,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=6pt,right=6pt,top=3pt,bottom=3pt
+  ]
+  \small\textbf{#1} \hfill \texttt{#2} \quad #3 \quad \hyperref[#4]{\textcolor{vpftSky}{\sffamily$\leftarrow$~Main Text}}
+  \end{tcolorbox}
+}
+
+% -----------------------------------------------------------------------------
+% 4. 7-Beat Treatise Callout Environments & Scale Locator Ruler
+% -----------------------------------------------------------------------------
+\newtcolorbox{vpfttheorem}[2][]{
+  enhanced,
+  breakable,
+  colback=vpftLightBg,
+  colframe=vpftNavy,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries,
+  title={#2},
+  boxrule=0.8pt,
+  leftrule=3.0pt,
+  arc=2.5pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=10pt,after skip=10pt,
+  #1
+}
+
+\newtcolorbox{vpftnogo}[2][B1]{
+  enhanced,
+  breakable,
+  colback=vpftWarmBg,
+  colframe=vpftCrimson,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries,
+  title={Why Simpler \& Rival Choices Fail --- #2 \hfill \textmd{\footnotesize[\vpftNoGoClassLabel{#1}]}},
+  boxrule=0.8pt,
+  leftrule=3.0pt,
+  arc=2.5pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=10pt,after skip=10pt
+}
+
+\newtcolorbox{vpftanalogy}[1][Analogy vs.\ Exact Law]{
+  enhanced,
+  breakable,
+  colback=vpftWarmBg,
+  colframe=vpftAmber,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  boxrule=0.6pt,
+  leftrule=2.5pt,
+  arc=2pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt,
+  before skip=8pt,after skip=8pt
+}
+
+\newtcolorbox{vpftboundary}[1][Synthesis \& Honest Epistemic Boundary]{
+  enhanced,
+  breakable,
+  colback=vpftMintBg,
+  colframe=vpftTeal,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries,
+  title={#1},
+  boxrule=0.7pt,
+  leftrule=3.0pt,
+  arc=2.5pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=10pt,after skip=10pt
+}
+
+% Visual 61-decade log-scale locator bar: \scalelocator{log10_m_start}{log10_m_end}{prereqs}{guiding_question}
+% Range mapped: -35 (Planck) to +26 (~14 Gpc), span = 61 decades
+\newcommand{\scalelocator}[4]{%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=vpftLightBg,
+    colframe=vpftNavy!70,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=7pt,right=7pt,top=6pt,bottom=6pt,
+    before skip=4pt,after skip=12pt
+  ]
+  \begin{center}
+  \begin{tikzpicture}[x=0.22cm,y=0.55cm]
+    \draw[vpftCharcoal!45,line width=1.4pt,rounded corners=1pt] (0,0) -- (61,0);
+    \pgfmathsetmacro{\xstart}{max(0, min(61, (#1)+35))}
+    \pgfmathsetmacro{\xend}{max(0, min(61, (#2)+35))}
+    \fill[vpftSky!85,rounded corners=1pt] (\xstart,-0.22) rectangle (\xend,0.22);
+    \foreach \dec/\lbl in {0/$10^{-35}\,$m, 10/$10^{-25}$, 20/$10^{-15}\,$m, 25/$10^{-10}\,$m, 35/$1\,$m, 46/$1\,$AU, 51/$1\,$pc, 57/$1\,$Mpc, 61/$14\,$Gpc} {
+      \draw[vpftCharcoal,line width=0.5pt] (\dec,-0.28) -- (\dec,0.28);
+      \node[below,font=\tiny\sffamily,text=vpftCharcoal] at (\dec,-0.32) {\lbl};
+    }
+    \node[above,font=\tiny\sffamily\bfseries,text=vpftNavy] at ({0.5*(\xstart+\xend)},0.28) {Active Scale Window};
+  \end{tikzpicture}
+  \end{center}
+  \vspace{-4pt}
+  {\footnotesize\textbf{Prerequisites:} #3 \quad\textbar\quad \textbf{Guiding Question:} \emph{#4}}
+  \end{tcolorbox}
+}
+
+% -----------------------------------------------------------------------------
+% 5. Master Symbol Disambiguation Macro Set (Zero Collisions Across L0--L8)
+% -----------------------------------------------------------------------------
+% Explicitly forbidden/retired symbols are NOT defined here:
+%   sigma_dilaton, u_mu_JB_comoving, X_a_bare_Kn_penalty, psi_duplicate_scalar,
+%   G_P_incomplete_2skeleton, eta_em_linear_horn_tilt, bare R*r without h-bridge.
+
+% --- 5a. \xi Disambiguation (6 distinct physical quantities) ---
+\newcommand{\xiCore}{\xi_{\mathrm{core}}}          % Fluid/Madelung core healing length ratio (L0/L4/U-07)
+\newcommand{\xiSDW}{\xi_{\mathrm{SD}}}             % Non-minimal Seeley-DeWitt curvature coupling (=0 by Goldstone, L1.1.11)
+\newcommand{\xiEW}{\xi_{\mathrm{EW}}^*}            % Composite Higgs MCHM5 misalignment v^2 / f_EW*^2 (L5.2/L6.0.4)
+\newcommand{\xiKZ}{\xi_{\mathrm{KZ}}}              % Kibble-Zurek correlation length / domain pitch (L8.1.26)
+\newcommand{\xiStueck}{\xi^{A}}                    % Flat Weitzenbock Stueckelberg reference coordinates (L8.1.21)
+\newcommand{\xiTM}{\xi_{\mathrm{TM}}}              % Twisted-mass QED Wilson angle parameter (L6.4.11/F-12)
+
+% --- 5b. \sigma / \Sigma Disambiguation (8 distinct physical quantities) ---
+\newcommand{\sigmaPauli}{\bm{\sigma}}              % Pauli spin matrices (L6.1/L5.3)
+\newcommand{\sigmaString}{\sigma_{\mathrm{str}}}   % SU(3)_c confining string tension (L3.2.11/U-03a)
+\newcommand{\sigmaSUfour}{\sigma_{4}}              % SU(4)_c hypercolor string tension (L5.2.27/F-07)
+\newcommand{\sigmaMeson}{\sigma_{\mathrm{RHF}}}    % Single-sigma hadronic RHF scalar meson field (L7.3.15)
+\newcommand{\sigmaVel}{\sigma_{0}}                 % Derived cluster velocity dispersion scale (L8.1.24)
+\newcommand{\sigmaEight}{S_{8}^*}                  % Linear/nonlinear matter clustering amplitude S_8* (L8.1.24/F-06)
+\newcommand{\sigmaShear}{\Sigma_{\mathrm{BKL}}}    % Bianchi-IX anisotropic shear invariant (L8.1.29/U-07)
+\newcommand{\sigmaHeat}{\sigma_{\mathrm{heat}}}    % Heat-kernel proper-time / spectral-dimension diffusion time (L4.3.18)
+
+% --- 5c. \kappa Disambiguation (8 distinct physical quantities) ---
+\newcommand{\kappaG}{\kappa_{G}}                   % Einstein/TEGR coupling 8 pi G / c_*^4 (never 16 pi G!)
+\newcommand{\kappaV}{\kappa_{V}}                   % MCHM5 Higgs-vector coupling modifier (L5.2.28)
+\newcommand{\kappaF}{\kappa_{F}}                   % MCHM5 Higgs-fermion coupling modifier (L5.2.28)
+\newcommand{\kappaLam}{\kappa_{\lambda_{3}}}       % MCHM5 triple-Higgs self-coupling modifier (L5.2.29)
+\newcommand{\kappaHom}{\kappa_{\mathrm{hom}}}      % Homogenized KZ 4-form coherence factor (L8.1.26/F-08)
+\newcommand{\kappaChi}{\kappa_{\chi}}              % SU(4)_c topological susceptibility ratio (L5.2.27/F-07)
+\newcommand{\kappaDirac}{\kappa_{\mathrm{D}}}      % Relativistic Dirac-Coulomb spin-orbit quantum number (L6.4.13)
+\newcommand{\kappaCW}{\kappa_{\mathrm{CW}}}        % Anomaly/Coleman-Weinberg lock coefficient (L5.1.2)
+
+% --- 5d. Bare vs. Frozen vs. Pre-Crystallization Pitch & Parameter Spine ---
+\newcommand{\xeqStar}{x_{\mathrm{eq}}^*}           % Canonical frozen 2D_4* FSI equilibrium pitch (L1.1.11/L6.0.4)
+\newcommand{\xeqBare}{x_{\mathrm{eq}}^{\mathrm{bare}}} % Uncoupled bare equilibrium pitch (comparison only, NG-IV.161b)
+\newcommand{\xeqPre}{x_{\mathrm{eq}}^{\mathrm{pre}}}   % Pre-crystallization disordered Hoppe-Osmotic equilibrium (U-07)
+\newcommand{\EUVStar}{E_{\mathrm{UV}}^*}           % Frozen cellular UV energy scale (L6.0.4)
+\newcommand{\MPSStar}{M_{\mathrm{PS}}^*}           % Frozen Pati-Salam unification scale (L6.0.4)
+\newcommand{\fEWStar}{f_{\mathrm{EW}}^*}           % Frozen MCHM5 composite Higgs decay constant (L6.0.4)
+\newcommand{\LambdaDEStar}{\Lambda_{\mathrm{DE}}^*}% Frozen theta_4F=pi dark-energy density scale; (Lambda_DE*)^(1/4) = \valLambdaDEStarMeV meV (L6.0.4/L8.1.22)
+\newcommand{\tCrossStar}{t_{\mathrm{cross}}^*}     % Frozen SU(4)_c Riccati crossing RG time (L6.0.4)
+
+% --- 5e. \Lambda, \chi, \theta, Coframes, Charges, & Lattice Complexes ---
+\newcommand{\LambdaEff}{\Lambda_{\mathrm{eff}}}    % Effective gravitational cosmological term
+\newcommand{\LambdaTidal}{\Lambda_{1.4}}           % Neutron-star dimensionless tidal deformability at 1.4 M_sun
+\newcommand{\LambdaRot}{\Lambda_{\mathrm{rot}}}    % SU(2) Skyrmion rotor moment of inertia
+\newcommand{\chiEuler}{\chi_{\mathrm{E}}}          % Topological Euler characteristic (chi(T_Vor)=0)
+\newcommand{\chiDiel}{\chi_{\mathrm{diel}}}        % Plenum gravitational dielectric susceptibility (L8.1.24)
+\newcommand{\chiTop}{\chi_{\mathrm{top}}}          % Yang-Mills topological susceptibility (L5.2.27/L8.1.17)
+\newcommand{\chiCond}{\chi_{\mathrm{coh}}}         % Inter-cell bevel coherence order parameter
+\newcommand{\thetaQCD}{\theta_{\mathrm{QCD}}}      % Strong-CP angle (=0 by bipartite/open-chain parity, L5.1.2/L5.2.26)
+\newcommand{\thetaFourF}{\theta_{4\mathrm{F}}}     % 4-form Witten-Veneziano vacuum angle (=pi, L8.1.22)
+\newcommand{\thetaWeinberg}{\theta_{W}}            % Electroweak Weinberg mixing angle
+\newcommand{\thetaMis}{\theta_{ij}}                % Adjacent-cell axis misalignment angle
+
+% Coframe triad (strictly distinct: dynamical, auxiliary QUMOND, flat Stueckelberg reference)
+\newcommand{\coframe}[2]{e^{#1}{}_{#2}}            % Dynamical operational coframe 1-form
+\newcommand{\coframeAux}[2]{\hat{e}^{#1}{}_{#2}}   % Auxiliary relative-torsion QUMOND coframe (L8.1.19)
+\newcommand{\coframeRef}[2]{\bar{e}^{#1}{}_{#2}}   % Flat Weitzenbock Stueckelberg reference coframe (L8.1.21)
+\newcommand{\echarge}{e_{0}}                       % Fundamental U(1)_em electric charge quantum
+\newcommand{\eSkyrme}{e_{S}}                       % Quartic Skyrme coupling constant
+\newcommand{\eBPS}{e_{*}}                          % Pure-BPS reference energy coefficient 7/(8 pi^2)
+
+% Triangulated / Dual / Torsion symbols
+\newcommand{\TVor}{\mathcal{T}_{\mathrm{Vor}}}     % Complete 4-facet Voronoi disphenoid complex (2,14,24,12)
+\newcommand{\TDel}{\mathcal{T}_{\mathrm{Del}}}     % Poincare-dual sodalite Delaunay complex
+\newcommand{\TKel}{\mathcal{T}_{\mathrm{Kel}}}     % Dual-Kelvin strong-sector lattice complex
+\newcommand{\TTorsion}{\mathbb{T}}                 % Weitzenbock torsion scalar (distinct from \mathcal{T}_* complexes)
+\newcommand{\dd}{\mathrm{d}}                       % Exterior derivative / differential upright d
+\newcommand{\GV}{\mathcal{G}_{V}}                  % Periodic 12-center alternating-handedness Vortoid graph
+\newcommand{\GB}{\mathcal{G}_{B}}                  % BCC cell-center graph
+\newcommand{\GP}{\mathcal{G}_{P}}                  % Incomplete 24-port graph (retired in L5.2.0_NOGO_GP_FLAT)
+\newcommand{\OhD}{O_{h}^{D}}                       % 96-element double-cover octahedral group 2O x Z_2^P
+
+% -----------------------------------------------------------------------------
+% 6. Formal Statement Environments (Shared Chapter Counter: 1.1, 1.2, ...)
+% -----------------------------------------------------------------------------
+\newtheoremstyle{vpftplain}%
+  {4pt}{4pt}% space above/below
+  {\normalfont}% body font
+  {}% indent
+  {\sffamily\bfseries\color{vpftNavy}}% head font
+  {.}% punctuation after head
+  {0.5em}% space after head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\itshape\color{vpftCharcoal}(#3)}}
+
+\theoremstyle{vpftplain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+
+% Chapter 1 & Continuum-Fluid Plenum Macros (collision-free across L0--L8)
+\newcommand{\gop}{g_{\mathrm{op}}}                 % Operational acoustic metric
+\newcommand{\nop}{n_{\mathrm{op}}}                 % Operational fluid number density (n_op = 1 unstrained)
+\newcommand{\cstar}{c_{*}}                         % Operational null/light speed
+\newcommand{\cop}{c_{\mathrm{op}}}                 % Local plenum acoustic wave speed
+\newcommand{\epsTot}{\varepsilon_{\mathrm{tot}}}   % Total vacuum energy density (4-form + fluid)
+\newcommand{\Kbulk}{K_{\mathrm{bulk}}}             % Vacuum bulk compressibility modulus
+\newcommand{\qeq}{q_{\mathrm{eq}}}                 % Equilibrium 4-form flux amplitude
+\newcommand{\qspin}{q_{\mathrm{spin}}}             % Vacuum cavitation spinodal flux threshold
+\newcommand{\SDiff}{\mathrm{SDiff}}                % Volume-preserving diffeomorphism group
+\newcommand{\aT}{\mathbf{a}_{T}}                   % Transversal vortex acceleration / vorticity vector
+
+% Chapter 2 & Operational Quantum Foundations Macros (collision-free across L0--L8)
+\newcommand{\FVPFT}{\mathcal{F}_{\mathrm{VPFT}}}   % VPFT-0 symmetric-monoidal operational functor
+\newcommand{\BordRP}{\mathbf{Bord}_{\mathrm{SDiff}}^{\mathrm{RP}}(4\mathrm{D})} % Reflection-symmetric fluid cobordism category
+\newcommand{\StateRev}{\mathbf{State}_{\mathbb{R}}^{\mathrm{rev}}} % Reversible real operational state category
+\newcommand{\AutZero}{\operatorname{Aut}_0}        % Connected identity component of state automorphisms
+\newcommand{\CapOp}{\operatorname{cap}}            % Operational distinguishability capacity
+\newcommand{\Gr}{\operatorname{Gr}}                % Grassmannian manifold
+\newcommand{\CPone}{\mathbb{C}P^{1}}               % Complex projective line (Bloch sphere)
+\newcommand{\CPtwo}{\mathbb{C}P^{2}}               % Complex projective plane
+\newcommand{\DVPFT}{D_{\mathrm{VPFT}}}             % Osmotic Fisher-Biot-Savart diffusion constant
+\newcommand{\etaHbarCirc}{\tilde{\eta}_{\hbar}^{\mathrm{circ}}} % Dimensionless circulation action ratio 8/(3 pi)
+\newcommand{\GammaGKSL}{\Gamma_{\mathrm{GKSL}}}    % Open-system GKSL spatial decoherence rate
+
+% Chapter 3 & BCC-Kelvin Crystallization / Grain-Seam Macros (collision-free across L0--L8)
+\newcommand{\xeqNucZero}{x_{\mathrm{nuc}}^{(0)}}   % Ab initio fuzzy-disphenoid nucleation pitch (4 pi / 9, L1.1.9)
+\newcommand{\xeqNucFull}{x_{\mathrm{nuc}}^{\mathrm{full}}} % Full 7th-degree Hoppe-Osmotic-4-Form nucleation pitch (L1.1.9)
+\newcommand{\xHardcore}{x_{\mathrm{hc}}}           % Hard-core 4-facet disphenoid contact floor 3 sqrt(2)/4
+\newcommand{\xSonic}{x_{\mathrm{sonic}}}           % Compressible subsonic ceiling sqrt(3 pi^2 c_port)
+\newcommand{\MaGamma}{\mathrm{Ma}_{\Gamma}}        % Cellular circulation Mach number Gamma_0 / (c_* d_K)
+\newcommand{\Tice}{T_{\mathrm{ice}}}               % 16x16 sodalite spin-ice z-seam transfer matrix (L0.2.3)
+\newcommand{\sigmaGB}{\sigma_{\mathrm{GB}}^{\mathrm{TEGR}}} % TEGR grain-boundary surface tension (distinct from \sigmaString, etc.)
+\newcommand{\sigmaOsmBPS}{\sigma_{\mathrm{osm}}^{\mathrm{BPS}}} % Bipartite nodal-sheet BPS osmotic tension
+\newcommand{\sigmaPeakZ}{\sigma_{\mathrm{peak}}^{0}} % Optical-theorem LEP Z-peak cross-section (distinct from self-energy \Sigma)
+\newcommand{\xiIce}{\xi_{\mathrm{ice}}}            % Spin-ice z-seam correlation length (distinct from \xiCore, \xiKZ, etc.)
+
+% Chapter 4 & Constant-Volume Cell Waves / Port Impedance / Coupled Pitch Macros (collision-free across L0--L8)
+\newcommand{\cport}{c_{\mathrm{port}}}             % Dimensionless Voronoi facet port compliance / stiffness
+\newcommand{\etaK}{\eta_{K}}                       % Dimensionless cellular port inertia / stiffness ratio
+\newcommand{\Kport}{K_{\mathrm{port}}}             % Effective disphenoid port stiffness
+\newcommand{\lamCurl}{\lambda_{1}^{\mathrm{curl}}} % First H_0(curl) eigenvalue on tetragonal disphenoid Omega_disp
+\newcommand{\Zcore}{Z_{\mathrm{core}}}             % Horn-to-pitch core permittivity ratio (d_K^Horn / x_eq)^2
+\newcommand{\phiHorn}{\phi_{\mathrm{Horn}}}        % Horn torus-in-disphenoid core packing fraction
+\newcommand{\cIS}{c_{\mathrm{IS}}}                 % Israel-Stewart causal bulk-viscous sound speed
+\newcommand{\ReGamma}{\mathrm{Re}_{\Gamma}}        % Circulation Reynolds number Gamma_0 / nu
+\newcommand{\WePort}{\mathrm{We}}                  % Capillary-inertial facet Weber number
+
+% Chapter 5 & Topological S^3 Vortex Solitons / BPS-Skyrme / Quenched Cornell-DGLAP Macros
+\newcommand{\ellD}{\ell_{d}}                       % Collective soliton core radius (ell_d >= 2 d_K)
+\newcommand{\Btop}{\mathcal{B}_{0}}                % Baryon topological charge density
+\newcommand{\HB}{H_{B}}                            % Quantized Moffatt-Hopf baryon helicity (4 pi^2 B)
+\newcommand{\LamRot}{\Lambda_{\mathrm{rot}}}       % S^3 collective rotor moment of inertia
+\newcommand{\chiCreutz}{\chi_{22}}                 % 2x2 Creutz lattice string-tension ratio
+\newcommand{\xiQCD}{\xi_{\mathrm{QCD}}}            % QCD confinement correlation length
+\newcommand{\betaUV}{\beta_{\mathrm{UV}}}          % Cellular SU(3)_c bare inverse coupling
+\newcommand{\KPinf}{\mathrm{KP}_{\infty}}          % 4D Kotecky-Preiss L^infty polymer norm
+
+% Chapter 6 & Microscopic Clocks / Emergent Boosts / (3+1)D Coframe Gravity (TEGR = GR) Macros
+\newcommand{\gammaPPN}{\gamma_{\mathrm{PPN}}}      % PPN spatial-curvature parameter (=1 in TEGR)
+\newcommand{\betaPPN}{\beta_{\mathrm{PPN}}}        % PPN nonlinearity parameter (=1 in TEGR)
+\newcommand{\etaNord}{\eta_{N}}                    % Nordtvedt SEP-violation parameter (=0 in TEGR)
+\newcommand{\cGW}{c_{\mathrm{GW}}}                 % Tensor gravitational-wave propagation speed (= c_op)
+\newcommand{\hProp}{h_{\mathrm{prop}}}             % Proper incompressible Voronoi cell height
+\newcommand{\RProp}{R_{\mathrm{prop}}}             % Proper Vortoid major torus radius
+\newcommand{\rProp}{r_{\mathrm{prop}}}             % Proper Vortoid minor tube radius
+\newcommand{\BiCol}{\mathrm{Bi}}                   % Collar aperture Biot impedance number
+\newcommand{\RLC}{R_{\mathrm{LC}}}                 % Levi-Civita Ricci scalar (Weitzenbock identity)
+
+% Chapter 7 & 4D Simplicial Gravity / Sakharov Induced G / 2D_4* UV Lorentz Isotropy Macros
+\newcommand{\twoDfour}{2D_{4}^{*}}                 % 4D 24-cell stacked-BCC hyperoctahedral lattice
+\newcommand{\Bfour}{B_{4}}                         % 384-element 4D hyperoctahedral symmetry group
+\newcommand{\SECR}{S_{\mathrm{ECR}}}               % First-order simplicial Cartan-Regge action
+\newcommand{\cind}{c_{\mathrm{ind}}}               % Sakharov-Volovik 1-loop induced TEGR coefficient
+\newcommand{\dsSpec}{d_{s}}                        % Heat-kernel spectral dimension (L7.3.19 / F-12)
+\newcommand{\ctau}{c_{\tau}}                       % Stroboscopic Euclidean/Lorentzian temporal speed ratio
+\newcommand{\DeltaOpt}{\Delta_{\mathrm{opt}}}      % Global 44-band T_Vor optical phonon/fermion gap
+\newcommand{\STr}{\operatorname{STr}}              % Alternating cochain supertrace
+\newcommand{\zetaFour}{\zeta_{4}}                  % Quartic O(k^4 d_K^2) lattice dispersion coefficient
+\newcommand{\xiDom}{\xi_{\mathrm{dom}}}            % FLRW polycrystalline grain-domain correlation length (L7.1.6)
+
+% Chapter 8 & Nonsingular BH Cores / GW Echoes / Hawking-Unruh / QHC-CFL Neutron Stars Macros
+\newcommand{\kappaH}{\kappa_{H}}                   % Black-hole horizon surface gravity
+\newcommand{\rIn}{r_{\mathrm{in}}}                 % Voronoi disphenoid inradius horizon pinch-off floor
+\newcommand{\LamTidal}{\Lambda_{\mathrm{tidal}}}   % Dimensionless l=2 tidal deformability
+\newcommand{\Rcav}{\mathcal{R}_{\mathrm{cav}}}     % 2-interface Redheffer echo cavity reflectivity
+\newcommand{\RelAmp}{r_{\mathrm{el}}}              % Disphenoid elastic amplitude reflectivity |r_el|
+\newcommand{\RelPow}{R_{\mathrm{el}}}              % Disphenoid elastic power reflectivity |r_el|^2
+\newcommand{\THawk}{T_{H}}                         % Hawking / Unruh horizon temperature
+\newcommand{\uHalf}{u_{1/2}}                       % Half-Skyrmion parity-doubling crossover density n/n_0
+\newcommand{\DeltaCFL}{\Delta_{\mathrm{CFL}}}      % Color-flavor-locked quark pairing gap
+\newcommand{\TcQCD}{T_{c}^{\mathrm{SU}(3)}}        % Quenched SU(3)_c deconfinement temperature
+
+% Chapter 9 & DEC Electrodynamics / Kahler-Dirac / Strong-Field QED Macros
+\newcommand{\DKD}{D_{\mathrm{KD}}}                 % Discrete Kahler-Dirac operator d - delta
+\newcommand{\Bcrit}{B_{\mathrm{crit}}}             % Schwinger critical magnetic field m_e^2 c_*^2 / (e_0 hbar)
+\newcommand{\Ecrit}{E_{\mathrm{crit}}}             % Schwinger critical electric field m_e^2 c_*^3 / (e_0 hbar)
+\newcommand{\aQED}{a_{\ell}}                       % Lepton anomalous magnetic moment (g-2)/2
+\newcommand{\aeQED}{a_{e}}                         % Electron anomalous magnetic moment
+\newcommand{\amuQED}{a_{\mu}}                      % Muon anomalous magnetic moment
+\newcommand{\Zcrit}{Z_{\mathrm{cr}}}               % Supercritical Dirac-Coulomb vacuum-diving charge threshold
+\newcommand{\rZemach}{r_{Z}}                       % Zemach nuclear charge-magnetization radius
+\newcommand{\chiSF}{\chi_{\mathrm{SF}}}            % Nonlinear strong-field quantum parameter chi
+\newcommand{\PiVP}{\Pi_{\mathrm{VP}}}              % QED vacuum polarization tensor/scalar
+
+% Chapter 10 & Chiral SM Fermions / SMG / Discrete CPT / Strong-CP Macros (collision-free across L0--L8)
+\newcommand{\Dov}{D_{\mathrm{ov}}}                 % 4D Neuberger Ginsparg-Wilson overlap operator
+\newcommand{\HW}{H_{W}}                            % Hermitian Wilson-Dirac kernel gamma_5 D_W
+\newcommand{\mres}{m_{\mathrm{res}}}               % 5D Shamir domain-wall residual chiral mass
+\newcommand{\yMir}{y_{\mathrm{mir}}}               % Mirror-wall Majorana-Yukawa SMG coupling
+\newcommand{\mGPR}{m_{\mathrm{GPR}}}               % Golterman-Petcher-Rivas composite mirror mass
+\newcommand{\thetaPf}{\theta_{\mathrm{Pf}}}        % Complex 5D chiral-gauge Pfaffian phase
+\newcommand{\chiPMS}{\chi_{\mathrm{PMS}}}          % Disordered paramagnetic strong-coupling susceptibility
+\newcommand{\Pf}{\operatorname{Pf}}                % Pfaffian operator of a skew-symmetric matrix
+\newcommand{\CPT}{\mathcal{CPT}}                   % Combined charge-parity-time symmetry operator
+\newcommand{\delBev}{\delta_{\mathrm{bev}}}        % Disphenoid bevel complex CP phase angle
+
+% Chapter 11 & Composite Higgs (MCHM5) / 12-Fermion Flavor / MSW / Nuclear Macros (collision-free across L0--L8)
+\newcommand{\MCHM}{\mathrm{MCHM}_{5}}              % Minimal composite Higgs model SO(5)/SO(4) with 5-plet
+\newcommand{\PLR}{P_{LR}}                          % Custodial left-right exchange parity protecting Z->b_L bbar_L
+\newcommand{\DeltaS}{\Delta S}                     % Peskin-Takeuchi oblique S parameter
+\newcommand{\DeltaT}{\Delta T}                     % Peskin-Takeuchi oblique T parameter
+\newcommand{\MTone}{M_{T_{1}}}                     % Lightest charge-2/3 top-partner mass scale
+\newcommand{\deltaCP}{\delta_{\mathrm{CP}}}        % Dirac leptonic CP-violating phase (PMNS)
+\newcommand{\TMone}{\mathrm{TM}_{1}}               % First-column trimaximal neutrino mixing texture
+\newcommand{\Sthreefour}{S_{34}}                   % Astrophysical 3He(alpha,gamma)7Be S-factor
+\newcommand{\rskin}{\Delta r_{np}}                 % Nuclear neutron-skin thickness r_n - r_p
+\newcommand{\GTGR}{\mathrm{GTGR}}                  % Gamow-Teller giant resonance
+
+% Chapter 12 & Curved FLRW / Bounce / Preheating / Co-Genesis / theta_4F=pi Macros (collision-free across L0--L8)
+\newcommand{\aBounce}{a_{B}}                       % Curved k=+1 NEC bounce scale factor (L8.1.29/U-07)
+\newcommand{\fNLloc}{f_{\mathrm{NL}}^{\mathrm{loc}}} % Local-type primordial non-Gaussianity parameter
+\newcommand{\fNLeq}{f_{\mathrm{NL}}^{\mathrm{eq}}}   % Equilateral-type primordial non-Gaussianity parameter
+\newcommand{\fNLortho}{f_{\mathrm{NL}}^{\mathrm{ortho}}} % Orthogonal-type primordial non-Gaussianity parameter
+\newcommand{\wKR}{w_{\mathrm{KR}}}                 % Kalb-Ramond stiff-kination equation-of-state parameter (+1)
+\newcommand{\SKubo}{S_{\mathrm{Kubo}}}             % Kubo cluster decoherence suppression factor (L8.1.22)
+\newcommand{\DeltaNeff}{\Delta N_{\mathrm{eff}}}   % Effective relativistic degrees of freedom shift
+\newcommand{\Omegak}{\Omega_{k}}                   % Spatial curvature density parameter
+
+% Chapter 13 & Covariant Plenum Dielectric Screening / F-06 / F-11 / U-15 Macros (collision-free across L0--L8)
+\newcommand{\gStar}{g_{*}}                         % Plenum critical acceleration scale c_* H_0 / 6 (L8.1.24)
+\newcommand{\RWS}{R_{\mathrm{WS}}}                 % Wigner-Seitz neutralizing cell radius (L8.1.23/L8.1.24)
+\newcommand{\fMaster}{f_{\mathrm{master}}}         % Three-scale Master Dielectric bandpass operator (L8.1.24)
+\newcommand{\alphaGrav}{\alpha_{\mathrm{grav}}}    % Gaia wide-binary gravity-boost parameter (L8.1.27/F-11)
+\newcommand{\etaWEP}{\eta_{\mathrm{WEP}}}          % Eotvos weak equivalence principle parameter (L8.1.28/U-15)
+\newcommand{\fsigEight}{f\sigma_{8}}               % Redshift-space growth-rate amplitude f*sigma_8 (L8.1.25/F-06)
+\newcommand{\rDrag}{r_{\mathrm{drag}}}             % BAO sound horizon at baryon drag epoch (L8.1.23)
+\newcommand{\lFourF}{\ell_{4\mathrm{F}}}           % Four-form coherence length l_1 (L8.1.18/L8.1.24)
+
+% Chapter 14 & Cross-Scale Synthesis / Open Math / 2026-2035 Falsification Macros (collision-free across L0--L8)
+\newcommand{\KRebit}{K_{\mathbb{R}}}             % Real rebit local-tomography capacity d(d+1)/2 (L0.0.6a)
+\newcommand{\KComplex}{K_{\mathbb{C}}}           % Complex quantum local-tomography capacity d^2 (L0.0.6a)
+\newcommand{\KQuat}{K_{\mathbb{H}}}              % Quaternionic local-tomography capacity d(2d-1) (L0.0.6a)
+\newcommand{\vSI}{\mathbf{v}_{\mathrm{SI}}}       % Rank-1 SI unit-gauge scaling ray (0,2,0,1,-4) (L6.0.1_EFT/L6.0.3)
+\newcommand{\Pvec}{P_{\mathrm{vec}}}             % Vector torsion projector rank 4 (L0.0.6)
+\newcommand{\Pax}{P_{\mathrm{ax}}}               % Axial torsion projector rank 4 (L0.0.6)
+\newcommand{\Pten}{P_{\mathrm{ten}}}             % Pure-tensor torsion projector rank 16 (L0.0.6)

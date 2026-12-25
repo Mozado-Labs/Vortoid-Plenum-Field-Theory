@@ -1,0 +1,443 @@
+% =============================================================================
+% Chapter 1 — A Single-Substance Fluid Plenum Across 61 Orders of Magnitude
+% Paired 1:1 with Appendix A (Complete Analytical Proofs)
+% =============================================================================
+\chapter{A Single-Substance Fluid Plenum Across 61 Orders of Magnitude}\label{ch:01}
+
+\scalelocator{-35}{26}{None (Foundational Entry)}{How can one frictionless fluid continuum sustain relativistic causality, finite-energy vorticity, zero cosmological tension, and a zero-parameter ontology across 61 orders of magnitude?}
+
+% -----------------------------------------------------------------------------
+% Beat 2 — Plain-Language Physical Mechanism & Analogy vs. Exact Law
+% -----------------------------------------------------------------------------
+\section{Why the Vacuum Must Flow Like a Fluid Rather Than Stretch Like a Solid}\label{sec:ch01-intuition}
+
+Modern physics describes nature across sixty-one decades of length---from the Planck neighborhood near $10^{-35}\,\mathrm{m}$ to the observable cosmic horizon near $14\,\mathrm{Gpc}$---using separate effective theories whose parameters are measured independently in accelerators, atomic clocks, binary pulsars, and galaxy surveys. Vortoid Plenum Field Theory (VPFT) investigates a sharper structural hypothesis: that all low-energy fields---metric gravity, electromagnetism, chiral matter, confining forces, and vacuum compressibility---arise as grade-separated collective excitations of \emph{one} frictionless, incompressible continuum substrate that crystallizes into a periodic cellular vortex lattice at the ultraviolet scale $d_K$.
+
+Before any lattice cell, soliton, or spinor can be constructed, the continuum substrate itself faces three immediate survival tests:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Stress-free stationary vortices.} A fundamental particle or cellular vortex must be able to spin indefinitely without winding up an internal spring and radiating energy without bound.
+  \item \textbf{Relativistic causality and boost symmetry.} Disturbances riding on a moving background flow must respect a single operational lightcone $\cop$ rather than adding Galilean velocities above the causal limit.
+  \item \textbf{A tensionless yet stiff vacuum.} The vacuum must hold zero classical cosmological curvature ($\LambdaEff = 0$) despite finite cellular energy density ($\rho_0 > 0$) and arbitrary untuned ultraviolet zero-point offsets, without collapsing into cavitation or negative-pressure dust as the universe expands.
+\end{enumerate}
+
+The first decisive choice is kinematic: \emph{elastic solid} versus \emph{volume-preserving fluid}. In an elastic solid, every tiny parcel remembers its original address in space. Stir it into a steady whirlpool where inner rings orbit faster than outer rings, and the invisible rubber bands connecting adjacent parcels twist tighter every second without limit; the stored shear energy diverges quadratically with time. In an incompressible fluid, parcels carry volume (they cannot be crushed together or pulled apart) yet freely relabel past one another along streamlines. A steady whirlpool maintains a constant density and constant energy forever.
+
+\begin{vpftanalogy}[Analogy vs.\ Exact Law: Fluid Plenum vs.\ Classical Ether]
+\textbf{Helpful picture:} Think of a superfluid droplet or a dense sea of frictionless incompressible cells carrying quantized circulation loops. Macroscopic ripples feel an effective causal speed $\cop$ and experience rotational inertia $\rho_0$, while steady vortices glide past one another without tearing an elastic mesh.
+
+\medskip
+\noindent\textbf{Where the analogy ends:} The plenum is \emph{not} a nineteenth-century rigid luminiferous ether resting in absolute Newtonian space. Under uniform operational potentials $(\alpha_0,\beta_0)$, the action is strictly invariant under operational FitzGerald--Lorentz boosts governed by $\cop = \cstar e^{\beta}$, leaving zero preferred-frame ether wind for low-energy rods and clocks. Likewise, ``incompressibility'' is enforced \emph{covariantly} by a conserved parcel four-current $J_X^\mu$ and a topological four-form flux $F_{(4)} = \dd C_{(3)}$ rather than an instantaneous infinite-sound-speed constraint.
+\end{vpftanalogy}
+
+The remainder of this chapter moves systematically from continuum kinematics to the master ontological ledger of the entire treatise:
+\begin{itemize}[leftmargin=1.5em]
+  \item Section~\ref{sec:ch01-continuum} eliminates elastic solids and singular barotropic penalties, establishes the causal $\SDiff(\mathbb{R}^3)$ fluid plenum, introduces gauge-invariant Kalb--Ramond--Hopf vorticity ($\rho_0 > 0$, $m_{\mathrm{Jeans}}^2 \equiv 0$) paired with four-form Gibbs--Duhem vacuum self-tuning ($\LambdaEff(\qeq)\equiv 0$), proves the universal $3^{3/4}$ cavitation safety bound, and contrasts the free-boundary bypass against Weinberg's smooth-scalar no-go and the Brown--Teitelboim step obstruction.
+  \item Section~\ref{sec:ch01-ontology} organizes the resulting collective excitations into the six-sector Master Action stratified by exterior-form grade on the complete Voronoi disphenoid complex $\TVor=(2,14,24,12)$, proves the elimination of naive additive overcounting, establishes the Buckingham-$\Pi$ zero-free-dimensionless-constants theorem alongside the irreducible rank-1 human SI unit gauge, and closes the acyclic $19 \to 5$ ontological reduction onto the single frozen parameter spine used throughout Chapters~2--14.
+  \item Section~\ref{sec:ch01-scorecard} presents the parameter-frozen Chapter~1 summary scorecard and demarcates the honest boundary between pure bottom-up theorems and the single SI unit ruler.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+% Beat 3-5 (Part A) — Continuum Fluid Kinematics, KR-Hopf, & 4-Form Vacuum
+% -----------------------------------------------------------------------------
+\section{Continuum Fluid Kinematics, Vorticity, and Vacuum Self-Tuning}\label{sec:ch01-continuum}
+
+Let $X^a(t,\mathbf{x})$ ($a\in\{1,2,3\}$) denote Lagrangian material parcel coordinates labeling continuum elements, with spatial deformation gradient $F_{ai} = \partial_i X^a$. Equip spacetime with the operational acoustic metric
+\begin{equation}
+  \gop{}_{\mu\nu} = e^{2\alpha}\,\mathrm{diag}\!\left(-\cstar^2 e^{2\beta},\, 1,\, 1,\, 1\right),
+  \qquad
+  \cop = \cstar e^{\beta},
+  \qquad
+  e \equiv \sqrt{-\gop} = \cstar e^{4\alpha+\beta},
+  \label{eq:ch01-gop}
+\end{equation}
+where $\alpha(t,\mathbf{x})$ governs local conformal spatial rescaling, $\beta(t,\mathbf{x})$ controls the local state-transfer speed, and $\cstar$ is the reference operational speed.
+
+\begin{vpftnogo}[B1]{Elastic-Label Solid Substrates (\texttt{NG-I.1})}
+\begin{proposition}[Obstructions of Elastic-Label Solids]\label{prop:ch01-elastic-solid-nogo}
+\badgeNoGo{B1} \hfill \proofref{proof:prop-ch01-elastic-solid-nogo}{App.~A.1} \quad
+\ghPy{src/pft5/base_action} \ghTest{tests/test_01_base_action}
+
+\medskip
+\noindent Consider an inverse-label elastic solid built from the Frobenius invariant $Q_x = |\nabla X|_F^2 = \sum_{a,i}(\partial_i X^a)^2$ with rest shear modulus $\sigma_e > 0$, reference scale $\ell$, static isotropic configuration $z^a = \ell x^a$, and an undensitized potential $-U_e$. It fails three foundational requirements identically:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Uncompensated Vacuum Prestress:} At $z^a = \ell x^a$, $\rho_e = \frac{3}{2}\sigma_e\ell^2 + U_e$ and $p_e = \sigma_e\ell^2 - \rho_e$, forcing $\rho_e + p_e = \sigma_e \ell^2 > 0$ for every choice of additive constant $U_e$.
+  \item \textbf{Secular $t^2$ Shear Wind-Up:} Under any steady differential incompressible rotation $\mathbf{v}(r,\theta,z) = r\Omega(r)\hat{\mathbf{e}}_\theta$, the parcel map $X = (r\cos(\theta-\Omega(r)t),\, r\sin(\theta-\Omega(r)t),\, z)$ preserves unit volume ($\det F = 1$) while its strain norm diverges quadratically in time:
+  \begin{equation}
+    |\nabla X|_F^2 = 3 + r^2\bigl(\Omega'(r)\bigr)^2 t^2.
+    \label{eq:ch01-solid-windup}
+  \end{equation}
+  \item \textbf{Boost-Covariance Violation:} An undensitized potential $-U_e$ omits the covariant measure $e/\cstar = e^{4\alpha+\beta}$, leaving a gauge-dependent defect $1 - e^{4\alpha+\beta} \neq 0$ whenever $\alpha,\beta \neq 0$.
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch01_fig01_fluid_vs_solid_windup.pdf}
+  \caption{\textbf{Eliminating elastic wind-up and securing a single causal lightcone.}
+  (a)~Under steady differential rotation at dimensionless shear time $\tau = r|\Omega'(r)|t$, an inverse-label elastic solid (crimson, Proposition~\ref{prop:ch01-elastic-solid-nogo}) suffers unbounded $3 + \tau^2$ Frobenius strain divergence together with non-vanishing equilibrium enthalpy $\rho_e + p_e = \sigma_e\ell^2 > 0$, whereas the volume-preserving $\SDiff(\mathbb{R}^3)$ fluid (teal, Theorem~\ref{thm:ch01-sdiff-fluid-kinematics}) maintains $\nop \equiv 1$ identically.
+  (b)~Exact Gordon acoustic velocity-addition curves $v_\pm/\cop = (v_0/\cop \pm c_{\mathrm{wave}}/\cop)/(1 \pm v_0 c_{\mathrm{wave}}/\cop^2)$ stay strictly within the operational lightcone $|v_\pm| \le \cop$ for all subluminal flows, in contrast to naive Galilean addition $v_0 + c_s$ (dotted crimson).}
+  \label{fig:ch01-fluid-solid}
+\end{figure}
+
+Replacing Frobenius strain with the topological parcel four-current dual to the spatial label Jacobian eliminates elastic memory completely:
+\begin{equation}
+  J_X^\mu = \frac{1}{6}\,\epsilon^{\mu\nu\rho\sigma}\,\epsilon_{abc}\,
+  \partial_\nu X^a\,\partial_\rho X^b\,\partial_\sigma X^c,
+  \qquad
+  \partial_\mu J_X^\mu \equiv 0.
+  \label{eq:ch01-parcel-current}
+\end{equation}
+Under fluid advection $\partial_t X^a + (\mathbf{v}\cdot\nabla)X^a = 0$, Eq.~\eqref{eq:ch01-parcel-current} evaluates to $J_X^0 = \det(\nabla X)$ and $J_X^i = \det(\nabla X)\,v^i$. Contracting against the operational metric~\eqref{eq:ch01-gop} yields the Lorentz-covariant proper parcel number density
+\begin{equation}
+  \nop = \frac{\sqrt{-\gop{}_{\mu\nu} J_X^\mu J_X^\nu}}{e}
+  = e^{-3\alpha}\,\det(\nabla X)\,\sqrt{1 - \frac{|\mathbf{v}|^2}{\cstar^2 e^{2\beta}}}.
+  \label{eq:ch01-nop}
+\end{equation}
+
+\begin{vpfttheorem}{Volume-Preserving Fluid Kinematics \& Operational Lightcone}
+\begin{theorem}[$\SDiff(\mathbb{R}^3)$ Fluid Plenum, Lorentz Contraction, \& Hopf Helicity]\label{thm:ch01-sdiff-fluid-kinematics}
+\badgePureBU \hfill \proofref{proof:thm-ch01-sdiff-fluid-kinematics}{App.~A.1} \quad
+\ghPy{src/pft5/base_action} \ghTest{tests/test_01_base_action}
+
+\medskip
+\noindent Let the intermediate kinematic parcel action density coupled to a superfluid circulation phase $\psi$ be
+\begin{equation}
+  \mathcal{L}_{\mathrm{fluid}} = -e\!\left[
+    m_{\mathrm{pl}}\cstar^2 \nop + \frac{1}{2}K_n(\nop - 1)^2
+    + \frac{1}{2}f_{\mathrm{sf}}^2\, g_{\mathrm{op}}^{\mu\nu}\partial_\mu\psi\,\partial_\nu\psi
+  \right] + \cstar m_{\mathrm{pl}}\cstar^2 \det(\nabla X),
+  \label{eq:ch01-lfluid}
+\end{equation}
+with bulk stiffness $K_n > 0$ and phase stiffness $f_{\mathrm{sf}} > 0$. Then:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Off-Shell Conservation \& Zero Wind-Up:} $\partial_\mu J_X^\mu \equiv 0$ identically; $\mathcal{L}_{\mathrm{fluid}}$ is invariant under all volume-preserving parcel relabelings $\SDiff(\mathbb{R}^3)$, and on steady differential rotation $\mathbf{v} = r\Omega(r)\hat{\mathbf{e}}_\theta$, $\partial_t \nop = 0$ identically (zero $t^2$ wind-up; Figure~\ref{fig:ch01-fluid-solid}a).
+  \item \textbf{Operational Lorentz Contraction \& Gordon Acoustic Lightcone:} Under uniform $(\alpha_0,\beta_0)$, fields boosted at velocity $v$ depend strictly on $\gamma_{\mathrm{op}}(x - vt)$ with $\gamma_{\mathrm{op}} = (1 - v^2/\cop^2)^{-1/2}$. Perturbing covector waves along a subluminal background flow $\mathbf{v}_0$ ($|\mathbf{v}_0| < \cop$) yields the exact Gordon relativistic velocity-addition law~\cite{gordon1923}
+  \begin{equation}
+    v_\pm = \frac{v_0 \pm c_{\mathrm{wave}}}{1 \pm v_0 c_{\mathrm{wave}}/\cop^2},
+    \qquad
+    |v_\pm| \le \cop,
+    \label{eq:ch01-gordon}
+  \end{equation}
+  for both barotropic sound ($c_{\mathrm{wave}} = c_s = \sqrt{K_n/m_{\mathrm{pl}}}$ when $m_{\mathrm{pl}}>0$) and the luminal phase mode ($c_{\mathrm{wave}} = \cop$; Figure~\ref{fig:ch01-fluid-solid}b).
+  \item \textbf{Quantized Hopf Helicity:} For the stereographic $S^3$ Hopf map $N(\mathbf{x}) = \bigl(\frac{2\mathbf{x}}{1+r^2}, \frac{1-r^2}{1+r^2}\bigr)$ with Clebsch potential $A_i = N_4\partial_i N_3 - N_3\partial_i N_4 + N_1\partial_i N_2 - N_2\partial_i N_1$ and divergence-free vorticity $\mathbf{B} = \nabla\times\mathbf{A}$, the helicity density is $\mathbf{A}\cdot\mathbf{B} = 16/(1+r^2)^3$, the $45^\circ$ unit port circle satisfies $|\mathbf{B}_{\mathrm{tor}}|^2 = |\mathbf{B}_{\mathrm{pol}}|^2 = 2$, and the total Hopf helicity is $\int_{\mathbb{R}^3}\mathbf{A}\cdot\mathbf{B}\,\dd^3 x = 4\pi^2$.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Theorem~\ref{thm:ch01-sdiff-fluid-kinematics} raises an immediate diagnostic question: can we keep the single-scalar barotropic penalty $\frac{1}{2}K_n(\nop - 1)^2$ as the \emph{final} vacuum sector and simply send the bare parcel enthalpy mass $m_{\mathrm{pl}} \to 0^+$ to kill static Jeans screening $m_{\mathrm{Jeans}}^2 = (m_{\mathrm{pl}}\cstar^2)^2/K_n$? No---that shortcut creates a fatal singularity.
+
+\begin{vpftnogo}[B1]{Bare $K_n(\nop - 1)^2$ Penalty Pathology at $m_{\mathrm{pl}} \to 0^+$}
+\begin{proposition}[Zero-Enthalpy Barotropic Penalty Obstruction]\label{prop:ch01-bare-kn-nogo}
+\badgeNoGo{B1} \hfill \proofref{proof:prop-ch01-bare-kn-nogo}{App.~A.1} \quad
+\ghPy{src/pft5/audit_remediation_and_bps_skyrme_repairs} \ghTest{tests/test_41_audit_remediation_and_bps_skyrme_repairs}
+
+\medskip
+\noindent In any single-scalar barotropic fluid $\mathcal{L} = -e\,\varepsilon(\nop)$, equilibrium energy density $\rho_{\mathrm{vac}} = \varepsilon(1)$, pressure $p_{\mathrm{vac}} = \varepsilon'(1) - \varepsilon(1)$, and quadratic wave inertia $\rho_{\mathrm{inertial}}\cstar^2 = \varepsilon'(1)$ obey the exact identity $\rho_{\mathrm{vac}} + p_{\mathrm{vac}} \equiv \rho_{\mathrm{inertial}}\cstar^2$. Consequently, holding $K_n > 0$ fixed and sending $m_{\mathrm{pl}} \to 0^+$ in~\eqref{eq:ch01-lfluid}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item drives the barotropic sound speed $c_s = \sqrt{K_n / m_{\mathrm{pl}}} \to +\infty$, turning $\frac{1}{2}K_n(\nop - 1)^2$ into an instantaneous constraint without causal propagation;
+  \item eliminates quadratic time-derivative kinetics of $X^a$ together with the bulk rotational inertia $\rho_0$ required by vortex solitons and cellular moments; and
+  \item leaves uncompensated negative-pressure dust scaling as $-K_n C_0 a^{-3}$ in expanding cosmological backgrounds if the penalty term is retained.
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+Both obstructions---achieving $\rho_0 > 0$ with $m_{\mathrm{Jeans}}^2 \equiv 0$, and ensuring $\LambdaEff = 0$ without singular $K_n$ dust---resolve simultaneously when bulk vorticity is carried by a gauge-invariant $(3+1)$D antisymmetric \textbf{Kalb--Ramond two-form} $B_{\mu\nu}$ ($H = \dd B$) coupled to the closed Hopf bivector $\Sigma_{\mathrm{Hopf}}^{\mu\nu}[N]$, and proper cellular compressibility is carried by a covariant \textbf{four-form chemical-potential field} $F_{(4)} = \dd C_{(3)}$~\cite{lund1976,volovik2003,klinkhamer2008}.
+
+\begin{vpfttheorem}{Kalb--Ramond--Hopf Vorticity \& Four-Form Gibbs--Duhem Equilibrium}
+\begin{theorem}[Rotational Plenum Vorticity ($\rho_0 > 0$, $m_{\mathrm{Jeans}}^2 \equiv 0$) \& Vacuum Self-Tuning]\label{thm:ch01-kr-hopf-fourform}
+\badgePureBU \hfill \proofref{proof:thm-ch01-kr-hopf-fourform}{App.~A.1} \quad
+\ghPy{src/pft5/unified_cross_sector_closures} \ghTest{tests/test_35_unified_cross_sector_closures} \ghTest{tests/test_17_cosmological_frw_closure}
+
+\medskip
+\noindent Define the conserved circulation three-form $H_{\mu\nu\lambda} = 3\partial_{[\mu}B_{\nu\lambda]}$, the off-shell conserved $S^3$ Hopf vorticity bivector $\Sigma_{\mathrm{Hopf}}^{\mu\nu}[N] \equiv \frac{1}{2}\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}^{\mathrm{Hopf}}$ ($F^{\mathrm{Hopf}} = \dd a$, $\nabla_\mu\Sigma_{\mathrm{Hopf}}^{\mu\nu}\equiv 0$, reducing on singular filaments to thin-core Lund--Regge worldsheets~\cite{lund1976}), and the covariant four-form flux scalar $q \equiv -\frac{1}{24 e}\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu\rho\sigma}$ ($F_{\mu\nu\rho\sigma} = 4\partial_{[\mu}C_{\nu\rho\sigma]}$), governed by the plenum action
+\begin{equation}
+  \mathcal{S}_{\mathrm{plenum}}
+  = \frac{1}{\cstar}\int\!\dd^4 x\,(-e)\!\left[
+    \frac{\rho_0\cstar^2}{12}\,H_{\mu\nu\lambda}H^{\mu\nu\lambda} + \epsTot(q)
+  \right]
+  + \frac{\rho_0\Gamma_0}{2}\int B_{(2)}\wedge F^{\mathrm{Hopf}}[N],
+  \label{eq:ch01-plenum-action}
+\end{equation}
+where the self-bound cellular energy density is
+\begin{equation}
+  \epsTot(q) = e_{\mathrm{uv}} + q_*\mu_0 + \mu_0(q - q_*) + \frac{1}{2}K_q(q - q_*)^2 + \alpha_{\mathrm{circ}}\,q^{2/3},
+  \label{eq:ch01-eps-tot}
+\end{equation}
+with compressibility modulus $K_q > 0$, fixed-circulation cellular coefficient $\alpha_{\mathrm{circ}} \ge 0$, and arbitrary untuned ultraviolet offset $e_{\mathrm{uv}} > 0$. Then:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Ghost-Free Vorticity, Core Regularity, \& Dipole Tail:} Writing $v_{\mathrm{circ}}^k = \frac{1}{2}\epsilon^{kij}H_{0ij}$ and $b = H_{123}$, the flat-space circulation Hamiltonian density is strictly positive semi-definite, $\mathcal{H}_{\mathrm{circ}} = \frac{1}{2}\rho_0|\mathbf{v}_{\mathrm{circ}}|^2 + \frac{1}{2}\rho_0\cstar^2 b^2 \ge 0$, with $\rho_0 > 0$ and $m_{\mathrm{Jeans}}^2 \equiv 0$. The $B_{(2)}\wedge F^{\mathrm{Hopf}}$ coupling is invariant under $B_{(2)} \mapsto B_{(2)} + \dd\Lambda_{(1)}$ and metric-independent. A static $Q=1$ soliton ($y = r/\ell_d$) drives smooth Coulomb-gauge flow $\mathbf{v}_{\mathrm{circ}} = -\Gamma_0\aT/\ell_d$, where $\aT = \mathbf{a} - \nabla\chi$ and $\chi(\mathbf{y}) = \frac{2y_3(\arctan y - y)}{y^3}$ ($\nabla^2\chi \equiv \nabla\cdot\mathbf{a}$), with finite core speed $\aT(\mathbf{0}) = (0,0,\frac{8}{3})^T$, exact cancellation of $O(r^{-2})$ gradient tails leaving pure $O(r^{-3})$ dipole decay (zero $1/r$ fifth force), and exact Derrick $\lambda^{+1}$ circulation energy $E_{\mathrm{vort}}(\ell_d) = \frac{4\pi^2}{3}\rho_0\Gamma_0^2\ell_d$ (Figure~\ref{fig:ch01-kr-hopf}).
+  \item \textbf{Free-Boundary ($P_{\mathrm{ext}}=0$) Gibbs--Duhem Neutrality:} Varying $C_{\nu\rho\sigma}$ enforces $\partial_\mu\epsTot'(q) = 0 \implies \mu_q = \epsTot'(q) = \mathrm{const}$. Because $Q_4 \equiv e\,q$ is coframe-independent ($\delta(eq) \equiv 0$), coframe variation gives $\delta(-e\,\epsTot(q)) = -(\delta e)\LambdaEff(q)$ with gravitating vacuum stress $T_{\mu\nu}^{\mathrm{vac}} = -\LambdaEff(q)\gop{}_{\mu\nu}$ and $\LambdaEff(q) = \epsTot(q) - q\epsTot'(q) = -p_{\mathrm{vac}}^{\mathrm{grav}}(q)$. Setting $u \equiv q^{2/3} > 0$, free-boundary equilibrium $p_{\mathrm{vac}}^{\mathrm{grav}}(q) = 0$ yields the depressed cubic
+  \begin{equation}
+    u^3 - \frac{2\alpha_{\mathrm{circ}}}{3K_q}\,u - \left(q_*^2 + \frac{2e_{\mathrm{uv}}}{K_q}\right) = 0,
+    \label{eq:ch01-depressed-cubic}
+  \end{equation}
+  which admits a unique positive root $\qeq = u_{\mathrm{eq}}^{3/2} > 0$ locking $\mu_q^* = \epsTot'(\qeq)$ without tuning $\mu_0$ or $e_{\mathrm{uv}}$, achieving $\LambdaEff(\qeq)\equiv 0$, positive bulk modulus $\Kbulk(\qeq) = K_q q_*^2 + 2e_{\mathrm{uv}} + \frac{4}{9}\alpha_{\mathrm{circ}}\qeq^{2/3} > 0$, and undiluted $q(t,\mathbf{x}) \equiv \qeq$ across arbitrary FLRW expansion $a(t)$ (zero $-K_n C_0 a^{-3}$ dust).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch01_fig02_kr_hopf_vorticity.pdf}
+  \caption{\textbf{Smooth Kalb--Ramond--Hopf $Q=1$ rotational vorticity and exact dipole cancellation.}
+  (a)~Meridional cross-section $(x,z)$ of the Coulomb-gauge flow amplitude $|\aT|$ and streamlines for $\aT = \mathbf{a} - \nabla\chi$ ($\chi = 2y_3(\arctan y - y)/y^3$). The flow is regular everywhere, peaks at the core $\aT(\mathbf{0}) = (0,0,8/3)^T$, and exhibits exact toroidal--poloidal equipartition $|\mathbf{B}_{\mathrm{tor}}|^2 = |\mathbf{B}_{\mathrm{pol}}|^2 = 2$ on the $45^\circ$ unit port circle (orange dots).
+  (b)~Log-log radial decay showing exact cancellation of the raw $O(r^{-2})$ tail of $\mathbf{a}$ down to a pure $O(r^{-3})$ dipole tail in $\aT$ along both equator and polar axis (zero long-range $1/r$ fifth force). Inset: cumulative circulation integral $I_{\mathrm{vort}}(R) = \frac{1}{2}\int_{r\le R}|\aT|^2\,\dd^3 y$ converging smoothly to $4\pi^2/3 \approx 13.16$.}
+  \label{fig:ch01-kr-hopf}
+\end{figure}
+
+Because cellular circulation energy contributes a tensile term $+\alpha_{\mathrm{circ}}q^{2/3}$ with negative second derivative, one must ask whether a finite vacuum patch could ever be pulled past its mechanical stability threshold and cavitate (i.e.\ hit $\Kbulk = 0$). Remarkably, free-boundary equilibrium prevents cavitation by a universal parameter-free margin.
+
+\begin{vpfttheorem}{Universal Cavitation Spinodal Margin \& Nonlinear $\LambdaEff$ Expansion}
+\begin{theorem}[$3^{3/4}$ Spinodal Safety Bound \& Three-Form Weinberg Bypass]\label{thm:ch01-cavitation-spinodal}
+\badgePureBU \hfill \proofref{proof:thm-ch01-cavitation-spinodal}{App.~A.1} \quad
+\ghPy{src/pft5/dag_round11_c_and_cross_sector_closures} \ghTest{tests/test_103_dag_round11_c_and_cross_sector} \ghTest{tests/test_107_auto_sweep_v1_2_and_round15_closures}
+
+\medskip
+\noindent For the self-bound cellular vacuum equation of state~\eqref{eq:ch01-eps-tot} with any $K_q > 0$, $\alpha_{\mathrm{circ}} > 0$, $q_* \ge 0$, and $e_{\mathrm{uv}} \ge 0$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact Spinodal Threshold:} The bulk compressibility $\Kbulk(q) = q^2\epsTot''(q) = K_q q^2 - \frac{2}{9}\alpha_{\mathrm{circ}}q^{2/3}$ vanishes at the unique cavitation spinodal
+  \begin{equation}
+    \qspin = \left(\frac{2\alpha_{\mathrm{circ}}}{9 K_q}\right)^{3/4},
+    \qquad
+    p_{\mathrm{spin}}\Big|_{q_*=e_{\mathrm{uv}}=0} = -\frac{2\sqrt{2}\,\alpha_{\mathrm{circ}}^{3/2}}{27\sqrt{K_q}} < 0.
+    \label{eq:ch01-spinodal}
+  \end{equation}
+  \item \textbf{Universal Safety Margin:} Every free-boundary equilibrium root $\qeq$ of~\eqref{eq:ch01-depressed-cubic} satisfies the strictly parameter-free lower bound
+  \begin{equation}
+    \frac{\qeq}{\qspin} \;\ge\; 3^{3/4} \;\approx\; \valSpinodalBound,
+    \label{eq:ch01-spinodal-margin}
+  \end{equation}
+  with equality solely in the pure-circulation boundary limit $q_* = e_{\mathrm{uv}} = 0$ (Figure~\ref{fig:ch01-spinodal}a).
+  \item \textbf{Exact Third-Order Nonlinear Response:} Expanding $\LambdaEff$ around $\qeq$ under fractional flux shifts $q = \qeq(1+\delta)$ yields
+  \begin{equation}
+    \LambdaEff\bigl(\qeq(1+\delta)\bigr)
+    = -\Kbulk(\qeq)\,\delta
+    - \left(\frac{1}{2}K_q\qeq^2 + \frac{1}{27}\alpha_{\mathrm{circ}}\qeq^{2/3}\right)\delta^2
+    + \frac{4}{243}\alpha_{\mathrm{circ}}\qeq^{2/3}\,\delta^3 + O(\delta^4).
+    \label{eq:ch01-lambda-taylor}
+  \end{equation}
+  In particular, small flux perturbations induce a strictly restoring linear gravitational response controlled by $\Kbulk(\qeq) > 0$, evading smooth-scalar scale degeneracy.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch01_fig03_fourform_gibbs_duhem_spinodal.pdf}
+  \caption{\textbf{Universal cavitation spinodal margin and nonlinear vacuum response.}
+  (a)~Dimensionless gravitating vacuum pressure $p_{\mathrm{vac}}^{\mathrm{grav}}$ and bulk modulus $\Kbulk$ versus normalized flux $q/\qspin$ (in units where $\qspin = 1$). Even in the extreme pure-circulation limit $q_* = e_{\mathrm{uv}} = 0$ (dashed sky), the equilibrium root lies at $3^{3/4} \approx \valSpinodalBound$, safely outside the crimson spinodal instability zone ($\Kbulk < 0$); any positive $q_*$ or $e_{\mathrm{uv}}$ pushes $\qeq/\qspin$ further right (navy).
+  (b)~Exact nonlinear $\LambdaEff(\delta)/\Kbulk(\qeq)$ compared with its 1st-, 2nd-, and 3rd-order Taylor truncations from Eq.~\eqref{eq:ch01-lambda-taylor}, overlaid with the discrete Brown--Teitelboim membrane step floor ($\Delta q_{\mathrm{BT}}$, \texttt{NG-IV.37}, crimson band).}
+  \label{fig:ch01-spinodal}
+\end{figure}
+
+\begin{vpftnogo}[B2]{Weinberg Smooth-Scalar No-Go vs.\ Brown--Teitelboim Step Obstruction (\texttt{NG-IV.37})}
+\begin{proposition}[Smooth-Scalar Degeneracy \& Discrete-Membrane Floor]\label{prop:ch01-weinberg-bt-nogo}
+\badgeNoGo{B2} \hfill \proofref{proof:prop-ch01-weinberg-bt-nogo}{App.~A.1} \quad
+\ghPy{src/pft5/auto_sweep_engine} \ghTest{tests/test_107_auto_sweep_v1_2_and_round15_closures}
+
+\medskip
+\noindent Two famous obstructions delimit cosmological-constant cancellation mechanisms:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Weinberg (1989) Smooth-Scalar Scale Degeneracy~\cite{weinberg1989}:} For any constant-metric, scale-covariant smooth scalar potential $V(s_{\mathrm{conf}},\phi) = e^{4s_{\mathrm{conf}}}f(\phi)$ coupled to a translation-invariant metric, the equilibrium equations $\partial_{s_{\mathrm{conf}}}V = 0$ and $\partial_\phi V = 0$ force $f(\phi_0) = 0$ together with a degenerate Hessian $\det H(s_{\mathrm{conf}},\phi)|_{\mathrm{eq}} \equiv 0$, requiring fine-tuning of $f$ to achieve vanishing vacuum energy. By contrast, VPFT's three-form potential enters only via $\dd C_{(3)}$, so off-shell $\delta\mathcal{L}/\delta C \equiv 0$ replaces algebraic tuning with an integration constant $\mu_q = \epsTot'(q)$ and a non-degenerate $\Kbulk(\qeq) > 0$.
+  \item \textbf{Brown--Teitelboim Discrete-Membrane Obstruction (\texttt{NG-IV.37})~\cite{brown_teitelboim1988}:} When four-form flux changes only in quantized steps $q_n = q_0 + n\,\Delta q_{\mathrm{BT}}$ with fixed membrane charge $\Delta q_{\mathrm{BT}} > 0$, exact cancellation $\LambdaEff(q_n) = 0$ fails generically, leaving a minimax residual floor of order $\frac{1}{2}\Kbulk(\qeq)\,(\Delta q_{\mathrm{BT}}/\qeq)$ (Figure~\ref{fig:ch01-spinodal}b).
+\end{enumerate}
+\noindent\emph{Scope note:} In a boundaryless homogeneous FLRW universe, $\mu_q$ acts as a conserved integration constant whose selection $\mu_q = \mu_q^*$ decouples arbitrary bare UV offsets $e_{\mathrm{uv}}$ on the flat Minkowski branch; dynamical post-quench vacuum relaxation and late-time dark energy ($\thetaFourF = \pi$, $\LambdaDEStar$) are developed explicitly in Chapter~12.
+\end{proposition}
+\end{vpftnogo}
+
+% -----------------------------------------------------------------------------
+% Beat 3-5 (Part B) — Exterior-Grade Stratification, 19->5, & Buckingham-Pi
+% -----------------------------------------------------------------------------
+\section{Exterior-Grade Stratification, Ontological Reduction, and the Frozen Spine}\label{sec:ch01-ontology}
+
+Formulated as a single-substance emergent effective field theory in the condensed-matter tradition of superfluid ${}^3\mathrm{He}$-A~\cite{volovik2003}, the incompressible plenum crystallizes on the periodic Voronoi disphenoid 3-complex $\TVor = (V_0, E_1, F_2, C_3) = (2, 14, 24, 12)$ (Euler characteristic $\chiEuler = 2 - 14 + 24 - 12 = 0$, total cochain space $\bigoplus_{p=0}^3 C^p(\TVor) \cong \mathbb{C}^{52}$ per unit cell; full geometry in Chapter~3). At long wavelengths ($d_K \ll \ell_{\mathrm{core}} \ll L_{\mathrm{macro}}$), its collective excitations assemble into the six-sector Master Action
+\begin{equation}
+\begin{aligned}
+  \mathcal{S}_{\mathrm{VPFT}}[B_{(2)}, C_{(3)}, \coframe{}{}, N, A_{(1)}, \Psi_D]
+  &= \frac{1}{\cstar}\int\!\dd^4 x\Bigl(
+    \mathcal{L}_{\mathrm{plenum}}[B,C;\coframe{}{}]
+    + \mathcal{L}_{\mathrm{TEGR}}[\coframe{}{}]
+    + \mathcal{L}_{\mathrm{sol}}[N,A;\coframe{}{}] \\
+  &\qquad\qquad\quad
+    - \frac{1}{2}\echarge\,e\,A_\mu J_B^\mu[N]
+    + \mathcal{L}_{\mathrm{EM}}[A;\coframe{}{}]
+    + \mathcal{L}_{\mathrm{Dirac}}[\Psi_D,A;\coframe{}{}]
+  \Bigr) \\
+  &\quad + \frac{\rho_0\Gamma_0}{2}\int B_{(2)}\wedge F^{\mathrm{Hopf}}[N],
+\end{aligned}
+  \label{eq:ch01-master-action}
+\end{equation}
+where $-\frac{1}{2}\echarge e A_\mu J_B^\mu[N]$ is the off-shell conserved, $C/P/T/CPT$-even Callan--Witten topological baryon-hypercharge term~\cite{callan1984} restoring integer electric charges $Q_{\mathrm{em}} = \echarge(I_3 + \frac{1}{2}B) \in \echarge\mathbb{Z}$ on spin-$1/2$ hadrons (Chapter~5), and $\Psi_D \in \mathbb{C}^4\otimes\mathbb{C}^2_{\mathrm{taste}}$ is the homogenized two-taste vector-like K\"ahler--Dirac fermion emerging on $\TVor$ (Chapter~10).
+
+\begin{vpfttheorem}{Exterior-Grade Stratification \& Linearized Non-Redundancy}
+\begin{theorem}[Single-Substance Clebsch--DEC Exterior-Grade Partition]\label{thm:ch01-exterior-grade-stratification}
+\badgePureBU \hfill \proofref{proof:thm-ch01-exterior-grade-stratification}{App.~A.2} \quad
+\ghPy{src/pft5/single_field_partition_and_native_maxwell_skyrme_closure} \ghTest{tests/test_92_single_field_partition_and_native_maxwell_skyrme_closure}
+
+\medskip
+\noindent Over the periodic Voronoi disphenoid complex $\TVor = (2,14,24,12)$ ($\chiEuler = 0$, $52$ cochains per unit cell), the six sectors of~\eqref{eq:ch01-master-action} stratify cleanly by exterior-calculus form grade $p\in\{0,1,2,3,4\}$ without linearized polarization double-counting (Figure~\ref{fig:ch01-exterior-grade}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Closed Pullbacks, $4$-Form Neutrality ($0$ DOFs), \& KR--Clebsch Duality ($1$ DOF):} The parcel volume three-form $\Omega_X = \frac{1}{6}\epsilon_{abc}\,\dd X^a\wedge\dd X^b\wedge\dd X^c$ obeys $\dd\Omega_X \equiv 0$; the four-form $F_{(4)} = \dd C_{(3)}$ carries $0$ propagating vacuum modes; the Clebsch--Hopf $2$-form $F^{\mathrm{Hopf}} = \dd u$ is closed off-shell; and source-free spatial Kalb--Ramond $B_{ij}$ possesses rank-$1$ kinetic Hessian $M_{ij}(\mathbf{k}) = k_i k_j$, leaving exactly $3 - 2 = 1$ propagating mode Poincar\'e-dual to $\psi$ without duplicating it.
+  \item \textbf{DEC Hodge Split ($14 = 2 \oplus 0 \oplus 12$) \& K\"ahler--Dirac Doublet ($52 = 8 \oplus 44$):} At every generic Bloch wavevector $\mathbf{k}\neq\mathbf{0}$, the $\star_1$-orthogonal Hodge decomposition of $C^1(\mathbf{k}) \cong \mathbb{C}^{14}$ gives exact, harmonic, and coexact dimensions $14 = 2 + 0 + 12$ (zero spurious flat bands, $2$ massless transverse photon modes plus $10$ optical branches gapped at $\omega_{\mathrm{opt}}^2(\mathbf{0}) = \frac{4}{3}\cop^2/d_K^2$). On $\bigoplus_{p=0}^3 C^p(\mathbf{0}) \cong \mathbb{C}^{52}$, $\Gamma$-point cohomology splits $52 = (1+3+3+1) + 44 = 8 + 44$ onto the two-taste Dirac doublet $\Psi_D$, separated from $44$ optical modes by $\Delta\omega_{\mathrm{opt}}(\mathbf{0}) = \frac{\sqrt{3}}{2}\cop/d_K \approx \valKDOpGap\,\cop/d_K$.
+  \item \textbf{Overlap-Free Linearized Vacuum Census:} Combining long-wavelength coframes $\coframe{A}{\mu}$ ($2_G$), Maxwell links ($2_\gamma$), Kalb--Ramond vorticity ($1_B$), collective $S^3$ pion tangents ($3_\pi$), four-form flux ($0_C$), and vector-like $\Psi_D$ ($4+4 = 8_F$) yields an exact overlap-free linearized vacuum census of $8_B + 8_F$ propagating modes.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch01_fig04_exterior_grade_stratification.pdf}
+  \caption{\textbf{Exterior-grade stratification of the single-substance plenum on $\TVor = (2,14,24,12)$.}
+  Top row: each sector of the Master Action~\eqref{eq:ch01-master-action} occupies a distinct exterior-form grade ($0$--$4$-forms) with zero overlap among linearized propagating modes.
+  Bottom row: orthogonal DEC Hodge splitting of $C^1(\mathbf{k}\neq\mathbf{0})$ eliminates all spurious flat bands ($14 = 2\oplus 0\oplus 12$); the full $52$-cochain K\"ahler--Dirac algebra decomposes into the $8$-component two-taste Dirac doublet $\Psi_D$ plus $44$ gapped optical modes; together they yield the overlap-free $8_B + 8_F$ linearized vacuum census.}
+  \label{fig:ch01-exterior-grade}
+\end{figure}
+
+As the treatise expands across gravitational, gauge, chiral, hadronic, and cosmological regimes (Chapters~2--13), a full unified accounting tracks \textbf{19 distinct field symbols}---including ultraviolet generating fields, infrared projections, auxiliary constraint multipliers, and composite collective order parameters. Treating all 19 symbols as independent elementary fields, or mixing bare uncoupled cell-pitch values ($\xeqBare$) with the coupled equilibrium pitch ($\xeqStar$), induces fatal structural inconsistencies.
+
+\begin{vpftnogo}[B1]{Naive 19-Field Additive Overcounting (\texttt{NG-IV.161a}) \& Spine Drift (\texttt{NG-IV.161b})}
+\begin{proposition}[Additive DOF Overcounting \& Uncoupled-Pitch Drift]\label{prop:ch01-naive-19field-drift-nogo}
+\badgeNoGo{B1} \hfill \proofref{proof:prop-ch01-naive-19field-drift-nogo}{App.~A.3} \quad
+\ghPy{src/pft5/core_lean4_formal_proofs} \ghTest{tests/test_199_round109_master_action_ontological_reduction_and_frozen_parameter_spine} \ghLean{7149}{L7149}
+
+\medskip
+\noindent Two master-action bookkeeping errors are strictly excluded:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Naive 19-Field Additive Overcounting (\texttt{NG-IV.161a}):} Summing propagating polarizations across the 19 registered symbols as if they were independent elementary fields yields $\valNaiveAddPol$ polarizations instead of the true UV count of $\valTrueUVPol$---an exact spurious overcount of $+\valSpuriousPol$ degrees of freedom consisting of $+2$ infrared diagonal photons ($A_\mu$), $+8$ homogenized K\"ahler--Dirac spinor components ($\Psi_D$), $+24$ auxiliary Palatini contorsion/connection components ($h_{\mathrm{simp},4\mathrm{D}}$), and $+5$ auxiliary relative-torsion QUMOND coframe modes ($\coframeAux{A}{\mu}$; Figure~\ref{fig:ch01-reduction}a).
+  \item \textbf{Cross-Sector Bare-vs.-Coupled Pitch Drift (\texttt{NG-IV.161b}):} Substituting the uncoupled bare equilibrium pitch $\xeqBare = \valXeqBare$ in place of the coupled $2D_4^*$ equilibrium root $\xeqStar = \valXeqStar$ drives a $+\valDriftLinBarePct\%$ linear drift and $+\valDriftQuadBarePct\%$ quadratic drift across downstream sectors, shifting the second dimensionless invariant from $\Pi_2^* = \valPiTwoStar$ to $\Pi_2^{\mathrm{mixed}} = \valPiTwoMixed$ ($+\valPiTwoMixedDriftPct\%$ above $\Pi_2^*$) or yielding an uncoupled relative mismatch $|\Pi_2^* - \Pi_2^{\mathrm{bare}}|/\Pi_2^{\mathrm{bare}} = \valPiTwoBareJumpPct\%$ ($\Pi_2^{\mathrm{bare}} = \valPiTwoBare < \Pi_2^*$), whereas the universal Witten--Veneziano ratio $c_{\mathrm{WV}} = \valCWVRatio$ remains strictly invariant ($0.00\%$ drift; Figure~\ref{fig:ch01-frozen-spine}b).
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch01_fig05_ontological_19_to_5_reduction.pdf}
+  \caption{\textbf{Acyclic $19 \to 5$ ontological reduction and kinetic-rank-0 auxiliary elimination.}
+  (a)~Top bar: exact four-class partition of all $19$ registered symbols into $6$ UV-generating fields, $2$ IR projections, $5$ auxiliary constraint multipliers, and $6$ composite collective fields. Bottom bars: eliminating redundant projections and rank-0 auxiliaries removes all $+\valSpuriousPol$ spurious polarizations of \texttt{NG-IV.161a} ($\valNaiveAddPol \to \valTrueUVPol$).
+  (b)~Three-grid radial Yukawa--Helmholtz Schur boundary-value convergence ($N=64,128,256$) confirming exact second-order accuracy (fitted slope $p = \valHelmholtzOrder$, $\epsilon_{256} = \valHelmholtzGreenErrPct\%$) for eliminating the auxiliary Helmholtz/QUMOND constraint field (kinetic rank $0$, matching the 24-component Palatini contorsion and 10-component $S^9$ Hubbard--Stratonovich fields).}
+  \label{fig:ch01-reduction}
+\end{figure}
+
+Once redundant projections and non-propagating constraints are eliminated, how many \emph{free dimensionless constants} remain? The next theorem proves via elementary dimensional rank that the answer is exactly zero---and isolates the single human unit-choice freedom that converts dimensionless ratios into SI meters, kilograms, and seconds.
+
+\begin{vpfttheorem}{Buckingham-$\Pi$ Zero-Free-Dimensionless-Constants \& Rank-1 SI Gauge}
+\begin{theorem}[Dimensional Rank-3 / Nullity-2 Closure \& Irreducible SI Gauge]\label{thm:ch01-buckingham-pi-si-gauge}
+\badgePureBU \hfill \proofref{proof:thm-ch01-buckingham-pi-si-gauge}{App.~A.4} \quad
+\ghPy{src/pft5/dag_round70_l320_skyrme_bridge_retirement_buckingham_si_gauge_and_scale_free_bu_promotions} \ghTest{tests/test_160_round70_l320_skyrme_bridge_retirement_buckingham_si_gauge_and_scale_free_bu_promotions} \ghLean{7437}{L7437}
+
+\medskip
+\noindent Consider the five fundamental dimensionful scales ordered as $(\cstar,\, G_{\mathrm{eff}},\, \hbar_{\mathrm{eff}},\, d_K,\, \rho_0)$ over the physical unit basis $[M, L, T]$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Rank-3 / Nullity-2 Dimensionless Space:} The $3\times 5$ dimensional-exponent matrix has exact rank $3$ and nullity $2$, spanned by the two independent dimensionless invariants
+  \begin{equation}
+    \Pi_1 = \frac{G_{\mathrm{eff}}\hbar_{\mathrm{eff}}}{\cstar^3 d_K^2} = \left(\frac{\ell_{\mathrm{Pl}}}{d_K}\right)^2,
+    \qquad
+    \Pi_2 = \frac{\hbar_{\mathrm{eff}}}{\rho_0 \cstar d_K^4}.
+    \label{eq:ch01-pi1-pi2}
+  \end{equation}
+  Because the cellular equilibrium lock fixes both invariants purely bottom-up ($\Pi_1^* = \valPiOneStar$, $\Pi_2^* = \valPiTwoStar$ at $\xeqStar = \valXeqStar$), the resulting parameter space contains \textbf{zero free dimensionless constants}.
+  \item \textbf{Irreducible Rank-1 Human SI Unit-Choice Gauge (\texttt{NG-IV.125b}):} Appending the two exact 2019 SI convention definitions fixing $\cstar$ and $\hbar_{\mathrm{eff}}$ produces a $4\times 5$ constraint matrix of rank $4$ and nullity $1$ with primitive integer nullvector $\mathbf{v}_{\mathrm{SI}} = (0,\, 2,\, 0,\, 1,\, -4)$: under any uniform scale transformation $s > 0$ at fixed $(\cstar, \hbar_{\mathrm{eff}})$,
+  \begin{equation}
+    (d_K,\, G_{\mathrm{eff}},\, \rho_0) \;\longmapsto\; (s\, d_K,\, s^2 G_{\mathrm{eff}},\, s^{-4}\rho_0)
+    \label{eq:ch01-si-gauge}
+  \end{equation}
+  leaves $(\Pi_1, \Pi_2)$ strictly invariant. Fixing one dimensionful ruler (\texttt{L6.0.1\_EFT}, \texttt{M-00}) merely chooses a human SI coordinate on this pure-gauge orbit without altering any dimensionless prediction.
+  \item \textbf{Scale-Free Operator $\hbar_{\mathrm{eff}}$-Invariance:} The fundamental algebraic quantum relations (Pauli $g=2$, Madelung/Fisher $1/8$ coefficient, polar winding quantization, and Skyrme Derrick virial balance) are strictly invariant under $\hbar_{\mathrm{eff}}$ rescaling.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Putting Theorems~\ref{thm:ch01-exterior-grade-stratification}--\ref{thm:ch01-buckingham-pi-si-gauge} together yields the unified ontological and computational backbone of the entire treatise.
+
+\begin{vpfttheorem}{Master Action $19 \to 5$ Reduction \& Frozen Parameter Spine}
+\begin{theorem}[Acyclic Ontological Closure \& Lower-Triangular Frozen Spine]\label{thm:ch01-master-action-19-to-5-spine}
+\badgePureBU \hfill \proofref{proof:thm-ch01-master-action-19-to-5-spine}{App.~A.4} \quad
+\ghPy{src/pft5/core_lean4_formal_proofs} \ghTest{tests/test_199_round109_master_action_ontological_reduction_and_frozen_parameter_spine} \ghLean{7149}{L7149}
+
+\medskip
+\noindent The full 19-symbol unified ontology satisfies a strict one-step acyclic reduction onto the 6 UV-generating fields (comprising 5 propagating physical blocks since $C_{(3)}$ carries $0$ local wave modes), closing one frozen dimensionless parameter spine across Chapters~1--13:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact Four-Class Partition ($19 = 6 + 2 + 5 + 6$):} Six UV-generating fields (\texttt{e\_A\_mu}, \texttt{B\_munu}, \texttt{C\_nurhosig}, \texttt{Psi\_OhD\_BCC}, \texttt{U\_SU3\_color}, \texttt{U\_EW\_chiral}) carry $\valTrueUVPol$ true UV polarizations; two IR projections ($A_\mu$, $\Psi_D$), five kinetic-rank-0 auxiliary constraints, and six composite collective fields each descend acyclically in one step from the UV generating set. Moreover, the explicit $16\times 16$ Pati--Salam Cartan embedding yields exact electromagnetic charge quantization $Q_{\mathrm{em}} = T_{3L} + T_{3R} + \frac{1}{2}T_{B-L} \in \{+\frac{2}{3}, -\frac{1}{3}, 0, -1\}$ commuting identically with $SU(3)_c$.
+  \item \textbf{Exact Variational \& Schur Elimination:} The kinetic velocity Hessian vanishes identically ($\operatorname{rank} = 0$) for all 24 Palatini contorsion components (integrating out to the exact Fierz four-fermion term $-\frac{3}{16}\kappaG J_5^2$), all 10 $S^9$ Hubbard--Stratonovich mirror components, and the auxiliary Helmholtz/QUMOND field (verified on $N=64,128,256$ radial grids with order $p = \valHelmholtzOrder$ and error $\valHelmholtzGreenErrPct\%$, Figure~\ref{fig:ch01-reduction}b), while St\"uckelberg reference coordinates $\xiStueck$ satisfy unitary Jacobian $\partial_\mu x^\nu = \delta_\mu^\nu$.
+  \item \textbf{Lower-Triangular $8\times 8$ Frozen Spine:} Downstream dimensionless observables depend purely lower-triangularly on the coupled equilibrium pitch $\xeqStar = \valXeqStar$ (zero upward feedback), locking $\Pi_1^* = \valPiOneStar$, $\Pi_2^* = \valPiTwoStar$, the $SU(4)_c$ Riccati crossing scale $\tCrossStar = \valTCrossStar$ (RK4 order $\valRKFourRiccatiOrder$, Brillouin-zone order $\valBZTtwoDfourOrder$, coupled-pitch order $\valPCoupledOrder$), and the invariant ratio $c_{\mathrm{WV}} = \valCWVRatio$ (Figure~\ref{fig:ch01-frozen-spine}).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch01_fig06_buckingham_frozen_spine.pdf}
+  \caption{\textbf{Zero-free-dimensionless-constant Buckingham-$\Pi$ cascade and drift protection.}
+  (a)~Exact reduction from $19$ registered symbols to $5$ physical dimensionful scales $(\cstar, G_{\mathrm{eff}}, \hbar_{\mathrm{eff}}, d_K, \rho_0)$, yielding $0$ free dimensionless constants once $\xeqStar$ and $\eta_{\hbar}$ fix $(\Pi_1^*,\Pi_2^*)$; only the rank-1 human SI unit-choice orbit $\mathbf{v}_{\mathrm{SI}} = (0,2,0,1,-4)$ remains (\texttt{NG-IV.125b}).
+  (b)~Relative mismatch caused by replacing the coupled $\xeqStar$ spine with uncoupled $\xeqBare$ (\texttt{NG-IV.161b}): $|\Pi_2^* - \Pi_2^{\mathrm{bare}}|/\Pi_2^{\mathrm{bare}} = \valPiTwoBareJumpPct\%$ ($\Pi_2^{\mathrm{bare}} < \Pi_2^*$), $\Pi_2^{\mathrm{mixed}}$ drifts by $+\valPiTwoMixedDriftPct\%$, and $\xeqBare$ shifts by $+\valDriftLinBarePct\%$ (linear) / $+\valDriftQuadBarePct\%$ (quadratic), while $c_{\mathrm{WV}}$ stays strictly invariant ($0.00\%$).}
+  \label{fig:ch01-frozen-spine}
+\end{figure}
+
+\begin{vpfttheorem}{Unified $\mathbb{Z}_2$-Graded Super-Connection \& Four-Way Rigidity}
+\begin{theorem}[Graded Plenum Super-Connection Equivalence \& Bottom-Up Fork Elimination]\label{thm:ch01-th01-graded-plenum-superconnection-rigidity}
+\badgePureBU\ \badgeNoGo{B1} \hfill \proofref{proof:thm-ch01-th01-graded-plenum-superconnection-rigidity}{App.~A.4} \quad
+\ghPy{src/pft5/dag_round163_th01_graded_plenum_superconnection_and_bottom_up_rigidity_closure} \ghTest{tests/test_254_round163_th01_graded_plenum_superconnection_and_bottom_up_rigidity_closure} \ghLean{\valLeanLineTHZeroOne}{\S145}
+
+\medskip
+\noindent Purely in bottom-up dimensionless arithmetic (with all empirical confrontations quarantined in \texttt{L5.2.24b\_EFT} cl.~24 and \texttt{L8.1.19b\_EFT} cl.~10), the $19$-symbol ontology of Theorem~\ref{thm:ch01-master-action-19-to-5-spine} admits a single $\mathbb{Z}_2$-graded super-connection formulation and rejects all four candidate structural forks:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact $\mathbb{Z}_2$-Graded Plenum Super-Connection Equivalence (\texttt{NG-IV.215a}):} Over the prequantized $k=1$ K\"ahler dipole (\texttt{L0.0.8}) on decorated cobordisms, the $19 = 6 + 2 + 5 + 6$ registry ($\valTrueUVPol$ true on-shell UV polarizations per generation) packages identically as a single $\mathbb{Z}_2$-graded Cartan--Ehresmann / Quillen super-connection $\mathbb{D} = \dd + \mathcal{A}_{\mathrm{plenum}}$ (graded super-Jacobi residual $\valTHZeroOneSuperJacobiErr$). This is strictly a functorial \emph{rewriting equivalence} preserving the irreducibility of the three internal UV fibers (\texttt{NG-IV.207a}--\texttt{NG-IV.209b}): setting bare link stiffness to zero leaves a negative finite $\overline{\mathrm{MS}}$ threshold-matching coefficient at $\mu_{\mathrm{UV}} = 1/d_K$ ($a_{\mathrm{UV}}^{\mathrm{ind}} = 24\pi p_{1,\mathrm{lin}} < 0$ for $p_{1,\mathrm{lin}} < 0$; the raw 5D Shamir VP remains reflection-positive for $q d_K \ll 1$), ruling out flat-space composite-gauge emergence.
+  \item \textbf{Universal $SU(4)_c$ Zero-Pseudoreal Theorem \& $\MCHM$ $SO(5)/SO(4)$ Lock (\texttt{NG-IV.215a}):} Every self-dual irrep $(a,b,a)$ of $SU(4)_c \cong \mathrm{Spin}(6)$ carries even $N$-ality $4a+2b$ and central square $z^2 = (-1)^{2a} = +1$, factoring through $SO(6) = SU(4)/\mathbb{Z}_2$ with Frobenius--Schur indicator $+1$ (3-grid Weyl character quadrature over $\valTHZeroOneIrrepsChecked$ irreps up to dimension $\valTHZeroOneMaxDim$: $\valTHZeroOneRealFS$ real, $\valTHZeroOneComplexFS$ complex, $\valTHZeroOnePseudoFS$ pseudoreal; $N_\theta = 16$ is Nyquist-aliased for $(3,3,3)$, unaliased finest-grid error $\valTHZeroOneFSErr$). Together with $\operatorname{rank}(Sp(4)) = 2 < 3$ and the zero-SM-singlet $(\mathbf{6},\mathbf{1},\mathbf{1}) \subset \mathbf{10}$ lock on $S^9$, this uniquely locks the $\MCHM$ coset $SO(5)/SO(4) = S^4$ ($A(5) = 0$) and eliminates $SU(4)_F/Sp(4)_F$.
+  \item \textbf{Metric/TEGR ($s_{\mathrm{conn}}=1$) Crystallization Lock vs.\ Palatini Tri-Obstruction (\texttt{NG-IV.215b}):} Planck-scale rank-$0$ elimination of all $24$ contorsion components collapses gravity to coframe TEGR prior to $\chi$-condensate coarse-graining; Palatini $R + \alpha_{R^2} R^2$ has identically vanishing scalaron kinetic term ($K_{\mathrm{Pal}} \equiv 0$), and Palatini non-minimal $\frac{1}{2}\xi_{\chi}\chi^2 R - \frac{1}{4}\lambda_{\chi}\chi^4$ maps to a massless-minimum $\tanh^4$ potential ($M_\phi^2(0) = 0$) whose 3-grid RK4 time-averaged preheating equation of state approaches radiation ($\langle w_{\mathrm{osc}}\rangle_{\mathrm{Pal}} = \valTHZeroOneWOscPal \to 1/3$, order $\valTHZeroOnePWOscPal$) rather than Starobinsky~\cite{starobinsky1980} matter oscillations ($\langle w_{\mathrm{osc}}\rangle_{\mathrm{met}} = \valTHZeroOneWOscMet \to 0$, order $\valTHZeroOnePWOscMet$; slow-roll order $\valTHZeroOnePMetOrder$, $r_{\mathrm{Pal}}/r_{\mathrm{met}} = \valTHZeroOnePalToMetRatio$).
+  \item \textbf{Zero-Switch Dielectric \& Interior Finite-$d_K$ Riccati Lock (\texttt{NG-IV.215b}):} The three-scale dielectric operator $\fMaster$ (\texttt{L8.1.24}) carries zero tunable switch parameter (scales locked to $\LambdaDEStar > 0$ and causal grain walls; zeroing $\chiDiel$ forfeits linear-growth suppression ratio $\valTHZeroOneGrowthRatio$, RK4 order $\valTHZeroOnePGrowthOrder$), while 3-grid RK4 integration (order $\valTHZeroOnePRiccOrder$) of the 2-loop gauge Riccati flow proves that replacing interior finite-$d_K$ stiffness with the 1D $\omega\to\infty$ Biot--Johnson port bound shifts $\Delta\tCrossStar = \valTHZeroOneDeltaTC$, collapsing $\fEWStar$ by $\valTHZeroOneFEWRatio\times$ and $\LambdaDEStar$ by $\valTHZeroOneLamDERatio\times$ ($-\valTHZeroOneLamDEDropPct\%$).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+% -----------------------------------------------------------------------------
+% Beat 6 & Beat 7 — Parameter-Frozen Scorecard & Honest Epistemic Boundary
+% -----------------------------------------------------------------------------
+\section{Chapter 1 Scorecard and Honest Epistemic Boundary}\label{sec:ch01-scorecard}
+
+Table~\ref{tab:ch01-scorecard} collects the frozen foundational outputs of Chapter~1. Every numerical entry is populated directly from the single canonical spine (identical to Table~\ref{tab:fm-frozen-spine}), separating purely bottom-up dimensionless ratios from the quarantined single-SI-anchor dimensionful readout.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\caption{Chapter~1 parameter-frozen foundational scorecard (all values auto-exported from the canonical spine).}
+\label{tab:ch01-scorecard}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.45cm}@{}}
+\toprule
+\textbf{Quantity / Structural Diagnostic} & \textbf{Canonical Spine Value} & \textbf{Tier / Proof} \\
+\midrule
+Universal cavitation bound $\qeq/\qspin$ & $\ge 3^{3/4} \approx \valSpinodalBound$ & \badgePureBU\ (Thm.~\ref{thm:ch01-cavitation-spinodal}) \\
+K\"ahler--Dirac 44-mode optical gap $\Delta\omega_{\mathrm{opt}} d_K/\cop$ & $\sqrt{3}/2 \approx \valKDOpGap$ & \badgePureBU\ (Thm.~\ref{thm:ch01-exterior-grade-stratification}) \\
+True UV vs.\ naive additive polarizations & $\valTrueUVPol$ vs.\ $\valNaiveAddPol$ ($+\valSpuriousPol$ spurious) & \badgeNoGo{B1}\ (Prop.~\ref{prop:ch01-naive-19field-drift-nogo}) \\
+Coupled equilibrium pitch $\xeqStar$ vs.\ $\xeqBare$ & $\valXeqStar$ vs.\ $\valXeqBare$ ($+\valDriftLinBarePct\%$ lin.) & \badgePureBU\ (Thm.~\ref{thm:ch01-master-action-19-to-5-spine}) \\
+Dimensionless invariants $(\Pi_1^*,\, \Pi_2^*)$ & $(\valPiOneStar,\, \valPiTwoStar)$ & \badgePureBU\ (Thm.~\ref{thm:ch01-buckingham-pi-si-gauge}) \\
+Uncoupled / mixed $\Pi_2$ mismatch (\texttt{NG-IV.161b}) & $\valPiTwoBareJumpPct\%$ ($\valPiTwoBare < \Pi_2^*$) / $+\valPiTwoMixedDriftPct\%$ ($\valPiTwoMixed$) & \badgeNoGo{B1}\ (Prop.~\ref{prop:ch01-naive-19field-drift-nogo}) \\
+$SU(4)_c$ Riccati crossing $\tCrossStar$ / $c_{\mathrm{WV}}$ ratio & $\valTCrossStar$ / $\valCWVRatio$ ($0.00\%$ drift) & \badgePureBU\ (Thm.~\ref{thm:ch01-master-action-19-to-5-spine}) \\
+Numerical orders (Helmholtz / RK4 / BZ / pitch) & $\valHelmholtzOrder$ ($\valHelmholtzGreenErrPct\%$) / $\valRKFourRiccatiOrder$ / $\valBZTtwoDfourOrder$ / $\valPCoupledOrder$ & \badgePureBU\ (Thm.~\ref{thm:ch01-master-action-19-to-5-spine}) \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Quarantined single-SI-anchor dimensionful readout (\texttt{L6.0.1\_EFT} / \texttt{M-00} ruler only):}} \\
+Cellular UV scale $\EUVStar$ & $\valEUVStarGeV\,\mathrm{GeV}$ & \badgeGovEFT{M-00} \\
+Pati--Salam unification scale $\MPSStar$ & $\valMPSStarGeV\,\mathrm{GeV}$ & \badgeGovEFT{M-00} \\
+Composite Higgs constant $\fEWStar$ ($\xiEW$) & $\valFEWStarGeV\,\mathrm{GeV}$ ($\valXiEWStar$) & \badgeGovEFT{M-00} \\
+Frustrated $\thetaFourF = \pi$ scale $(\LambdaDEStar)^{1/4}$ & $\valLambdaDEStarMeV\,\mathrm{meV}$ & \badgeGovEFT{M-00} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{vpftboundary}[Synthesis \& Honest Epistemic Boundary --- Chapter 1]
+\badgePureBU\ \badgeGovEFT{M-00} \badgeBoundary
+
+\medskip
+\noindent\textbf{What Chapter~1 establishes unconditionally:} An elastic-label solid fails prestress, wind-up, and boost covariance; a bare $K_n(\nop - 1)^2$ penalty turns singular as $m_{\mathrm{pl}}\to 0^+$; pairing the $\SDiff(\mathbb{R}^3)$ fluid with gauge-invariant Kalb--Ramond--Hopf vorticity and four-form Gibbs--Duhem compressibility produces $\rho_0 > 0$, $m_{\mathrm{Jeans}}^2 \equiv 0$, regular core vorticity with pure $O(r^{-3})$ dipole decay, $\LambdaEff(\qeq)\equiv 0$, and the universal cavitation margin $\qeq/\qspin \ge 3^{3/4}$. Over $\TVor = (2,14,24,12)$, all 19 registered symbols reduce acyclically in one step to 6 UV-generating fields (5 propagating physical blocks, $\valTrueUVPol$ true UV polarizations) with \emph{zero} free dimensionless constants.
+
+\medskip
+\noindent\textbf{What Chapter~1 explicitly does \emph{not} claim:}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Single Human SI Unit Ruler (\texttt{L6.0.1\_EFT} / \texttt{M-00}):} Dimensionless ratios flow purely bottom-up, but mapping $\Pi_1^*$ and $\Pi_2^*$ into $\mathrm{GeV}$ or $\mathrm{meV}$ requires one external human unit calibration fixing the rank-1 scale gauge~\eqref{eq:ch01-si-gauge}.
+  \item \textbf{Dynamical Post-Quench Cosmological Relaxation:} In a boundaryless FLRW spacetime, setting $\mu_q = \mu_q^*$ serves as a grand-canonical decoupling condition for the Minkowski branch; dynamical phase transitions, inflation/bounce, and dark energy ($\thetaFourF = \pi$) are treated separately in Chapter~12.
+  \item \textbf{Continuum vs.\ Cellular UV Cutoffs:} Chapter~1's continuum action and frozen-spine closure sit inside the $d_K \to 0$ covariant EFT cone; finite-$d_K$ lattice heat-kernel regulators and unquenched lattice QED bounds are strictly separated in Chapters~7 and~9.
+  \item \textbf{Quantum Measurement \& Complex State Space:} Nothing in Chapter~1 yet derives complex Hilbert spaces, Born's rule, or Bell nonlocality---those emerge operationally from finite reversible distinction in Chapter~2.
+  \item \textbf{Super-Connection Rewriting Equivalence vs.\ Fiber Emergence:} The $\mathbb{Z}_2$-graded Cartan--Ehresmann / Quillen super-connection $\mathbb{D} = \dd + \mathcal{A}_{\mathrm{plenum}}$ of Theorem~\ref{thm:ch01-th01-graded-plenum-superconnection-rigidity} is strictly a functorial rewriting equivalence packaging the $6$ irreducible UV-generating fields; it does \emph{not} claim scalar classical-fluid emergence of the three internal UV fibers (\texttt{NG-IV.207a}--\texttt{NG-IV.209b}).
+\end{enumerate}
+\end{vpftboundary}

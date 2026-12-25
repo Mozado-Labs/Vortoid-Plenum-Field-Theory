@@ -1,0 +1,103 @@
+% =============================================================================
+% Appendix N -- Lean Analytical Proofs Paired 1:1 with Chapter 14
+% Covers all 11 active DAG nodes (N.1--N.4)
+% =============================================================================
+\chapter{Proofs \& Analytical Identities for Chapter~14}\label{app:N}
+
+\noindent\textbf{Paired Main-Text Chapter:} \hyperref[ch:14]{Chapter~14} (\emph{Cross-Scale Synthesis, Open Precision/Math Frontiers, \& 2026--2035 Falsification}) \hfill \textbf{Assigned DAG Nodes:} \valDagChFourteenNodes{}
+
+\medskip
+\noindent This final proof appendix mirrors \hyperref[ch:14]{Chapter~14} one-to-one, documenting the exact algebraic rigidity identities for \texttt{L0.0.6}/\texttt{L0.0.6a}, the self-audit and Buckingham-$\Pi$ SI-gauge kernel for \texttt{L8.9.1\_DAG\_SELF\_AUDIT} and \texttt{L6.0.1\_EFT}, the narrowed finite-$d_K > 0$ boundaries separating proved physics from the five strictly deferred pure-mathematics postulates \texttt{M-01}--\texttt{M-05}, and the universal QFT/GR master-equation and structural no-go proofs for \texttt{L0.0.10}/\texttt{L0.0.10a}. Complete verification indices and external online links appear in \hyperref[app:O]{Appendix~O}.
+
+% -----------------------------------------------------------------------------
+% N.1 -> Thm. 14.1 (L0.0.6, L0.0.6a)
+% -----------------------------------------------------------------------------
+\section{Tier-1 Structural Lean~4 Keystones \& Rigidity No-Gos}\label{proof:ch14-tier1-structural-lean4-keystone-upgrades-and-formal-spine}
+\appproofheader{Proof of Theorem~14.1}{L0.0.6, L0.0.6a}{\ghPy{src/pft5/dag_round111_tier1_structural_lean4_keystone_upgrade_and_dag_coupling}\;\ghLean{7240}{\S93}}{thm:ch14-tier1-structural-lean4-keystone-upgrades-and-formal-spine}
+
+\begin{proof}
+\textbf{(1) Upgrading \valROneElevenKeystones{} keystones across \texttt{L0}--\texttt{L8}.} Replacing hardcoded integer/boolean witnesses with constructor-typed Lean~4 domain structures across \texttt{L0.0.2}--\texttt{L0.0.4}, \texttt{L3.2.10}, \texttt{L4.4.16}, \texttt{L5.2.24}, \texttt{L5.3.10}, \texttt{L6.0.3}, and \texttt{L8.1.19} raises the live Tier-1 structural count to \valLeanTierOneCount{} while preserving the \valLeanTierTwoCount{} historical Tier-2 witness window (\valLeanAxiomTargets{} total \texttt{\#print axioms} targets, axioms $\subseteq \{\text{propext}, \text{Quot.sound}\}$, zero \texttt{sorry}, zero \texttt{Classical.choice}).
+
+\textbf{(2) Exact $24\times 24$ Cartan torsion projectors, drop-countermodel, \& Pati--Salam traces.} The irreducible Lorentz decomposition of torsion $T^{\lambda}{}_{\mu\nu} = -T^{\lambda}{}_{\nu\mu}$ yields three symmetric orthogonal idempotents satisfying $\Pvec + \Pax + \Pten = I_{24}$, $\mathrm{rank}(\Pvec) = \valROneElevenRankVec{}$, $\mathrm{rank}(\Pax) = \valROneElevenRankAx{}$, and $\mathrm{rank}(\Pten) = \valROneElevenRankTen{}$ (idempotence residual $\valROneElevenIdempErr{}$, orthogonality residual $\valROneElevenOrthoErr{}$). On any pure Weyl-trace vector $W$, $\Pax W = \Pten W = 0$ and $\mathrm{rank}(\Pvec W) = \valROneElevenWeylRank{}$. The five-primitive drop-countermodel matrix $J_5$ has full rank $\valROneElevenDropRank{}$ and $|\det(J_5 - I_5)| = \valROneElevenDropDet{} \neq 0$, confirming mutual independence of all five \texttt{VPFT-0} primitives. Over the $\valROneElevenPSCount{}$-state Pati--Salam Weyl multiplet, orthogonal quark/lepton projectors give $\sin^2\thetaWeinberg = 3/8$, $\tan^2\theta_R = 2/3$, and identically vanishing traces across all $10$ $\mathrm{Spin}(10)$ anomaly channels.
+
+\textbf{(3) Mutation blindness \& non-complex tomography (\texttt{NG-IV.163a/b}).} Under representation mutation ($N_c \to 1$) or Lorentzian signature flip ($\eta_{00}: -1 \to +1$), scalar arithmetic coincidences remain vacuously true, whereas constructor-typed $\mathrm{Spin}(10)$ and torsion records immediately break $\valROneElevenSpinTenBroken{}/10$ anomaly channels and $\valROneElevenMetricBroken{}/4$ Weyl vector-trace components (\textsc{NG-IV.163a}). For arbitrary subsystem dimensions $d_A, d_B \ge 2$, direct polynomial expansion gives
+\begin{align*}
+  \KRebit(d_A d_B) - \KRebit(d_A)\KRebit(d_B) &= +\frac{d_A d_B (d_A - 1)(d_B - 1)}{4} > 0, \\
+  \KQuat(d_A)\KQuat(d_B) - \KQuat(d_A d_B) &= +2\,d_A d_B (d_A - 1)(d_B - 1) > 0, \\
+  \KComplex(d_A d_B) - \KComplex(d_A)\KComplex(d_B) &\equiv 0.
+\end{align*}
+Hence real rebits under-span composite state spaces (tomographic deficit) and quaternions overshoot them (redundant nonlocal parameters), leaving complex quantum mechanics ($\KComplex(d) = d^2$) uniquely consistent with local tomography (\textsc{NG-IV.163b}).
+\end{proof}
+
+% -----------------------------------------------------------------------------
+% N.2 -> Thm. 14.2 (L8.9.1_DAG_SELF_AUDIT, L6.0.1_EFT)
+% -----------------------------------------------------------------------------
+\section{Complete-Theory DAG Self-Audit \& Rank-1 SI Unit Gauge}\label{proof:ch14-complete-theory-dag-self-audit-and-si-unit-gauge-boundary}
+\appproofheader{Proof of Theorem~14.2}{L8.9.1\_DAG\_SELF\_AUDIT, L6.0.1\_EFT}{\ghPy{src/pft5/proof_dag_engine}\;\ghPy{src/pft5/dag_round70_l320_skyrme_bridge_retirement_buckingham_si_gauge_and_scale_free_bu_promotions}\;\ghLean{4493}{\S52}}{thm:ch14-complete-theory-dag-self-audit-and-si-unit-gauge-boundary}
+
+\begin{proof}
+\textbf{(1) Acyclic self-audit (\texttt{L8.9.1\_\allowbreak DAG\_\allowbreak SELF\_\allowbreak AUDIT}, \texttt{NON\_\allowbreak CONTAMINATION\_\allowbreak CHECK}).} Topological sorting confirms zero directed cycles across all \valDagTotalNodes{} nodes (\valDagActiveNodes{} active fundamental: \valDagCertifiedBUNodes{} \texttt{CERTIFIED\_BU}, \valDagImportBUNodes{} \texttt{IMPORT\_VALID\_BU}, \valDagNoGoNodes{} \texttt{NOGO\_MILESTONE}, and \valDagGovEFTNodes{} governed EFT; \valDagExploratoryNodes{} exploratory quarantined). Every active node resolves to live AST-verified tests across \valPytestSuitesCount{} suites, \valColabManifestsCount{} GPU summary manifests, \valNoGoTotalTags{} indexed obstruction tags, and \valLeanAxiomTargets{} Core Lean~4 targets (\S1--\S\valLeanMaxSection{}).
+
+\textbf{(2) Unique rank-1 SI unit-gauge scaling ray (\texttt{L6.0.1\_EFT} / \texttt{M-00}, \texttt{NG-IV.125b}).} Consider the five dimensionful anchor quantities $(c_*, G_{\mathrm{eff}}, \hbar_{\mathrm{eff}}, d_K, \rho_0)$ across fundamental dimensions $(M, L, T)$ together with the two derived dimensionless invariants $\Pi_1^* = \valPiOneStar{}$ and $\Pi_2^* = \valPiTwoStar{}$ (locked by coupled equilibrium $\xeqStar = \valXeqStar{}$ and circulation-normalized action ratio $\valEtaHbarCirc{}$). The SI-locked $4\times 5$ exponent matrix (whose four rows fix the two human standards $c_*, \hbar_{\mathrm{eff}}$ together with the two dimensionless invariants $\Pi_1, \Pi_2$) has rank $4$, nullity $1$, and unimodular $4\times 4$ minor gcd equal to $\valROneElevenUnimodGCD{}$. Its unique primitive integer kernel vector is
+\[
+  \vSI = (0, 2, 0, 1, -4)^{\mathsf{T}},
+\]
+showing that the sole remaining degree of freedom corresponds to a uniform non-physical human rescaling of units (fixed by declaring $\hbar_{\mathrm{eff}} = E_0/\omega_0$ in SI units).
+\end{proof}
+
+% -----------------------------------------------------------------------------
+% N.3 -> Thm. 14.3 (M-01..M-05 Deferred Pure-Math Postulates)
+% -----------------------------------------------------------------------------
+\section{Five Deferred Open-Math Continuum Postulates (\texttt{M-01}--\texttt{M-05})}\label{proof:ch14-five-deferred-open-math-continuum-postulates-m01-to-m05}
+\appproofheader{Proof of Theorem~14.3}{L3.2.0b\_EFT--L6.4.0b\_EFT}{\ghPy{src/pft5/dag_round64_finite_dk_compact_haar_qed_remainder_and_lions_gp_global_regularity_bypass}\;\ghPy{src/pft5/dag_round65_yang_mills_chiral_smg_and_simplicial_qg_math_postulate_boundaries}\;\ghLean{3987}{\S46}\;\ghLean{4122}{\S47}}{thm:ch14-five-deferred-open-math-continuum-postulates-m01-to-m05}
+
+\begin{proof}
+We explicitly record the exact mathematical boundary between each certified finite-$d_K > 0$ closure and its strictly deferred (\texttt{DEFERRED\_UNSOLVED\_MATH}) continuum-limit postulate:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{\texttt{M-01} (\texttt{L3.2.0b\_EFT}):} \texttt{L3.2.8} establishes all-$\beta$ Wilson reflection positivity and an Osterwalder--Seiler / Koteck\'y--Preiss~\cite{osterwalder_seiler1978,kotecky_preiss1986} analytic mass gap for $0 < \beta < \beta_{\mathrm{OS}}$; analytic permanence $\Delta > 0$ from $\beta_{\mathrm{OS}}$ out to weak bare coupling and $a \to 0$ remains open~\cite{jaffe_witten2000} (\textsc{NG-IV.120c}).
+  \item \textbf{\texttt{M-02} (\texttt{L4.1.0b\_EFT}):} \texttt{L4.1.5} proves global $H^1/C^\infty$ well-posedness of the fixed-$\xiCore > 0$ conservative 3D Pauli--Madelung Gross--Pitaevskii equation via Bourgain / Ginibre--Velo~\cite{bourgain1993,ginibre_velo1979}; both the singular hydrodynamic limit ($\xiCore / L_{\mathrm{cell}} \to 0$, $\mathrm{Re}_\Gamma \to \infty$) across moving polyhedral walls~\cite{kato1984} and bare $\nu_4 \equiv 0$ 3D Navier--Stokes regularity remain open~\cite{fefferman2000} (\textsc{NG-IV.119b/c}).
+  \item \textbf{\texttt{M-03} (\texttt{L4.3.0b\_EFT}):} \texttt{L4.3.19} proves finite-volume compactified simplicial action lower boundedness and sub-Planckian graviton dispersion non-contamination; the infinite-volume ($V \to \infty$) Gibbons--Hawking--Perry conformal-collapse vs.\ Stelle-ghost dilemma, oscillatory Lorentzian $SO^+(1,3)$ path-integral convergence, UV fixed-point scaling, and Wightman/OS reconstruction remain open (\textsc{NG-IV.120a}).
+  \item \textbf{\texttt{M-04} (\texttt{L5.3.0b\_EFT}):} \texttt{L5.3.10} proves 6-channel 16-Weyl $\mathrm{Spin}(10) \to G_{\mathrm{SM}}$ anomaly cancellation and finite-$(V, L_s)$ compact-Haar Pfaffian Hadamard/Cauchy entirety; proving $(V, L_s) \to \infty$ / $d_K \to 0$ existence, rough-link integrability, absence of complex-Pfaffian Lee--Yang zeros, and gapped $\langle\Phi\rangle = 0$ mirror-phase permanence remains open (\textsc{NG-IV.120b}).
+  \item \textbf{\texttt{M-05} (\texttt{L6.4.0b\_EFT}):} \texttt{L6.4.12} proves finite-volume unquenched lattice-QED entirety and Planck-cutoff non-contamination while confirming compact-$U(1)$ $\alpha=0$ singularity and Dyson $N^{5/3}$ ball instability; physical massless-photon ($\lambda_\gamma \to 0$, $V \to \infty$) all-orders asymptotic/Borel resummability remains open~\cite{dyson1952} (\textsc{NG-IV.119a}).
+\end{enumerate}
+No claim of resolution is made for \texttt{M-01}--\texttt{M-05}; all five remain quarantined as \texttt{POSTULATE\_EFT} boundary nodes.
+\end{proof}
+
+% -----------------------------------------------------------------------------
+% N.4 -> Thm. 14.4 (L0.0.10, L0.0.10a_NOGO)
+% -----------------------------------------------------------------------------
+\section{Universal QFT/GR Master Equations \& Structural No-Gos}\label{proof:ch14-th02-master-equations-brst-lsz-cs-ww-cm-mw}
+\appproofheader{Proof of Theorem~14.4}{L0.0.10, L0.0.10a}{\ghPy{src/pft5/dag_round164_th02_brst_bv_lsz_callan_symanzik_weinberg_witten_coleman_mandula_and_mermin_wagner_closure}\;\ghLean{\valLeanLineTHZeroTwo}{\S146}}{thm:ch14-th02-master-equations-brst-lsz-cs-ww-cm-mw}
+
+\begin{proof}
+All five proofs below are audited strictly bottom-up in dimensionless arithmetic (Core Lean~4 \S146, strictly \texttt{[propext]}, zero \texttt{sorry}, zero \texttt{Classical.choice}).
+
+\textbf{(1) Non-Abelian BRST/BV, Slavnov--Taylor, \& Gribov bypass} (\texttt{NG-IV.216a})\textbf{.}
+On the sparse jet-space $\mathfrak{su}(2)$ Grassmann algebra generated by $39$ odd jets ($c^a$, $\partial_\mu c^a$, $\partial_{\mu\nu}c^a$, $A_{\mu a}^*$, $\partial_\nu A_{\mu a}^*$, $\bar{c}^a$) with Levi-Civita constants $\epsilon_{abc}$, the graded left derivation
+\[
+  s A_\mu^a = \partial_\mu c^a + g\epsilon_{abc}A_\mu^b c^c,\qquad
+  s c^a = -\tfrac{1}{2}g\epsilon_{abc}c^b c^c,\qquad
+  s \bar{c}^a = B^a,\qquad
+  s B^a = 0
+\]
+satisfies $s^2 A_\mu^a = s^2 c^a = s^2(\partial_\mu c^a) = s^2 \bar{c}^a = s^2 B^a \equiv 0$ identically by the Jacobi identity, whereas setting $s_{\mathrm{bad}} c^a = 0$ leaves $s_{\mathrm{bad}}^2 A_0^0 \neq 0$. The Yang--Mills field strength $F_{01}^a = \partial_0 A_1^a - \partial_1 A_0^a + g\epsilon_{abc}A_0^b A_1^c$ transforms covariantly ($s F_{01}^a = g\epsilon_{abc}F_{01}^b c^c$), yielding $s(\tfrac{1}{2}\sum_a (F_{01}^a)^2) \equiv 0$. Appending antifields $\Phi_I^*$ of ghost number $-1 - \mathrm{gh}(\Phi^I)$ in $S_{\mathrm{BV}} = S_{\mathrm{YM}} - \sum_I (s\Phi^I)\wedge\Phi_I^*$ satisfies the full graded Euler--Lagrange Batalin--Vilkovisky master equation $(S_{\mathrm{BV}}, S_{\mathrm{BV}}) - \partial_\mu J_{\mathrm{BV}}^\mu \equiv 0$ identically, balancing ghost and antighost counts to net $0$ and preserving $2+1+0+2(15+3+3)+32 = \valTrueUVPol{}$ physical UV polarizations per generation. At one loop in $d$-dimensional Euclidean Feynman gauge ($k+p+q=0$), the longitudinal cut of the gluon loop ($-\frac{1}{4}k^4$) cancels the Faddeev--Popov ghost loop ($+\frac{1}{4}k^4$) identically, while angular averaging and dimensional-regularization radial ratios give $I_{3g}(x,d) + I_{4g}(x,d) = -\frac{d-1}{d-2}x(1-x) = -I_{\mathrm{gh}}(x,d)$ pointwise for all $(x,d)$; at $d=4$ the pure-gluon breach is $\int_0^1 [-\frac{3}{2}x(1-x)]\,dx = -1/4$ (vs.\ $+1/4$ ghost), and dropping the scale-free $4g$ tadpole yields the exact total derivative
+\[
+  \int_0^1 \frac{3}{2}\bigl[(1-2x)^2 - 2x(1-x)\bigr]\,dx = \frac{3}{2}\Bigl[x(1-x)(1-2x)\Bigr]_0^1 = 0.
+\]
+On finite Fock spaces, Chevalley--Eilenberg charges satisfy $\|Q^2\|_F = \valTHZeroTwoQTwoNorm{}$ for $\mathfrak{su}(2)$ ($H^*=[1,0,0,1]$) and $\valTHZeroTwoQThreeNorm{}$ for $\mathfrak{su}(3)$ ($H^*=[1,0,0,1,0,1,0,0,1]$), versus $\|Q_{\mathrm{bad}}^2\|_F = \valTHZeroTwoQBadNorm{}$ when Jacobi is broken. Compact $SU(2)$ Haar quadrature converges at Simpson order $p=\valTHZeroTwoPHaarLo{}/\valTHZeroTwoPHaarHi{}$ (fine error $\valTHZeroTwoHaarErr{}$; exact $I_2/I_1$ Bessel error $\valTHZeroTwoBesselErr{}$), avoiding both the Neuberger $0/0$ signed cancellation ($\sum_{r=1}^{\valTHZeroTwoGribovCopies{}}\mathrm{sgn}(F'(\theta_r)) = +1-1+1-1 = 0$) and the $+\valTHZeroTwoGribovBiasPct{}\%$ bias incurred by restricting $O(\theta) = 1+\frac{1}{2}\cos(2\theta)$ to positive-horizon copies of $F(\theta)=\sin\theta+0.8\sin(2\theta)=0$.
+
+\textbf{(2) LSZ reduction, K\"all\'en--Lehmann positivity, \& Cutkosky unitarity.}
+Expanding the Dyson propagator $G(p^2) = [p^2 - m_0^2 - \Sigma(p^2)]^{-1}$ with $m_0^2 = m^2 - \Sigma(m^2)$ and $\Sigma'(m^2) = -\kappa_\Sigma < 0$ derives $Z \equiv \lim_{p^2\to m^2}(p^2-m^2)G(p^2) = (1+\kappa_\Sigma)^{-1} \in (0,1)$ and $\lim_{p^2\to m^2} Z^{-1/2}(p^2-m^2)G(p^2) = Z^{1/2}$ identically, while any positive continuum spectral density $\rho(s)>0$ enforces $Z = 1 - \int_{4m^2}^{\Lambda^2}\rho(s)\,ds \in (0,1)$. On the 1-loop identical-scalar bubble above $s=4m^2$, the Cutkosky discontinuity $2\,\mathrm{Im}\,\mathcal{M}(s) = \frac{g^2}{16\pi}\sqrt{1-4m^2/s}$ matches identical-scalar two-body phase space with zero residual. Once-subtracted dispersion reconstruction using $\mathrm{Im}\,\Pi(s') = \sqrt{1-4/s'}/(32\pi)$ over $v=\sqrt{1-4/s'}\in[0,1]$ converges at Simpson order $p=\valTHZeroTwoPDispLo{}/\valTHZeroTwoPDispHi{}$ (fine error $\valTHZeroTwoDispErr{}$) and agrees with the principal-sheet Kramers--Kronig function $\Pi_{\mathrm{KK}}(s) = \frac{1}{16\pi^2}[1 - z\arctan(1/z)]$ ($z=\sqrt{4/s-1}$) both in the upper half-plane and along $s+i0^+$ across the branch cut; the unitarized $s$-wave amplitude obeys $2\,\mathrm{Im}\,\mathcal{T}=\rho_2|\mathcal{T}|^2$ to $\valTHZeroTwoOptErr{}$ ($|S_0|-1=0$); and 4th-order central finite differences recover $Z=\valTHZeroTwoLSZVal{}$ at order $p=\valTHZeroTwoPLSZLo{}/\valTHZeroTwoPLSZHi{}$ (err $\valTHZeroTwoLSZErr{}$).
+
+\textbf{(3) Callan--Symanzik RG PDE.}
+For $G^{(n)}(p;\mu,g)=g^{-n\gamma_0/\beta_0}F(p/\mu, \mu e^{1/(2\beta_0 g^2)})$, direct symbolic differentiation confirms $(\mu\partial_\mu + p\partial_p + \beta_0 g^3\partial_g + n\gamma_0 g^2)G^{(n)}\equiv 0$ and $(\beta_0 g^3\partial_g + \gamma_{m0}g^2 m\partial_m)(m g^{-\gamma_{m0}/\beta_0})\equiv 0$. Three-grid RK4 integration of the coupled 2-loop flow converges at order $p=\valTHZeroTwoPCSLo{}/\valTHZeroTwoPCSHi{}$ with invariant drift $\valTHZeroTwoCSDrift{}$.
+
+\textbf{(4) Weinberg--Witten \& Coleman--Mandula (\texttt{NG-IV.216b}).}
+In the massless brick-wall frame $\mathbf{p}'=-\mathbf{p}$, helicity flip carries $\Delta J_z = 2h$, which exceeds the spherical-tensor weights $|m_z|\le 1$ of Lorentz-covariant rank-$1$ currents for $|h|>1/2$ ($2|\Delta J_z|=4>2$ for spin $1$) and $|m_z|\le 2$ of symmetric rank-$2$ tensors for $|h|>1$ ($2|\Delta J_z|=8>4$ for spin $2$). For linearized coframes $\coframe{A}{\mu} = \delta^A_\mu + h^A{}_\mu$, an infinitesimal local Lorentz transformation $\delta_\Lambda h^A{}_\mu = \Lambda^A{}_\mu(x)$ preserves the metric perturbation ($\delta_\Lambda g_{\mu\nu}=0$) yet shifts torsion inhomogeneously ($\delta_\Lambda T^A{}_{\mu\nu} = \partial_\mu\Lambda^A{}_\nu - \partial_\nu\Lambda^A{}_\mu \neq 0$), placing TEGR outside the Weinberg--Witten rank-$2$ hypothesis, while massless spin-$1$ non-Abelian $G_{\mathrm{PS}}$ gauge bosons similarly evade the rank-$1$ clause because their conserved Noether color/isospin currents are not gauge-invariant Lorentz-covariant observables. Concrete anti-Hermitian $13\times 13$ real-Lie-algebra matrices realize $\mathfrak{iso}(1,3)\oplus\mathfrak{g}_{\mathrm{PS}}$ with orthogonal ranks $(10, 21)$, dimension $10+21=\valTHZeroTwoCMBosonDim{}$, full internal closure ($100$ Poincar\'e and $441$ Pati--Salam commutators), and all $210$ cross-commutators identically zero, whereas a mixed vector-internal matrix lies outside the span and fails Lorentz closure.
+
+\textbf{(5) Mermin--Wagner--Hohenberg infrared variance (\texttt{NG-IV.216b}).}
+The continuum radial integral $I_d = \int_{k_{\mathrm{IR}}}^{\Lambda} k^{d-3}\,dk$ diverges as $k_{\mathrm{IR}}^{-1}$ in $d=1$ and as $\ln(\Lambda/k_{\mathrm{IR}})$ in $d=2$, while converging to $\Lambda$ in $d=3$. Exact periodic torus sums $W_d(L) = L^{-d}\sum_{\mathbf{n}\neq\mathbf{0}} (\sum_{j=1}^d 4\sin^2(\pi n_j/L))^{-1}$ across $L\in\{8,16,32,64\}$ yield $d=1$ growth $\valTHZeroTwoMWOneGrowth{}\times$ (max err $\valTHZeroTwoMWOneErr{}$ vs.\ $(L^2-1)/(12L)$), $d=2$ log slope $\valTHZeroTwoMWTwoSlope{}$ (rel.\ err $\valTHZeroTwoMWTwoRelErr{}$ vs.\ $1/(2\pi)$, suppressing $M_2(64)/M_2(8)=\valTHZeroTwoMWTwoRatio{}$), and $d=3$ linear $1/L$ convergence ($p=\valTHZeroTwoPMWThreeLo{}/\valTHZeroTwoPMWThreeHi{}$) to $\valTHZeroTwoMWThreeExtrap{}$ (err $\valTHZeroTwoMWThreeErr{}$ vs.\ the Watson constant $\valTHZeroTwoMWThreeRef{}$), sustaining $M_3(\infty)=\valTHZeroTwoMWThreeOrder{} > 0$.
+\end{proof}
+
+\noindent\textbf{Quarantined Empirical Confrontation Remark \hfill \badgeGovEFT{M-00}}
+\noindent All dimensionful comparisons for \texttt{L0.0.10} live strictly inside the quarantined EFT child \texttt{L5.2.24b\_EFT} (clause~25), never in the pure-BU theorem above: the optical-theorem LEP $Z$-peak Breit--Wigner unitarity cross-section $\sigmaPeakZ(e^+e^-\to\mu^+\mu^-) = \valTHZeroTwoLEPPredNb{}\,\mathrm{nb}$ agrees with LEP/PDG at $\valTHZeroTwoLEPPull{}$ s.d.\ (vs.\ non-unitary $1.5\times$ width suppression at $\valTHZeroTwoLEPFoilPull{}$ s.d.); 2-loop QCD $\overline{\mathrm{MS}}$ Callan--Symanzik running carries $m_b(m_b)$ to $m_b(M_Z) = \valTHZeroTwoMBPredGeV{}\,\mathrm{GeV}$ ($\valTHZeroTwoMBPull{}$ s.d., vs.\ frozen $\gamma_m=0$ at $\valTHZeroTwoMBFoilPull{}$ s.d.); and no massless composite spin-$2$ bound states exist in the hadronic spectrum ($f_2(1270)$ at $\valTHZeroTwoFTwoMeV{}\,\mathrm{MeV}$, $\rho_-$ at $\valUOneMRhoGeV{}\,\mathrm{GeV}$, while coframe TEGR maintains $|c_{\mathrm{GW}}/c-1|=0$). All five deferred open-math postulates \texttt{M-01}--\texttt{M-05} remain untouched.

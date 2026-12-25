@@ -1,0 +1,341 @@
+% =============================================================================
+% Appendix A — Complete Analytical Proofs for Chapter 1
+% Mirrors Proposition 1.1 through Theorem 1.10 strictly 1:1
+% =============================================================================
+\chapter{Proofs \& Analytical Identities for Chapter~1}\label{app:A}
+
+\noindent\textbf{Paired Main-Text Chapter:} \hyperref[ch:01]{Chapter~1} (\emph{A Single-Substance Fluid Plenum Across 61 Orders of Magnitude}) \hfill \textbf{Active Nodes:} 14
+
+\medskip
+\noindent This appendix supplies self-contained analytical derivations for all ten formal statements of Chapter~1 (Propositions~1.1, 1.3, 1.6, 1.8 and Theorems~1.2, 1.4, 1.5, 1.7, 1.9, 1.10). Executable symbolic verification scripts, automated tests, and Core Lean~4 proof lines are linked individually inside \hyperref[app:O]{Appendix~O}.
+
+% -----------------------------------------------------------------------------
+\section{Continuum Fluid Kinematics, Vorticity, and Vacuum Self-Tuning}\label{sec:appA-continuum}
+
+\label{proof:prop-ch01-elastic-solid-nogo}
+\appproofheader{Proof of Proposition~\ref{prop:ch01-elastic-solid-nogo}}{L0.1.0\_NOGO}{\badgeNoGo{B1}}{prop:ch01-elastic-solid-nogo}
+
+\begin{proof}
+Take the isotropic elastic-label Lagrangian density $\mathcal{L}_{\mathrm{solid}} = -\frac{1}{2}\sigma_e Q_x - U_e$ ($\sigma_e > 0$), where $Q_x = |\nabla X|_F^2 = \sum_{a,i=1}^3 (\partial_i X^a)^2$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Vacuum prestress:} On the static isotropic equilibrium $z^a(\mathbf{x}) = \ell x^a$, the deformation gradient is $F_{ai} = \partial_i z^a = \ell\delta_{ai}$, so $Q_x = \sum_{a,i} \ell^2\delta_{ai} = 3\ell^2$. The static Hamiltonian (energy) density is $\rho_e = T_{00} = \frac{3}{2}\sigma_e \ell^2 + U_e$. The canonical spatial stress tensor is
+  \[
+    \Sigma_{ij} = \frac{\partial\mathcal{L}_{\mathrm{solid}}}{\partial(\partial_i z^a)}\,\partial_j z^a - \delta_{ij}\mathcal{L}_{\mathrm{solid}}
+    = -\sigma_e \partial_i z^a \partial_j z^a + \rho_e\delta_{ij}.
+  \]
+  Hence the physical pressure is given by $T_{ij} = -\Sigma_{ij} = (\sigma_e \ell^2 - \rho_e)\delta_{ij} = p_e\delta_{ij}$, so that
+  \[
+    \rho_e + p_e = \sigma_e \ell^2 > 0,
+  \]
+  independent of any additive shift in $U_e$. (In particular, tuning $U_e = -\frac{3}{2}\sigma_e\ell^2$ to force $\rho_e = 0$ leaves uncompensated tension $p_e = +\sigma_e\ell^2 > 0$.)
+  \item \emph{Secular $t^2$ shear wind-up:} In orthonormal cylindrical coordinates $(\hat{\mathbf{e}}_r, \hat{\mathbf{e}}_\theta, \hat{\mathbf{e}}_z)$, steady differential rotation $\mathbf{v} = r\Omega(r)\hat{\mathbf{e}}_\theta$ advects Lagrangian labels as
+  \[
+    X^1 = r\cos\bigl(\theta - \Omega(r)t\bigr), \qquad
+    X^2 = r\sin\bigl(\theta - \Omega(r)t\bigr), \qquad
+    X^3 = z.
+  \]
+  Write $\phi \equiv \theta - \Omega(r)t$. Differentiating in the orthonormal basis $(\partial_r,\, \frac{1}{r}\partial_\theta,\, \partial_z)$ gives the $3\times 3$ deformation matrix
+  \[
+    F = \begin{pmatrix}
+      \cos\phi + r\Omega'(r)t\sin\phi & -\sin\phi & 0 \\
+      \sin\phi - r\Omega'(r)t\cos\phi & \cos\phi & 0 \\
+      0 & 0 & 1
+    \end{pmatrix}.
+  \]
+  Its determinant is $\det F = (\cos^2\phi + \sin^2\phi) + r\Omega'(r)t(\sin\phi\cos\phi - \cos\phi\sin\phi) = 1$, confirming exact incompressibility. However, its squared Frobenius norm is
+  \begin{align*}
+    |\nabla X|_F^2 = \operatorname{Tr}(F^T F)
+    &= \bigl(\cos^2\phi + \sin^2\phi + r^2(\Omega')^2 t^2(\sin^2\phi + \cos^2\phi)\bigr)
+     + (\sin^2\phi + \cos^2\phi) + 1 \\
+    &= 3 + r^2\bigl(\Omega'(r)\bigr)^2 t^2,
+  \end{align*}
+  which diverges quadratically in $t$ whenever $\Omega'(r) \neq 0$.
+  \item \emph{Boost-covariance defect:} On the operational metric~\eqref{eq:ch01-gop}, the invariant volume density is $e/\cstar = \sqrt{-\gop}/\cstar = e^{4\alpha+\beta}$. Comparing an undensitized term $-U_e$ against the covariant term $-(e/\cstar)U_e$ leaves the non-vanishing relative residual $1 - e^{4\alpha+\beta} \neq 0$ for any $(\alpha,\beta)$ with $4\alpha + \beta \neq 0$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\label{proof:thm-ch01-sdiff-fluid-kinematics}
+\appproofheader{Proof of Theorem~\ref{thm:ch01-sdiff-fluid-kinematics}}{L0.0.1, L0.2.1}{\badgePureBU}{thm:ch01-sdiff-fluid-kinematics}
+
+\begin{proof}
+We verify each of the three claims directly from definitions~\eqref{eq:ch01-parcel-current}--\eqref{eq:ch01-lfluid}.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Off-shell conservation and $\SDiff(\mathbb{R}^3)$ invariance:} Taking $\partial_\mu J_X^\mu$ produces
+  \[
+    \partial_\mu J_X^\mu = \frac{1}{6}\,\epsilon^{\mu\nu\rho\sigma}\,\epsilon_{abc}\,\bigl(
+      (\partial_\mu\partial_\nu X^a)\partial_\rho X^b\partial_\sigma X^c
+      + \partial_\nu X^a(\partial_\mu\partial_\rho X^b)\partial_\sigma X^c
+      + \partial_\nu X^a\partial_\rho X^b(\partial_\mu\partial_\sigma X^c)
+    \bigr) \equiv 0,
+  \]
+  since every term contracts symmetric second derivatives with totally antisymmetric $\epsilon^{\mu\nu\rho\sigma}$. Substituting $\partial_t X^a = -v^j\partial_j X^a$ yields $J_X^0 = \det(\nabla X)$ and $J_X^i = \det(\nabla X)\,v^i$. Contracting against $\gop{}_{\mu\nu}$ gives $-\gop{}_{\mu\nu}J_X^\mu J_X^\nu = \cstar^2 e^{2\alpha+2\beta}(\det\nabla X)^2(1 - |\mathbf{v}|^2/\cop^2)$, and dividing by $e = \cstar e^{4\alpha+\beta}$ reproduces~\eqref{eq:ch01-nop}. Under any volume-preserving relabeling $\Phi\in\SDiff(\mathbb{R}^3)$, $\det(\nabla(\Phi\circ X)) = \det(\nabla\Phi)\det(\nabla X) = \det(\nabla X)$, so $\nop$ is strictly invariant. On the steady differential vortex of Proposition~\ref{prop:ch01-elastic-solid-nogo}, $\det F = 1$ and $|\mathbf{v}| = r|\Omega(r)|$ is time-independent, hence $\partial_t \nop \equiv 0$ identically.
+  \item \emph{Lorentz contraction and Gordon acoustic eikonal:} Under uniform $(\alpha_0,\beta_0)$, the operational boost $t' = \gamma_{\mathrm{op}}(t - vx/\cop^2)$, $x' = \gamma_{\mathrm{op}}(x - vt)$ ($\gamma_{\mathrm{op}} = (1 - v^2/\cop^2)^{-1/2}$) has unit Jacobian $\det\frac{\partial(t',x')}{\partial(t,x)} = \gamma_{\mathrm{op}}^2(1 - v^2/\cop^2) = 1$ and preserves $\gop{}_{\mu\nu}$ identically, so boosted stationary solutions depend strictly on $\gamma_{\mathrm{op}}(x - vt)$. Linearizing acoustic perturbations $\propto e^{i(kx - \omega t)}$ over a uniform background flow $v_0$ ($|v_0| < \cop$) yields the Gordon acoustic metric eikonal~\cite{gordon1923}
+  \[
+    \left[-\frac{c_{\mathrm{wave}}^2}{\cop^2} - \left(1 - \frac{c_{\mathrm{wave}}^2}{\cop^2}\right)\gamma_0^2\right]\omega^2
+    + 2\left(1 - \frac{c_{\mathrm{wave}}^2}{\cop^2}\right)\gamma_0^2 v_0 \omega k
+    + \left[c_{\mathrm{wave}}^2 - \left(1 - \frac{c_{\mathrm{wave}}^2}{\cop^2}\right)\gamma_0^2 v_0^2\right]k^2 = 0,
+  \]
+  where $\gamma_0 = (1 - v_0^2/\cop^2)^{-1/2}$. Defining $v_{\mathrm{ph}} = \omega/k$ and rewriting the quadratic as $(v_{\mathrm{ph}} - v_0)^2 = c_{\mathrm{wave}}^2(1 - v_0 v_{\mathrm{ph}}/\cop^2)^2$ factors immediately into the two exact roots $v_\pm = (v_0 \pm c_{\mathrm{wave}})/(1 \pm v_0 c_{\mathrm{wave}}/\cop^2)$. Whenever $|v_0| < \cop$ and $0 \le c_{\mathrm{wave}} \le \cop$, $\cop^2 - v_\pm^2 = \cop^2(1 - v_0^2/\cop^2)(1 - c_{\mathrm{wave}}^2/\cop^2)/(1 \pm v_0 c_{\mathrm{wave}}/\cop^2)^2 \ge 0$, proving $|v_\pm| \le \cop$ strictly.
+  \item \emph{Hopf vorticity and helicity:} Writing $N(\mathbf{x}) = (2x, 2y, 2z, 1-r^2)/(1+r^2)$ ($r^2 = x^2+y^2+z^2$, $|N|^2 \equiv 1$), direct differentiation gives the Cartesian Clebsch one-form
+  \[
+    A_x = \frac{4(xz - y)}{(1+r^2)^2}, \qquad
+    A_y = \frac{4(yz + x)}{(1+r^2)^2}, \qquad
+    A_z = \frac{2(1 - r^2 + 2z^2)}{(1+r^2)^2}.
+  \]
+  Its curl $\mathbf{B} = \nabla\times\mathbf{A}$ satisfies $\nabla\cdot\mathbf{B} \equiv 0$ identically and yields $\mathbf{A}\cdot\mathbf{B} = \frac{16}{(1+r^2)^3}$. On the $45^\circ$ unit port circle $(x,y,z) = (1/\sqrt{2}, 0, 1/\sqrt{2})$ ($r = 1$), evaluating toroidal ($\phi$) and poloidal ($r,\theta$) components gives $|\mathbf{B}_{\mathrm{tor}}|^2 = |\mathbf{B}_{\mathrm{pol}}|^2 = 2$. Finally, substituting $r = \tan\alpha$ integrates the total helicity:
+  \[
+    \int_{\mathbb{R}^3}\mathbf{A}\cdot\mathbf{B}\,\dd^3 x
+    = 4\pi\int_0^\infty \frac{16 r^2}{(1+r^2)^3}\,\dd r
+    = 64\pi\int_0^{\pi/2}\sin^2\alpha\cos^2\alpha\,\dd\alpha
+    = 64\pi\cdot\frac{\pi}{16} = 4\pi^2. \qedhere
+  \]
+\end{enumerate}
+\end{proof}
+
+\label{proof:prop-ch01-bare-kn-nogo}
+\appproofheader{Proof of Proposition~\ref{prop:ch01-bare-kn-nogo}}{L0.2.0\_NOGO}{\badgeNoGo{B1}}{prop:ch01-bare-kn-nogo}
+
+\begin{proof}
+For any single-scalar barotropic action density $\mathcal{L} = -e\,\varepsilon(\nop)$, varying the coframe using $e\,\delta\nop = -\nop\,\delta e$ (at fixed spatial flux $J_X^0$) gives the vacuum energy density and pressure
+\[
+  \rho_{\mathrm{vac}} = \varepsilon(1), \qquad
+  p_{\mathrm{vac}} = \varepsilon'(1) - \varepsilon(1),
+\]
+while expanding the kinetic term $\nop \approx 1 - \frac{|\mathbf{v}|^2}{2\cop^2}$ produces the quadratic velocity coefficient $\frac{1}{2}\rho_{\mathrm{inertial}}|\mathbf{v}|^2$ with $\rho_{\mathrm{inertial}}\cstar^2 = \varepsilon'(1)$. Adding the equilibrium equations yields the exact thermodynamic identity $\rho_{\mathrm{vac}} + p_{\mathrm{vac}} \equiv \rho_{\mathrm{inertial}}\cstar^2$.
+Specializing to~\eqref{eq:ch01-lfluid}, $\varepsilon(\nop) = m_{\mathrm{pl}}\cstar^2 \nop + \frac{1}{2}K_n(\nop - 1)^2$ gives $\varepsilon'(1) = m_{\mathrm{pl}}\cstar^2$, $\varepsilon''(1) = K_n$, Jeans mass squared $m_{\mathrm{Jeans}}^2 = (m_{\mathrm{pl}}\cstar^2)^2/K_n$, and barotropic sound speed squared $c_s^2 = \varepsilon''(1)/\varepsilon'(1)\cdot\cstar^2 = K_n/m_{\mathrm{pl}}$. Holding $K_n > 0$ fixed and taking $m_{\mathrm{pl}} \to 0^+$:
+(1)~drives $c_s = \sqrt{K_n/m_{\mathrm{pl}}} \to +\infty$, destroying causal barotropic wave propagation;
+(2)~forces $\rho_{\mathrm{inertial}} = m_{\mathrm{pl}} \to 0$, stripping out quadratic time derivatives of $X^a$ and removing the bulk inertia $\rho_0 > 0$ needed by vortex moments; and
+(3)~in a flat FLRW background with comoving parcel dilution $n_{\mathrm{op}} = C_0 a^{-3}$, retains the singular cross-term $-K_n C_0 a^{-3}$ inside $\frac{1}{2}K_n(\nop - 1)^2$ unless the bare penalty is replaced by four-form compressibility. \qedhere
+\end{proof}
+
+\label{proof:thm-ch01-kr-hopf-fourform}
+\appproofheader{Proof of Theorem~\ref{thm:ch01-kr-hopf-fourform}}{L0.3.1, L0.4.0, L0.4.1, L0.4.2}{\badgePureBU}{thm:ch01-kr-hopf-fourform}
+
+\begin{proof}
+We establish the Kalb--Ramond--Hopf vorticity closure and the four-form Gibbs--Duhem cancellation in turn.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Kalb--Ramond--Hopf Hamiltonian and exact $Q=1$ dipole cancellation:} Defining $v_{\mathrm{circ}}^k = \frac{1}{2}\epsilon^{kij}H_{0ij}$ and $b = H_{123}$ yields the exact Lorentz contraction $H_{\mu\nu\lambda}H^{\mu\nu\lambda} = 6 e^{-6\alpha}(-\cop^{-2}|\mathbf{v}_{\mathrm{circ}}|^2 + b^2)$. On flat space ($\alpha = 0$, $\cop = \cstar$), the kinetic Lagrangian in~\eqref{eq:ch01-plenum-action} simplifies to $\frac{1}{\cstar}\mathcal{L}_{\mathrm{circ}} = \frac{1}{2}\rho_0|\mathbf{v}_{\mathrm{circ}}|^2 - \frac{1}{2}\rho_0\cstar^2 b^2$, whose Legendre transform is the positive semi-definite Hamiltonian $\mathcal{H}_{\mathrm{circ}} = \frac{1}{2}\rho_0|\mathbf{v}_{\mathrm{circ}}|^2 + \frac{1}{2}\rho_0\cstar^2 b^2 \ge 0$ with $\rho_0 > 0$ and zero static Jeans mass ($m_{\mathrm{Jeans}}^2 \equiv 0$). Since $\dd F^{\mathrm{Hopf}} \equiv 0$, shifting $B_{(2)} \mapsto B_{(2)} + \dd\Lambda_{(1)}$ changes $B_{(2)}\wedge F^{\mathrm{Hopf}}$ by the exact derivative $\dd(\Lambda_{(1)}\wedge F^{\mathrm{Hopf}})$, establishing gauge invariance; because the wedge product omits the coframe, its metric variation vanishes identically.
+
+  Varying $B_{\nu\lambda}$ yields $\partial_\mu H^{\mu\nu\lambda} = (\Gamma_0/\cstar^2)\Sigma_{\mathrm{Hopf}}^{\nu\lambda}$, reducing in the static limit to $\nabla\times\mathbf{v}_{\mathrm{circ}} = \Gamma_0\mathbf{B}_{\mathrm{Hopf}}$ with $\nabla\cdot\mathbf{B}_{\mathrm{Hopf}} \equiv 0$. Setting $y = r/\ell_d$ and writing $\mathbf{v}_{\mathrm{circ}} = -\Gamma_0\aT/\ell_d$ where $\aT = \mathbf{a} - \nabla\chi$ satisfies $\nabla\cdot\aT = 0$, we compute the divergence of the stereographic potential $\mathbf{a}$:
+  \[
+    \nabla\cdot\mathbf{a} = \frac{4y_3}{(1+y^2)^2}.
+  \]
+  Set $\chi(\mathbf{y}) = \frac{2y_3(\arctan y - y)}{y^3} = 2y_3 f(y)$. In spherical coordinates, $\nabla^2(y_3 f(y)) = \frac{y_3}{y^4}\frac{\dd}{\dd y}(y^4 f'(y))$. Differentiating $f(y)$ gives
+  \[
+    f'(y) = \frac{\bigl(\frac{1}{1+y^2} - 1\bigr)y^3 - 3y^2(\arctan y - y)}{y^6}
+    = \frac{-\frac{y^3}{1+y^2} - 3\arctan y + 3y}{y^4},
+  \]
+  so that
+  \[
+    \frac{\dd}{\dd y}\bigl(y^4 f'(y)\bigr)
+    = -\frac{3y^2(1+y^2) - 2y^4}{(1+y^2)^2} - \frac{3}{1+y^2} + 3
+    = \frac{-y^4 - 3y^2 + 3y^2(1+y^2)}{(1+y^2)^2}
+    = \frac{2y^4}{(1+y^2)^2}.
+  \]
+  Therefore $\nabla^2\chi = 2y_3\cdot\frac{1}{y^4}\cdot\frac{2y^4}{(1+y^2)^2} = \frac{4y_3}{(1+y^2)^2} \equiv \nabla\cdot\mathbf{a}$ identically.
+  Near the origin, $\arctan y - y = -\frac{y^3}{3} + \frac{y^5}{5} - \cdots$, so $\chi(\mathbf{y}) = -\frac{2}{3}y_3 + O(y^3)$, giving $\nabla\chi(\mathbf{0}) = (0,0,-\frac{2}{3})^T$. Since $\mathbf{a}(\mathbf{0}) = (0,0,2)^T$, the regularized core velocity is exactly $\aT(\mathbf{0}) = (0,0, 2 + \frac{2}{3})^T = (0,0,\frac{8}{3})^T$. As $y\to\infty$, $\chi(\mathbf{y}) = -\frac{2y_3}{y^2} + \frac{\pi y_3}{y^3} + O(y^{-4})$, whose gradient cancels all $O(y^{-2})$ radial and polar parts of $\mathbf{a}(\mathbf{y}) = \frac{2\cos\theta}{1+y^2}\hat{\mathbf{r}} - \frac{2(1-y^2)}{(1+y^2)^2}\sin\theta\,\hat{\boldsymbol{\theta}} + \frac{4y\sin\theta}{(1+y^2)^2}\hat{\boldsymbol{\phi}}$ identically, leaving a pure $O(y^{-3})$ dipole tail (zero $1/r$ fifth force). Angular and radial integration over $\mathbb{R}^3$ evaluates
+  \[
+    I_{\mathrm{vort}} = \frac{1}{2}\int_{\mathbb{R}^3}|\aT|^2\,\dd^3 y = \frac{4\pi^2}{3},
+  \]
+  so under rescaling $\mathbf{x} = \ell_d \mathbf{y}$ the total circulation energy obeys exact $\lambda^{+1}$ Derrick scaling $E_{\mathrm{vort}}(\ell_d) = \frac{4\pi^2}{3}\rho_0\Gamma_0^2\ell_d > 0$.
+  \item \emph{Four-form Gibbs--Duhem cancellation and depressed cubic uniqueness:} Because $Q_4 \equiv e\,q = -\frac{1}{24}\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu\rho\sigma}$ contains no coframe, $\delta Q_4 = 0 \implies e\,\delta q = -q\,\delta e$. Varying $-e\,\epsTot(q)$ with respect to $\coframe{A}{\mu}$ yields
+  \[
+    \delta\bigl(-e\,\epsTot(q)\bigr) = -(\delta e)\bigl[\epsTot(q) - q\epsTot'(q)\bigr] = -(\delta e)\LambdaEff(q),
+  \]
+  whence $T_{\mu\nu}^{\mathrm{vac}} = -\LambdaEff(q)\gop{}_{\mu\nu}$. Varying $C_{\nu\rho\sigma}$ gives $\partial_\mu\epsTot'(q) = 0 \implies \mu_q = \epsTot'(q) = \mathrm{const}$. Differentiating~\eqref{eq:ch01-eps-tot} explicitly gives
+  \[
+    p_{\mathrm{vac}}^{\mathrm{grav}}(q) = -\LambdaEff(q) = q\epsTot'(q) - \epsTot(q)
+    = \frac{1}{2}K_q(q^2 - q_*^2) - e_{\mathrm{uv}} - \frac{1}{3}\alpha_{\mathrm{circ}}q^{2/3}.
+  \]
+  Setting $u = q^{2/3} > 0$ transforms $p_{\mathrm{vac}}^{\mathrm{grav}}(q) = 0$ directly into the depressed cubic~\eqref{eq:ch01-depressed-cubic}, $P(u) = u^3 - \frac{2\alpha_{\mathrm{circ}}}{3K_q}u - (q_*^2 + \frac{2e_{\mathrm{uv}}}{K_q}) = 0$. Since $K_q > 0$, $\alpha_{\mathrm{circ}} \ge 0$, and $q_*^2 + \frac{2e_{\mathrm{uv}}}{K_q} > 0$, the coefficient sequence has exactly one sign change, so Descartes' rule of signs certifies a \emph{unique} positive real root $u_{\mathrm{eq}} > 0$ ($\qeq = u_{\mathrm{eq}}^{3/2}$), locking $\mu_q^* = \epsTot'(\qeq)$ and $\LambdaEff(\qeq) \equiv 0$. At this root, $K_q\qeq^2 = K_q q_*^2 + 2e_{\mathrm{uv}} + \frac{2}{3}\alpha_{\mathrm{circ}}\qeq^{2/3}$, so the bulk modulus is strictly positive:
+  \[
+    \Kbulk(\qeq) = \qeq^2\epsTot''(\qeq) = K_q\qeq^2 - \frac{2}{9}\alpha_{\mathrm{circ}}\qeq^{2/3}
+    = K_q q_*^2 + 2e_{\mathrm{uv}} + \frac{4}{9}\alpha_{\mathrm{circ}}\qeq^{2/3} > 0.
+  \]
+  Because $Q_4 = e\,q$ is a spacetime constant in homogeneous FLRW, $q(t,\mathbf{x}) \equiv \qeq$ remains completely undiluted by cosmic expansion $a(t)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\label{proof:thm-ch01-cavitation-spinodal}
+\appproofheader{Proof of Theorem~\ref{thm:ch01-cavitation-spinodal}}{L0.4.3, L0.4.5}{\badgePureBU}{thm:ch01-cavitation-spinodal}
+
+\begin{proof}
+Differentiating~\eqref{eq:ch01-eps-tot} twice gives $\epsTot''(q) = K_q - \frac{2}{9}\alpha_{\mathrm{circ}}q^{-4/3}$, so $\Kbulk(q) = q^2\epsTot''(q) = K_q q^2 - \frac{2}{9}\alpha_{\mathrm{circ}}q^{2/3}$. Setting $\Kbulk(\qspin) = 0$ gives $K_q\qspin^{4/3} = \frac{2\alpha_{\mathrm{circ}}}{9}$, whence $\qspin = \bigl(\frac{2\alpha_{\mathrm{circ}}}{9K_q}\bigr)^{3/4}$. Evaluating $p_{\mathrm{vac}}^{\mathrm{grav}}(\qspin)$ in the pure-circulation limit $q_* = e_{\mathrm{uv}} = 0$ gives
+\[
+  p_{\mathrm{spin}}\Big|_{q_*=e_{\mathrm{uv}}=0}
+  = \frac{1}{2}K_q\qspin^2 - \frac{1}{3}\alpha_{\mathrm{circ}}\qspin^{2/3}
+  = \left(\frac{1}{9} - \frac{1}{3}\right)\alpha_{\mathrm{circ}}\qspin^{2/3}
+  = -\frac{2}{9}\alpha_{\mathrm{circ}}\left(\frac{2\alpha_{\mathrm{circ}}}{9K_q}\right)^{1/2}
+  = -\frac{2\sqrt{2}\,\alpha_{\mathrm{circ}}^{3/2}}{27\sqrt{K_q}}.
+\]
+Next, in the depressed cubic~\eqref{eq:ch01-depressed-cubic}, the function $g(u) = u^3 - \frac{2\alpha_{\mathrm{circ}}}{3K_q}u$ is strictly increasing on $u > u_{\mathrm{spin}} = \bigl(\frac{2\alpha_{\mathrm{circ}}}{9K_q}\bigr)^{1/2}$ and vanishes at $u_{\mathrm{eq}}^{\min} = \bigl(\frac{2\alpha_{\mathrm{circ}}}{3K_q}\bigr)^{1/2}$. For any $q_*^2 + \frac{2e_{\mathrm{uv}}}{K_q} \ge 0$, the unique positive root obeys $u_{\mathrm{eq}} \ge u_{\mathrm{eq}}^{\min}$, so
+\[
+  \frac{\qeq}{\qspin} = \left(\frac{u_{\mathrm{eq}}}{u_{\mathrm{spin}}}\right)^{3/2}
+  \ge \left(\frac{2\alpha_{\mathrm{circ}}/(3K_q)}{2\alpha_{\mathrm{circ}}/(9K_q)}\right)^{3/4}
+  = 3^{3/4} \approx \valSpinodalBound.
+\]
+Finally, differentiating $\LambdaEff(q) = e_{\mathrm{uv}} + \frac{1}{2}K_q q_*^2 - \frac{1}{2}K_q q^2 + \frac{1}{3}\alpha_{\mathrm{circ}}q^{2/3}$ successively at $q = \qeq$ (where $\LambdaEff(\qeq) = 0$) gives:
+\begin{align*}
+  \qeq\,\LambdaEff'(\qeq) &= -K_q\qeq^2 + \frac{2}{9}\alpha_{\mathrm{circ}}\qeq^{2/3} = -\Kbulk(\qeq), \\
+  \frac{1}{2}\qeq^2\LambdaEff''(\qeq) &= \frac{1}{2}\left(-K_q\qeq^2 - \frac{2}{27}\alpha_{\mathrm{circ}}\qeq^{2/3}\right)
+  = -\frac{1}{2}K_q\qeq^2 - \frac{1}{27}\alpha_{\mathrm{circ}}\qeq^{2/3}, \\
+  \frac{1}{6}\qeq^3\LambdaEff'''(\qeq) &= \frac{1}{6}\left(\frac{8}{81}\alpha_{\mathrm{circ}}\qeq^{2/3}\right)
+  = +\frac{4}{243}\alpha_{\mathrm{circ}}\qeq^{2/3}.
+\end{align*}
+Substituting $q = \qeq(1+\delta)$ directly yields~\eqref{eq:ch01-lambda-taylor}. \qedhere
+\end{proof}
+
+\label{proof:prop-ch01-weinberg-bt-nogo}
+\appproofheader{Proof of Proposition~\ref{prop:ch01-weinberg-bt-nogo}}{L0.4.5}{\badgeNoGo{B2}}{prop:ch01-weinberg-bt-nogo}
+
+\begin{proof}
+(1)~Consider Weinberg's scale-covariant smooth-scalar potential $V(s_{\mathrm{conf}}, \phi) = e^{4s_{\mathrm{conf}}}f(\phi)$~\cite{weinberg1989}. Stationarity requires $\partial_{s_{\mathrm{conf}}}V = 4e^{4s_{\mathrm{conf}}}f(\phi) = 0$ and $\partial_\phi V = e^{4s_{\mathrm{conf}}}f'(\phi) = 0$, forcing both $f(\phi_0) = 0$ and $f'(\phi_0) = 0$ simultaneously. Computing the $2\times 2$ Hessian at any such stationary point gives
+\[
+  H(s_{\mathrm{conf}},\phi)\Big|_{\mathrm{eq}}
+  = e^{4s_{\mathrm{conf}}}\begin{pmatrix} 16 f(\phi_0) & 4 f'(\phi_0) \\ 4 f'(\phi_0) & f''(\phi_0) \end{pmatrix}
+  = e^{4s_{\mathrm{conf}}}\begin{pmatrix} 0 & 0 \\ 0 & f''(\phi_0) \end{pmatrix},
+\]
+whose determinant vanishes identically ($\det H \equiv 0$). By contrast, VPFT's three-form action replaces algebraic extremization over a constant metric rescaling with the off-shell integration constant $\mu_q = \epsTot'(q)$ and a strictly non-degenerate second variation $\Kbulk(\qeq) > 0$ (Theorem~\ref{thm:ch01-kr-hopf-fourform}).
+
+(2)~Under quantized membrane nucleation~\cite{brown_teitelboim1988}, flux sits on the discrete lattice $q_n = q_0 + n\,\Delta q_{\mathrm{BT}}$ ($n\in\mathbb{Z}$). For generic offset $q_0 \notin \Delta q_{\mathrm{BT}}\mathbb{Z}$, the closest lattice point $q_{n_*}$ satisfies $|\delta_*| = |q_{n_*} - \qeq|/\qeq \le \Delta q_{\mathrm{BT}}/(2\qeq)$, yielding via~\eqref{eq:ch01-lambda-taylor} a generic nonzero minimax floor $|\LambdaEff(q_{n_*})| \approx \Kbulk(\qeq)|\delta_*| \le \frac{1}{2}\Kbulk(\qeq)\,\Delta q_{\mathrm{BT}}/\qeq$ (\texttt{NG-IV.37}). \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Exterior-Grade Stratification on \texorpdfstring{$\TVor$}{TVor}}\label{sec:appA-exterior}
+
+\label{proof:thm-ch01-exterior-grade-stratification}
+\appproofheader{Proof of Theorem~\ref{thm:ch01-exterior-grade-stratification}}{L0.2.2}{\badgePureBU}{thm:ch01-exterior-grade-stratification}
+
+\begin{proof}
+We verify each grade sector sequentially:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Differential-form pullbacks and Kalb--Ramond rank-1 Hessian:} Since the target space $\mathbb{R}^3$ has dimension $3$, the volume form $\Omega_X = \frac{1}{6}\epsilon_{abc}\,\dd X^a\wedge\dd X^b\wedge\dd X^c$ is top-degree on $\mathbb{R}^3$, so $\dd\Omega_X = 0$ identically; by naturality of pullback, $\dd(X^*\Omega_X) = X^*(\dd\Omega_X) \equiv 0$, equivalent to $\partial_\mu J_X^\mu \equiv 0$. For the Clebsch--Hopf $1$-form $u_\mu = \partial_\mu\psi + (\mathbf{J}_{\mathbb{C}}N)\cdot\partial_\mu N$, $F^{\mathrm{Hopf}} = \dd u$ satisfies the Bianchi identity $\dd F^{\mathrm{Hopf}} = \dd^2 u \equiv 0$. In momentum space with dual vector $v_m = \frac{1}{2}\epsilon_{mij}B_{ij}$, the spatial magnetic gradient term satisfies $b = H_{123} = \mathbf{k}\cdot\mathbf{v}$ (up to $i$), so the spatial Kalb--Ramond potential energy is proportional to $\mathbf{v}^\dagger (k_m k_n)\mathbf{v}$ with rank-$1$ Hessian $M_{mn}(\mathbf{k}) = k_m k_n$ for every $\mathbf{k}\neq\mathbf{0}$. Hence $3 - 2 = 1$ longitudinal mode propagates, Poincar\'e-dual to $\psi$ via $H = \star\,\dd\psi$, while the four-form $F_{(4)} = \dd C_{(3)}$ admits $\binom{4-2}{3} = 0$ local propagating wave modes.
+  \item \emph{DEC Hodge and K\"ahler--Dirac splits on $\TVor$:} The periodic Voronoi disphenoid complex satisfies $(V_0, E_1, F_2, C_3) = (2,14,24,12)$ with $\chiEuler = 2 - 14 + 24 - 12 = 0$ and total cochain dimension $2+14+24+12 = 52$. With positive-definite diagonal Hodge inner product $M = \operatorname{diag}(\star_0,\star_1,\star_2,\star_3)\succ 0$, nilpotency $d_1(\mathbf{k})d_0(\mathbf{k}) = 0$ implies $\star_1$-orthogonality between exact modes $\operatorname{im} d_0(\mathbf{k})$ and coexact modes $\operatorname{im}\delta_2(\mathbf{k})$. At generic $\mathbf{k}\neq\mathbf{0}$, $\operatorname{rank} d_0(\mathbf{k}) = 2$, $\ker\Delta_1(\mathbf{k}) = \{0\}$ (zero flat bands), and $\operatorname{rank}\delta_2(\mathbf{k}) = 12$, giving the orthogonal split $14 = 2\oplus 0\oplus 12$ with $2$ massless transverse photon modes and $10$ gapped optical branches at $\omega_{\mathrm{opt}}^2(\mathbf{0}) = \frac{4}{3}\cop^2/d_K^2$. Across the full $52$-cochain exterior algebra, the Hermitian K\"ahler--Dirac operator $D_{\mathrm{KD}}(\mathbf{0}) = d + \delta$ squares to the Hodge Laplacian $\Delta_H(\mathbf{0})$, whose zero-mode subspace reproduces the exact Betti numbers $(b_0,b_1,b_2,b_3) = (1,3,3,1)$ ($\sum b_p = 8$, mapping to the two-taste Dirac doublet $\Psi_D \in \mathbb{C}^4\otimes\mathbb{C}^2_{\mathrm{taste}}$), separated from $44$ optical modes by $\Delta\omega_{\mathrm{opt}}(\mathbf{0}) = \frac{\sqrt{3}}{2}\cop/d_K \approx \valKDOpGap\,\cop/d_K$.
+  \item \emph{Overlap-free linearized census:} Summing the disjoint grade/scale sectors gives $2_G + 2_\gamma + 1_B + 3_\pi + 0_C = 8_B$ bosonic plus $4 + 4 = 8_F$ fermionic propagating modes in the linearized vacuum. \qedhere
+\end{enumerate}
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Additive Overcounting and Spine-Drift Obstructions}\label{sec:appA-drift}
+
+\label{proof:prop-ch01-naive-19field-drift-nogo}
+\appproofheader{Proof of Proposition~\ref{prop:ch01-naive-19field-drift-nogo}}{L6.0.4a\_NOGO}{\badgeNoGo{B1}}{prop:ch01-naive-19field-drift-nogo}
+
+\begin{proof}
+(1)~\emph{Exact mode-overcount accounting (\texttt{NG-IV.161a}):} In four spacetime dimensions, a massless gauge $p$-form carries $\binom{4-2}{p}$ local wave polarizations, giving $2, 1, 0$ for $p=1,2,3$ respectively. Summing exclusively over the six irreducible UV-generating fields gives
+\[
+  N_{\mathrm{UV}} = \underbrace{2}_{\coframe{A}{\mu}}
+  + \underbrace{1}_{B_{\mu\nu}}
+  + \underbrace{0}_{C_{\nu\rho\sigma}}
+  + \underbrace{32}_{\Psi_{O_h^D,\mathrm{BCC}}}
+  + \underbrace{16}_{U_{SU(3)_c}}
+  + \underbrace{26}_{U_{\mathrm{EW}}^{\mathrm{chiral}}}
+  = \valTrueUVPol.
+\]
+Naively adding the redundant IR projections and auxiliary constraint fields double-counts
+\[
+  \Delta N_{\mathrm{spur}} = \underbrace{2}_{A_\mu}
+  + \underbrace{8}_{\Psi_D}
+  + \underbrace{24}_{h_{\mathrm{simp},4\mathrm{D}}}
+  + \underbrace{5}_{\coframeAux{A}{\mu}}
+  = \valSpuriousPol,
+\]
+producing $N_{\mathrm{naive}} = \valTrueUVPol + \valSpuriousPol = \valNaiveAddPol$ erroneous polarizations.
+
+(2)~\emph{Uncoupled-vs.-coupled pitch drift (\texttt{NG-IV.161b}):} Evaluating the downstream dimensionless spine at the uncoupled bare pitch $\xeqBare = \valXeqBare$ rather than the coupled $2D_4^*$ equilibrium root $\xeqStar = \valXeqStar$ yields relative shifts
+\[
+  \frac{\xeqBare - \xeqStar}{\xeqStar} = +\valDriftLinBarePct\%, \qquad
+  \frac{(\xeqBare)^2 - (\xeqStar)^2}{(\xeqStar)^2} = +\valDriftQuadBarePct\%,
+\]
+propagating into $\Pi_2^{\mathrm{mixed}} = \valPiTwoMixed$ ($+\valPiTwoMixedDriftPct\%$ above $\Pi_2^*$) and yielding the uncoupled relative mismatch $|\Pi_2^* - \Pi_2^{\mathrm{bare}}|/\Pi_2^{\mathrm{bare}} = \valPiTwoBareJumpPct\%$ ($\Pi_2^{\mathrm{bare}} = \valPiTwoBare < \Pi_2^* = \valPiTwoStar$). By contrast, the Witten--Veneziano ratio $c_{\mathrm{WV}} = \valCWVRatio$ cancels the pitch factor identically between numerator and denominator, remaining exact ($0.00\%$ drift). \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Buckingham-\texorpdfstring{$\Pi$}{Pi} Dimensional Analysis and \texorpdfstring{$19 \to 5$}{19 to 5} Closure}\label{sec:appA-spine}
+
+\label{proof:thm-ch01-buckingham-pi-si-gauge}
+\appproofheader{Proof of Theorem~\ref{thm:ch01-buckingham-pi-si-gauge}}{L6.0.3}{\badgePureBU}{thm:ch01-buckingham-pi-si-gauge}
+
+\begin{proof}
+Ordering the five fundamental scales as $(\cstar,\, G_{\mathrm{eff}},\, \hbar_{\mathrm{eff}},\, d_K,\, \rho_0)$ and recording their exponents in the physical dimension basis $[M, L, T]$ produces the $3\times 5$ matrix
+\[
+  D = \begin{pmatrix}
+    0 & -1 & 1 & 0 & 1 \\
+    1 &  3 & 2 & 1 & -3 \\
+    -1 & -2 & -1 & 0 & 0
+  \end{pmatrix}.
+\]
+The $3\times 3$ submatrix formed by columns $(\cstar, d_K, \rho_0)$ is upper-triangular up to permutation with determinant $\pm 1 \neq 0$, so $\operatorname{rank}(D) = 3$ and $\operatorname{nullity}(D) = 5 - 3 = 2$. Direct multiplication verifies that the two linearly independent vectors $\mathbf{v}_1 = (-3, 1, 1, -2, 0)^T$ and $\mathbf{v}_2 = (-1, 0, 1, -4, -1)^T$ satisfy $D\mathbf{v}_1 = D\mathbf{v}_2 = \mathbf{0}$, corresponding precisely to $\Pi_1 = G_{\mathrm{eff}}\hbar_{\mathrm{eff}}/(\cstar^3 d_K^2)$ and $\Pi_2 = \hbar_{\mathrm{eff}}/(\rho_0\cstar d_K^4)$ in~\eqref{eq:ch01-pi1-pi2}. Fixing both dimensionless ratios from the cellular equilibrium lock leaves zero free dimensionless parameters.
+
+Appending the two 2019 SI exact-definition rows pinning $\cstar$ and $\hbar_{\mathrm{eff}}$ yields the $4\times 5$ matrix
+\[
+  S = \begin{pmatrix}
+    -3 & 1 & 1 & -2 & 0 \\
+    -1 & 0 & 1 & -4 & -1 \\
+     1 & 0 & 0 &  0 & 0 \\
+     0 & 0 & 1 &  0 & 0
+  \end{pmatrix}.
+\]
+Solving $S\mathbf{v}_{\mathrm{SI}} = \mathbf{0}$ forces $v_1 = 0$, $v_3 = 0$, $v_2 = 2v_4$, and $v_5 = -4v_4$, establishing $\operatorname{rank}(S) = 4$, $\operatorname{nullity}(S) = 1$, and primitive integer nullvector $\mathbf{v}_{\mathrm{SI}} = (0, 2, 0, 1, -4)^T$. Exponentiating gives the exact pure-gauge orbit $(d_K, G_{\mathrm{eff}}, \rho_0) \mapsto (s d_K, s^2 G_{\mathrm{eff}}, s^{-4}\rho_0)$ ($s > 0$) preserving $\Pi_1$ and $\Pi_2$ identically. Finally, in the Pauli $g=2$, Madelung/Fisher $1/8$, polar-winding, and Skyrme Derrick virial identities, $\hbar_{\mathrm{eff}}$ cancels identically between left- and right-hand sides. \qedhere
+\end{proof}
+
+\label{proof:thm-ch01-master-action-19-to-5-spine}
+\appproofheader{Proof of Theorem~\ref{thm:ch01-master-action-19-to-5-spine}}{L6.0.4}{\badgePureBU}{thm:ch01-master-action-19-to-5-spine}
+
+\begin{proof}
+We collect the four verification blocks proving the acyclic $19 \to 5$ reduction and frozen spine closure:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Four-class ontology table and Pati--Salam charge embedding:} Table~\ref{tab:appA-19fields} lists every registered symbol with its ontology class and one-step reduction parent subset, verifying acyclicity (zero cycles, zero self-edges, zero overlap with retired aliases).
+  \begin{table}[htbp]
+  \centering\scriptsize
+  \renewcommand{\arraystretch}{1.10}
+  \caption{Exact four-class $19 = 6 + 2 + 5 + 6$ ontological partition of the unified VPFT field registry.}
+  \label{tab:appA-19fields}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{Class (Count)} & \textbf{Registered Symbol} & \textbf{One-Step Parent Subset / UV DOF} \\
+  \midrule
+  UV-generating (6) & \texttt{e\_A\_mu}, \texttt{B\_munu}, \texttt{C\_nurhosig}, \texttt{Psi\_OhD\_BCC}, \texttt{U\_SU3\_color}, \texttt{U\_EW\_chiral} & $\varnothing$ (irreducible); polarizations $2+1+0+32+16+26 = \valTrueUVPol$ \\
+  \midrule
+  IR projection (2) & \texttt{A\_mu} & \{\texttt{U\_SU3\_color}, \texttt{U\_EW\_chiral}\} \\
+                    & \texttt{Psi\_D} & \{\texttt{Psi\_OhD\_BCC}, \texttt{e\_A\_mu}\} \\
+  \midrule
+  Auxiliary constraint (5) & \texttt{Phi\_S9\_mirror} & \{\texttt{Psi\_OhD\_BCC}\} (kinetic rank $0$) \\
+                           & \texttt{h\_simp\_4d} & \{\texttt{e\_A\_mu}, \texttt{Psi\_OhD\_BCC}\} (kinetic rank $0$) \\
+                           & \texttt{e\_hat\_aux\_qumond} & \{\texttt{e\_A\_mu}\} (kinetic rank $0$) \\
+                           & \texttt{e\_bar\_ref\_flrw} & \{\texttt{e\_A\_mu}\} (unitary St\"uckelberg Jacobian $\mathbf{I}_4$) \\
+                           & \texttt{Psi\_helmholtz\_qumond} & \{\texttt{e\_A\_mu}, \texttt{C\_nurhosig}\} (kinetic rank $0$) \\
+  \midrule
+  Composite / collective (6) & \texttt{N\_S3}, \texttt{Phi\_meson\_RHF} & \{\texttt{Psi\_OhD\_BCC}, \texttt{U\_SU3\_color}\} \\
+                             & \texttt{chi\_condensate} & \{\texttt{e\_A\_mu}, \texttt{B\_munu}\} \\
+                             & \texttt{phi\_3form\_membrane} & \{\texttt{C\_nurhosig}, \texttt{e\_A\_mu}\} \\
+                             & \texttt{Delta\_R\_majorana}, \texttt{Psi\_moose\_3site} & \{\texttt{Psi\_OhD\_BCC}, \texttt{U\_SU3\_color}, \texttt{U\_EW\_chiral}\} \\
+  \bottomrule
+  \end{tabularx}
+  \end{table}
+  On the $16$-dimensional single-generation Pati--Salam representation $(\mathbf{4},\mathbf{2}_L)\oplus(\mathbf{4},\mathbf{2}_R)$, orthogonal Frobenius projection of $Q_{\mathrm{em}} = T_{3L} + T_{3R} + \frac{1}{2}T_{B-L}$ onto the 5D Cartan basis $\{T_{3c}, T_{8c}, T_{15c}, T_{3L}, T_{3R}\}$ leaves zero residual, $[Q_{\mathrm{em}}, SU(3)_c] = 0$, and diagonal eigenvalues belong exactly to $\{+\frac{2}{3}, -\frac{1}{3}, 0, -1\}$.
+  \item \emph{Exact kinetic-rank-0 algebraic and Schur eliminations:}
+  For the 24 contorsion components $K_{abc}$ in first-order Palatini Einstein--Cartan gravity coupled to axial fermion current $J_5^\mu$, the velocity Hessian $\partial^2\mathcal{L}/\partial\dot{K}^2$ vanishes identically ($\operatorname{rank}=0$), the $24\times 24$ algebraic Hessian is full-rank, and substituting the stationary solution yields the exact contact Fierz interaction $-\frac{3}{16}\kappaG(J_{5,0}^2 - |\mathbf{J}_5|^2)$. For the 10-component $S^9$ Hubbard--Stratonovich mirror field $\mathcal{L}_{\mathrm{HS}} = -\frac{1}{2}\mu_S^2\phi_i^2 + y_{\mathrm{HS}}\phi_i B_i$, eliminating $\phi_i^* = y_{\mathrm{HS}}B_i/\mu_S^2$ yields $+\frac{y_{\mathrm{HS}}^2}{2\mu_S^2}\sum_i B_i^2$ with zero kinetic rank. For the auxiliary radial Yukawa--Helmholtz equation $(-\nabla^2 + m_1^2)\psi_1 = e^{-r^2}$ ($m_1=1$, $R_{\max}=18$), solving with Robin outer boundary condition on $N=64,128,256$ yields Green energy converging to $E_{\mathrm{exact}} = \frac{\pi}{4}\bigl(\sqrt{\frac{\pi}{2}} - \frac{\pi}{2}e^{1/2}\operatorname{erfc}(1/\sqrt{2})\bigr)$ at fitted order $p = \valHelmholtzOrder$ with relative error $\valHelmholtzGreenErrPct\%$ at $N=256$ (Figure~\ref{fig:ch01-reduction}b). The St\"uckelberg reference coframe in unitary gauge $\xiStueck = x^A$ has Jacobian $\partial_\mu x^\nu = \delta_\mu^\nu$.
+  \item \emph{Lower-triangular $8\times 8$ frozen-spine closure:} Solving the coupled $2D_4^*$ pitch equation sequentially fixes $\xeqStar = \valXeqStar$ ($\xiSDW = 0$, $c_{\mathrm{ind}} = \valCIndGoldstone$), followed strictly downward by $\Pi_1^* = \valPiOneStar$, $\Pi_2^* = \valPiTwoStar$, the $SU(4)_c$ Riccati crossing time $\tCrossStar = \valTCrossStar$ (RK4 order $\valRKFourRiccatiOrder$, Brillouin-zone order $\valBZTtwoDfourOrder$, coupled-pitch order $\valPCoupledOrder$), and the invariant ratio $c_{\mathrm{WV}} = \valCWVRatio$. The resulting $8\times 8$ dependency Jacobian is strictly lower-triangular with all diagonal entries nonzero (zero circularity and zero upward feedback). \qedhere
+\end{enumerate}
+\end{proof}
+
+\label{proof:thm-ch01-th01-graded-plenum-superconnection-rigidity}
+\appproofheader{Proof of Theorem~\ref{thm:ch01-th01-graded-plenum-superconnection-rigidity}}{L0.0.9 / L0.0.9a\_NOGO}{\badgePureBU\ \badgeNoGo{B1}}{thm:ch01-th01-graded-plenum-superconnection-rigidity}
+
+\begin{proof}
+We establish the unified super-connection rewriting equivalence and the four bottom-up fork eliminations in strictly pure-BU dimensionless arithmetic (formalized in Core Lean~4 \S145 at line~\valLeanLineTHZeroOne, strictly \texttt{[propext]}), crediting Peskin (1980), Kosower (1984), Vafa and Witten~\cite{vafa_witten1984}, Bourbaki (Lie Groups VIII), Quillen (1985), Weyl (1925), Starobinsky~\cite{starobinsky1980}, and Bauer and Demir (2008) for the underlying representation-theoretic, super-connection, and metric-vs.-Palatini theorems applied natively to VPFT:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{$\mathbb{Z}_2$-graded super-connection equivalence and composite-gauge threshold sign (\texttt{NG-IV.215a}):} Grouping the $19 = 6 + 2 + 5 + 6$ registry of Table~\ref{tab:appA-19fields} by parity assigns even grading to the bosonic coframe, $B_{(2)}$, $C_{(3)}$, $U_{SU(3)}$, and $U_{\mathrm{EW}}$ blocks and odd grading to $\Psi_{\OhD,\mathrm{BCC}}$, assembling $\mathbb{D} = \dd + \mathcal{A}_{\mathrm{plenum}}$ with curvature $\mathbb{F} = \mathbb{D}^2$ over the $k=1$ K\"ahler dipole (\texttt{L0.0.8}) on decorated cobordisms. The total on-shell UV polarization count remains $2 + 1 + 0 + 42 + 32 = \valTrueUVPol$ per generation. Numerical check of all graded triples verifies the algebraic super-Jacobi identity to residual $\valTHZeroOneSuperJacobiErr$, preserving the three UV-fiber irreducibility theorems (\texttt{NG-IV.207a}--\texttt{NG-IV.209b}). Conversely, eliminating bare link stiffness leaves only the finite $\overline{\mathrm{MS}}$ fermion threshold-matching coefficient $a_{\mathrm{UV}}^{\mathrm{ind}} = 24\pi p_{1,\mathrm{lin}}$ at $\mu_{\mathrm{UV}} = 1/d_K$, which is strictly negative for $p_{1,\mathrm{lin}} < 0$ (even though the raw 5D Shamir VP remains reflection-positive for $q d_K \ll 1$), ruling out flat-space composite emergence of the three UV fibers.
+  \item \emph{Universal $SU(4)_c$ zero-pseudoreal proof and $\MCHM$ $SO(5)/SO(4)$ lock (\texttt{NG-IV.215a}):} An irreducible representation $R(a,b,c)$ of $SU(4)_c \cong \mathrm{Spin}(6)$ is self-dual if and only if $c = a$. Its $N$-ality is $4a + 2b \equiv 0 \pmod{2}$, and the center element $z = i\mathbf{1}_4$ satisfies $z^2 = -\mathbf{1}_4$ acting by $(-1)^{2a} = +1$ on every $(a,b,a)$; thus every self-dual irrep factors through $SO(6) = SU(4)/\mathbb{Z}_2$, which is strictly real (Frobenius--Schur indicator $+1$). Direct 3-grid Weyl character integration ($N_\theta = 16, 20, 24$) over all $\valTHZeroOneIrrepsChecked$ irreps with $0 \le a,b,c \le 3$ (dimensions up to $\valTHZeroOneMaxDim$) confirms $\valTHZeroOneRealFS$ real ($\mathrm{FS}=+1$), $\valTHZeroOneComplexFS$ complex ($\mathrm{FS}=0$), and $\valTHZeroOnePseudoFS$ pseudoreal ($\mathrm{FS}=-1$) irreps ($N_\theta = 16$ is Nyquist-aliased for $(3,3,3)$, unaliased finest-grid error $\valTHZeroOneFSErr$). By Vafa--Witten/Peskin vacuum alignment, pseudoreal chiral condensation producing $SU(4)_F/Sp(4)_F = SO(6)/SO(5)$ is void; combined with $\operatorname{rank}(Sp(4)) = 2 < 3$ and the $S^9$ branching $\mathbf{10} = (\mathbf{6},\mathbf{1},\mathbf{1}) \oplus (\mathbf{1},\mathbf{2},\mathbf{2})$ (zero SM singlets inside $(\mathbf{6},\mathbf{1},\mathbf{1})$), the minimal custodial coset is locked to $SO(5)/SO(4) = S^4$ ($4+1=5$, $A(5)=0$).
+  \item \emph{Metric/TEGR ($s_{\mathrm{conn}}=1$) crystallization lock vs.\ Palatini tri-obstruction (\texttt{NG-IV.215b}):} First, Planck-scale rank-$0$ elimination of all $24$ contorsion components (Theorem~\ref{thm:ch01-master-action-19-to-5-spine}) reduces gravity to coframe TEGR prior to $\chi$-condensate coarse-graining. Second, in Palatini $R + \alpha_{R^2} R^2$, introducing the auxiliary scalar $\phi_{\mathrm{aux}} = 2\alpha_{R^2} R$ yields identically zero kinetic term ($K_{\mathrm{Pal}} \equiv 0$, vs.\ metric Starobinsky $\frac{3}{2} M_{\mathrm{Pl}}^2 / (1+\phi_{\mathrm{aux}})^2 > 0$~\cite{starobinsky1980}). Third, Palatini $\frac{1}{2}\xi_{\chi}\chi^2 R - \frac{1}{4}\lambda_{\chi}\chi^4$ transforms via the canonical field $\phi$ to $U_E^{\mathrm{Pal}}(\phi) = (\lambda_{\chi} M_{\mathrm{Pl}}^4 / 4\xi_{\chi}^2)\tanh^4(\sqrt{\xi_{\chi}}\phi/M_{\mathrm{Pl}})$, giving $U''(0) = M_\phi^2(0) = 0$. Three-grid RK4 integration confirms metric slow-roll order $\valTHZeroOnePMetOrder$, Palatini-to-metric tensor suppression $r_{\mathrm{Pal}}/r_{\mathrm{met}} = \valTHZeroOnePalToMetRatio$, and time-averaged preheating equations of state $\langle w_{\mathrm{osc}}\rangle_{\mathrm{met}} = \valTHZeroOneWOscMet \to 0$ (order $\valTHZeroOnePWOscMet$) versus $\langle w_{\mathrm{osc}}\rangle_{\mathrm{Pal}} = \valTHZeroOneWOscPal \to 1/3$ (order $\valTHZeroOnePWOscPal$), destroying massive-scalaron preheating.
+  \item \emph{Zero-switch dielectric and 2-loop Riccati port-lock collapse (\texttt{NG-IV.215b}):} In the three-scale dielectric operator $\fMaster$ (\texttt{L8.1.24}), all partial-fraction sum-rule coefficients vanish identically at the $O(k^{-2})$ pole and match at $O(k^2)$ with zero tunable switch coupling multiplying $\chiDiel$ (scales are bound to $\LambdaDEStar > 0$ and causal Kibble--Zurek grain walls). Zeroing $\chiDiel$ eliminates the linear-growth suppression ratio $\valTHZeroOneGrowthRatio$ (3-grid RK4 order $\valTHZeroOnePGrowthOrder$). Finally, 3-grid RK4 integration ($N = 128, 256, 512$, order $\valTHZeroOnePRiccOrder$) of the 2-loop gauge Riccati ODE shows that replacing the interior finite-$d_K$ stiffness balance with the 1D $\omega \to \infty$ Biot--Johnson port bound shifts the crossing time by $\Delta\tCrossStar = \valTHZeroOneDeltaTC$, scaling $\fEWStar$ by $\exp(-4\Delta\tCrossStar) = \valTHZeroOneFEWRatio\times$ and $\LambdaDEStar$ by $\exp(-8\Delta\tCrossStar) = \valTHZeroOneLamDERatio\times$ ($-\valTHZeroOneLamDEDropPct\%$). \qedhere
+\end{enumerate}
+\end{proof}
+
+\noindent\textbf{Quarantined SI-anchored Empirical Remark \badgeGovEFT{M-00}:}
+Inside the explicitly quarantined empirical nodes \texttt{L5.2.24b\_EFT} cl.~24 and \texttt{L8.1.19b\_EFT} cl.~10 (strictly outside the pure-BU theorem above):
+(i)~the Shamir finite $\overline{\mathrm{MS}}$ threshold-matching coefficient at $\mu_{\mathrm{UV}} = 1/d_K$ evaluates to $a_{\mathrm{UV}}^{\mathrm{ind}} = 24\pi p_{1,\mathrm{lin}} = \valTHZeroOneGhostAUV$ (opposite sign to bare link stiffness, magnitude matching $|24\pi p_{1,\mathrm{lin}}|$ in cl.~17/18; raw 5D Shamir VP remains reflection-positive for $q d_K \ll 1$);
+(ii)~Palatini $A_s$-matched quartic-reheated inflation gives $n_s = \valTHZeroOnePalNS$ ($\valTHZeroOnePalACTPull\,\sigma$ vs.\ ACT DR6, $r = \valTHZeroOnePalR$ at $\lambda_\chi = 1$, superseding the metric-anchored estimate in \texttt{L8.1.19b\_EFT} cl.~9); and
+(iii)~locking $a_{\mathrm{UV}}$ to the 1D Biot--Johnson port bound shifts $\alpha_s(M_Z) = \valTHZeroOneBJAlphaS$ ($\valTHZeroOneBJAlphaSPull\,\sigma$), $\fEWStar = \valTHZeroOneBJFEWGeV\,\mathrm{GeV}$ ($\xiEW = \valTHZeroOneBJXiEW$, $\MTone = \valTHZeroOneBJMTOneGeV\,\mathrm{GeV}$), and $(\LambdaDEStar)^{1/4} = \valTHZeroOneBJLamDEMeV\,\mathrm{meV}$.
+

@@ -1,0 +1,2066 @@
+nodes:
+  - id: EXP.UV.SYMANZIK_SHU
+    wbs_path:
+      - L7_UV_StrongField
+      - UV_And_SUSY
+      - Symanzik_SHU_And_Curved_SUSY
+    title: Symanzik weights (w_s, w_m), SHU chi_SH, and canonical & U(1)-gauged T_Vor SUSY
+    statement: Exploratory Symanzik photon counterterms, disordered stealthy hyperuniform chi_SH=5/24 foam, and exact second-order canonical (W_m, E_vac=0) plus locally U(1)-gauged Maxwell-KR-matter SUSY (Q_QED^2=0, [Q_QED,G_v]=0, intra-multiplet c_F=c_B) on curved T_Vor.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L7.1.1
+      - L6.3.1_TVOR_DK_INDEX
+    retired_by:
+      - L4.4.9_OPEN_BOOST_CPS
+    action_fields_used:
+      - A_mu
+      - Psi_D
+      - B_munu
+      - C_nurhosig
+    validity_regime:
+      spacetime_dim: 3D_spatial
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: linear
+      scale_window: k < K/2
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_35_unified_cross_sector_closures.py::test_oh_birefringence_sum_rule_and_symanzik_isotropy
+        - tests/test_39_foldy_lamb_liv_and_spin_gravity_closures.py::test_cps_radiative_liv_oh_isotropy_and_core_shield
+        - tests/test_42_sakharov_hopf_vorticity_and_proof_audit.py::test_voronoi_photon_uv_polycrystalline_and_wallstrom_r4
+        - tests/test_43_modern_simplicial_and_soliton_closures.py::test_stealthy_hyperuniform_incompressible_rayleigh_suppression
+        - tests/test_43_modern_simplicial_and_soliton_closures.py::test_tvor_kahler_dirac_index_and_curved_lattice_susy
+        - tests/test_45_paper2_analytical_closures.py::test_second_order_and_u1_gauged_tvor_susy
+        - tests/test_46_power_mitosis_weyl_and_nogo_closures.py::test_laguerre_power_birth_spectrum_and_uv_decoupling
+        - tests/test_46_power_mitosis_weyl_and_nogo_closures.py::test_cosmological_and_uv_nogo_ledger
+      lean_ref: null
+  - id: EXP.COSMO.VOID_P2_P3
+    wbs_path:
+      - L8_Cosmology
+      - Cosmology_Halos
+      - Void_Clock_Cosmology_And_Halos
+    title: Inhomogeneous Omega_Lambda=0 void-clock cosmology (p=2, virial p=3, Pade/lensing wall) & halos
+    statement: Phenomenological void fraction (Delta_0, c_s) explained analytically via [1/1] Pade rewriting at Omega_m=0.315, paired with Buchert/halo-lensing no-go against flat-space local braking (n_wall ~ 1.78), 65 Mpc bubble, acoustic peaks, halos, and quench baryogenesis.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L8.1.1
+      - L4.1.2
+    retired_by:
+      - SUPERSEDED_ARCHIVE
+    action_fields_used:
+      - e_A_mu
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_22_horizon_mechanisms.py::test_cumulative_pitch_and_overrotation_baryogenesis
+        - tests/test_22_horizon_mechanisms.py::test_inhomogeneous_timescape_vs_harmonic_braking
+        - tests/test_22_horizon_mechanisms.py::test_nonsingular_stiff_bounce
+        - tests/test_22_horizon_mechanisms.py::test_dark_matter_optical_and_hopfion_channels
+        - tests/test_24_galactic_halos_and_cmb_acoustic.py::test_galactic_rotation_channels
+        - tests/test_24_galactic_halos_and_cmb_acoustic.py::test_linear_growth_and_acoustic_peaks
+        - tests/test_28_void_cosmology_joint_distance_test.py::test_joint_bao_sne_cmb_void_cosmology_p2_closure
+        - tests/test_28_void_cosmology_joint_distance_test.py::test_fixed_omega_m_prior_stress_and_shifts
+        - tests/test_30_desi_void_tweak_and_rsd.py::test_virial_void_partition_boss_desi_and_rsd
+        - tests/test_30_desi_void_tweak_and_rsd.py::test_local_kbc_ring_void_resolves_shoes_h0_safely
+        - tests/test_45_paper2_analytical_closures.py::test_pade_void_parameters_and_lensing_nogo
+      lean_ref: null
+  - id: EXP.COSMO.STATIC_WEYL_CHI
+    wbs_path:
+      - L8_Cosmology
+      - Static_Plenum_Weyl
+      - Bevel_Condensate_Chi_And_UV_Relaxation
+    title: Bevel condensate order parameter chi(eta,x), void-clock equivalence & high-z UV relaxation
+    statement: Single collective inter-cell bevel amplitude chi(eta,x) with 24-port xi_sf=1/4, xi_sol=1 reproduces virial p=3 fits on static plenum and relaxes high-z LHAASO bounds.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - EXP.COSMO.VOID_P2_P3
+    retired_by:
+      - L0.4.9_OPEN
+      - L8.9.2_OPEN_3D_VOID_COSMO
+    action_fields_used:
+      - chi_condensate
+      - e_A_mu
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_40_static_plenum_weyl_and_reformation.py::test_condensate_order_parameter_and_uv_lhaaso_relaxation
+      lean_ref: null
+  - id: EXP.COSMO.REFORM_BOUNCE_MEMBRANE
+    wbs_path:
+      - L8_Cosmology
+      - Bounces_Membranes
+      - 4Form_Cyclic_Reformation_And_Kaloper_Membranes
+    title: Quantum-Fierz EC bounce rho_crit^EC, 4-form cyclic reformation, Kaloper membranes & 3-form SV throat
+    statement: Derives parameter-free phantom-free bounce rho_crit^EC = 4/(9 pi) (m_f/M_Pl)^2 rho_Pl c_*^2 via unpolarized Fierz axial torsion on S_ECR^simp, models thermal LG no-go vs 4-form cyclic matter reformation, Kaloper membrane DE, and 3-form SV throats.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - EXP.COSMO.STATIC_WEYL_CHI
+      - L0.4.1
+    retired_by:
+      - L0.4.9_OPEN
+    action_fields_used:
+      - C_nurhosig
+      - phi_3form_membrane
+      - chi_condensate
+      - e_A_mu
+      - Psi_D
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_40_static_plenum_weyl_and_reformation.py::test_unwinding_lg_nogo_and_four_form_cyclic_reformation
+        - tests/test_43_modern_simplicial_and_soliton_closures.py::test_threeform_black_bounce_and_evanescent_dark_energy
+        - tests/test_45_paper2_analytical_closures.py::test_einstein_cartan_fierz_bounce
+        - tests/test_46_power_mitosis_weyl_and_nogo_closures.py::test_evanescent_four_form_vs_void_clock_multiprobe_and_isw
+      lean_ref: null
+  - id: EXP.REMNANT.ECHO_LOVE25
+    wbs_path:
+      - L4_Gravity
+      - Compact_Remnants
+      - Horizonless_Shadows_Echoes_And_Love25
+    title: Horizonless remnant EHT 5.157M shadow, QNM unitary echoes & eps_G=0.25 Love extrapolation
+    statement: Phenomenological Poloidal-Hill inner-light-ring QNM damping, unitary echoes, EHT shadow fits, and extrapolated weak-field tidal Love benchmark at eps_G=0.25.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L7.3.1
+    retired_by:
+      - SUPERSEDED_ARCHIVE
+    action_fields_used:
+      - e_A_mu
+      - N_S3
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_25_compact_remnants_and_gw_echoes.py::test_1plus1d_unitary_ringdown_and_gw_echoes
+        - tests/test_29_shadow_lensing_and_atomic_circulation.py::test_compact_shadow_eht_and_soliton_lensing
+        - tests/test_32_casimir_lattice_and_qnm_stability.py::test_remnant_qnm_ringdown_and_inner_ring_damping
+        - tests/test_38_bipartite_dirac_and_frontier_closures.py::test_strong_field_love_matcher_and_beltrami_scale
+      lean_ref: null
+  - id: EXP.MATTER.SUBLATTICE_GUT_ANW
+    wbs_path:
+      - L5_Strong_Electroweak
+      - Subatomic_GUT
+      - Sublattice_LR_Weinberg_And_ANW
+    title: Exploratory (2,2,2) SU(2)_L x SU(2)_R x U(1)_BL (sin^2 theta_W=3/8, M_S=2.93 TeV), K^P=0+ & ANW
+    statement: Exploratory Left-Right sublattice gauge embedding giving sin^2 theta_W = 3/8, M_S = 2.93 TeV (N_Gamma=10^6, alpha_EM^-1(mu_UV)=71.45) and non-SUSY M_R = 3.40e6 GeV (N_Gamma=1), K^P=0+ core trapping, Q=3 maps, and ANW / l_bench bounds.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.2.1
+      - L6.1.3_MATTER_FOUNDATIONS
+    retired_by:
+      - L5.2.9_OPEN_ALPHA_EM
+      - L3.2.9_OPEN_NS_SKYRME
+    action_fields_used:
+      - N_S3
+      - Psi_D
+      - A_mu
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_26_multisoliton_chirality_and_generations.py::test_q3_tetrahedral_rational_map_soliton
+        - tests/test_26_multisoliton_chirality_and_generations.py::test_triaxial_color_neutrality_and_bevel_parity_violation
+        - tests/test_26_multisoliton_chirality_and_generations.py::test_quantum_rotor_core_stabilization_and_collider_bounds
+        - tests/test_27_dirac_spinor_and_gyromagnetic.py::test_soliton_rotor_vs_dirac_gyromagnetic_bounds
+        - tests/test_31_nucleon_observables_and_dirac_hydrogen.py::test_bps_nucleon_radii_and_magnetic_ratio
+        - tests/test_36_loop_tidal_and_sublattice_milestones.py::test_chiral_sublattice_isotropy_and_uv_weinberg_angle
+        - tests/test_38_bipartite_dirac_and_frontier_closures.py::test_williams_fermion_parity_and_planck_inversion
+        - tests/test_39_foldy_lamb_liv_and_spin_gravity_closures.py::test_valence_bag_nodal_zb_and_disphenoid_beltrami
+        - tests/test_45_paper2_analytical_closures.py::test_horn_port_area_cell_bracket_and_rg_unification
+      lean_ref: null
+  - id: EXP.QM.KELVIN_MODULI_KL
+    wbs_path:
+      - L6_Quantum_QED
+      - Subquantum_QM
+      - Kelvin_Bath_KL_Born_And_Beltrami
+    title: Nelson Kelvin-bath, KL H-theorem, Kramers gap lambda_1(eps_ZB), tau_Born & <110>/P4 d_K(1) bracket
+    statement: Conservative Nelson osmotic stiffness, covariant KL H-theorem on M_Q, exact Kramers nodal conductance lambda_1^Kramers (0.18% at eps_ZB=0.01) & ZB tau_Born, SU(2) CHSH singlets, and S_port^Horn=d_K^2 3-mode bracket d_K(1)/l_Pl in [1.203, 1.741].
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L6.2.2_WALLSTROM_R4
+      - L6.3.1_TVOR_DK_INDEX
+    retired_by:
+      - L6.9.1_OPEN_BORN_BELL
+    action_fields_used:
+      - N_S3
+      - Psi_D
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_22_horizon_mechanisms.py::test_shared_su2_singlet_correlations
+        - tests/test_33_matter_foundations_theorems.py::test_gordon_spin_current_zitterbewegung_and_exploratory_lint
+        - tests/test_37_hopf_pauli_and_moduli_qm.py::test_stochastic_kelvin_bath_and_born_equilibration
+        - tests/test_38_bipartite_dirac_and_frontier_closures.py::test_moduli_kl_htheorem_and_chiral_core_trapping
+        - tests/test_38_bipartite_dirac_and_frontier_closures.py::test_strong_field_love_matcher_and_beltrami_scale
+        - tests/test_39_foldy_lamb_liv_and_spin_gravity_closures.py::test_valence_bag_nodal_zb_and_disphenoid_beltrami
+        - tests/test_45_paper2_analytical_closures.py::test_kramers_nodal_spectral_gap_and_born_timescale
+      lean_ref: null
+  - id: EXP.CRYSTAL.POWER_MITOSIS_DEC
+    wbs_path:
+      - L1_Crystal
+      - Power_Mitosis
+      - Laguerre_Power_Birth_And_Grain_Wall_DEC
+    title: Catalan tetrakis-hexahedron & wall-nucleated Power mitosis, V1B 108-torus inflation, SUSY E_vac=0, Coxeter gliding, and grain-wall DEC
+    statement: "Proves via Laguerre-Voronoi LP feasibility and halfspace vertex reconstruction that for w_new = -5 d_K^2 + eps (0 < eps < 8 d_K^2) the newborn BCC cell is an O_h (14,36,24) Catalan tetrakis hexahedron with eps_T1^(1)=8 d_K^2 and eps_T1^(2)=6 d_K^2 transitions, proves the Convex Laguerre Birth Theorem and shared-wall y=z (v1,v2) T1 disconnection at eps_disc^(B1)=12-4sqrt(2) (M_inf) and eps_disc^(B2)=4+4lambda_* ((g1,g2)), verifies collision-free 108-Vortoid V1B inflation lambda_c(lambda_p) across lambda_p in [1/3,1] (Branch A vs Branch B), E_vac=0 SUSY pairing, and Minkowski grain-wall c_EM = c_op — establishing kinematic and DEC-mesh admissibility while gradual physical Vortoid mitosis is mechanically disfavored by No-Go #14 (EXP.COSMO.NOGO_LEDGER_10), keeping fixed-N_cell cosmology as the baseline."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Derives Catalan Power birth across (0, 8 d_K^2), shared-wall (v1,v2) disconnection at 12-4sqrt(2) and 4+4lambda_*, collision-free 108-Vortoid V1B inflation lambda_c(lambda_p), E_vac(eps)=0 across birth, and Minkowski co-closedness on rotated 2-grain interfaces.
+    depends_on:
+      - L1.1.3
+      - L1.2.1
+      - L5.2.3_TVOR_CHI_ZERO
+    retired_by: []
+    action_fields_used:
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3D_spatial
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: linear
+      scale_window: eps in (0, 8 d_K^2) & wall T1 transitions
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: HiGHS LP + HalfspaceIntersection periodic Power DEC + 108-torus gap (<1e-13) + 126-mode SUSY (<1e-11) + 2-grain Minkowski (<1e-10)
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_46_power_mitosis_weyl_and_nogo_closures.py::test_laguerre_power_birth_spectrum_and_uv_decoupling
+        - tests/test_46_power_mitosis_weyl_and_nogo_closures.py::test_local_octasection_coxeter_trisection_and_polycrystal_grain_wall
+        - tests/test_47_disphenoid_beltrami_and_t1_cascade.py::test_t1_pinchoff_thresholds_and_cooperative_cascade_bridge
+        - tests/test_47_disphenoid_beltrami_and_t1_cascade.py::test_version_1b_subscale_bridge_inflation_wall_t1_and_nogos
+      lean_ref: null
+  - id: EXP.COSMO.FLUID_TRIPLE_WEYL_PENROSE
+    wbs_path:
+      - L8_Cosmology
+      - Cosmo_Triple
+      - Fluid_Triple_Weyl_And_Penrose_S3
+    title: Multi-sector continuum fluid triple, simultaneous B_2/Psi_D Weyl invariance, and stereographic Penrose S^3 compactification
+    statement: Constructs the closed 3-sector Plenum hydrodynamic closure (vacuum, vortex/soliton, degenerate fluid + acoustic-metric/eikonal-null causality), establishes simultaneous kinetic and topological Kalb-Ramond invariance via B_(2) = Omega^3 tilde{B}_(2) and Psi_D = Omega^-3/2 tilde{Psi}_D, and verifies conformally flat stereographic Penrose-S^3 compactification without topological lattice tearing.
+    local_status: REWRITING_IDENTITY
+    claim_class: REWRITING_EQUIVALENCE
+    equivalent_to: L8.1.1
+    invertibility_domain: Omega(eta, x) > 0, stereographic chi in [0, pi) mapping R^3 onto S^3 \ {p_inf}
+    depends_on:
+      - L0.3.1
+      - L0.4.1
+      - L3.2.1
+      - L4.3.2
+      - L8.1.1
+    retired_by: []
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_strong
+      scale_window: cosmological_EFT
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_46_power_mitosis_weyl_and_nogo_closures.py::test_multisector_fluid_triple_weyl_and_stereographic_penrose
+      lean_ref: null
+  - id: EXP.COSMO.NOGO_LEDGER_10
+    wbs_path:
+      - L8_Cosmology
+      - Cosmo_NoGo_Wall
+      - Complete_10Way_NoGo_Ledger
+    title: "Complete nineteen-way cosmological, UV, sub-scale mitosis & static-lattice shrinking-soliton no-go ledger (items #1-#19)"
+    statement: "Establishes the nineteen-way no-go classification excluding static-lattice Hubble dilution, non-evanescent 4-form, flat-matter ISW, harmonic void-clock acceleration/boost, ultra-light phi_DE quintessence, pure QED RG / 4D Poisson foam, floating V2 cavity micro-crystals, open V1A 7-branch trees (7/4 enstrophy divergence), odd 5-cycle single-Vortoid bridges, gradual/bridge Vortoid mitosis (#14: z_V1B=2<4, 216/312 missing 1/3 G_V sites, 6..24-face Horn bevel mismatch, positive split energy E_f=2^(1/3)E_i, and Branch B Gamma_0 rim-speed obstruction), and static-lattice shrinking-soliton redshift channels (#15 static (rho_0,Gamma_0) drift cancellation z=0, #16 spontaneous soliton steepening downhill blueshift z<0, #17 constant-mass core-only l_d shift <1.4e-19, #18 local Brown-Rho WEP violation, and #19 Tweak A static-lattice 3(1-alpha)M_0^2 H_E^2 kinetic wall + 1-loop QED/SM/MSSM alpha_dot_EM optical-clock exclusion), alongside the 10 TeV soft-SUSY CPS bound d_K <= 4.09e-30 m and 125 GeV Higgs decoupling."
+    local_status: NOGO_PROVED
+    claim_class: ELIMINATION_NOGO
+    depends_on:
+      - L0.3.1
+      - L0.4.1
+      - L4.3.2
+      - L8.1.0_NOGO_DILUTION
+    retired_by: []
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - A_mu
+      - Psi_D
+      - chi_condensate
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_strong
+      scale_window: k << K
+    narrative_role: nogo_wall
+    verification:
+      pytest_refs:
+        - tests/test_46_power_mitosis_weyl_and_nogo_closures.py::test_cosmological_and_uv_nogo_ledger
+        - tests/test_47_disphenoid_beltrami_and_t1_cascade.py::test_version_1b_subscale_bridge_inflation_wall_t1_and_nogos
+        - tests/test_48_plenum_annealing_and_redshift_nogos.py::test_static_annealing_and_shrinking_soliton_nogos
+      lean_ref: null
+  - id: EXP.CRYSTAL.COXETER_BELTRAMI_CASCADE
+    wbs_path:
+      - L1_Crystal
+      - Subquantum_QM
+      - Coxeter_Beltrami_3D_Stability_And_Cascade
+    title: Coxeter-reflected disphenoid Beltrami eigenmode (lambda_1 d_K = 4.542), 3D Woltjer wall-buckling stability, V1B wall alignment & Branch A/B cascade
+    statement: Proves Coxeter alcove reflections, (W, P_5) wall sealing & p=0 D_2d parity nullity on T_1, converges free-slip Woltjer-Taylor lambda_1(T_1) d_K = 4.5421 (d_K(1)/l_Pl = 1.2173), resolves 1D slab instability vs 3D pinned Arnold gap (+0.0094) & Piola wall-buckling threshold sigma_crit^3D ~ 0.102 << 4/3 with 98.1% lobe alignment at p_{g1 g2}, and separates Branch A (coarse-grained V1B bundles) vs Branch B (indivisible Gamma_0 N_Gamma=3 S_12/hbar_eff = 128.05) with explicit 4-form delta q < 0 open bridge.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.1.3
+      - L1.2.1
+      - L0.4.1
+      - EXP.QM.KELVIN_MODULI_KL
+    retired_by:
+      - L1.1.9_OPEN_NUCLEATION
+    action_fields_used:
+      - C_nurhosig
+      - N_S3
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 3D_spatial
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: linear
+      scale_window: single-cell & 2-cell disphenoid
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_47_disphenoid_beltrami_and_t1_cascade.py::test_disphenoid_coxeter_harmonics_and_beltrami_convergence
+        - tests/test_47_disphenoid_beltrami_and_t1_cascade.py::test_slab_outcome_c_vs_3d_two_disphenoid_woltjer_stability
+        - tests/test_47_disphenoid_beltrami_and_t1_cascade.py::test_t1_pinchoff_thresholds_and_cooperative_cascade_bridge
+        - tests/test_47_disphenoid_beltrami_and_t1_cascade.py::test_version_1b_subscale_bridge_inflation_wall_t1_and_nogos
+      lean_ref: null
+  - id: EXP.COSMO.PLENUM_ANNEALING_BC
+    wbs_path:
+      - L8_Cosmology
+      - Cosmo_Triple
+      - Plenum_Annealing_Tweaks_B_And_C
+    title: Universal coframe annealing (gamma_PPN = 1), Starobinsky Tweak B crystallization inflation (T_reh = 4.57e9 GeV, N_*^sc = 51.2), <110> 28/25 Voigt-Reuss Tweak C (+1.83 delta_G H_0 shift) & Th-229 clock reach
+    statement: "Proves universal coframe annealing e^A_mu = Psi bar_e^A_mu decouples identically from Einstein-frame matter (gamma_PPN = beta_PPN = 1, eta_WEP = 0) while trapping static-lattice FRW inside 3(1-alpha)M_0^2 H_E^2 = rho_tot^E; maps Landau-Ginzburg crystallization -lambda_0 sqrt(-g^op)(1-Psi^2)^2 to exact Starobinsky/alpha-attractor inflation (N_*=55: n_s=0.9650, r=0.0035, lambda_0^(1/4)=7.915e15 GeV, T_reh=4.567e9 GeV, self-consistent N_*^sc(0.05 Mpc^-1)=51.20); derives exact <110> Zener A_Z=2 polycrystal shear bounds (mu_R=5/7, mu_HS^-=47/64, mu_HS^+=13/17, mu_V=4/5, mu_V/mu_R=28/25), 3.66x peak-height-anchored dark-ages Hubble shift Delta H_0/H_0 ~ +1.83 delta_G,* across 21 DESI/Pantheon+/Planck/BBN probes (H_0 = 70.07 at delta_G,*=1.5%, Delta chi^2 = +0.96), and Th-229 reach epsilon_ann ~ 3.41e-9 alongside the Fixed-N_cell Redshift Trilemma."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.4.1
+      - L3.2.1
+      - L8.1.1
+      - EXP.COSMO.STATIC_WEYL_CHI
+    retired_by:
+      - L0.4.9_OPEN
+      - L8.9.2_OPEN_3D_VOID_COSMO
+    action_fields_used:
+      - e_A_mu
+      - N_S3
+      - Psi_D
+      - A_mu
+      - chi_condensate
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_strong
+      scale_window: k << K
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_48_plenum_annealing_and_redshift_nogos.py::test_universal_coframe_annealing_and_cassini_decoupling
+        - tests/test_48_plenum_annealing_and_redshift_nogos.py::test_tweak_b_starobinsky_crystallization_and_reheating
+        - tests/test_48_plenum_annealing_and_redshift_nogos.py::test_tweak_c_voigt_reuss_cmb_damping_and_thorium_clock
+        - tests/test_48_plenum_annealing_and_redshift_nogos.py::test_static_annealing_and_shrinking_soliton_nogos
+      lean_ref: null
+  - id: EXP.COSMO.PRIMORDIAL_SEAM_ACCRETION
+    wbs_path:
+      - L8_Cosmology
+      - Cosmo_Triple
+      - Primordial_Seam_Accretion_And_Traversal
+    title: Theorem 11.1 birefringence crossover, Nye jello rigidity, K_port tearing wall, Tweak B seam accretion, idler micro-eddy V'_+ + V'_- restoration, and 3D two-grain Laws 2-3 / D_DK closures
+    statement: Proves intact N_AB=const redshift obstruction, Theorem 11.1 [110] birefringence crossover (d_K^crit(1 MeV)=7.731e-32 m, single-crystal Delta_phi(1 MeV, l_Pl)=4.37e-8 rad << 1 rad passing existing MeV polarimeters without domains, E_crit(l_Pl)=283.9 MeV), and scale-invariant Nye/Liouville rigidity tr(eps^2)-2|omega|^2=|q.u|^2>=0 excluding smooth jello flexing; establishes K_port solid-tearing wall B_solid=3 c_*^4/(16 pi G d_K^2), Tweak B primordial seam accretion xi_dom(t_0) in [9.46 pm, 64.0 cm] inside the 14-58 decade 18 TeV-polarimetry window, and fixed-box proportional-shrinking dot_alpha_EM=0 duality; proves opposite-sign idler micro-eddies on frustrated odd-cycle seam contacts restore strict V'_+ + V'_- bipartition (|C'|=N_good+2N_frust even, zero slip, disjoint centroid radii); and closes Tests 4A (Minkowski E=M=V I_3), 4B (pointwise Pyramid Volume identity 1/3 tr T^cell == V_cell), and 4C (zero trapped D_DK surface zero-modes across 5/7/9-gon seams).
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L7.1.1
+      - L7.1.2
+      - L5.2.3_TVOR_CHI_ZERO
+      - L6.3.1_TVOR_DK_INDEX
+      - EXP.CRYSTAL.POWER_MITOSIS_DEC
+      - EXP.COSMO.PLENUM_ANNEALING_BC
+    retired_by:
+      - L8.9.2_OPEN_3D_VOID_COSMO
+    action_fields_used:
+      - e_A_mu
+      - A_mu
+      - N_S3
+      - Psi_D
+      - chi_condensate
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: linear
+      scale_window: k << K & two-grain seam
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_49_seam_accretion_and_traversal_audit.py::test_theorem11_1_birefringence_and_jello_rigidity
+        - tests/test_49_seam_accretion_and_traversal_audit.py::test_kport_tearing_wall_and_tweakb_seam_window
+        - tests/test_49_seam_accretion_and_traversal_audit.py::test_two_grain_voronoi_dec_and_skyrme_neutrality
+        - tests/test_49_seam_accretion_and_traversal_audit.py::test_kahler_dirac_seam_spectrum_and_odd_cycles
+        - tests/test_49_seam_accretion_and_traversal_audit.py::test_idler_micro_eddy_bipartite_anticlashing
+      lean_ref: null
+  - id: EXP.COSMO.COARSE_GRAINED_HBAR_DUALITY
+    wbs_path:
+      - L8_Cosmology
+      - Cosmo_Triple
+      - Coarse_Grained_Hbar_And_Action_Duality
+    title: Coarse-grained hbar_eff(t) ~ s^4 scaling, universal dot_alpha_EM=0, LLR/FIRAS caveats, and 5-sector local action-quantum FRW duality
+    statement: Proves universal dimensionless invariance (l_Pl/d_K, ell_d/d_K, lambda_C/d_K, alpha_EM, alpha_G = const, dot_alpha_EM=0) across all static fluid-triple exponents; specializes Branch A coarse-grained isoenergetic eddies (gamma_d=gamma_Gamma=-1, gamma_rho=0) with Delta E_kin=0, u_rim/c_*=1, and hbar_eff ~ s^4; derives the model-independent LLR identity dot_r_obs/r_obs = -2 dot_hbar/hbar = +8 H_0 (3,676x over Hofmann-Muller 2018) and RK4 Maxwell s^4 occupation overshoot (COBE/FIRAS) under classical delta S_fluid=0 alongside galactic-screening z=0; proves exact 5-sector factorization L_fluid == Phi_hbar L_FRW (Phi_hbar = s^4) resolving LLR, FIRAS, Etherington duality, and Friedmann dynamics under Theta = int(L_fluid/hbar_eff) d^4x while cataloguing the three surviving classical channels (pre-BBN cascade, gamma_rho+gamma_Gamma=3 line, and fixed-d_K0 seam accretion).
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L0.4.1
+      - L3.2.1
+      - L4.3.2
+      - L8.1.1
+      - EXP.COSMO.FLUID_TRIPLE_WEYL_PENROSE
+      - EXP.COSMO.PLENUM_ANNEALING_BC
+      - EXP.COSMO.PRIMORDIAL_SEAM_ACCRETION
+    retired_by:
+      - L6.9.1_OPEN_BORN_BELL
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - A_mu
+      - Psi_D
+      - chi_condensate
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_strong
+      scale_window: k << K
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_50_coarse_grained_hbar_and_action_duality.py::test_coarse_grained_fluid_triple_and_alpha_invariance
+        - tests/test_50_coarse_grained_hbar_and_action_duality.py::test_classical_noether_llr_and_firas_caveats
+        - tests/test_50_coarse_grained_hbar_and_action_duality.py::test_local_action_quantum_duality_resolution
+        - tests/test_50_coarse_grained_hbar_and_action_duality.py::test_primordial_cascade_and_three_way_synthesis
+      lean_ref: null
+  - id: EXP.COSMO.LAW1_SEAM_AND_REARRANGEMENT
+    wbs_path:
+      - L8_Cosmology
+      - Cosmo_Triple
+      - Law1_Seam_Neutrality_And_Rearrangement_Redshift
+    title: Law 1 continuum/simplicial grain-seam neutrality, 3D Kantorovich (22 -> 23) rearrangement, and rearrangement-to-redshift rate laws R1-R4
+    statement: Proves continuum nonlinear (1,2,-4) TEGR vanishing across smooth twist and tilt grain walls (T_TEGR==0, G_mu_nu==0 vs. passive solid 10[theta']^2>0), general 3D SO(3) Darboux boundary divergence T_TEGR=-2 d_z v^z, and 3D periodic two-grain Delaunay Euclidean Regge zero deficit (max|delta_e|<1e-12) with Palatini/Procrustes odd-cycle loop holonomy W_e==I_3 (<1e-14); closes 3D Kantorovich optimal-transport Laguerre equal-volume equilibration on 22 cells (<1e-13 in 4 Newton steps, chi=0, *_0..3>0, |E-128I|<1e-12, Delta G_seam=0) and concrete 22->23 seam cell insertion yielding exact linear shrinkage (22/23)^(1/3), discrete dz=(23/22)^(1/3)-1, and restored idler V'_+ + V'_- bipartition; and tests sealed-box rearrangement rate laws Gamma_add = 3 H_eff across R1 (constant rate), R2 (2D seam coasting), R3 (TEGR + 4-form), and R4 (Option 3A-ii evanescent 4-form) against DESI DR1 BAO, Pantheon+ SNe, and Planck theta_*.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.4.1
+      - L4.2.2
+      - L4.3.2
+      - L4.3.3
+      - L7.1.2
+      - L8.1.1
+      - EXP.CRYSTAL.POWER_MITOSIS_DEC
+      - EXP.COSMO.PRIMORDIAL_SEAM_ACCRETION
+      - EXP.COSMO.COARSE_GRAINED_HBAR_DUALITY
+    retired_by:
+      - L8.9.2_OPEN_3D_VOID_COSMO
+    action_fields_used:
+      - e_A_mu
+      - C_nurhosig
+      - N_S3
+      - A_mu
+      - Psi_D
+      - chi_condensate
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_strong
+      scale_window: k << K
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_51_law1_seam_tension_and_rearrangement_redshift.py::test_continuum_and_simplicial_law1_seam_neutrality
+        - tests/test_51_law1_seam_tension_and_rearrangement_redshift.py::test_kantorovich_laguerre_equal_volume_seam_relaxation
+        - tests/test_51_law1_seam_tension_and_rearrangement_redshift.py::test_3d_seam_cell_addition_and_proportional_shrinkage
+        - tests/test_51_law1_seam_tension_and_rearrangement_redshift.py::test_plenum_rearrangement_rate_laws_and_redshift_fit
+      lean_ref: null
+  - id: EXP.COSMO.THERMODYNAMIC_VORTOID_COUNT
+    wbs_path:
+      - L8_Cosmology
+      - Cosmo_Triple
+      - Thermodynamic_And_Holographic_Vortoid_Count
+    title: Static-box Vortoid-count master law, partition cumulants, horizon entropy concavity, bevel holography & reheating grain bound
+    statement: Consolidates Proposition B fluid-triple Weyl invariants (dot_alpha_EM=0 at 1-loop), the exact Master N(t) and dtilde_K(eta) growth equations, Reynolds 2D seam continuity, and Planck 2018 observables; proves the partition-function cumulant H-theorem (dp_eff/dtau = 2 Var_Omega(p)), exact non-interacting & covariant Option 3A-ii cosmic jerk j(z), and horizon entropy concavity ddot{S}_H = 9 H^2 S_H Omega_m q; derives microscopic bevel-stiffness holography (sqrt(2) k_B ~ 2.040 bits per disphenoid facet), scale-free Clausius horizon power 3(1-p_eff) L_Pl, and l_Pl-independent Padmanabhan Vortoid equipartition; and resolves Kraichnan 10^60x bulk-vs-horizon overshoot via Paper I's crystal gap (s_crystal=0), Bekenstein-Bousso reheating grain floors cleared by Tweak B's crystallon Compton length m_phi^-1, and Option 3A-ii GSL irreversibility.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.4.1
+      - L1.1.3
+      - L1.2.1
+      - L2.2.1
+      - L4.2.1
+      - L8.1.1
+      - EXP.COSMO.FLUID_TRIPLE_WEYL_PENROSE
+      - EXP.COSMO.PLENUM_ANNEALING_BC
+      - EXP.COSMO.PRIMORDIAL_SEAM_ACCRETION
+      - EXP.COSMO.LAW1_SEAM_AND_REARRANGEMENT
+      - EXP.COSMO.REFORM_BOUNCE_MEMBRANE
+      - EXP.CRYSTAL.COXETER_BELTRAMI_CASCADE
+    retired_by:
+      - L0.4.9_OPEN
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - A_mu
+      - Psi_D
+      - chi_condensate
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_strong
+      scale_window: k << K & apparent horizon
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_52_thermodynamic_vortoid_count_cosmology.py::test_static_box_weyl_and_vortoid_count_master_law
+        - tests/test_52_thermodynamic_vortoid_count_cosmology.py::test_partition_cumulants_jerk_and_entropy_concavity
+        - tests/test_52_thermodynamic_vortoid_count_cosmology.py::test_microscopic_horizon_clausius_and_padmanabhan_equipartition
+        - tests/test_52_thermodynamic_vortoid_count_cosmology.py::test_kraichnan_holographic_grain_bound_and_3aii_irreversibility
+      lean_ref: null
+  - id: EXP.CELL.EULER_EM_SKYRME_BRIDGE
+    wbs_path:
+      - L2_Cell_Waves
+      - Subquantum_QM
+      - Cellular_Euler_EM_Skyrme_Disclination_Bridge
+    title: "3D cellular Euler-Clebsch bridge: warped Beltrami shear, Zhukovsky-Stokes inductance, zero-parameter alpha_EM bracket, (4,4,4) Skyrme eta_6, and Kibble-Zurek xi_dom"
+    statement: Evaluates p=5..7 Piola-Beltrami shear curvatures with exact Hellmann-Feynman & zero 12-cell prestress, tests collar vs Weber-Rayleigh iris waveguide scaling, proves closed-form axial Zhukovsky-Stokes moment I_ZS,y = 32/45 d_K^5 and converged p=4..10 transverse I_ZS,perp = 0.412292 d_K^5, brackets alpha_EM^-1(0) in [128.81, 147.10] (midpoint 137.95) with zero free parameters via N_Gamma=10^6/M_S=2.93 TeV, proves the (4,4,4) quaternion-Hopf SO(4) identity yielding cellular eta_6 = 1.3602 and <r^2>_n < 0 on the 3-grid mu_V=0 BVP, and establishes the Kibble-Zurek / Kelvin disclination window above holographic & GRB bounds.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L0.4.1
+      - L1.1.3
+      - L1.2.1
+      - L2.2.1
+      - L3.2.1
+      - L4.1.1
+      - L4.2.1
+      - L5.2.2_TVOR_HODGE_ISO
+      - L7.1.2
+      - EXP.MATTER.SUBLATTICE_GUT_ANW
+      - EXP.CRYSTAL.COXETER_BELTRAMI_CASCADE
+      - EXP.COSMO.PRIMORDIAL_SEAM_ACCRETION
+      - EXP.COSMO.THERMODYNAMIC_VORTOID_COUNT
+    retired_by:
+      - L2.2.9_OPEN_KPORT
+      - L3.2.9_OPEN_NS_SKYRME
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3D_spatial
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical
+      scale_window: single-cell T_1 & Kibble-Zurek coarsening
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_53_cellular_euler_em_skyrme_and_disclination_bridge.py::test_warped_disphenoid_piola_stiffness_and_collar_waveguide
+        - tests/test_53_cellular_euler_em_skyrme_and_disclination_bridge.py::test_zhukovsky_stokes_bevel_capacitance_and_alpha_em_bridge
+        - tests/test_53_cellular_euler_em_skyrme_and_disclination_bridge.py::test_quaternion_hopf_skyrme_couplings_and_nucleon_bvp
+        - tests/test_53_cellular_euler_em_skyrme_and_disclination_bridge.py::test_hydrodynamic_disclination_kibble_zurek_window
+      lean_ref: null
+  - id: EXP.FLUID.CORE_VIRIAL_12CELL_EM_BRANCH_BRIDGE
+    wbs_path:
+      - L0_Plenum
+      - Subquantum_QM
+      - Foundational_Fluid_Core_Virial_12Cell_EM_Branch_Bridge
+    title: "Foundational fluid-mechanical closures: standing-vortex NEC, inscribed 26.3% Horn-core Biot-Savart flow, 12-cell Whitney/tortuosity alpha_EM, and Woltjer anti-coarsening"
+    statement: Proves multi-brane standing-vortex NEC positivity and 12-cell background-subtracted coframe prestress cancellation, proves exact Horn torus inscription and solves p=4..6 confined 26.3% Horn-core + 73.7% pocket Biot-Savart flow (>20x anisotropy over empty cavity) alongside Bernoulli bevel-port suction dimples, compares 12-cell consistent Whitney FE (ND0/RT0) vs diagonal DEC on T_Vor and solves p=6..10 Biot-Johnson tortuosity BVPs narrowing zero-parameter alpha_EM^-1(0) to [132.91, 134.04] (-3.0% to -2.2% vs CODATA 137.036), and proves Aurenhammer-Woltjer anti-coarsening H_Wolt = (1/16) L_K^2 vs Plateau corner instability and micro-Branch B to meso-Branch A bundle synthesis.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L0.4.1
+      - L1.1.3
+      - L1.2.1
+      - L2.1.1
+      - L2.2.1
+      - L4.1.1
+      - L4.2.1
+      - L5.2.2_TVOR_HODGE_ISO
+      - EXP.CRYSTAL.COXETER_BELTRAMI_CASCADE
+      - EXP.COSMO.PRIMORDIAL_SEAM_ACCRETION
+      - EXP.COSMO.COARSE_GRAINED_HBAR_DUALITY
+      - EXP.CELL.EULER_EM_SKYRME_BRIDGE
+    retired_by:
+      - L2.2.9_OPEN_KPORT
+      - L5.2.9_OPEN_ALPHA_EM
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - A_mu
+    validity_regime:
+      spacetime_dim: 3D_spatial
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical
+      scale_window: single-cell T_1 & 12-cell [0,4d_K)^3 unit
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_54_foundational_fluid_core_virial_and_12cell_em.py::test_standing_vortex_nec_and_coframe_subtraction
+        - tests/test_54_foundational_fluid_core_virial_and_12cell_em.py::test_inscribed_horn_core_biot_savart_and_bernoulli_wall
+        - tests/test_54_foundational_fluid_core_virial_and_12cell_em.py::test_twelve_cell_whitney_maxwell_and_tortuosity_alpha_em
+        - tests/test_54_foundational_fluid_core_virial_and_12cell_em.py::test_laguerre_woltjer_anticoarsening_and_branch_synthesis
+      lean_ref: null
+  - id: EXP.FLUID.CONTINUUM_DIVISIBLE_VORTOID_PLANCK_RG
+    wbs_path:
+      - L0_Plenum
+      - Subquantum_QM
+      - Continuum_Divisible_Vortoid_And_Planck_RG
+    title: Infinitely divisible continuum plenum, variable-size Vortoid equilibration, and zero-N_Gamma Planck-cell RG test
+    statement: "Tests eliminating elementary Gamma_0 circulation quantization via infinitely divisible continuum variables (rho_0, Phi_i, V_i): shows non-SUSY minimal Left-Right breaking from the N_Gamma=1 Planck cell d_K = 1.2173 l_Pl fails alpha_EM^-1(0) (~75 vs 137.036, -45%), whereas T_Vor SUSY plus minimal SUSY-LR doublet breaking (M_S = 2.93 TeV, M_R = 2.98e12 GeV seesaw) hits [135.99, 137.11] with zero N_Gamma parameter; verifies 12-cell anisotropic directional tortuosity preserves exact 3D (2,2,2)/(4,4,4) sin^2 theta_W(mu_UV) = 3/8 (<1e-13); proves bounded p=7 Beltrami crest (10.41) down to d_K -> 0+, exact joint convexity det Hess(Phi^2 V^-1/3) = +4/9 C_Phi^2 rho_0^2 Phi^2 V^-8/3 > 0 relaxing disordered 81-face variable-size Power meshes to 24-face uniform d_K and hbar_cell (<1e-13), localized pressure compliance (d_K ~ (1+dp)^-1/4 sealed vs -1/2 equilibrated), exact unequal-cell Minkowski Hodge isotropy (<1e-13), and the classical continuous-amplitude scope boundary H[aA]=a^2 H[A]."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L0.4.1
+      - L1.1.3
+      - L1.2.1
+      - L2.2.1
+      - L4.1.1
+      - L4.2.1
+      - L5.2.2_TVOR_HODGE_ISO
+      - EXP.CRYSTAL.COXETER_BELTRAMI_CASCADE
+      - EXP.CELL.EULER_EM_SKYRME_BRIDGE
+      - EXP.FLUID.CORE_VIRIAL_12CELL_EM_BRANCH_BRIDGE
+    retired_by:
+      - L1.1.9_OPEN_NUCLEATION
+      - L5.2.9_OPEN_ALPHA_EM
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - A_mu
+    validity_regime:
+      spacetime_dim: 3D_spatial
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical
+      scale_window: continuum single-cell T_1, 12-cell variable Power mesh, & Planck-to-EW RG
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_55_continuum_divisible_vortoid_and_planck_rg.py::test_infinitely_divisible_planck_cell_rg_and_channel_tortuosity
+        - tests/test_55_continuum_divisible_vortoid_and_planck_rg.py::test_continuum_variable_vortoid_convexity_and_equilibration
+        - tests/test_55_continuum_divisible_vortoid_and_planck_rg.py::test_variable_size_vortoid_response_and_hodge_invariance
+        - tests/test_55_continuum_divisible_vortoid_and_planck_rg.py::test_continuum_scale_vs_packet_quantization_scope
+      lean_ref: null
+  - id: EXP.MATTER.STRONG_2LOOP_COLOR_GEOMETRY
+    wbs_path:
+      - L5_Strong_Electroweak
+      - Subquantum_QM
+      - Strong_Coupling_2Loop_And_Color_Geometry
+    title: "Planck-cell strong-force resolution: (8,8,8) orthogonal owner-axis color geometry, exact 2-loop SUSY-LR unification, Lambda_QCD transmutation, and Pati-Salam threshold budget"
+    statement: "Resolves why alpha_3^-1(mu_UV) exceeds alpha_0^-1(mu_UV) in the zero-N_Gamma Planck-cell model: proves all 24/24 nearest-neighbor bevel faces of T_Vor pair orthogonal owner axes (e_u.e_v=0, H_u=-H_v), forcing color rotation generators g_uv = e_u x e_v to be 100% transverse to BOTH cells' owner axes (avoiding axial stagnation alpha_par=1.451), tangent to the shared face, and (8,8,8) isotropically balanced (<1e-14), bracketing alpha_3^-1(mu_UV) in [28.02, 30.57] (midpoint 29.30); upgrades SM -> MSSM -> minimal SUSY-LR doublets to exact 2-loop RG (DRbar + top Yukawa), pinning M_S* = 6.95 TeV (Beltrami) / 12.70 TeV (Bubble), M_R* = 3.89e12 / 2.61e12 GeV, and required alpha_3^-1 = 29.57 (0.93% from midpoint 29.30); predicts forward alpha_s(M_Z) in [0.1055, 0.1441] (midpoint 0.1218, +3.32% vs PDG 0.1179) and 5-flavor Lambda_QCD midpoint 256.8 MeV (ell_QCD = 0.768 fm across 19 decades); and bounds Antoniadis-Leontaris Pati-Salam (6,1,1) sextets (N_6=2..3 straddling alpha_0), M_g/M_W=3 (+0.70), and +/-1.77 total UV uncertainty budget."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.2.1
+      - L5.2.2_TVOR_HODGE_ISO
+      - EXP.MATTER.SUBLATTICE_GUT_ANW
+      - EXP.FLUID.CONTINUUM_DIVISIBLE_VORTOID_PLANCK_RG
+    retired_by:
+      - L3.2.9_OPEN_NS_SKYRME
+      - L5.2.9_OPEN_ALPHA_EM
+    action_fields_used:
+      - e_A_mu
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3D_spatial_plus_2loop_RG
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical
+      scale_window: 24-face T_Vor & Planck-to-EW 2-loop RG
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_56_strong_coupling_2loop_and_color_geometry.py::test_24face_orthogonal_color_generator_geometry
+        - tests/test_56_strong_coupling_2loop_and_color_geometry.py::test_two_loop_planck_cell_joint_unification
+        - tests/test_56_strong_coupling_2loop_and_color_geometry.py::test_forward_alpha_s_and_lambda_qcd_transmutation
+        - tests/test_56_strong_coupling_2loop_and_color_geometry.py::test_pati_salam_thresholds_and_error_budget
+      lean_ref: null
+  - id: EXP.EM.PERIODIC_12CELL_AB_INITIO_ALPHA_EM
+    wbs_path:
+      - L5_Maxwell
+      - Subquantum_QM
+      - Periodic_12Cell_Homogenization_And_Ab_Initio_Alpha_EM
+    title: 12-cell periodic H^1 FE homogenization, 3D Beltrami action audit, Brillouin UV matching, ab initio vacuum polarization, and non-circular forward alpha_EM^-1(0) prediction
+    statement: "Eliminates single-cell boundary-profile guesses, empirical M_Z->0 vacuum-polarization fitting (+9.085), and RG alpha_EM(M_Z) input circularity: proves 24-face C^0 continuity of |u_Belt| (<1e-9) and solves p=1..5 periodic H^1 Lagrange FE cell homogenization on T_Vor=(2,14,24,12) (2..250 DOFs), placing isotropic effective conductivities strictly inside Wiener-Voigt-Reuss bounds (sigma_hom=0.8351 Belt, 0.8408 Bub; a0^-1=25.53, 25.70) alongside subcell |u_Belt| weighting (a0^-1=26.75); audits 3D p=5..7 Beltrami angular momentum, zero net bounded impulse (<1e-13), meridional poloidal flux, and native invariant eta_hbar^(Belt,3D)=1.1384 (+5.6% vs Horn, giving zero-Horn pure-3D a0^-1=25.33); extracts shifted 10^3 Brillouin-zone EM logarithmic matching scale mu_BZ/mu_cell=1.1767 plus symbolic/numerical ab initio MSbar(M_Z)->0 shift +8.633 (leptons+W+cb+chiral uds VMD); and predicts alpha_EM^-1(0) strictly out-of-sample using ONLY (sin^2 theta_W(M_Z), alpha_s(M_Z)) as 138.16 (+0.82% Pure-3D-Belt), 139.00 (+1.44% 12-Cell Homog-Belt), and 139.75 (+1.98% 12-Cell Homog-Bub) bracketing CODATA 137.036 cleanly across [133.4, 144.6]."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.2.1
+      - L2.2.1
+      - L5.2.2_TVOR_HODGE_ISO
+      - EXP.CRYSTAL.COXETER_BELTRAMI_CASCADE
+      - EXP.FLUID.CORE_VIRIAL_12CELL_EM_BRANCH_BRIDGE
+      - EXP.FLUID.CONTINUUM_DIVISIBLE_VORTOID_PLANCK_RG
+      - EXP.MATTER.STRONG_2LOOP_COLOR_GEOMETRY
+    retired_by:
+      - L5.2.9_OPEN_ALPHA_EM
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3D_spatial_plus_2loop_RG
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical
+      scale_window: 12-cell [0,4d_K)^3 periodic torus & Planck-to-Thomson RG
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_57_periodic_12cell_homogenization_and_ab_initio_alpha_em.py::test_periodic_12cell_h1_homogenization
+        - tests/test_57_periodic_12cell_homogenization_and_ab_initio_alpha_em.py::test_3d_beltrami_symplectic_action_and_impulse
+        - tests/test_57_periodic_12cell_homogenization_and_ab_initio_alpha_em.py::test_brillouin_uv_scale_and_ab_initio_vacuum_polarization
+        - tests/test_57_periodic_12cell_homogenization_and_ab_initio_alpha_em.py::test_noncircular_forward_alpha_em_prediction
+      lean_ref: null
+  - id: EXP.UV.TVOR_1LOOP_CPS_AND_DISCRETE_SAKHAROV
+    wbs_path:
+      - L7_UV_StrongField
+      - UV_And_SUSY
+      - OneLoop_CPS_And_Discrete_Sakharov
+    title: Exact 1-loop (3+1)D CPS velocity renormalization on T_Vor, 2- vs 4-supercharge SUSY dichotomy, and cutoff-free discrete Sakharov gravity
+    statement: Proves exact all-k 52-band Hodge-Kahler-Dirac spectral trisection (4 + 24 + 24, <1e-13) and Brillouin-zone group-velocity deficits (0.818 C^0, 0.823 C^1_perp, 0.764 C^3) on T_Vor=(2,14,24,12); derives exact continuous-p4 Feynman-gauge 1-loop CPS velocity renormalization yielding +8.34e-4 (C^0-EM), +3.71e-4 (C^3-EM), +5.05e-4 (dispersion-matched omega_F==omega_G no-go), and only 0.503x Symanzik O(k^4) reduction; proves the exact algebraic dichotomy between 2-supercharge Q_QED (allowing arbitrary c_1 != c_2 across distinct multiplets) and 4-supercharge 4D SUSY (det({Q,Qbar}/2) = E^2 - c_*^2 |p|^2 locking universal c_* with soft-broken M_S*=4.61 TeV bound 4.91e-34 << 1e-22 conditional on UV 4-supercharge / 4D foam restoration against lattice Leibniz failure); and retires the ad-hoc Lambda_UV=pi/d_K cutoff in Sakharov-Volovik TEGR via exact T_Vor BZ tadpoles (I_2^(3)=0.06454 d_K^-2 giving Lambda_eff d_K = 3.1925, +1.62% from pi, bracketing d_K^Sakh/l_Pl in [1.0188, 1.7514] across N_1/2 in [1,4] around hydrodynamic Pure-3D 1.1845 and Horn 1.2173 while curved T_Vor SUSY annihilates O(d_K^-4) and O(d_K^-2) spatial shear aether terms <1e-13).
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L2.2.1
+      - L5.2.2_TVOR_HODGE_ISO
+      - L5.2.3_TVOR_CHI_ZERO
+      - EXP.UV.SYMANZIK_SHU
+      - EXP.EM.PERIODIC_12CELL_AB_INITIO_ALPHA_EM
+    retired_by:
+      - L4.4.9_OPEN_BOOST_CPS
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: 1_loop_perturbative
+      scale_window: T_Vor BZ & Planck-to-EW hierarchy
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_58_tvor_1loop_cps_and_discrete_sakharov.py::test_tvor_52band_hodge_trisection_and_group_velocity
+        - tests/test_58_tvor_1loop_cps_and_discrete_sakharov.py::test_1loop_cps_velocity_splitting_and_symanzik_nogo
+        - tests/test_58_tvor_1loop_cps_and_discrete_sakharov.py::test_2_vs_4_supercharge_cps_dichotomy
+        - tests/test_58_tvor_1loop_cps_and_discrete_sakharov.py::test_cutoff_free_discrete_sakharov_and_aether_cancellation
+      lean_ref: null
+  - id: EXP.STAR.RELATIVISTIC_LOVE_PULSATION_AND_MODULI_NOISE
+    wbs_path:
+      - L7_UV_StrongField
+      - Compact_Remnants
+      - Relativistic_Love_Pulsation_And_Moduli_Noise
+    title: Relativistic soliton-star fold M_max, Sturm-Liouville pulsation omega_0^2, 6-state l=2 Hinderer Love curve, and metric-matched M_2 moduli noise
+    statement: "Continues self-consistent (1,2,-4) TEGR + Generalized BPS-Skyrme BVPs in areal coordinates via central-lapse continuation through the gravitational fold bifurcation (mu_V=0: N_0^*=0.4319, eps_G^max=0.2515, M_ADM^max=0.2016, binding=14.69%, Komar-ADM < 1e-8; mu_V=0.5: N_0^*=0.4139, eps_G^max=0.2720, M_ADM^max=0.1885), proving static B=1 stars fold strictly below the photon-sphere trapping threshold eps_G^trap ~ 1/3; resolves L7.3.1's pulsation objection via the exact constrained Sturm-Liouville radial operator delta^2 H_ADM with analytical integrating factor e^(nu+lam), proving omega_0^2 > 0 on the lower branch, zero crossing at N_0^* to 1.55e-4, and omega_0^2 < 0 on the unstable upper branch; compiles and solves the exact coupled 6-state Regge-Wheeler + orthonormal-S^3 l=2 Hinderer tidal Love BVP (E_6 shear anisotropy == 0, H_2 = -H_0 - 4 kappa_G sin F (1 + e^-2lam F'^2) u_theta, vacuum eq_tt residual == 0) up to M_max (mu_V=0.5 extraction-invariant to 4.04e-5, Lambda_tidal(0.25) = 23.54, Lambda_tidal(M_max) = 8.68 vs BH == 0, and massless mu_V=0 1/R^6 -> R^-2 tail growth); and proves first-principles Manton L^2 noise projection D^MN == D_bath g_mod^MN (R_M2(0) = -0.1851, <1e-15) with 2D curved M_2 Fokker-Planck nodal trapping vs ZB-healed Born relaxation."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L6.1.3_MATTER_FOUNDATIONS
+      - L7.3.1
+      - EXP.REMNANT.ECHO_LOVE25
+      - EXP.QM.KELVIN_MODULI_KL
+    retired_by:
+      - L7.3.9_OPEN_LOVE_3D
+    action_fields_used:
+      - e_A_mu
+      - N_S3
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_strong
+      scale_window: M <= M_max & M_2 moduli
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_59_relativistic_love_pulsation_and_moduli_noise.py::test_soliton_star_fold_and_komar_adm
+        - tests/test_59_relativistic_love_pulsation_and_moduli_noise.py::test_relativistic_radial_pulsation_turning_point
+        - tests/test_59_relativistic_love_pulsation_and_moduli_noise.py::test_coupled_6state_relativistic_l2_tidal_love
+        - tests/test_59_relativistic_love_pulsation_and_moduli_noise.py::test_metric_matched_moduli_noise_and_m2_relaxation
+      lean_ref: null
+  - id: EXP.MATTER.TVOR_DIRAC_DOUBLET_AND_CHARGE_NEUTRALITY
+    wbs_path:
+      - L5_Strong_Electroweak
+      - Subquantum_QM
+      - Tvor_Dirac_Doublet_And_Charge_Neutrality
+    title: Bottom-up T_Vor 52->8 Dirac doublet, bundle-d^nabla g=2 & taste bound, |q_p|=|q_e|, and chiral-Skyrme scale reduction
+    statement: Constructs an explicit U(8) Bloch Clifford isomorphism from the T_Vor=(2,14,24,12) Kahler-Dirac operator (Betti 1+3+3+1=8 acoustic modes separated by optical gap sqrt(3)/2 from 44 optical modes) onto a relativistic 2-taste Dirac doublet with commuting SU(2)_taste (<4e-14) and O(k^2) Schrieffer-Wolff protection ({H1,H2}=2.51e-15, p=1.9994 vs 3.05% static-projection deficit); constructs Braune et al. bundle-d^nabla covariant Kahler-Dirac Hofstadter supercells (Nx=8..24) verifying exact massive Lichnerowicz identity (<5e-16), n=0 Landau zero modes (g_extrap=2.0005 vs scalar g=0, |g(10T)-2|=5.58e-54), n=1 sqrt(2|qB|) scaling, and O(d_K |qB|) taste splitting (1.31e-26 eV at 10T); proves (8,8,8)+U(1)_{B-L} chiral anomaly uniqueness locks B_q=1/3, all SM hypercharges, and Witten Skyrmion plus D_DK lepton hydrogen neutrality q_p+q_e===0; and reduces (f_pi, e_S, lambda_6) from 3 free couplings to 0 given Lambda_QCD (256.8 MeV) and eta_6=1.3602, yielding O(1) nucleon mass 1200-1562 MeV and bare core radius 0.320 fm.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.1.3
+      - L5.2.2_TVOR_HODGE_ISO
+      - L6.3.1_TVOR_DK_INDEX
+      - EXP.CELL.EULER_EM_SKYRME_BRIDGE
+      - EXP.MATTER.STRONG_2LOOP_COLOR_GEOMETRY
+      - EXP.UV.TVOR_1LOOP_CPS_AND_DISCRETE_SAKHAROV
+    retired_by:
+      - L5.3.1_OPEN_CHIRAL_SMG_INTERNAL_FIBER
+    action_fields_used:
+      - e_A_mu
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: weak_EM_and_IR_chiral
+      scale_window: T_Vor BZ, magnetic supercell, & Lambda_QCD
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_60_tvor_dirac_emergence_and_charge_neutrality.py::test_tvor_52_to_8_dirac_doublet_homogenization
+        - tests/test_60_tvor_dirac_emergence_and_charge_neutrality.py::test_tvor_bundle_magnetic_landau_and_g2
+        - tests/test_60_tvor_dirac_emergence_and_charge_neutrality.py::test_b_minus_l_anomaly_and_proton_electron_neutrality
+        - tests/test_60_tvor_dirac_emergence_and_charge_neutrality.py::test_confined_ir_chiral_skyrme_scale_reduction
+      lean_ref: null
+  - id: EXP.FLUID.STRAINED_DISPHENOID_STOKES_COLLAR_AND_KPORT
+    wbs_path:
+      - L2_Cell_Waves
+      - Subquantum_QM
+      - Strained_Disphenoid_Stokes_Collar_And_Kport
+    title: Strained-disphenoid 3D Taylor-Hood Stokes/Euler collar clock exponent, p=9 Beltrami port stiffness, and three-way gravity unification
+    statement: Extends Piola-Beltrami 5x5 shear Hessian H_5 on T_1 to p=5..9 (<0.23% p=8->9 Voigt drift at eta_K^Voigt = 0.6331, max diagonal drift 0.475%), discovers isolated single-cell chiral E-doublet instability (min eig -0.0682, naive Reuss -107.17) vs. 12-cell bipartite O_h crystal positivity (chiral H_14, H_35 cancel to 2.19e-8 leaving mu_Eg = 0.3644 and mu_T2g = 0.1527 > 0, Reuss = 0.5306) with exact modulo-4d_K BCC Voronoi vertex inversion neutrality (C_{ijk} === 0); solves 3D inf-sup stable Taylor-Hood (P_{p_u}/P_{p_u-1}, p_u=3..6, div err < 3e-9) incompressible Stokes and 3D Euler/Laplace facet-collar BVPs along R_prop + sqrt(2) r_prop === h_0 across Bi in [1e-3, 200], proving nu(Bi -> 0) = 1/2 to < 1e-6 (deriving L4.1.0_EFT in the thin interfacial shear-layer limit) and monotone transition across Bi (Stokes nu in [0.4581, 0.5000], Euler nu in [0.4398, 0.5000], <0.8% p_u=5->6 drift); verifies exact all-orders and O(phi^2) Schwarzschild cell morphing (5.22e-7 PDE match) and Bi-invariant 1PN/2PN PPN = 1; and unifies L4.1/L4.2/(1,2,-4) TEGR static field energy (Ups = 2/kappa_G, res === 0) with exact uniform-flux Gram isotropization diag(1,2,1) -> (4/3) I_3 and O(1) Planck-cell overlap [1.019, 1.217] l_Pl with discrete Sakharov gravity.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.1.3
+      - L2.2.1
+      - L4.1.0
+      - L4.1.1
+      - L4.2.1
+      - L4.2.2
+      - EXP.CELL.EULER_EM_SKYRME_BRIDGE
+      - EXP.FLUID.CORE_VIRIAL_12CELL_EM_BRANCH_BRIDGE
+      - EXP.UV.TVOR_1LOOP_CPS_AND_DISCRETE_SAKHAROV
+    retired_by:
+      - L2.2.9_OPEN_KPORT
+      - L4.1.9_OPEN_NS_COLLAR
+    action_fields_used:
+      - e_A_mu
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical
+      scale_window: single-cell T_1, 12-cell T_Vor, & PPN weak/strong morphing
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_61_strained_disphenoid_stokes_collar_and_kport.py::test_converged_p9_beltrami_shear_and_12cell_stability
+        - tests/test_61_strained_disphenoid_stokes_collar_and_kport.py::test_3d_taylor_hood_stokes_and_euler_collar_exponent
+        - tests/test_61_strained_disphenoid_stokes_collar_and_kport.py::test_nonlinear_o_phi2_collar_morphing_and_ppn_invariance
+        - tests/test_61_strained_disphenoid_stokes_collar_and_kport.py::test_three_way_gravity_bridge_unification
+      lean_ref: null
+  - id: EXP.MATTER.WILSON_DEC_COLOR_AND_CHIRAL_PION_CLOUD
+    wbs_path:
+      - L5_Strong_Electroweak
+      - Subquantum_QM
+      - Wilson_DEC_Color_And_Chiral_Pion_Cloud
+    title: Dual Kelvin SU(3)_c Wilson-DEC plaquette action, 12-cell color homogenization, KR-Hopf to Yukawa Skyrme BVP, and VMD + 1-loop pion-cloud nucleon radii
+    statement: Constructs the exact non-Abelian SU(3)_c/SU(2) Wilson-DEC plaquette action on the dual Kelvin gauge complex T_Kel = T_Vor* = (12, 24, 14, 2) with exact Voronoi Hodge-star weights w_sq = 2 and w_hex = 2/3 (ratio 3, weighted area isotropy 1.42e-14 vs unweighted 16.0), proving finite local SU(3)_c/SU(2) gauge invariance (<3.2e-16), Abelian Bianchi closure (<6e-17), and O(a^2) convergence (order 1.998, anisotropy 3.55e-11) to 4D continuum Yang-Mills across all 8 Gell-Mann generators; proves [T_alpha, P_{c3}] === 0 on spectator Vortoid cells and solves p=1..5 12-cell periodic H^1 Lagrange FE root-color homogenization (drift 3.40e-5, isotropy 3.59e-7), eliminating Pillar 56's +/-1.27 stagnation midpoint to pin alpha_3^-1(mu_UV)_hom = 29.4218 (0.50% from 2-loop 29.5701), sharpening forward alpha_s(M_Z) = 0.11999 (+1.77% vs PDG 0.1179), Lambda_QCD^(5) = 232.89 MeV, and out-of-sample alpha_EM^-1(0) = 137.61 (Pure-3D) / 138.45 (Homog-Belt); proves exact ell_d^+1 Derrick matching and I_vort / I_D2 = 2/9 Hurwitz-Fierz share from L0.3.1 Kalb-Ramond B ^ F^Hopf to chiral E_2 while solving the 3-grid finite-m_pi (138.04 MeV, f_pi^LO = 100.84 MeV, eta_6 = 1.3602) Skyrme+Yukawa BVP (virial 1.11e-8, Q_B = 1.000000, r_p^core = 0.5173 fm, <r^2>_n^core = -0.1677 fm^2); and dresses the IR-convergent core via parameter-free omega-VMD (m_omega = 731.6 MeV) plus non-double-counted 1-loop ChPT pion clouds (r_p in [0.779, 0.918] fm hitting CODATA 0.8409 fm at g_A* = 0.946 and 0.854 fm at chiral Dirac g_A = 1.0, alongside <r^2>_n in [-0.306, -0.071] fm^2 enclosing PDG -0.1161 fm^2).
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L1.1.3
+      - L1.2.1
+      - L3.2.1
+      - L5.2.2_TVOR_HODGE_ISO
+      - EXP.CELL.EULER_EM_SKYRME_BRIDGE
+      - EXP.MATTER.STRONG_2LOOP_COLOR_GEOMETRY
+      - EXP.EM.PERIODIC_12CELL_AB_INITIO_ALPHA_EM
+      - EXP.MATTER.TVOR_DIRAC_DOUBLET_AND_CHARGE_NEUTRALITY
+    retired_by:
+      - L3.2.9_OPEN_NS_SKYRME
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_nonabelian_and_chiral
+      scale_window: 12-cell dual Kelvin T_Vor*, Planck-to-M_Z RG, & Lambda_QCD pion cloud
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_62_wilson_dec_color_and_chiral_pion_cloud.py::test_wilson_dec_nonabelian_plaquette_action
+        - tests/test_62_wilson_dec_color_and_chiral_pion_cloud.py::test_12cell_transverse_color_homogenization_and_2loop_rg
+        - tests/test_62_wilson_dec_color_and_chiral_pion_cloud.py::test_kr_hopf_to_chiral_skyrme_and_yukawa_bvp
+        - tests/test_62_wilson_dec_color_and_chiral_pion_cloud.py::test_vmd_and_chiral_pion_cloud_nucleon_radii
+      lean_ref: null
+  - id: EXP.FLUID.ZERO_NGAMMA_CONTINUUM_STANDARDIZATION
+    wbs_path:
+      - L0_Plenum
+      - Subquantum_QM
+      - Zero_NGamma_Continuum_Standardization
+    title: Zero-N_Gamma infinitely divisible continuum fluid standardization (N_Gamma === 1), converged Planck-cell RG robustness, facet holography, and exclusion of N_Gamma = 10^6
+    statement: "Standardizes VPFT around the infinitely divisible continuum fluid parameterized by (rho_0, Phi_*, dbar_K) with N_Gamma === 1 identically: proves rank-3 invertible bijection onto (c_*, hbar_cell, G_eff) (det J_ln = -2 vs. legacy 4-param rank 3/4 nullity 1), exact zero gradients for dimensionless Planck/gauge/Skyrme invariants, and pointwise subluminal p=8 Beltrami crest (10.48) down to d_K -> 0+; unifies converged p=9 Beltrami Reuss/Voigt/4-port fluid Planck cells [0.7473, 1.2173] l_Pl inside discrete Sakharov gravity [1.0188, 1.7514] l_Pl (N_{1/2}^* = 1.540 Pure-3D, 1.656 Horn), proving legacy N_Gamma = 10^6 overshoots Sakharov G_obs by [1.82e5, 1.43e6]x while zero-N_Gamma 2-loop SUSY-LR RG keeps alpha_EM^-1(0) within [137.70, 139.00] (Pure-3D, span 1.30) and alpha_s(M_Z) in [0.12025, 0.12467] with natural Type-I seesaw neutrino masses m_nu ~ 0.036--0.054 eV (y_nu = 0.12); verifies [1.14, 3.02] bits/facet holography (vs. 1.14e6--3.02e6 at N_Gamma=10^6), [0.528, 0.674] mm Kibble-Zurek coarsening (>8.1 dec above grain floor, >7.4 dec below LHAASO), and monocrystal 1 MeV GRB birefringence [2.44e-8, 6.48e-8] rad << 1e-2 rad without domain tuning (vs. 0.024--0.065 rad at N_Gamma=10^6); and establishes a 6/6 vs. 1/6 quantitative deprecation scorecard retiring N_Gamma = 10^6."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.1.3
+      - L2.2.1
+      - L4.2.1
+      - EXP.COSMO.THERMODYNAMIC_VORTOID_COUNT
+      - EXP.CELL.EULER_EM_SKYRME_BRIDGE
+      - EXP.FLUID.CORE_VIRIAL_12CELL_EM_BRANCH_BRIDGE
+      - EXP.FLUID.CONTINUUM_DIVISIBLE_VORTOID_PLANCK_RG
+      - EXP.UV.TVOR_1LOOP_CPS_AND_DISCRETE_SAKHAROV
+      - EXP.FLUID.STRAINED_DISPHENOID_STOKES_COLLAR_AND_KPORT
+      - EXP.MATTER.WILSON_DEC_COLOR_AND_CHIRAL_PION_CLOUD
+    retired_by:
+      - L2.2.9_OPEN_KPORT
+      - L4.1.9_OPEN_NS_COLLAR
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical
+      scale_window: continuum cell-to-Planck UV unification
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_63_zero_ngamma_continuum_standardization.py::test_zero_ngamma_continuum_parameter_reduction
+        - tests/test_63_zero_ngamma_continuum_standardization.py::test_unified_zero_ngamma_planck_baseline_and_rg_invariance
+        - tests/test_63_zero_ngamma_continuum_standardization.py::test_zero_ngamma_holography_kibble_zurek_and_liv_margins
+        - tests/test_63_zero_ngamma_continuum_standardization.py::test_head_to_head_ngamma_deprecation_scorecard
+      lean_ref: null
+  - id: EXP.COSMO.SINGLE_CHAIN_CURVED_VOID_AND_CELL_NEC
+    wbs_path:
+      - L8_Cosmology
+      - Cosmo_Triple
+      - Single_Chain_Curved_Void_And_Cell_NEC
+    title: Consolidated zero-new-bulk-field cosmic chain, Sachs curved-void check, and isohedral standing-vortex Laue-Virial NEC self-tuning
+    statement: "Consolidates Paper II cosmology around Paper I's 6-field Master Action (0 extra bulk scalars: Fierz bounce + Bianchi-I w_KR=+1 shear damping -> pre-BBN Tweak-B Starobinsky crystallization N_*^sc=51.20 -> BBN Omega_KR <= 1e-25 -> DESI/SNe/CMB/ISW Option 3A-ii 4-form discharge chi^2_18 < 20, ISW ~ 1.002); proves exact Wiltshire curved-void tracker & 3D Buchert-Ehlers identities, evaluates relativistic Sachs optical focusing showing standalone curved-void Omega_Lambda=0 fails Planck theta_* + omega_m (chi^2 > 1e4 fixed, chi^2 > 100 at +30% omega_m) while cosmic-web Buchert + <110> 28/25 coarsening + 65 Mpc void corrections stay <= 1.5%; proves Exact Isohedral Disphenoid Euler-Beltrami Laue-Virial Theorem (e_bdry/e_bulk -> 1/3 across p=4..9) and Klinkhamer-Volovik Gibbs-Duhem standing-vortex NEC self-tuning (rho_vac^grav = p_vac^grav = 0); and establishes a 6/6 vs. 2-5/6 track consolidation scorecard."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.4.1
+      - L1.1.3
+      - L4.3.2
+      - L7.1.2
+      - L8.1.1
+      - EXP.COSMO.VOID_P2_P3
+      - EXP.COSMO.REFORM_BOUNCE_MEMBRANE
+      - EXP.COSMO.PLENUM_ANNEALING_BC
+      - EXP.COSMO.THERMODYNAMIC_VORTOID_COUNT
+      - EXP.FLUID.CORE_VIRIAL_12CELL_EM_BRANCH_BRIDGE
+      - EXP.FLUID.ZERO_NGAMMA_CONTINUUM_STANDARDIZATION
+    retired_by:
+      - L8.9.2_OPEN_3D_VOID_COSMO
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - A_mu
+      - Psi_D
+      - phi_3form_membrane
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: single-cell T_1 virial to Hubble horizon
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_64_cosmological_single_chain_and_curved_void_nec.py::test_single_chain_cosmic_chronology_and_zero_bulk_fields
+        - tests/test_64_cosmological_single_chain_and_curved_void_nec.py::test_curved_void_buchert_and_coarsening_perturbative_regime
+        - tests/test_64_cosmological_single_chain_and_curved_void_nec.py::test_single_cell_standing_vortex_virial_and_self_tuning
+        - tests/test_64_cosmological_single_chain_and_curved_void_nec.py::test_cosmological_track_consolidation_scorecard
+      lean_ref: null
+  - id: EXP.QM.TOPOLOGICAL_HOPF_KR_HOLONOMY_AND_BELL_NONLOCALITY
+    wbs_path:
+      - L6_Quantum_QED
+      - Subquantum_QM
+      - Topological_Hopf_KR_Holonomy_And_Bell_Nonlocality
+    title: Classical local factorization no-go, non-radiating KR/Gauss-Whitehead linking holonomy, asymptotic 12D S^3xS^3 Bohm spin torque, and two-wing Born CHSH relaxation
+    statement: Proves sharp classical 3D local-field factorization bounds (max |S_CHSH| <= 2 on {-1,+1}^4 & Stern-Gerlach S^2 sign models, 2*sqrt(2)/3 on S^2 dipoles) vs. Cirel'son C^2 = 4 I_4 + [A,A'] otimes [B,B'] and exact dynamical unitary + Kraus No-Signaling; verifies pure-gauge Kalb-Ramond exterior T_KR === 0 alongside R^0-invariant integer Gauss-Whitehead linking across macroscopically stretched writhed loops & S^3->S^2 Hopf preimages vs. O(R^-3) unlinked dipole decay; demonstrates asymptotic 12D (6Q) symmetrized-product Manton metric rank 12 and cross-coupling decay (< 5e-3 at R=9) alongside exact Adkins-Nappi-Witten S^3xS^3 singlet (Casimir 6, Finkelstein-Rubinstein Z_2 spin-1/2, R^0 non-separable Bohm-Fisher spin torque vs. identically zero product torque, and 2-wing Stern-Gerlach wavepacket & Bohmian |S_CHSH| -> 2*sqrt(2) with exact wing-1 marginal invariance); and solves 2D Zitterbewegung-healed Fokker-Planck relaxation from factorized |S_CHSH(0)| = 0 to |S_CHSH| -> 2.8284 (vs. eps_ZB=0 trapping and Valentini non-equilibrium contrast) inside a 5/5 kinematic (5/6 total) scorecard preserving L6.9.1_OPEN_BORN_BELL's two Tier III obligations.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L6.2.2_WALLSTROM_R4
+      - L6.3.1_TVOR_DK_INDEX
+      - EXP.QM.KELVIN_MODULI_KL
+      - EXP.STAR.RELATIVISTIC_LOVE_PULSATION_AND_MODULI_NOISE
+    retired_by:
+      - L6.9.1_OPEN_BORN_BELL
+    action_fields_used:
+      - B_munu
+      - N_S3
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: overlapping M_2 core to macroscopic R >> ell_d
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_65_topological_hopf_kr_holonomy_and_bell.py::test_local_classical_factorization_nogo_and_tsirelson_nosignaling
+        - tests/test_65_topological_hopf_kr_holonomy_and_bell.py::test_gauss_whitehead_linking_and_nonradiating_kr_holonomy
+        - tests/test_65_topological_hopf_kr_holonomy_and_bell.py::test_asymptotic_12d_product_moduli_and_bohm_spin_torque
+        - tests/test_65_topological_hopf_kr_holonomy_and_bell.py::test_two_soliton_born_singlet_relaxation_and_bell_scorecard
+      lean_ref: formal/VPFTCore.lean::fine_chsh_lhv_bound
+  - id: EXP.UV.CUSTODIAL_BOOST_FOAM_AND_LEIBNIZ_WALL
+    wbs_path:
+      - L7_UV_StrongField
+      - UV_Custodial
+      - Custodial_Boost_Foam_And_Leibniz_Wall
+    title: Lattice Leibniz/SLAC/Ward/overlap obstructions vs simplicial Spin^+(1,3) ECR, site-local orbifold 4-SUSY, and 4D D_4/F_4 24-cell hyper-disphenoid custodial boost locking
+    statement: "Proves sharp fixed-frame lattice regulator obstructions for Open Problem 5 (L4.4.9_OPEN_BOOST_CPS): exact Kato-Sakamoto-So L^2 Fourier orthogonality and non-doubler IR minimax Leibniz lower bound (>= 1.0 > 0.5) across Symanzik stencils R=1..6, SLAC 1/n moment divergence & 2*pi Umklapp discontinuity, U(1) Ward-Takahashi non-locking (Pi_E != Pi_B), and 3D Ginsparg-Wilson Neuberger overlap fermions (< 1e-13 GW residual yet > 2e-4 1-loop CPS velocity shift >> 1e-22); establishes exact local SO^+(1,3)/Spin^+(1,3) boost invariance (< 1e-15) of a curved 10-simplex ECR + Dirac + scalar action contrasted against T_cut^2 causal 4D Poisson sprinkling link-volume divergence (slope -> +2.00); demonstrates perturbative Chadha-Nielsen/Anber-Donoghue 1-loop RG IR suppression insufficiency (~0.85x QED, ~30x SM+LR, gamma_crit > 1.2) versus exact site-local scalar-twisted orbifold 4-SUSY (Q^2 = 0 at finite d_K > 0, A_3^*/A_4^* point-group isotropy, M_ext^max ~ 2.08e9 GeV, soft bound < 1e-30); and verifies exact 4D D_4/F_4 24-cell hyper-disphenoid O(4) rank-2 & rank-4 isotropy (12 spatial Kelvin bevels + 12 null 45-deg steps), vanishing 4D BZ 1-loop CPS & Einstein-Aether splitting (< 1e-15), O(P^6) 18 TeV LIV < 1e-58, IR Osterwalder-Schrader positivity vs staggered (-3 < 0) BZ-corner negativity, and a 5/5 UV-gate (5/6 total) scorecard."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L2.2.1
+      - L5.2.2_TVOR_HODGE_ISO
+      - EXP.UV.SYMANZIK_SHU
+      - EXP.UV.TVOR_1LOOP_CPS_AND_DISCRETE_SAKHAROV
+    retired_by:
+      - L4.4.9_OPEN_BOOST_CPS
+      - L4.3.9_OPEN_4D_CONVERGENCE
+    action_fields_used:
+      - e_A_mu
+      - A_mu
+      - Psi_D
+      - chi_condensate
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: perturbative_1loop_and_simplicial_exact
+      scale_window: d_K Planck cell to 18 TeV / IR
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_66_custodial_boost_foam_and_leibniz_wall.py::test_leibniz_ward_slac_and_overlap_obstructions
+        - tests/test_66_custodial_boost_foam_and_leibniz_wall.py::test_simplicial_ecr_spinor_boost_invariance_and_causal_sprinkling_wall
+        - tests/test_66_custodial_boost_foam_and_leibniz_wall.py::test_rg_ir_attractor_insufficiency_and_twisted_orbifold_4susy
+        - tests/test_66_custodial_boost_foam_and_leibniz_wall.py::test_4d_f4_24cell_hyperdisphenoid_wick_lock_and_scorecard
+      lean_ref: null
+  - id: EXP.FLUID.UNSTEADY_NS_RECONNECTION_AND_BIOT_SELECTION
+    wbs_path:
+      - L2_Cell_Waves
+      - Subquantum_QM
+      - Unsteady_NS_Reconnection_And_Biot_Selection
+    title: Unsteady multi-cell 3D Navier-Stokes vortex reconnection selection of Bi_* and D3Q15 dual-complex coarse-graining
+    statement: "Bridges L2.2.9_OPEN_KPORT (WBS Rank #1) and L4.1.9_OPEN_NS_COLLAR (WBS Rank #5) via dual-complex Lattice-Boltzmann coarse-graining and de-aliased 3D incompressible Navier-Stokes reconnection across the 12-cell [0,4d_K)^3 T_Vor torus: proves D3Q15 4th-order rotational isotropy on the 14 primal T_Vor edges uniquely fixes w_hex/w_sq === 2 (c_s^2 = 2/3, < 1e-15 rank-2/4 error, nu_LB(1/2) === 0, < 2.5% BCC shear-wave decay match and monotone O(dx^2) convergence across N=12..24) alongside Yang-Mills dual w_sq/w_hex = 3; integrates 2/3-dealiased Leray RK4 Navier-Stokes initialized with impermeable Beltrami harmonics (< 1e-13 normal leak) plus orthogonal reconnection perturbation (div < 1e-13, inviscid energy drift < 1e-5, < 0.5% N=24->32 convergence, > 1.15x enstrophy stretching, and Burgers sheet thinning slope ~ -0.55 across Re=40..320); extracts laminar Burgers separatrix Biot scaling Bi_*(Re) ~ Re^{-1/2} (2.37e-3 at Re=1e6) and saturated cross-bevel reconnection flux bound Bi_*^sat = 0.196 (< 0.25) alongside zero unstrained Reynolds prestress (< 1e-12), 0.063% (< 1%) N=24->32 strained-metric dynamic K_port convergence, and positive E_g/T_2g enstrophy-wavenumber moduli (mu_Eg=0.565, mu_T2g=0.602, high-Re eta_K^dyn=0.585 inside [0.5306, 0.6331]); and propagates Bi_* through 3D Taylor-Hood Stokes collars proving |nu(Bi_*^rev)-1/2| < 5e-5, |nu(Bi_*^sat)-1/2| < 2.5e-3 (0.016% shift vs 7.65% rigid Bi=200 deficit at p_u=5), PPN gamma=beta=1, Sakharov Planck overlap ([0.806, 1.217] l_Pl vs [1.019, 1.751] l_Pl), and a 6/6 scorecard."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.0.1
+      - L1.1.3
+      - L2.2.1
+      - L4.1.0
+      - L4.1.1
+      - L4.2.1
+      - L4.2.2
+      - EXP.CRYSTAL.COXETER_BELTRAMI_CASCADE
+      - EXP.FLUID.STRAINED_DISPHENOID_STOKES_COLLAR_AND_KPORT
+      - EXP.FLUID.ZERO_NGAMMA_CONTINUUM_STANDARDIZATION
+    retired_by:
+      - L2.2.9_OPEN_KPORT
+      - L4.1.9_OPEN_NS_COLLAR
+    action_fields_used:
+      - e_A_mu
+      - A_mu
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical
+      scale_window: 12-cell [0,4d_K)^3 unsteady NS reconnection to PPN & Planck UV
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_67_unsteady_ns_reconnection_and_biot_selection.py::test_d3q15_dual_lattice_boltzmann_and_beltrami_exactness
+        - tests/test_67_unsteady_ns_reconnection_and_biot_selection.py::test_12cell_spectral_ns_vortex_reconnection_and_sheet_scaling
+        - tests/test_67_unsteady_ns_reconnection_and_biot_selection.py::test_dynamic_biot_selection_and_unsteady_strained_kport
+        - tests/test_67_unsteady_ns_reconnection_and_biot_selection.py::test_selected_biot_gravity_rg_robustness_and_scorecard
+      lean_ref: formal/VPFTCore.lean::d3q15_and_ym_dual_isotropy
+  - id: EXP.QM.COLLECTIVE_BCC_AUTOMATON_FAST_CYCLE_AND_GHZ
+    wbs_path:
+      - L6_Quantum_QED
+      - Subquantum_QM
+      - Collective_BCC_Automaton_Fast_Cycle_And_GHZ
+    title: Collective BCC chiral automaton, coprime (L, L+1) fast-cycle mass hierarchy, polycrystalline O(k^3) cancellation, and N >= 3 GHZ entanglement
+    statement: "Bridges L6.9.1_OPEN_BORN_BELL (WBS Rank #7), L5.2.9_OPEN_ALPHA_EM (WBS Rank #8), and L7.1.1/L7.1.2 within PaperII_EXP (compliant with L1.2.0_NOGO by anchoring on T_Vor's 14 primal edges / dual T_Kel at a_0 = 2 d_K): verifies opposite-handed tetrahedral quartets T_+ and T_- powering D'Ariano-Perinotti unitary 3D BCC Dirac quantum walks (< 1e-15 unitarity & dispersion, recovering Dirac and Schrodinger limits with m_rest=arcsin(m0), m_eff=m0/sqrt(1-m0^2)), Monomial Linear-Dispersion No-Go (zero curvature without fast internal cycles), and unsigned 0-1 4-cycle -i sigma_y (Z_b=-1) / Z_4 phase register (< 1e-15); proves equal-L non-mixing leaves (L-1)/L zero-mass modes whereas coprime Q=+/-1 sublattice shifts (L+1, L) enforce gcd(L+1,L)===1, exact Floquet mass m_0 = pi n_m / (2 L_+ L_-) ~ O(N_cell^-2) (matching m_e/M_Pl at L_* ~ 1.94e11, N_cell ~ 3.87e11, R/d_K ~ 4.52e3, Delta E_fast ~ 3.96e8 GeV, E_form ~ 2.70e15 GeV; or L_* ~ 6.13e11 at n_m=10) and O(Delta E^-2) slow-fast tensor factorization; proves monocrystal <111> O(k^3) dispersion violates PeV Crab bounds (> 7.6e5x) while exact SO(3) l=3 Haar integration (<R_0i R_1j R_2k> = eps_ijk/6) annihilates <k'_x k'_y k'_z>_{SO(3)} identically across 0.60 mm Kibble-Zurek polycrystalline grains (|eta_e^(3),poly| ~ 2.4e-12 << 1e-6); and proves N=3,4 Mermin-GHZ nonlocality (M_3=4 vs 2, MABK 2*sqrt(2), P(sigma=-1|0)=0, < 1e-15 No-Signaling), 3-wing Zitterbewegung-healed Fokker-Planck GHZ relaxation (M_3 -> 4), 3D spin-ice 1/r^3 dipolar decay no-go, R^0-invariant Borromean triple-linking capacity vs rank-3 T^3 winding limit, O(a/R) composite Bell isotropy (< 1e-3 vs 25.6% single-cell distortion), and a 5/6 Q6 scorecard keeping G6 (Tier III Open Problems 1 & 2) open."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L1.1.3
+      - L6.1.1_DIRAC_IN_ACTION
+      - L6.3.1_TVOR_DK_INDEX
+      - L7.1.1
+      - L7.1.2
+      - EXP.MATTER.TVOR_DIRAC_DOUBLET_AND_CHARGE_NEUTRALITY
+      - EXP.FLUID.ZERO_NGAMMA_CONTINUUM_STANDARDIZATION
+      - EXP.QM.TOPOLOGICAL_HOPF_KR_HOLONOMY_AND_BELL_NONLOCALITY
+      - EXP.FLUID.UNSTEADY_NS_RECONNECTION_AND_BIOT_SELECTION
+    retired_by:
+      - L6.9.1_OPEN_BORN_BELL
+      - L5.2.9_OPEN_ALPHA_EM
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - N_S3
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical
+      scale_window: d_K Planck cell to mesoscopic R ~ 4.5e3 d_K & macroscopic GHZ
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_68_collective_bcc_automaton_fast_cycle_and_ghz.py::test_bcc_chiral_walk_and_monomial_unsigned_swap
+        - tests/test_68_collective_bcc_automaton_fast_cycle_and_ghz.py::test_coprime_fast_cycle_mass_hierarchy_and_gap
+        - tests/test_68_collective_bcc_automaton_fast_cycle_and_ghz.py::test_polycrystalline_octupole_liv_cancellation_and_crab_bounds
+        - tests/test_68_collective_bcc_automaton_fast_cycle_and_ghz.py::test_multipartite_ghz_spin_ice_nogo_and_bell_isotropy_scorecard
+      lean_ref: formal/VPFTCore.lean::coprime_and_ghz_automaton_suite
+  - id: EXP.QM.ADIABATIC_RADIATION_AND_BCC_KD_DOUBLER_BRIDGE
+    wbs_path:
+      - L6_Quantum_QED
+      - Subquantum_QM
+      - Adiabatic_Radiation_And_BCC_KD_Doubler_Bridge
+    title: Adiabatic acceleration radiation suppression O(E_lab / Delta E_fast) and BCC chiral-walk vs T_Vor 52 -> 8 Kahler-Dirac doubler/taste bridge
+    statement: Resolves Proposal Rev 3 Workstream 1 technical risks by proving subsonic Landau-Cherenkov radiation vanishes identically for v < c_s (1D pseudo-spectral bound wake |dE/dt| < 1e-9 vs supersonic radiation, zero-monopole proper-volume current < 1e-12, and lab Stern-Gerlach phonon bound < 1e-50); proving coupled 4-state Stern-Gerlach evolution suppresses mid-transit fast-cycle leakage as O(Delta E^-2) (< 1e-35 lab SG, < 1e-8 at 10 TeV) with exponential Dykhne decay for smooth sech(t/tau) ramps vs > 1e3 x larger C^0 algebraic leakage; classifying all 4 Weyl nodes in the primitive BCC BZ (2 on-shell valleys Gamma(+1) & P_-(-1) plus 2 pi-Floquet H(-1) & P_+(+1), net Nielsen-Ninomiya chirality 0), exact all-orders conjugation S_{P_-} U_4(W_+(P_-+dk)) S_{P_-} === U_4(W_-^dagger(dk)) (< 1e-14), and Gaussian inter-valley suppression under smooth SG potentials (< 1e-8 at R/a_0=3.5); and proving T_Vor [0,4d_K)^3 zone-folding removes boundary doublers (min boundary gap > 0.35), constructing the explicit 8x8 unitary intertwiner between the two-valley (Gamma + P_-) BCC walk and Milestone 18's two-taste T_Vor Dirac doublet + SU(2)_taste (< 1e-9), and passing a 5/6 Model A6 scorecard.
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.1.3
+      - L4.1.1
+      - L6.1.1_DIRAC_IN_ACTION
+      - L6.3.1_TVOR_DK_INDEX
+      - L7.1.1
+      - EXP.MATTER.TVOR_DIRAC_DOUBLET_AND_CHARGE_NEUTRALITY
+      - EXP.FLUID.UNSTEADY_NS_RECONNECTION_AND_BIOT_SELECTION
+      - EXP.QM.COLLECTIVE_BCC_AUTOMATON_FAST_CYCLE_AND_GHZ
+    retired_by:
+      - L6.9.1_OPEN_BORN_BELL
+      - L5.3.1_OPEN_CHIRAL_SMG_INTERNAL_FIBER
+    action_fields_used:
+      - e_A_mu
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: perturbative_O_alpha
+      scale_window: d_K Planck cell & BCC BZ to macroscopic Stern-Gerlach
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_69_adiabatic_radiation_and_bcc_kd_doubler_bridge.py::test_subsonic_cherenkov_lock_and_soliton_form_factor
+        - tests/test_69_adiabatic_radiation_and_bcc_kd_doubler_bridge.py::test_adiabatic_stern_gerlach_fast_gap_suppression
+        - tests/test_69_adiabatic_radiation_and_bcc_kd_doubler_bridge.py::test_bcc_bz_fermion_doubler_taxonomy_and_valley_suppression
+        - tests/test_69_adiabatic_radiation_and_bcc_kd_doubler_bridge.py::test_bcc_two_valley_to_tvor_kahler_dirac_bridge_and_scorecard
+      lean_ref: null
+  - id: EXP.FORMAL.LEAN4_DISCRETE_CRYSTAL_AUTOMATON_AND_BELL
+    wbs_path:
+      - L6_Quantum_QED
+      - Formal_Verification
+      - Lean4_Discrete_Crystal_Automaton_And_Bell
+    title: Offline zero-download Core Lean 4 formal proofs of T_Vor=(2,14,24,12) chain exactness, D3Q15/T_Kel dual isotropy, unsigned 4-cycle swap, coprime (L+1,L) laws, Fine/GHZ nonlocality, 8-8-8 A_4/S_4 & Koide/Fierz, Alexander-McTague BCC triads & bevel lock, native 6-field STr=0 / Route I G partition, and 4D D_4 / KR-Hill jets
+    statement: "Certifies via the offline Core Lean 4 (v4.28.0) proof kernel with zero Mathlib4 downloads, zero sorryAx, zero Classical.choice, and zero custom axioms (10 #print axioms theorems dependent only on empty / [propext, Quot.sound] kernel axioms and coupled across 11 Paper II DAG nodes via Schema v1.1 GATE0H): (1) exact T_Vor=(2,14,24,12) chain-complex boundaries d1 o d2 === 0 and d2 o d3 === 0 with orientable +-1 face pairings and T^3 Betti numbers (1,3,3,1), opposite tetrahedral quartets T_+/- (+-4 octupoles), D3Q15 4th-order isotropy (w_hex=2 w_sq, c_s^2=2/3) vs naive 8-face failure, and dual Kelvin Yang-Mills Hodge-weighted area isotropy (w_sq/w_hex=3, 64 I_3); (2) monomial signed 4-cycle order-8 identity and universal unsigned 0-1 4-cycle S_4 operator projecting onto -i sigma_y on Z_b=-1; (3) universally quantified Nat proofs that gcd(L+1, L)===1, ((L+1)|t and L|t) <-> (L+1)*L|t, equal-L walks never synchronize for any L>=2 and t, and exact O(N_cell^-2) quadratic mass-gap identities; (4) exhaustive Fine CHSH bound |S|<=2 and N=3,4 GHZ Mermin/MABK separation (M_3=4>2), XXX forbidden parity zero, and all-subset 1-/2-body No-Signaling; (5) exact (4_x,4_y,4_z) 8-8-8 inter-sublattice port graph on G_V with Laplacian eigenvalues (0,24,24), order-12 A_4 & order-24 S_4 matrix closure, and universal Frobenius-equipartition Koide Q=2/3 & Hurwitz-Fierz 2/9 identities; (6) Alexander-McTague unordered triad counts across BCC (8; 48 ordered), Hex (2), FCC (0), SC (0), Z[phi] Ico-12 (0), & Z[phi] Ico-30 (20) alongside explicit 12-center 24/24 zero-slip toroidal/poloidal bevel witnesses; (7) native 6-field on-shell DOF STr(1)=0 (8=8 & 24=24), 52-band T_Vor cochain balance (26=26), Sakharov 12*c_ind = (4,8), and constructive Route I non-double-counted G partition; and (8) 4D D_4 24-root site-reflection OS invariance (x_0 & [1,1,1,1]) vs 24/24 off-lattice link reflections, Minkowski rank-4 defect (T0000=-12 vs T1111=+12), and universal arbitrary-Q KR-Hopf & Hill C^1 Taylor-jet polynomial identities."
+    local_status: PASS_FORMAL
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: "Provides machine-checked offline Core Lean 4 kernel certificates across 8 discrete/algebraic pillars and 10 #print axioms theorems (zero sorryAx, zero Classical.choice) coupling 11 Paper II DAG nodes for T_Vor chain exactness, D3Q15/T_Kel isotropy, unsigned 0-1 spinor projection, coprime (L+1,L) laws, Fine/GHZ polytopes, 8-8-8 A_4/S_4 & Koide/Fierz, Alexander-McTague BCC vs Z[phi] Ico-30 triads & bevel witnesses, native 6-field STr=0 / Route I partition, and 4D D_4 / KR-Hill jets."
+    depends_on:
+      - L1.1.3
+      - L1.2.1
+      - L5.2.3_TVOR_CHI_ZERO
+    retired_by: []
+    action_fields_used:
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3D_spatial
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: linear
+      scale_window: exact discrete T_Vor / BCC combinatorics & finite Bell/GHZ polytopes
+    numeric_rigor:
+      continuum_claim: false
+      convergence_order_verified: false
+      mesh_or_tol: "Full-corpus Lean 4 (v4.28.0) kernel check across >=80 #print axioms declarations: >=16 Tier-1 structural/domain theorems (Sections 1-14 + §§79+) and 64 Tier-2 Round 33-96 universal Int/Nat polynomial & decide witness-lock theorems (<= {propext, Quot.sound}, 0 sorry, 0 Classical.choice)."
+      referee_objections_logged:
+        - "Epistemic Tier Disclosure (C-02): verifies zero sorryAx, zero Classical.choice, zero TrustCompiler/ofReduceBool across ALL >=80 #print axioms theorems in formal/VPFTCore.lean while explicitly distinguishing >=16 Tier-1 domain/structural theorems from 64 Tier-2 Round 33-96 universal Int/Nat arithmetic witness locks so arithmetic locks are never overstated as continuum PDE proofs."
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_70_core_lean4_formal_proofs.py::test_lean4_tvor_chain_and_dual_isotropy
+        - tests/test_70_core_lean4_formal_proofs.py::test_lean4_monomial_and_unsigned_swap
+        - tests/test_70_core_lean4_formal_proofs.py::test_lean4_coprime_cycle_and_mass_gap
+        - tests/test_70_core_lean4_formal_proofs.py::test_lean4_bell_fine_ghz_and_dag_scorecard
+        - tests/test_70_core_lean4_formal_proofs.py::test_lean4_port_graph_a4_s4_and_koide_fierz
+        - tests/test_70_core_lean4_formal_proofs.py::test_lean4_alexander_mctague_bcc_and_bevel_lock
+        - tests/test_70_core_lean4_formal_proofs.py::test_lean4_native_6field_str_and_sakharov_partition
+        - tests/test_70_core_lean4_formal_proofs.py::test_lean4_d4_site_os_and_multi_q_hill_jets
+        - tests/test_70_core_lean4_formal_proofs.py::test_lean4_full_corpus_tier_and_axiom_audit
+      lean_ref: formal/VPFTCore.lean::vpft_all_formal_gates_certified
+  - id: EXP.LEPTON.VARIATIONAL_COMPOSITE_CORE_AND_GENERATION_AUDIT
+    wbs_path:
+      - L6_Quantum_QED
+      - Subquantum_QM
+      - Variational_Composite_Lepton_And_Generations
+    title: Variational composite lepton core scale (R/d_K ~ 4.5e3-5.9e3) from coprime (L+1,L) beat vs EW bevel shear, crossing-multiplicity/codimension obstructions, and triaxial beta_1(T^3)=3 Z_3 Koide spectrum
+    statement: "Audits the variational origin of the composite lepton core scale and three-generation mass hierarchy inside L5.2.9_OPEN_ALPHA_EM (strictly separate from ~0.84 fm Skyrme baryons L6.1.3_MATTER_FOUNDATIONS): (1) proves unscreened classical 0.6*alpha_EM/x + (4*pi/3)*eta_K*x^3 collapses below one cell (x_* ~ 0.156, >1e17 GeV) whereas Weisskopf 1-loop/4-SUSY custodial screening cancels linear 1/R divergence and leaves < 3.4% log radiative shift across R/d_K in [4522, 6600]; (2) proves via SymPy exact calculus and Reuss/NS_dyn/Voigt benchmarks that virializing coprime (L+1,L) Floquet beat energy E_beat propto x^-6 against electroweak disphenoid shear E_strain propto (c_eps v_EW / M_Pl)^2 x^3 yields unique minimum R/d_K = 5769-5884 at c_eps = 1 (E_min = 0.418-0.436 MeV, virial ratio 2:1) and matches exact m_e at c_eps^* = 1.127-1.162 (R/d_K = 5618-5701; R_baryon / R_lepton ~ 1.1e16); (3) proves fixed-L winding n_m ~ (1, 207, 3477), relaxed n_m^(1/3) ~ (1, 8.84e6, 4.20e10), and codimension D_f in {3,2,1} (E_min = 0.42 MeV, 270 MeV, 241 GeV) all fail e/mu/tau; and (4) shows a triaxial (4_x,4_y,4_z) Z_3 circulant half-mass operator at Hurwitz-Fierz angle theta_0 = 2/9 rad yields exact Koide Q=2/3 and m_mu/m_e (+0.0010%), m_tau/m_e (+0.0070%) while leaving v_EW/M_Pl and theta_0 = 2/9 dynamically open."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L5.2.3_TVOR_CHI_ZERO
+      - L6.1.1_DIRAC_IN_ACTION
+      - L6.1.3_MATTER_FOUNDATIONS
+      - EXP.FLUID.ZERO_NGAMMA_CONTINUUM_STANDARDIZATION
+      - EXP.MATTER.WILSON_DEC_COLOR_AND_CHIRAL_PION_CLOUD
+      - EXP.QM.COLLECTIVE_BCC_AUTOMATON_FAST_CYCLE_AND_GHZ
+      - EXP.QM.ADIABATIC_RADIATION_AND_BCC_KD_DOUBLER_BRIDGE
+    retired_by:
+      - L5.2.9_OPEN_ALPHA_EM
+    action_fields_used:
+      - e_A_mu
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: perturbative_O_alpha
+      scale_window: d_K Planck cell (x_star ~ 4522-5884) to 0.84 fm Skyrme baryon separation
+    narrative_role: phenomenology_fit
+    verification:
+      pytest_refs:
+        - tests/test_71_variational_composite_lepton_and_generations.py::test_naive_coulomb_shear_collapse_and_weisskopf_shield
+        - tests/test_71_variational_composite_lepton_and_generations.py::test_coprime_beat_ew_strain_variational_equilibrium
+        - tests/test_71_variational_composite_lepton_and_generations.py::test_crossing_multiplicity_and_codimension_obstructions
+        - tests/test_71_variational_composite_lepton_and_generations.py::test_triaxial_z3_circulant_koide_and_generation_scorecard
+      lean_ref: null
+  - id: EXP.QM.KOOPMAN_BORN_LIFTING_KR_CAPACITY_AND_COSMIC_BELL
+    wbs_path:
+      - L6_Quantum_QED
+      - Subquantum_QM
+      - Koopman_Born_Lifting_KR_Capacity_And_Cosmic_Bell
+    title: Koopman fast-cycle ergodic Born lifting without Markov noise, obstacle-proof T^3 vs binom(2M,2) KR/Hopf capacity, discrete I_U Hall bounds, and Cosmic-Bell quasar horizon audit
+    statement: "Audits the Tier III deterministic subquantum foundations of L6.9.1_OPEN_BORN_BELL inside PaperII_EXP: (1) proves exact 0-1 Koopman permutation orthogonality and fine-grained Shannon entropy conservation, CRT single-orbit ergodicity over coprime (L+1,L) vs L disconnected equal-L orbits, Archimedes-Lambert S^2 x Z_{L+1} x Z_L deterministic Born convergence |P_emp(+|theta) - cos^2(theta/2)| <= 1/P -> 2.66e-23 at calibrated electron P_e = 3.753e22, unitary M=2..16 fast-register pointer dephasing (0.3514 -> 2.485e-11), and independent-separatrix CHSH <= 2; (2) proves 200 reversible plaquette deformations on periodic [0,8)^3 around a 2x2x2 central matter obstacle conserve div=0 and W=(1,-1,2) with zero leak, while rank-3 T^3 homology collides for M >= 4 Bell pairs whereas pairwise KR/Gauss-Whitehead linking has full binom(2M,2) capacity at W=(0,0,0) and Borromean |mu_123|=1; (3) bounds discrete I_U angle resolution (14.94 bits for <= 1e-4 correlation vs 74.99-bit electron P_e), matches Hall (2010/2011) M_min(S)=(S-2)/3 and I_min(2*sqrt(2))=0.046274 bits against 64-var SLSQP (< 5e-12 bits), and evaluates Rauch et al. (2018) Cosmic-Bell horizons in Option 3A-ii cosmology (z_ov(84 deg)=7.95, 95.34% age; antipodal z_crit=3.66 vs Tweak B N*=51.20); and (4) inventories 7 cell-level simulation layers (5 solidified, 1 topological constraint, 1 open Tier III; 74.4 TB/electron at 192 B/cell) and scores M5 at 5/6 leaving single-PDE 6Q and I_U measure selection open."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.1.3
+      - L6.3.1_TVOR_DK_INDEX
+      - EXP.COSMO.SINGLE_CHAIN_CURVED_VOID_AND_CELL_NEC
+      - EXP.QM.TOPOLOGICAL_HOPF_KR_HOLONOMY_AND_BELL_NONLOCALITY
+      - EXP.QM.COLLECTIVE_BCC_AUTOMATON_FAST_CYCLE_AND_GHZ
+      - EXP.QM.ADIABATIC_RADIATION_AND_BCC_KD_DOUBLER_BRIDGE
+      - EXP.FORMAL.LEAN4_DISCRETE_CRYSTAL_AUTOMATON_AND_BELL
+    retired_by:
+      - L6.9.1_OPEN_BORN_BELL
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical
+      scale_window: coprime P_e = 3.75e22 internal ticks to z = 3.91 Cosmic-Bell horizon
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_72_koopman_born_lifting_and_cosmic_bell.py::test_koopman_fast_cycle_born_lifting
+        - tests/test_72_koopman_born_lifting_and_cosmic_bell.py::test_bcc_winding_conservation_and_kr_capacity
+        - tests/test_72_koopman_born_lifting_and_cosmic_bell.py::test_invariant_set_and_cosmic_bell_bounds
+        - tests/test_72_koopman_born_lifting_and_cosmic_bell.py::test_particle_scale_simulation_readiness_and_qm_scorecard
+      lean_ref: null
+  - id: EXP.FLUID.COUPLED_VORTOID_STEP_AND_96CELL_NS_CONVERGENCE
+    wbs_path:
+      - L2_Cell_Waves
+      - Fluid_Port_Gravity
+      - Coupled_Vortoid_Step_And_96Cell_NS
+    title: Unified 5-layer per-Vortoid cell stepper, [0, 8d_K)^3 (96-cell) unsteady NS-Kport convergence, and strained Laguerre T1 vs. Piola lock
+    statement: "Audits the coupled multi-Vortoid cell-state step and domain-size independence of unsteady Navier-Stokes port stiffness inside PaperII_EXP (L2.2.9_OPEN_KPORT, L4.1.9_OPEN_NS_COLLAR, L1.1.9_OPEN_NUCLEATION): (1) couples all 5 active simulation layers on a periodic [0,6)^3 grid over 16 ticks (L1/L2 D3Q15 with reversible nu_LB(tau=1/2)===0, max mass drift 6.58e-16, mom drift 5.07e-15; L3 coframe proper-volume lock R_prop+sqrt(2)r_prop=h_0 err 2.22e-16 across N_x in [0.98397,1.01553]; L4 inhomogeneous U(1) Peierls + clock-modulated BCC chiral walk spinor norm drift 2.22e-16, gauge covariance err 5.75e-17, plane-wave dispersion err 9.99e-16; and L5 symplectic DEC Maxwell leapfrog Bianchi err 8.33e-17, Gauss drift 1.53e-16); (2) verifies exact 2x2x2 tiling invariance (1.11e-16 energy, 0.0 enstrophy, 2.85e-13 K_port rel diff) and subharmonic reconnection robustness across [0, 8d_K)^3 (96-cell, eps_sub=0.03..0.10, Re=160, Leray div < 3e-17, N=24->32 drift 0.0141%, Bi_*^sat in [0.1578, 0.1631] < 0.25) with 96-cell vs. 12-cell dynamic port stiffness drift 0.0048% << 1% at eta_k_dyn=0.58503; (3) proves via SymPy exact 12-vertex disphenoid orbit splitting (6 orbits, zero residual) and halfspace LP that unweighted Euclidean Voronoi opens O(gamma) T1 strips (slope 0.8789, ~1.10e-5 at solar gamma=1e-6), local Laguerre weights equalize vertex (0,0,0) to 0.0 while failing globally at (2,2,2) (obstruction 1.2855) so global 4-facet lock requires Piola T_Vor cochains, and matches w_birth(gamma)=-(1+4e^{-2gamma}) to 4.94e-9; and (4) verifies 96-cell gravity robustness (nu=0.499918, |Delta nu|=1.79e-6, PPN (1,1), d_K^dyn/l_Pl=0.8063) with S5 = 5/6 scorecard while leaving unrestricted Re_Gamma -> inf turbulence and spontaneous d_K nucleation open."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.1.3
+      - L2.2.1
+      - L4.1.0
+      - EXP.FLUID.STRAINED_DISPHENOID_STOKES_COLLAR_AND_KPORT
+      - EXP.FLUID.UNSTEADY_NS_RECONNECTION_AND_BIOT_SELECTION
+      - EXP.FLUID.ZERO_NGAMMA_CONTINUUM_STANDARDIZATION
+      - EXP.QM.COLLECTIVE_BCC_AUTOMATON_FAST_CYCLE_AND_GHZ
+      - EXP.QM.KOOPMAN_BORN_LIFTING_KR_CAPACITY_AND_COSMIC_BELL
+    retired_by:
+      - L2.2.9_OPEN_KPORT
+      - L4.1.9_OPEN_NS_COLLAR
+    action_fields_used:
+      - e_A_mu
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical
+      scale_window: 12-cell [0,4d_K)^3 to 96-cell [0,8d_K)^3 fluid-automaton-DEC step
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_73_coupled_vortoid_step_and_96cell_ns.py::test_coupled_5layer_vortoid_stepper
+        - tests/test_73_coupled_vortoid_step_and_96cell_ns.py::test_96cell_vs_12cell_ns_and_kport_convergence
+        - tests/test_73_coupled_vortoid_step_and_96cell_ns.py::test_strained_disphenoid_t1_and_laguerre_lock
+        - tests/test_73_coupled_vortoid_step_and_96cell_ns.py::test_96cell_gravity_robustness_and_sim_scorecard
+      lean_ref: null
+  - id: EXP.MATTER.DUAL_KELVIN_STRONG_CONFINEMENT_AND_BARYON_BINDING
+    wbs_path:
+      - L5_Strong_Electroweak
+      - Matter_Color
+      - Dual_Kelvin_Strong_Confinement_And_Baryon_Binding
+    title: Dual-Kelvin T_Kel O(4) strong-coupling SU(3)_c area law, Y-junction vs. Delta-law baryon confinement, and B=1,2 nuclear binding audit
+    statement: "Audits the non-perturbative hadronic confinement and nuclear binding mechanisms of L3.2.9_OPEN_NS_SKYRME inside PaperII_EXP: (1) proves exact 4D Euclidean T_Kel x Z_T O(4) rotational isotropy at temporal link weight w_t = 4.0 (spatial plaquette err 1.42e-14, temporal link err 0.0, 4D spacetime plaquette err 1.42e-14), factored S^5 x SU(2) Hurwitz SU(3)_c Haar group integrals (norm err 1.11e-16, open <U> 1.97e-17, meson <U U^dag> 2.67e-12, baryon <eps U U U> 1.35e-12), Weyl character string tension matching beta/18 (slope err 0.0167 at beta=0.2) and tracking adjoint/fundamental sigma_8/sigma_3 from 1.9762 (flux doubling 2.0) to 2.2473 (Casimir 9/4 = 2.25), and reduced Wulff anisotropy 22.47% on T_Kel vs 73.21% on Z^3; (2) proves exact SU(3)_c color-singlet 3-quark vertex nullity (0.00) and T_1.T_2|_1A = -2/3 = 0.5*(-4/3), establishes the continuum Steiner Y-junction bracket L_Y/(0.5 P_Delta) in [1.0, 2/sqrt(3)] = [1.0, 1.154701] (Fermat force err 9.10e-13), and shows cubic Z^3 is identically blind (L_1 median excess 0.00) whereas T_Kel enforces 120 deg hexagonal junctions (err 1.11e-16, single-hex ratio 4/3, multicell max 1.1875); (3) audits B=1,2 generalized Skyrme binding with SymPy exact BPS saturation (residual 0) and I_4(z^2) = pi+8/3: bare Skyrme (eps_24=1.0, eta_6=1.3602, mu_pi=0.2179) overbinds at 2.0035% (holo) and 2.6924% (axial VPD, 22.7x experimental deuteron 0.1185%), crossing 0.1185% at holomorphic eps_24^*=0.01965, while a coupled 3S1-3D1 OPEP + finite-core omega-VMD BVP matches E_0 = -2.2102 MeV at c_omega^* = 0.5014 (P_D = 3.98%, r_d = 1.740 fm, conv err 6.43e-3); and (4) compares Planck flux tube tension (3.784e18 GeV, 8.90e18x Regge) and GMOR pion floor (180.2 MeV) against 2-loop transmuted Lambda_QCD^(5) = 232.89 MeV -> sqrt(sigma_VPFT) in [419.2, 465.8] MeV enclosing Regge 425.3 MeV within 4.05%, scoring C5 = 5/6 while leaving full 4D dynamical lattice QCD Monte Carlo and continuum mass-gap open."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L1.1.3
+      - L1.2.1
+      - L3.2.1
+      - L5.2.2_TVOR_HODGE_ISO
+      - EXP.CELL.EULER_EM_SKYRME_BRIDGE
+      - EXP.MATTER.STRONG_2LOOP_COLOR_GEOMETRY
+      - EXP.MATTER.TVOR_DIRAC_DOUBLET_AND_CHARGE_NEUTRALITY
+      - EXP.MATTER.WILSON_DEC_COLOR_AND_CHIRAL_PION_CLOUD
+      - EXP.FLUID.ZERO_NGAMMA_CONTINUUM_STANDARDIZATION
+    retired_by:
+      - L3.2.9_OPEN_NS_SKYRME
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical
+      scale_window: T_Kel strong-coupling SU(3)_c plaquette through Lambda_QCD^(5)=232.89 MeV and B=2 deuteron
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_74_dual_kelvin_strong_confinement_and_baryon_binding.py::test_dual_kelvin_strong_coupling_wilson_area_law
+        - tests/test_74_dual_kelvin_strong_confinement_and_baryon_binding.py::test_three_quark_y_junction_vs_delta_law_on_tkel
+        - tests/test_74_dual_kelvin_strong_confinement_and_baryon_binding.py::test_b1_b2_skyrme_multibaryon_binding_audit
+        - tests/test_74_dual_kelvin_strong_confinement_and_baryon_binding.py::test_hadronic_confinement_bridge_and_l329_scorecard
+      lean_ref: null
+  - id: EXP.UV.OS_REFLECTION_POSITIVITY_AND_DYNAMICAL_MSUSY_AUDIT
+    wbs_path:
+      - L7_UV_StrongField
+      - UV_Custodial
+      - OS_Reflection_Positivity_And_Dynamical_MSUSY_Audit
+    title: Full-BZ D_4 site-OS reflection positivity, real-time Minkowski rank-4 no-go vs. bounded simplicial foam, STr(M^2)=0 strained aether suppression, and dynamical SU(4) M_SUSY transmutation
+    statement: "Audits the two residual Tier III obligations of L4.4.9_OPEN_BOOST_CPS and L4.3.9_OPEN_4D_CONVERGENCE left open by Theorem 6.21 inside PaperII_EXP: (1) resolves Milestone 24's staggered corner B(pi,pi,pi)=-3 < 0 OS scare by proving G_*=(pi,pi,pi,pi) is an exact D_4 reciprocal vector (phase err 2.45e-16, K^2 shift err 1.78e-15, BZ index-2 double cover volume 8 pi^4), half-integer link reflection leaves D_4 for 24/24 roots (producing negative 8x8 link-OS min eig -3.956 across 48.0% of BZ), whereas integer-site reflection x_0 -> -x_0 and diagonal [1,1,1,1] A_3 slice reflection (rank-2 err 8.88e-16) preserve 24/24 roots with exact SymPy contour / quadrature match (<1e-13) and full-BZ 8x8 Hankel site-OS positivity (min eig -3.47e-16 on x_0 slice, -3.84e-16 on [1,1,1,1] slice, min trace 0.1416, two-step transfer <= 0.6708 < 1); (2) proves the real-time Minkowski D_4/F_4 isotropy no-go (rank-2 Minkowski weights force w_sp/w_null = -2 with T^0000 = -12 vs T^1111 = +12 rank-4 defect 24.0 vs Wick 0.0; non-negative 48-vector F_4 NNLS residual >= 12.0), contrasted against constant-valence periodic Kuhn 4D triangulations (120 simplices/vertex across T=2..16, slope 7.5e-17 vs Poisson +2.0) and 16 jittered 10-simplex Spin^+(1,3) ECR+Dirac ensembles (<1e-13 boost invariance); (3) proves T_Vor's O_h chirality/dipole/octupole neutrality (<1e-15) shields dim-5 CPT-odd CPS operators (locking dim-6 4.91e-34 << 1e-22 vs dim-5 1.07e-18) and demonstrates on 52-band strained T_Vor that STr(M^2) != 0 scales as O(m_s^2) (slope 2.023, radiative shift 9.4e-32 << 1e-15) while STr(M^2) = 0 cancels quadratic shear down to O(delta^4) (slope 4.000); and (4) quantifies non-perturbative SU(N_h) SYM gaugino condensation from Planck-cell alpha_0^-1 = 25.332..25.528: SU(3) undershoots (0.027 GeV) and SU(5) overshoots (2.70e7 GeV), while SU(4) yields Lambda_SYM^(2) = 4.121e13 GeV and TeV M_soft matching M_S* = 4.609 TeV at c_kappa^* = 0.390..0.527 with a 5/6 B5 scorecard leaving d_K -> 0 4D Lorentzian RG and native 6-field 4-SUSY derivation open."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.1.3
+      - L4.3.3
+      - L5.2.2_TVOR_HODGE_ISO
+      - L7.1.2
+      - EXP.EM.PERIODIC_12CELL_AB_INITIO_ALPHA_EM
+      - EXP.UV.TVOR_1LOOP_CPS_AND_DISCRETE_SAKHAROV
+      - EXP.UV.CUSTODIAL_BOOST_FOAM_AND_LEIBNIZ_WALL
+    retired_by:
+      - L4.4.9_OPEN_BOOST_CPS
+      - L4.3.9_OPEN_4D_CONVERGENCE
+    action_fields_used:
+      - e_A_mu
+      - C_nurhosig
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: perturbative_1loop_and_nonperturbative_sym
+      scale_window: D_4 Planck cell through SU(4) gaugino condensation to M_S* = 4.61 TeV
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_75_os_positivity_lorentzian_foam_and_msusy_audit.py::test_d4_site_vs_link_os_positivity_and_bz_double_cover
+        - tests/test_75_os_positivity_lorentzian_foam_and_msusy_audit.py::test_realtime_minkowski_d4_nogo_vs_bounded_pachner_foam
+        - tests/test_75_os_positivity_lorentzian_foam_and_msusy_audit.py::test_tvor_cpt_dim5_shield_and_str_aether_cancellation
+        - tests/test_75_os_positivity_lorentzian_foam_and_msusy_audit.py::test_dynamical_msusy_transmutation_and_l449_scorecard
+      lean_ref: formal/VPFTCore.lean::d4_site_os_and_multi_q_hill_jets
+  - id: EXP.COSMO.DYNAMICAL_DARK_ENERGY_SCALE_AND_3D_VOID_AVERAGING
+    wbs_path:
+      - L8_Cosmology
+      - Cosmo_Triple
+      - Dynamical_Dark_Energy_Scale_And_3D_Void_Averaging
+    title: Weinberg smooth no-go, zero-parameter (M_S*)^2/M_Pl dark-energy scale bracket, grain-gated 4-form trigger, and 64^3 3D cosmic-web ray-tracing
+    statement: "Audits the two Tier III gaps of L0.4.9_OPEN and L8.9.2_OPEN_3D_VOID_COSMO inside PaperII_EXP: (1) proves Weinberg smooth-adjustment no-go identities vs. non-propagating C_nurhosig flux steps around Klinkhamer-Volovik Gibbs-Duhem cancellation rho_vac^grav(q_eq)===0 (w=-1) and evaluates eight zero-parameter VPFT scales against observed Lambda_DE,obs = 2.253 meV, ruling out Planck UV (+30.7 dec), unscreened TeV (+14.7 dec), proton/QCD Zeldovich (+2.1/+1.2 dec), seesaw neutrino CW (+0.5..+0.7 dec), EW v_EW^2/M_Pl (-2.7..-2.0 dec), and expanding Kibble-Zurek grain Casimir ([1.86,2.35] meV yet exact w=+1/3 radiation), while showing gravitational-SUSY 4-form splitting (M_S*)^2/M_Pl in [1.284, 2.412] meV across converged zero-N_Gamma stiffnesses (12cell_Reuss_p9, 96cell_NS_dyn, 12cell_Voigt_p9, 4port_equip) cleanly brackets Lambda_DE,obs (matching at M_S^DE = 5.245 TeV); (2) proves O(4) thin-wall bounce stationarity (R_c=3*T_mem/Delta_rho), CDL safety (>10^60), and parameter-free Kibble-Zurek grain crossing z_cross in [1.01, 1.53] (xi_dom(t0) in [0.528, 0.665] mm vs R_c=0.263 mm), gating Option 3A-ii strictly after recombination (Om_wall(z*)===0 vs 4.82e-9 ungated; chi^2_18=19.62, ISW=1.0019 vs Casimir chi^2=1.53e7); and (3) solves 3-grid (32^3, 48^3, 64^3) spectral 600 Mpc 3D cosmic-web Poisson/Buchert equations proving <1.6e-20 global T^3 cancellation, <3e-9 48->64 convergence at R_D=150 Mpc (|dH/H0|=1.08%, |Om_Q|=8.1e-5), and 64-ray Born+clock focusing (mean -0.002%, RMS 0.051%) within a 5/6 D5 scorecard while leaving SUGRA-free 6-field instantons and full relativistic Boltzmann open."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.4.1
+      - L1.1.3
+      - L4.3.2
+      - L7.1.2
+      - L8.1.1
+      - EXP.FLUID.ZERO_NGAMMA_CONTINUUM_STANDARDIZATION
+      - EXP.COSMO.SINGLE_CHAIN_CURVED_VOID_AND_CELL_NEC
+      - EXP.UV.OS_REFLECTION_POSITIVITY_AND_DYNAMICAL_MSUSY_AUDIT
+    retired_by:
+      - L0.4.9_OPEN
+      - L8.9.2_OPEN_3D_VOID_COSMO
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - A_mu
+      - Psi_D
+      - phi_3form_membrane
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: M_S* = 3.96-5.43 TeV & sub-mm grains to 600 Mpc 3D cosmic web
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_76_dynamical_dark_energy_scale_and_3d_void_averaging.py::test_weinberg_nogo_and_zero_param_de_scale_audit
+        - tests/test_76_dynamical_dark_energy_scale_and_3d_void_averaging.py::test_grain_gated_4form_nucleation_and_why_now_trigger
+        - tests/test_76_dynamical_dark_energy_scale_and_3d_void_averaging.py::test_3d_inhomogeneous_cosmic_web_buchert_and_raytracing
+        - tests/test_76_dynamical_dark_energy_scale_and_3d_void_averaging.py::test_dark_energy_origin_and_3d_void_scorecard
+      lean_ref: null
+  - id: EXP.LEPTON.HURWITZ_KOIDE_PHASE_AND_RADIATIVE_EW_HIERARCHY
+    wbs_path:
+      - L6_Quantum_QED
+      - Lepton_Composite
+      - Hurwitz_Koide_Phase_And_Radiative_EW_Hierarchy
+    title: Hurwitz-Fierz I_vort/I_{D,2}=2/9 Koide phase origin, N_gen=3 positivity uniqueness, c_eps=2/sqrt(3) lepton bracket, and two-stage radiative REWSB hierarchy
+    statement: "Audits the dynamical and topological origins of N_gen=3, Koide theta_0=2/9, and v_EW/M_Pl inside PaperII_EXP (L5.2.9_OPEN_ALPHA_EM): (1) proves T_Vor's 12 disphenoid cells partition into (4_x, 4_y, 4_z) rotated transitively by O_h [1,1,1] C_3, proves symbolically that Frobenius equipartition ||H_diag||_F^2 = ||H_off||_F^2 uniquely locks r = 1/sqrt(2) and Q === 2/3, proves N_gen = 3 is the unique Z_N circulant (N=2..6) with strictly positive half-mass eigenvalues (1-1/sqrt(2) = 0.2929 > 0 vs <= 0 for N != 3), and proves symbolically on Q=1 Hopf maps that I_vort/I_{D,2} = (4 pi^2/3)/(6 pi^2) === 2/9 lies inside (0, pi/12) at +0.79 ppm from PDG 0.22222205 rad (predicting m_tau = 1776.97 MeV, +0.91 sigma) while outperforming all competing geometric angles; (2) proves universal rescaling invariance of Q whereas state-dependent 1-loop QED running shifts MSbar Q(M_Z) away from 2/3 by >180x the pole offset, confirming (Q=2/3, theta_0=2/9) as an on-shell soliton invariant vs. color-triplet quarks; (3) derives parameter-free c_eps = l_<100>/l_<111> = 2/sqrt(3) = 1.1547 bracketing CODATA m_e across Reuss/NS_dyn/Voigt ([0.5069, 0.5278] MeV) and compares 4 v_EW/M_Pl mechanisms, proving two-stage SU(4) gaugino condensation + 1-loop MSSM top-driven REWSB flips m_Hu^2/M_S^2 = -0.239 < 0 (stop^2 > 0), hits m_h = 125.25 GeV at A_0=0, tan(beta)* ~ 4.3-4.9, and slashes Planck tuning >10^29x while honestly leaving TeV mu-term locking and CKM/PMNS mixing open in G6 (L5 = 5/6 scorecard)."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L1.1.3
+      - L5.2.2_TVOR_HODGE_ISO
+      - L6.1.3_MATTER_FOUNDATIONS
+      - EXP.MATTER.WILSON_DEC_COLOR_AND_CHIRAL_PION_CLOUD
+      - EXP.FLUID.ZERO_NGAMMA_CONTINUUM_STANDARDIZATION
+      - EXP.LEPTON.VARIATIONAL_COMPOSITE_CORE_AND_GENERATION_AUDIT
+      - EXP.UV.OS_REFLECTION_POSITIVITY_AND_DYNAMICAL_MSUSY_AUDIT
+    retired_by:
+      - L5.2.9_OPEN_ALPHA_EM
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: perturbative_1loop_and_variational
+      scale_window: m_e = 0.511 MeV to M_R* = 1e13 GeV two-stage RG
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_77_hurwitz_koide_phase_and_radiative_ew_hierarchy.py::test_triaxial_ngen3_uniqueness_and_hurwitz_koide_phase
+        - tests/test_77_hurwitz_koide_phase_and_radiative_ew_hierarchy.py::test_koide_qed_running_and_quark_sector_contrast
+        - tests/test_77_hurwitz_koide_phase_and_radiative_ew_hierarchy.py::test_radiative_ew_hierarchy_and_geometric_ceps_lepton_scale
+        - tests/test_77_hurwitz_koide_phase_and_radiative_ew_hierarchy.py::test_lepton_generation_and_ew_hierarchy_scorecard
+      lean_ref: formal/VPFTCore.lean::port_graph_a4_s4_and_koide_fierz
+  - id: EXP.QED.TWO_LOOP_VERTEX_VP_AND_SPIN32_DECOUPLING
+    wbs_path:
+      - L6_Quantum_QED
+      - QED_MultiLoop
+      - Two_Loop_Vertex_VP_And_Spin32_Decoupling
+    title: 2-loop Sommerfield-Petermann & stretched Kallen-Sabry QED, dispersive Gounaris-Sakurai VMD HVP, and J=3/2 Delta(1232) causal decoupling
+    statement: "Audits the 2-loop QED radiative precision and higher-spin hadronic decoupling obligations of L6.9.2_OPEN_2LOOP_QED inside PaperII_EXP: (1) proves symbolically in SymPy the universal 2-loop Sommerfield-Petermann coefficient C2_uni = -0.328479 and equal-mass Kallen-Sabry VP C2_VP(1) = +0.015687, evaluates general mass-ratio Brodsky-de Rafael VP via stretched 96x96 Legendre quadrature (matching C2_VP(1) to <9e-9, Appelquist-Carazzone heavy-muon decoupling to <6e-5, and 4-term Elend electron-loop enhancement +1.094258 to <2e-6 while flipping C2(mu) = +0.76586 > 0 vs C2(e) = -0.32848), confirms 3-loop QED g-2 (a_e = 0.00115965223) alongside <1e-40 core and <1e-47 T_Vor UV non-contamination; (2) integrates dispersive Gounaris-Sakurai rho+omega+phi+pQCD hadronic VP (a_mu^HVP = 7.425e-8, a_e^HVP = 2.001e-12, 1200->2400 drift <3e-10) and 2-loop hydrogen 2S-2P Lamb corrections (+0.1013 MHz, total 1057.845 MHz, core shift <1e-29 Hz); and (3) proves pure J(J+1)=3/4 Casimir on the 8-band T_Vor lepton doublet, bounds virtual Delta(1232) g-2 (1.86e-13 < 1e-12) and 2S magnetic polarizability (0.796 kHz), and proves symbolically that SU(2) Skyrme-rotor dispersion obeys c_op^2 - v_g^2 > 0 everywhere without Velo-Zwanziger pathologies (R5 = 5/6 scorecard, preserving >=4-loop Laporta and 4D lattice HVP in G6)."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.1.3
+      - L3.2.1
+      - L5.2.2_TVOR_HODGE_ISO
+      - L6.0.2
+      - L6.4.2_CORE_BOUND_CHECK
+      - EXP.MATTER.TVOR_DIRAC_DOUBLET_AND_CHARGE_NEUTRALITY
+      - EXP.MATTER.WILSON_DEC_COLOR_AND_CHIRAL_PION_CLOUD
+      - EXP.LEPTON.VARIATIONAL_COMPOSITE_CORE_AND_GENERATION_AUDIT
+    retired_by:
+      - L6.9.2_OPEN_2LOOP_QED
+    action_fields_used:
+      - e_A_mu
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: perturbative_2loop_and_vmd
+      scale_window: m_e = 0.511 MeV to M_Delta = 1232 MeV & 20 GeV HVP
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_78_two_loop_qed_and_spin32_decoupling.py::test_two_loop_sommerfield_and_mass_dependent_vp
+        - tests/test_78_two_loop_qed_and_spin32_decoupling.py::test_hadronic_vmd_dispersive_g_minus_2_and_lamb
+        - tests/test_78_two_loop_qed_and_spin32_decoupling.py::test_spin32_delta_decoupling_and_velo_zwanziger_safety
+        - tests/test_78_two_loop_qed_and_spin32_decoupling.py::test_two_loop_qed_and_spin32_scorecard
+      lean_ref: null
+  - id: EXP.CRYSTAL.SPONTANEOUS_CONTINUUM_TO_CRYSTAL_NUCLEATION
+    wbs_path:
+      - L1_Crystal
+      - Crystal_Nucleation
+      - Spontaneous_Continuum_To_Crystal_Nucleation
+    title: Helical-enstrophy k_* shell lock, Alexander-McTague BCC vs. quasicrystal triad dominance, and 3D conserved Swift-Hohenberg d_K nucleation
+    statement: "Audits the spontaneous continuum-to-crystal bifurcation and monodisperse wavelength d_K selection mechanisms of L1.1.9_OPEN_NUCLEATION inside PaperII_EXP: (1) proves symbolically in SymPy that helical vorticity pumping regularized by fourth-order enstrophy stiffness selects a unique positive wavenumber shell k_* = sqrt(c_2/(2 c_4)) and locks Voronoi spacing d_K = pi / (sqrt(2) k_*) on the <110> BCC reciprocal shell (mapping d_K/l_Pl in [0.7473, 0.8163] to k_* l_Pl in [2.7214, 2.9726]); (2) enumerates resonant equilateral triads across 7 shells (1D stripes, 3D SC, 3D FCC, Ico-12, Ico-30 quasicrystal, 2D hex rods, 3D BCC), proving BCC's normalized cubic gain c3 = 2 sqrt(6)/9 = 0.544331 strictly dominates 2D hex by sqrt(2) and Ico-30 quasicrystals by sqrt(10)/2, before Stage-2 (2,2,2) G_V chiral bevel locking eliminates all 24/24 parallel slips; and (3) integrates the 3D mass-conserving Swift-Hohenberg PDE via convex-splitting FFT across 24^3 and 32^3 from smooth random continuum noise, proving monotone Lyapunov free-energy descent (F_final = -0.199082, 24->32 drift 1.01e-11), 99.77% Bragg concentration onto the 12 <110> BCC modes, and monodisperse k_mean = 1.41561 (0.099% from sqrt(2), 2.09% polydispersity) in an N5 = 5/6 scorecard while leaving ab initio 3D NS vortex-filament self-nucleation open in Tier III."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L1.1.1
+      - L1.1.3
+      - L1.2.1
+      - L2.2.1
+      - EXP.FLUID.ZERO_NGAMMA_CONTINUUM_STANDARDIZATION
+      - EXP.FLUID.COUPLED_VORTOID_STEP_AND_96CELL_NS_CONVERGENCE
+    pivots_from:
+      - L1.2.0_NOGO
+    retired_by:
+      - L1.1.9_OPEN_NUCLEATION
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical
+      scale_window: continuum helical pumping through [0, 4 d_K)^3 BCC nucleation
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_79_spontaneous_continuum_to_crystal_nucleation.py::test_helical_beltrami_shell_wavelength_selection
+        - tests/test_79_spontaneous_continuum_to_crystal_nucleation.py::test_alexander_mctague_bcc_vs_quasicrystal_selection
+        - tests/test_79_spontaneous_continuum_to_crystal_nucleation.py::test_3d_swift_hohenberg_continuum_to_bcc_freezing
+        - tests/test_79_spontaneous_continuum_to_crystal_nucleation.py::test_crystal_nucleation_and_l119_scorecard
+      lean_ref: formal/VPFTCore.lean::alexander_mctague_bcc_and_bevel_lock
+  - id: EXP.QM_UV.DETERMINISTIC_BISTABLE_COLLAPSE_AND_6FIELD_STR_AUDIT
+    wbs_path:
+      - L6_Quantum_QED
+      - Subquantum_QM
+      - Deterministic_Bistable_Collapse_And_6Field_STr_Audit
+    title: Zero-noise Landau-Pitchfork single-outcome Born collapse, zero-signaling two-wing CHSH > 2, and native 6-field STr=0 / 52=52 supertrace audit
+    statement: "Audits the short-term tractable core of L6.9.1_OPEN_BORN_BELL and L4.4.9_OPEN_BOOST_CPS inside PaperII_EXP: (1) contrasts linear unitary Schmidt rank-2 branching (0.75, 0.25 at pi/3; purity 0.625) against a zero-noise Landau-Pitchfork apparatus ODE driven by coprime (L+1,L) CRT fast-cycle kicks xi in [-1,1], proving in SymPy that uniform amplitude A=1 is unique (vs mean-field xi=0 error 0.5000 and A=0.5 error 0.2500), matching DOP853 (1.34e-13), achieving 100% single-shot +/-1 attractor lock (2.62e-11), O(1/P) Born convergence (slope -1.9628, electron bound 2.66e-23), exact eigenstate boundaries, zero-error Lueders repeatability (0.0), and sequential Malus error 4.14e-4 < 1/552; (2) drives two separated bistable wings linked via 12D KR/Hopf spin alignment across even L in {16, 32, 64, 128}, achieving 100% discrete outcomes (2.08e-13), exact zero marginal signaling (< 1e-15), and |S_CHSH(L) - 2 sqrt(2)| <= 8/(L+1) (S_128 = 2.82171, Hall I_min = 0.046274 bits) vs local unlinked |S_loc| = 2.0 <= 2; (3) establishes the exact native 6-field on-shell DOF match (8 bosons = 8 two-taste T_Vor Dirac doublet, STr(1)=0 vs +4 bare Dirac; extending to 24=24 with T_Kel gluons + 3 gen), proves SymPy Sakharov c_ind = +1/3 (d_K/l_Pl=1.02333) and +2/3 (1.44720) stay positive under STr(1)=0, and verifies 52 <-> 52 Hodge/KD eigenvalue pairing across 6^3 BZ (2.75e-14) and 5 traceless shears (1.07e-10); and (4) bounds physical IR sparticle-free STr_IR(M^2)/(16 pi^2 M_Pl^2) (6.24e-41 for 1 gen, 1.35e-38 for 3 gen) while proving free STr=0 still fails interacting fixed-frame 1-loop QED CPS (+5.046e-4 >> 1e-22) without either Channel I (bounded simplicial Spin^+(1,3) foam 7.11e-15) or Channel II (4-SUSY vertex completion 4.91e-34 at M_S* = 4.61 TeV), clearing U5 = 5/6 gates."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L0.4.1
+      - L1.1.3
+      - L4.3.3
+      - L6.3.1_TVOR_DK_INDEX
+      - EXP.MATTER.TVOR_DIRAC_DOUBLET_AND_CHARGE_NEUTRALITY
+      - EXP.QM.KOOPMAN_BORN_LIFTING_KR_CAPACITY_AND_COSMIC_BELL
+      - EXP.UV.OS_REFLECTION_POSITIVITY_AND_DYNAMICAL_MSUSY_AUDIT
+    retired_by:
+      - L6.9.1_OPEN_BORN_BELL
+      - L4.4.9_OPEN_BOOST_CPS
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical_and_1loop
+      scale_window: coprime P_e = 3.75e22 fast-cycle apparatus coupling & 52-band T_Vor to M_Pl UV
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_80_deterministic_bistable_collapse_and_6field_str_audit.py::test_deterministic_bistable_born_collapse
+        - tests/test_80_deterministic_bistable_collapse_and_6field_str_audit.py::test_entangled_bistable_bell_and_nosignaling
+        - tests/test_80_deterministic_bistable_collapse_and_6field_str_audit.py::test_native_6field_supertrace_audit
+        - tests/test_80_deterministic_bistable_collapse_and_6field_str_audit.py::test_collapse_and_6field_str_scorecard
+      lean_ref: formal/VPFTCore.lean::native_6field_str_and_sakharov_partition
+  - id: EXP.FLAVOR_EW.TEV_MU_LOCK_AND_CKM_PMNS_PORT_MIXING
+    wbs_path:
+      - L5_Strong_Electroweak
+      - Lepton_Composite
+      - TeV_Mu_Lock_And_CKM_PMNS_Port_Mixing
+    title: TeV mu-term hierarchy audit, (4_x,4_y,4_z) 24-port A_4/S_4 TBM symmetry, zero-parameter TM1(c_eps*theta_0) theta_13, and CKM mixing
+    statement: "Audits the residual G6 discovery gap of L5.2.9_OPEN_ALPHA_EM after Milestone 35 inside PaperII_EXP: (1) proves exact symbolic MSSM EWSB minimization and Kahler Giudice-Masiero Planck compression (mu_GM = c_mu M_S*, 2.1e29x below Planck tuning) while integrating the 12-state 1-loop MSSM RG from M_R*=1.178e13 GeV to M_S*=4.094 TeV (drift 2.1e-10) to establish a Static Geometric Cancellation No-Go (unweighted T_Vor constants 1/2, sqrt(7/24), 1/sqrt(3), sqrt(3)/2 shift M_Z >= 861 GeV), contrasts focus-point UV sensitivity (xi_Hu=2.078 -> Delta_mu=7.79, Delta_xi=6021), and verifies triaxial Z3-NMSSM singlet relaxation (mu_bare===0 by C_3; 1-loop perturbative up to M_R* with lambda=1.648 < sqrt(4 pi), m_h^tree=104.23 GeV, cutting required M_S^2 by 23.1x down to 851.4 GeV while noting residual Tier III pull at M_S*=4.09 TeV); (2) proves exact 8-8-8 inter-sublattice port equipartition across T_Vor's 24 hexagonal facets (zero intra-axis ports, Laplacian eigenvalues (0,24,24)), 12-element A_4 / 24-element S_4 closure on (4_x,4_y,4_z), and symbolic Harrison-Perkins-Scott Tri-Bimaximal mixing from C_3 x Z_2 pairing; and (3) excludes unperturbed TBM (>38 sigma vs NuFIT 6.0) and shows zero-parameter TM1 bevel rotation psi = c_eps*theta_0 = 4/(9*sqrt(3)) at delta_CP = -pi/2 predicts sin^2 theta_13 = 0.02147 (8.43 deg, -1.17 sigma), sin^2 theta_12 = 0.31871 (+0.98 sigma), and sin^2 theta_23 = 0.500 (+1.76 sigma) with seesaw sum m_nu = 0.0598 eV < 0.12 eV, alongside unitary CKM hierarchy sin(2/9)=0.22040 (-2.05% vs PDG |V_us|) and O(theta_0^2, theta_0^3) scaling (F5 = 5/6 scorecard, keeping ab initio 4D QCD quark Yukawas and SUGRA-free mu/lambda dynamics in Tier III)."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L1.1.3
+      - L5.2.2_TVOR_HODGE_ISO
+      - L6.1.3_MATTER_FOUNDATIONS
+      - EXP.MATTER.WILSON_DEC_COLOR_AND_CHIRAL_PION_CLOUD
+      - EXP.FLUID.ZERO_NGAMMA_CONTINUUM_STANDARDIZATION
+      - EXP.LEPTON.VARIATIONAL_COMPOSITE_CORE_AND_GENERATION_AUDIT
+      - EXP.LEPTON.HURWITZ_KOIDE_PHASE_AND_RADIATIVE_EW_HIERARCHY
+    retired_by:
+      - L5.2.9_OPEN_ALPHA_EM
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: perturbative_1loop_and_algebraic
+      scale_window: m_nu ~ 0.06 eV & v_EW = 246 GeV to M_R* = 1.2e13 GeV
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_81_tev_mu_lock_and_ckm_pmns_port_mixing.py::test_tev_mu_term_giudice_masiero_and_nmssm_audit
+        - tests/test_81_tev_mu_lock_and_ckm_pmns_port_mixing.py::test_tvor_axis_port_overlap_and_a4_tbm_baseline
+        - tests/test_81_tev_mu_lock_and_ckm_pmns_port_mixing.py::test_chiral_bevel_ckm_and_pmns_theta13_audit
+        - tests/test_81_tev_mu_lock_and_ckm_pmns_port_mixing.py::test_flavor_and_mu_hierarchy_scorecard
+      lean_ref: formal/VPFTCore.lean::port_graph_a4_s4_and_koide_fierz
+  - id: EXP.GRAV.DUAL_CALIBRATION_NEWTON_G_AND_CAVENDISH_PREDICTION
+    wbs_path:
+      - L4_Gravity
+      - Subquantum_QM
+      - Dual_Calibration_Newton_G_And_Cavendish_Prediction
+    title: "Dual-calibration Newton's G architecture: asymptotic Re->inf Euler stiffness, non-double-counted Route I fluid-Sakharov partition, and zero-G-input Route II Cavendish G_SI predictions"
+    statement: "Synthesizes both mutually reinforcing calibrations of Newton's gravitational constant G inside PaperII_EXP (Sec. 6.33 & Thm. 6.36): (1) integrates strained-metric 12-cell [0,4d_K)^3 de-aliased spectral NS across Re_Gamma in {80..1280} plus 3-grid inviscid Euler (nu=0, N=16,20,24), proving O(Re_Gamma^-1) monotone convergence (slope -0.977, Richardson diff 7.58e-5, N=20->24 drift 0.152%) onto eta_K^Euler = 0.60374 inside [0.53059, 0.63310] (fluid d_K/l_Pl -> 0.79712); (2) proves symbolically in SymPy the non-double-counted additive partition kappa_tot^-1 = kappa_fluid^-1 + Delta kappa_non-grav^-1 (subtracting e^A_mu acoustic modes to forbid GATE6 double-counting bias +15.98%), evaluates N_k=8..12 T_Vor BZ tadpoles (<5e-4 drift), and pins Route I pixel/UV ratios d_K/l_Pl = 1.2405 (chiral-reduced, hat_G_UV=0.6499) and 1.5329 (full 6-field, hat_G_UV=0.4256); and (3) evaluates Route II lab-atom Cavendish predictions with ZERO gravitational input against G_CODATA = 6.67430e-11 m^3 kg^-1 s^-2: Chain II-A (M_Z, alpha_EM, sin^2 theta_W, alpha_s 2-loop inversion -> mu_UV = 6.94e18 GeV) predicts G_pred in [8.79e-11, 1.34e-10] (1.32x-2.01x CODATA), Chain II-B (pure proton mass m_p = 938.272 MeV via SU(4) + stepped 2-loop QCD) brackets CODATA [4.93e-11, 1.29e-10] (0.74x-1.93x) empirically and hits 1.016e-10 (1.52x CODATA, log10 error 0.1824 out of 38.23 decades of alpha_{G,p}) purely from ab initio Skyrme LO, while Chain II-C (m_e) yields 5.05e-11 (c_kappa=1) vs 6.00e-12 (c_kappa=0.45), quantifying the 5-element Tier III decimal-precision error budget in a K5 = 5/6 scorecard."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.1.3
+      - L2.2.1
+      - L4.1.1
+      - L4.2.1
+      - L4.2.2
+      - EXP.FLUID.ZERO_NGAMMA_CONTINUUM_STANDARDIZATION
+      - EXP.FLUID.UNSTEADY_NS_RECONNECTION_AND_BIOT_SELECTION
+      - EXP.UV.OS_REFLECTION_POSITIVITY_AND_DYNAMICAL_MSUSY_AUDIT
+      - EXP.FLAVOR_EW.TEV_MU_LOCK_AND_CKM_PMNS_PORT_MIXING
+    retired_by:
+      - L4.1.9_OPEN_NS_COLLAR
+      - L4.3.9_OPEN_4D_CONVERGENCE
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical_and_2loop
+      scale_window: d_K ~ 1.24-1.53 l_Pl pixel UV to m_p = 938.27 MeV Cavendish IR
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_82_dual_calibration_newton_g_and_cavendish_audit.py::test_asymptotic_high_re_and_inviscid_kport_convergence
+        - tests/test_82_dual_calibration_newton_g_and_cavendish_audit.py::test_route1_pixel_uv_non_double_counted_g_partition
+        - tests/test_82_dual_calibration_newton_g_and_cavendish_audit.py::test_route2_lab_atom_out_of_sample_cavendish_g
+        - tests/test_82_dual_calibration_newton_g_and_cavendish_audit.py::test_dual_calibration_g_scorecard_and_error_budget
+      lean_ref: formal/VPFTCore.lean::native_6field_str_and_sakharov_partition
+  - id: EXP.SOLITON.MULTI_Q_KR_VORTICITY_HILL_ENVELOPE_AND_HESSIANS
+    wbs_path:
+      - L3_Solitons
+      - Multi_Soliton_Vortex
+      - Multi_Q_KR_Vorticity_Hill_Envelope_And_Hessians
+    title: Multi-soliton Q=2,3 KR-Hopf vorticity (L0.3.2_EXT), axisymmetric Fraenkel-Norbury-Hill envelope (L2.1.2_EXT), 3D multi-Q Riemannian Hessians (L3.1.9), and nonlinear torsion uniqueness
+    statement: "Closes all remaining short-term bottom-up open obligations anchored strictly on CERTIFIED_BU Paper I ancestors inside PaperII_EXP (Sec. 6.34 & Thm. 6.37): (1) proves symbolically in SymPy for arbitrary degree-Q maps that radial Coulomb projection annihilates 1/r and 1/r^2 tails across all three spherical components, and solves an infinite-R^3 Chebyshev pseudospectral Coulomb-gauge Poisson system (N_u=48->64, <1e-8 drift) establishing sub-additive topological vorticity I_vort(2) < 2 I_vort(1) and I_vort(3) < 3 I_vort(1), zero monopole flux (<1e-14), O(r^-3) decay, and O(D^-3) separated pair interactions; (2) proves exact C^1 Hill-vortex exterior dipole matching in SymPy, achieves 3-grid O(h^2) convergence (order > 2.0, 48^2 err < 5e-4) via a z-symmetric axisymmetric Euler Green kernel, and traces a strictly monotonic continuous Euler branch from genus-0 Hill (s_D < 1) across s_D=1 into genus-1 Norbury rings; (3) solves 3D non-radial Q=1,2,3 O(3)-invariant E2+E4+E6+mu_V*V solitons on a radially graded Fibonacci-shell Delaunay complex to < 1e-12 Riemannian gradient norm with zero topological unwinding and strictly positive-definite Lanczos tangent Hessians; and (4) proves large-strain nonlinear 3D SO(3) torsion-free Levi-Civita uniqueness across 8 wide seeds (||R0-R*||_F > 1, spread < 1e-13) inside a 6/6 CERTIFIED_BU H6 scorecard."
+    local_status: PASS_ANALYTIC_AND_NUMERIC
+    claim_class: NATIVE_DERIVATION
+    novelty_delta: Establishes bottom-up arbitrary-Q KR-Hopf O(r^-3) zero-monopole decay, continuous 2D axisymmetric Fraenkel-Norbury-Hill Euler branch matching across s_D=1, <1e-12 3D Q=1,2,3 constrained Riemannian Hessians, and large-strain nonlinear 3D torsion-free uniqueness solely from CERTIFIED_BU Paper I axioms.
+    depends_on:
+      - L0.3.1
+      - L1.1.3
+      - L2.1.1
+      - L3.1.3
+      - L3.1.4
+    retired_by: []
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - N_S3
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical
+      scale_window: single-cell steady Euler Horn-Hill envelope to Q=1,2,3 3D solitons
+    numeric_rigor:
+      continuum_claim: true
+      convergence_order_verified: true
+      mesh_or_tol: SymPy symbolic + Chebyshev N_u=48->64 (<1e-8) + 3-grid 2D Norbury-Hill Euler O(h^2) (order > 2.0) + 3D Riemannian Newton-CG (<1e-12)
+      referee_objections_logged: []
+    narrative_role: core_theorem
+    verification:
+      pytest_refs:
+        - tests/test_83_multi_q_kr_vorticity_hill_envelope_and_hessians.py::test_multi_soliton_q2_q3_kr_hopf_vorticity
+        - tests/test_83_multi_q_kr_vorticity_hill_envelope_and_hessians.py::test_axisymmetric_fraenkel_norbury_hill_envelope
+        - tests/test_83_multi_q_kr_vorticity_hill_envelope_and_hessians.py::test_3d_multi_q_riemannian_newton_hessians
+        - tests/test_83_multi_q_kr_vorticity_hill_envelope_and_hessians.py::test_nonlinear_torsion_uniqueness_and_bu_scorecard
+      lean_ref: formal/VPFTCore.lean::d4_site_os_and_multi_q_hill_jets
+  - id: EXP.QCD_FLAVOR.QUARK_MASSES_GMOR_CKM_TKEL_AND_STRONG_CP
+    wbs_path:
+      - L5_Strong_Electroweak
+      - Matter_Color
+      - Quark_Masses_GMOR_CKM_TKel_And_Strong_CP
+    title: Two-loop MSSM/SM quark mass RG (m_t, m_b), DSE-GMOR pion/kaon masses, bevel CKM CP phase & Hermitian C_F=4/3 texture, 1-loop T_Kel x Z_T tadpole matching, and O_h / Hermitian Strong CP parity audit
+    statement: "Audits the tractable short-term quark, hadronic meson, and Strong CP constants inside PaperII_EXP (Sec. 6.35 & Thm. 6.38): (1) integrates full 2-loop MSSM+SM gauge/Yukawa RG between M_R* = 1.178e13 GeV and M_S* = 4.094 TeV (tan beta* = 4.704, rtol=1e-9 vs 1e-12 drift 6.21e-11), proving parameter-free triaxial generation overlap y_t(M_R*) = 1/sqrt(3) predicts m_t^pole = 169.75 GeV (-1.70% vs PDG 172.69 GeV), while SU(4)_c b-tau unification with 1-loop Hall-Rattazzi-Sarid Delta_b = +0.01426 gives m_b(m_b) in [4.625, 4.904] GeV (+10.6% to +17.2% vs 4.183 GeV), and evaluates UV-convergent mu=2 GeV QCD DSE/Pagels-Stokar integrals at M_q = (pi/2) Lambda_QCD^(5) = 365.81 MeV (quadrature drift 2.77e-9, f_pi^DSE = 95.05 MeV, |<qq>|^(1/3) = 304.34 MeV) + symbolic GMOR identity to predict m_pi = 146.30 MeV (+5.99% vs 138.04 MeV) and m_K = 457.94 MeV (-7.61% vs 495.64 MeV); (2) evaluates unitary Hurwitz-Fierz bevel CKM mixing at T_Kel tetrahedral angle arccos(1/3) = 70.53 deg (J_CKM = 2.779e-5) and octa-bevel angle arccos(c_eps/3) = 67.36 deg (+0.52 sigma vs PDG gamma = 65.6 deg, J_CKM = 2.721e-5), Hall-Rasin orthogonal (1,2) bevel mixing (|V_us| = 0.22533, +0.14%), and explicit Hermitian 4-zero C_F = 4/3 Fritzsch-Xing textures (Hermiticity 0.0, |V_cb| = 0.04223, |V_td| = 0.00879, J = 1.508e-5, |arg det(M_u M_d)| = 2.14e-13); (3) proves exact 4D T_Kel x Z_T Bloch Bianchi nilpotency (2.22e-16), 2 acoustic gluon modes (3.41e-5), SU(3) plaquette tadpole factor 5/12, exact vectorized analytic-k0 BZ equipartition sum w_p <Phi_p^2> === 24.0000000000 (<Phi^2> = 18/85 vs 1/2 on Z^4, N_k=8->12 drift 5.02e-6), and 1-loop Lambda_MSbar/Lambda_lat(T_Kel) in [10.26, 12.67] vs 28.809 on Z^4; and (4) proves exact O_h spatial inversion on T_Kel x Z_T preserves S_YM (1.42e-14) while inverting covariant Pontryagin Q_top (0.0), proves in SymPy Im det(M_q) === 0 for general 3x3 Hermitian matrices, bounds 3-loop SM |delta theta| = 1.27e-20 (|d_n| = 3.80e-36 e cm, 9.67 orders below PSI), and scores P5 = 5/6 leaving dynamical 4D lattice QCD Yukawas open in Tier III."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L1.1.3
+      - L3.2.0_EFT
+      - L6.1.3_MATTER_FOUNDATIONS
+      - EXP.MATTER.TVOR_DIRAC_DOUBLET_AND_CHARGE_NEUTRALITY
+      - EXP.MATTER.WILSON_DEC_COLOR_AND_CHIRAL_PION_CLOUD
+      - EXP.MATTER.DUAL_KELVIN_STRONG_CONFINEMENT_AND_BARYON_BINDING
+      - EXP.LEPTON.HURWITZ_KOIDE_PHASE_AND_RADIATIVE_EW_HIERARCHY
+      - EXP.FLAVOR_EW.TEV_MU_LOCK_AND_CKM_PMNS_PORT_MIXING
+    retired_by:
+      - L3.2.9_OPEN_NS_SKYRME
+      - L5.2.9_OPEN_ALPHA_EM
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical_and_2loop
+      scale_window: m_pi = 146 MeV DSE-GMOR IR & 4D T_Kel x Z_T to M_R* = 1.18e13 GeV 2-loop MSSM
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_84_quark_masses_gmor_ckm_tkel_and_strong_cp_audit.py::test_quark_mass_rg_btau_and_gmor_meson_audit
+        - tests/test_84_quark_masses_gmor_ckm_tkel_and_strong_cp_audit.py::test_ckm_cp_phase_jarlskog_and_hermitian_texture
+        - tests/test_84_quark_masses_gmor_ckm_tkel_and_strong_cp_audit.py::test_dual_kelvin_1loop_tadpole_and_lambda_matching
+        - tests/test_84_quark_masses_gmor_ckm_tkel_and_strong_cp_audit.py::test_strong_cp_bipartite_parity_and_qcd_flavor_scorecard
+      lean_ref: formal/VPFTCore.lean::port_graph_a4_s4_and_koide_fierz
+  - id: EXP.HADRON.NUCLEON_MOMENTS_GA_MASS_SPLITTING_AND_HE4_BINDING
+    wbs_path:
+      - L3_Solitons
+      - Matter_Color
+      - Nucleon_Moments_GA_Mass_Splitting_And_He4_Binding
+    title: Nucleon magnetic moments (mu_p, mu_n, mu_p/mu_n), zero-scan Dirac-core axial charge g_A & Goldberger-Treiman g_{pi NN}, Cottingham + QCD neutron-proton mass splitting (m_n - m_p) & Wilkinson tau_n, and cubic O_h B=4 (4He) binding
+    statement: "Audits the tractable short-term hadronic magnetic, weak, isospin-splitting, and B=4 nuclear observables inside PaperII_EXP (Sec. 6.36 & Thm. 6.39): (1) proves in SymPy exact ANW collective product mu_i0*mu_i1 = M_N^2<r^2>_0/18 and SU(6) ratio -3/2 (0 residual), evaluates 3-grid finite-m_pi Skyrme rotor inertia (41.9741, drift 8.57e-13) contrasting bare e_S=2*pi (+0.7645, -0.2859, ratio -2.6736) against omega-VMD + Delta-N + 1-loop pion cloud (mu_p=+2.6793, mu_n=-1.8366, ratio -1.45884 at 0.073% vs PDG) and zero-parameter M_q constituent core (+2.5667, -1.7111); (2) proves exact SymPy Goldberger-Treiman identity (0 residual), evaluates 3-grid ANW g_A = 0.63195 (1/N_c = 1.05325), and solves exact 1S_{1/2} massive Dirac cavity eigenmodes (drift 2.52e-15) across VPFT's un-tuned bare (0.5173 fm) and dressed (0.8535 fm) radii bracketing PDG g_A=1.2754 in [1.24211, 1.32322] (mid 1.28267, +0.57%) with DSE g_{pi NN} = 12.671 (-3.43%); (3) derives from 4x4 Dirac traces the exact relativistic Sachs Born Cottingham kernel (static limit GE^2, 0 residual), evaluating total EM shift -0.9140 MeV < 0 (drift 3.00e-15) against 1-loop N_f=3 QCD evolved valence g_S^{u-d}(2 GeV) in [0.8177, 0.9143] -> Delta M_QCD in [+2.0525, +2.2950] MeV, reversing EM to net m_n - m_p in [+1.1385, +1.3810] MeV (mid +1.2598 MeV, -2.60% vs PDG) and loggamma Sirlin-Wilkinson neutron lifetime tau_n in [822.79, 914.05] s (mid 866.74 s, -1.33% vs PDG 878.4 s); and (4) verifies O_h cubic B=4 rational map (deg 4.0, O_h err 2.22e-14, magic dip I_4(4)/16=1.29060), 2d-fission stability (7.88% vs 2.00%), IVT 4He crossing eps_24* ~ 0.00425, and N5 = 5/6 scorecard."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L1.1.3
+      - L3.2.0_EFT
+      - L3.2.1
+      - L6.1.3_MATTER_FOUNDATIONS
+      - EXP.MATTER.TVOR_DIRAC_DOUBLET_AND_CHARGE_NEUTRALITY
+      - EXP.MATTER.WILSON_DEC_COLOR_AND_CHIRAL_PION_CLOUD
+      - EXP.MATTER.DUAL_KELVIN_STRONG_CONFINEMENT_AND_BARYON_BINDING
+      - EXP.QCD_FLAVOR.QUARK_MASSES_GMOR_CKM_TKEL_AND_STRONG_CP
+    retired_by:
+      - L3.2.9_OPEN_NS_SKYRME
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: nonlinear_classical_and_1loop
+      scale_window: B=1..4 Chiral Skyrme, Dirac Core, & 1-Loop ChPT (138 MeV to 2 GeV)
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_85_nucleon_moments_ga_mass_splitting_and_he4_audit.py::test_nucleon_magnetic_moments_skyrme_and_pion_cloud
+        - tests/test_85_nucleon_moments_ga_mass_splitting_and_he4_audit.py::test_axial_charge_ga_and_goldberger_treiman
+        - tests/test_85_nucleon_moments_ga_mass_splitting_and_he4_audit.py::test_cottingham_np_mass_splitting_and_neutron_lifetime
+        - tests/test_85_nucleon_moments_ga_mass_splitting_and_he4_audit.py::test_b4_alpha_particle_binding_and_hadronic_scorecard
+      lean_ref: formal/VPFTCore.lean::port_graph_a4_s4_and_koide_fierz
+  - id: EXP.COSMO.BARYOGENESIS_NEFF_AND_BBN_ABUNDANCES
+    wbs_path:
+      - L8_Cosmology
+      - Cosmo_Triple
+      - Baryogenesis_Neff_And_BBN_Abundances
+    title: Cosmic baryon-to-photon ratio (eta_B), finite-T QED + incomplete neutrino decoupling (N_eff), 6-species BBN abundances (Y_p, D/H), and Planck Omega_b h^2 concordance
+    statement: "Audits the early-universe baryogenesis, neutrino decoupling, 6-species BBN, and CMB baryon concordance chain inside PaperII_EXP (Sec. 6.37 & Thm. 6.40): (1) proves in SymPy exact Harvey-Turner sphaleron factors (28/79 SM, 8/23 MSSM), Casas-Ibarra orthogonality, and Davidson-Ibarra asymptotics (all 0 residuals), showing unsplit thermal leptogenesis at M_R*=1.178e13 GeV vs T_reh=4.567e9 GeV fails (eta10 <= 9.37e-295) while bevel-hierarchical 0_IC (M_1 = theta_0^n M_R*, delta_CP^nu = -pi/2) hits eta10 = 6.12 at M_1* = 5.239e9 GeV (n in {7,6,5}: 0.421, 1.890, 6.843; rtol drift 4.19e-14) and non-thermal crystallon decay phi -> N_1 N_1 (m_phi = 2.970e13 > 2 M_R*) hits eta10 = 6.12 at BR* = 1.821e-3, vs Row-72 chiral-quench overshoot (1.671e-8); (2) derives finite-T QED plasma correction (+0.01059) + coupled nu_e/nu_{mu,tau} Fermi decoupling (+0.03584, rtol drift 2.50e-9) giving N_eff = 3.0466 (+0.33 sigma vs Planck) with heavy KR/nu_R/4-form silent (<= 4.88e-25) vs excluded light taste fermion (+0.5323); (3) solves cusp-free weak n<->p rates (drift 1.43e-14, DB err 1.11e-16) and analytical-Jacobian 6-species BBN Radau ODEs (drift 4.93e-10, baryon err 1.78e-15) giving VPFT midpoint Y_p=0.2603, D/H=2.609e-5 and hadronic bracket [0.1779,0.3429], [2.189,3.153]e-5 bracketing PDG (implying Q_np* = 1.2849 MeV, 30.31x narrowing), vs pure-EM negative Q_np destroying hydrogen (D/H = 2352); and (4) establishes joint Planck Omega_b h^2 = 0.02234 (-0.17 sigma, R_b(z_*)=0.6213) and B5 = 5/6 scorecard."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.4.1
+      - L3.2.1
+      - L8.1.1
+      - EXP.COSMO.PLENUM_ANNEALING_BC
+      - EXP.COSMO.SINGLE_CHAIN_CURVED_VOID_AND_CELL_NEC
+      - EXP.MATTER.DUAL_KELVIN_STRONG_CONFINEMENT_AND_BARYON_BINDING
+      - EXP.FLAVOR_EW.TEV_MU_LOCK_AND_CKM_PMNS_PORT_MIXING
+      - EXP.HADRON.NUCLEON_MOMENTS_GA_MASS_SPLITTING_AND_HE4_BINDING
+    retired_by:
+      - L8.9.2_OPEN_3D_VOID_COSMO
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical_and_1loop
+      scale_window: T_reh ~ 4.57e9 GeV leptogenesis to T_BBN ~ 0.01-10 MeV and CMB z_* = 1089.8
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_86_baryogenesis_neff_and_bbn_abundances_audit.py::test_leptogenesis_sphaleron_and_quench_baryogenesis_audit
+        - tests/test_86_baryogenesis_neff_and_bbn_abundances_audit.py::test_neutrino_decoupling_neff_and_relic_non_contamination
+        - tests/test_86_baryogenesis_neff_and_bbn_abundances_audit.py::test_weak_freezeout_and_6species_bbn_network
+        - tests/test_86_baryogenesis_neff_and_bbn_abundances_audit.py::test_cmb_baryon_concordance_and_bbn_scorecard
+      lean_ref: formal/VPFTCore.lean::port_graph_a4_s4_and_koide_fierz
+  - id: EXP.GRAV.SOLAR_TOV_TIDAL_AND_BEVEL_HORIZON_ENTROPY
+    wbs_path:
+      - L4_Gravity
+      - Gravity_StrongField
+      - Solar_TOV_Tidal_And_Bevel_Horizon_Entropy
+    title: Solar-mass Skyrme-L6 TOV + Hinderer l=2 tidal curves (M_max > 2.08 M_sun, R_1.4, Lambda_1.4) & 3D Cauchy-Crofton G_V bevel-port 1/4 horizon microstate entropy
+    statement: "Audits strong-field neutron-star and horizon microstate benchmarks inside PaperII_EXP (Sec. 6.38 & Thm. 6.41): (1) constructs the zero-free-parameter beta-equilibrated Generalized Skyrme (omega-VMD sextic L6 repulsion g_omega=9.57, K0=301.1 MeV) + crust nuclear EOS (causal 0 < cs^2 <= 0.749 < 1), integrating coupled TOV + Hinderer l=2 equations (rtol drift 1.85e-12) to yield M_max = 2.108 M_sun (> 2.08 M_sun pulsar bound vs. 0.710 M_sun without L6), R_1.4 = 11.88 km (NICER), and Lambda_1.4 = 519.2 (GW170817 <= 580); (2) proves in SymPy exact Cauchy-Crofton G_V Delaunay puncture density 3*sqrt(2)/(16 d_K^2) (0 residual), verified by direct 3D tiled segment-sphere intersections over 64 fundamental-domain centers converging to 0.035% at R_H = 12 d_K, pinning d_K/l_Pl = sqrt((3*sqrt(2)/4) ln d_port) in [0.857, 1.379] for unconstrained d_port in {2,4,6} and tightened via exact 2-in/2-out circulation conservation (W_12=546, Sec. 6.41) to d_K/l_Pl = 1.0372 -> 1.1916 without a free d_port choice; and (3) establishes the 6x6 classical & strong-field GR equivalence scorecard (R5 = 5/6 vs. classical GR R6 = 4/6)."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.1.3
+      - L3.2.1
+      - L4.2.1
+      - L4.3.4_CLASSICAL_GR_EQUIVALENCE
+      - L7.3.1
+      - EXP.STAR.RELATIVISTIC_LOVE_PULSATION_AND_MODULI_NOISE
+      - EXP.COSMO.THERMODYNAMIC_VORTOID_COUNT
+      - EXP.GRAV.DUAL_CALIBRATION_NEWTON_G_AND_CAVENDISH_PREDICTION
+      - EXP.HADRON.NUCLEON_MOMENTS_GA_MASS_SPLITTING_AND_HE4_BINDING
+    retired_by:
+      - L7.3.9_OPEN_LOVE_3D
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: strong_field_TOV_and_horizon
+      scale_window: Nuclear saturation 0.16 fm^-3 TOV stars to Planck horizon bevels
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_87_paper1_postulate_free_and_gr_equivalence_audit.py::test_solar_tov_tidal_and_cauchy_crofton_bevel_entropy
+        - tests/test_96_sodalite_dual_maxwell_ice_and_tvor_crystallography.py::test_sodalite_vortex_ice_enumeration_and_horizon_calibration
+      lean_ref: formal/VPFTCore.lean::port_graph_a4_s4_and_koide_fierz
+  - id: EXP.FLAVOR_EW.PRECISION_ELECTROWEAK_MW_OBLIQUE_AND_MAJORANA_MBB
+    wbs_path:
+      - L5_Strong_Electroweak
+      - Flavor_Electroweak
+      - Precision_EW_MW_Oblique_And_Majorana_Mbb
+    title: Radiative W-boson mass M_W, Fermi G_F, Peskin-Takeuchi oblique (S,T,U) decoupling, out-of-sample sin^2 theta_W(M_Z), and TM_1 Majorana m_bb audit
+    statement: "Audits the precision electroweak (F-WEAK) and neutrinoless double-beta decay observables inside PaperII_EXP (Sec. 6.39 & Thm. 6.42): (1) proves in SymPy the Sirlin on-shell quadratic identity, Dyson resummation expansion, and custodial SU(2)_L doublet Veltman rho_0 === 1 (vs. triplet 1/2), predicting radiative M_W = 80.35514 GeV (homogenized alpha_s=0.11999, -14.06 MeV vs. PDG, -0.51 sigma vs. CMS 2024; SM 80.35654 GeV; NMSSM oblique-shifted 80.35832 GeV at -0.82 sigma PDG / -0.19 sigma CMS; triaxial m_t=169.75 GeV -> 80.33756 GeV) and G_F within 7.9e-8 (vew) / 8.6e-5 (radiative), vs. tree (80.939 GeV) and QED-only (79.963 GeV) exclusions; (2) proves in SymPy Appelquist-Carazzone decoupling d^2/(6 M_S^2), top Delta rho_t, and the exact Passarino-Veltman U_scalar integral (O(eps^2) quartic decoupling), showing 4.094 TeV MSSM (S=-3.7e-5, T=+2.8e-4, U=+3.9e-8, chi2_ST=1.68 < 2.30) and 851.4 GeV Z_3-NMSSM (S=-9.5e-4, T=+6.49e-3, U=+2.08e-5, chi2_ST=1.29 < 2.30) sit well inside the PDG 2024 68% CL ellipse (vs. chiral 4th-gen and SU(4)_TC exclusions); (3) proves Pati-Salam sin^2 theta_W === 3/8 and evaluates zero-EW-input 2-loop RG forward predictions at DE M_S*=4.61 TeV and seesaw/crystallon M_R*, bracketing PDG 0.23122 in [0.23059, 0.23138] and LEP effective 0.23153 in [0.23090, 0.23169] (vs. non-SUSY SU(5) >500 sigma); and (4) proves TM_1 |U_e1|^2 === 2/3, bounding NO m_bb in [1.610, 3.760] meV (m_1=0, zero cancellation impossible, sum m_nu = 0.0587 < 0.072 eV) and [0.961, 4.445] meV (m_1=1 meV; funnel [2.591, 6.742] meV) vs. IO [17.19, 48.29] meV, and scoring W5 = 5/6."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.2.1
+      - L5.1.1
+      - L5.2.2_TVOR_HODGE_ISO
+      - EXP.MATTER.TVOR_DIRAC_DOUBLET_AND_CHARGE_NEUTRALITY
+      - EXP.EM.PERIODIC_12CELL_AB_INITIO_ALPHA_EM
+      - EXP.LEPTON.HURWITZ_KOIDE_PHASE_AND_RADIATIVE_EW_HIERARCHY
+      - EXP.FLAVOR_EW.TEV_MU_LOCK_AND_CKM_PMNS_PORT_MIXING
+      - EXP.QCD_FLAVOR.QUARK_MASSES_GMOR_CKM_TKEL_AND_STRONG_CP
+    retired_by:
+      - L5.2.9_OPEN_ALPHA_EM
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - N_S3
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: 1loop_and_2loop_EW_RG
+      scale_window: Electroweak M_W/M_Z (80-91 GeV) to Z_3-NMSSM/MSSM (0.85-4.61 TeV) and Pati-Salam UV
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_88_precision_electroweak_mw_oblique_and_majorana_mbb_audit.py::test_sirlin_awramik_radiative_mw_and_fermi_gf
+        - tests/test_88_precision_electroweak_mw_oblique_and_majorana_mbb_audit.py::test_peskin_takeuchi_oblique_stu_at_nmssm_mssm
+        - tests/test_88_precision_electroweak_mw_oblique_and_majorana_mbb_audit.py::test_out_of_sample_sin2_theta_w_and_so4_sensitivity
+        - tests/test_88_precision_electroweak_mw_oblique_and_majorana_mbb_audit.py::test_tm1_majorana_mbb_mass_ratio_and_fweak_scorecard
+      lean_ref: formal/VPFTCore.lean::port_graph_a4_s4_and_koide_fierz
+  - id: EXP.COSMO.GALACTIC_A0_INFLATION_AS_AND_DARK_MATTER_RELIC
+    wbs_path:
+      - L8_Cosmology
+      - Cosmo_Triple
+      - Galactic_A0_Inflation_As_And_Dark_Matter_Relic
+    title: Galactic acceleration scale (g_* == a_0) on SPARC RAR, Tweak B inflationary A_s normalization, and equatorial Skyrme-Faddeev Hopfion + Z3-NMSSM dark-matter relic Omega_c h^2
+    statement: "Audits the galactic acceleration scale, inflationary scalar normalization, and dark-matter relic density strictly inside PaperII_EXP (Sec. 6.40 & Thm. 6.43): (1) proves in SymPy exact BTFR v_f^4 = G M g_* and deep-MOND RAR v^2 = g_N g_* ratios (0 residual), proves local Planck-cell acceleration c_*^2/d_K = 4.012e51 m/s^2 and Kibble-Zurek grain cutoff c_*^2/xi_dom = 1.702e20 m/s^2 fail SPARC observations by >30 orders, while Milestone 34's 4-form de Sitter horizon elasticity Lambda_DE^opt in [1.284, 2.412] meV spans c_* sqrt(Lambda)/(2 pi) in [4.909e-11, 1.731e-10] m/s^2 (with c_* H_dS/(2 pi) = 8.725e-11, c_* H_0/(2 pi) = 1.050e-10, c_* H_0/6 = 1.099e-10, c_* sqrt(Lambda_obs)/(2 pi) = 1.511e-10 m/s^2), fitting SPARC RAR down to 0.0368 dex (best 0.0348 dex at g_* = 1.635e-10) with high-g Solar-System deviation 1.155e-14; (2) proves exact SymPy Tweak B slow-roll A_s identity (0 residual), finding at self-consistent N_* = 51.203 (n_s = 0.96245, r = 0.004008) required lambda_0^(1/4) = 8.192e15 GeV and M_phi = 3.182e13 GeV vs 1-loop Sakharov overshoot 2.135e12x, and brackets M_phi against VPFT's 2-loop seesaw M_R* in [8.129e12, 1.231e13] GeV (A_s(pi M_R*) in [1.353, 3.100]e-9) and SU(4) gaugino condensation Lambda_SYM^(2) = 4.121e13 GeV (prefactor 0.772, A_s = 3.523e-9, ln(10^10 A_s) = 3.562 vs Planck 3.045); (3) proves exact equatorial S^2 subset S^3 Skyrme-Faddeev Hopfion reduction (B^0 === 0, E_2 === 2|dn_1|^2, E_4 === 8|dn_1 x dn_2|^2, I_2 = I_4 = 32 pi^2) with Planck optical gap 7.629e18 GeV safe from overclosure, Hopfion scale M_H ~ 2.194 GeV (asymmetric n_H/n_b = 2.295, Bullet sigma/m = 7.79e-4 cm^2/g, noting Derrick stability and bare vs dressed f_pi caveats), Starobinsky Bogoliubov ODE production (unitarity err 1.40e-9, Omega_DM h^2 = 0.120 at M_X = 2.445e13 GeV), and Z3-NMSSM LSP freeze-out (m_chi = 1.174 TeV, <sigma v> = 2.184e-26 cm^3/s, crystallon BR = 3.420e-9, gravitino floor 256.3 GeV); and (4) scores G5 = 5/6 keeping nonlinear SPARC halo phenomenology, loop corrections to A_s, and full WIMP/axion thermal evolution in Tier III."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L0.3.1
+      - L1.1.3
+      - L3.2.1
+      - L8.1.1
+      - EXP.COSMO.PLENUM_ANNEALING_BC
+      - EXP.UV.OS_REFLECTION_POSITIVITY_AND_DYNAMICAL_MSUSY_AUDIT
+      - EXP.COSMO.DYNAMICAL_DARK_ENERGY_SCALE_AND_3D_VOID_AVERAGING
+      - EXP.COSMO.BARYOGENESIS_NEFF_AND_BBN_ABUNDANCES
+    retired_by:
+      - L8.9.2_OPEN_3D_VOID_COSMO
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: nonlinear_classical_and_1loop
+      scale_window: g_* ~ 1e-10 m/s^2 galactic horizon elasticity, M_H ~ 2.19 GeV Hopfions & 1.17 TeV NMSSM LSP, to M_phi = 3.18e13 GeV inflation
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_90_galactic_a0_inflation_as_and_dark_matter_audit.py::test_galactic_a0_4form_horizon_and_sparc_rar
+        - tests/test_90_galactic_a0_inflation_as_and_dark_matter_audit.py::test_tweak_b_inflation_as_normalization_and_scale_audit
+        - tests/test_90_galactic_a0_inflation_as_and_dark_matter_audit.py::test_dark_matter_relic_hopfion_and_wimpzilla_budget
+        - tests/test_90_galactic_a0_inflation_as_and_dark_matter_audit.py::test_dark_sector_and_early_universe_scorecard
+      lean_ref: null
+  - id: EXP.UV.SODALITE_ICE_ENTANGLEMENT_PREMETRIC_BF_AND_UV_GATES
+    wbs_path:
+      - L7_UV_StrongField
+      - UV_Completion_And_Holography
+      - Sodalite_Ice_Entanglement_Premetric_BF_And_UV_Gates
+    title: Exact sodalite circulation-ice horizon entanglement (W_12 = 546), SO(3) Planck calibration, pre-metric 4D Plebanski bivectors, and UV unification guardrails
+    statement: "Audits non-typical UV-completion leads strictly inside PaperII_EXP (Sec. 6.41 & Thm. 6.44) without altering Paper I's ontology: (1) proves via both SymPy transfer matrices sum Tr(T_k^6) = 1+64+416+64+1 and exhaustive 24-edge backtracking on G_V (A_bi = (J_3-I_3) (x) J_2) exact 2-in/2-out ice degeneracy W_12 = 546 (9.0928 bits/cell > Pauling 129.75) and 8-bond [100] RK entanglement spectrum (70 boundary strings, weights {1:2, 4:36, 9:16, 16:16}, S_EE(8) = 5.853803 bits, dual (s_T, s_P) 1.01439 -> 1.33856 k_B/bond); (2) proves +-10% monocrystal planar bond-density anisotropy ([100]: 1/4, [111]: sqrt(3)/8, [110]: 3*sqrt(2)/16 d_K^-2) is erased by SO(3) polycrystalline averaging (<rho_bond> = 3*sqrt(2)/(16 d_K^2)), locking d_K/l_Pl = 1.0372 -> 1.1916 without a free d_port parameter; (3) proves pre-metric 4D Plebanski bivector identity (1/96) eps_{ABCD} eps^{mu nu rho sig} Sigma^{AB}_{mu nu} Sigma^{CD}_{rho sig} === det(e) (0 SymPy res, unifying Sigma^{AB} and Kalb-Ramond B_{(2)} on grade-2 disphenoid faces) and entropic Fisher 1/8 Bohm variation (0 res); and (4) establishes two explicit algebraic guardrails against naive fermionic-superfluid pivots: bare-hopping link-phase Proca photon mass curvature d^2 E_0/dA^2 = t_0 |Phi|/(t_0+|Phi|) > 0 and single-dimensionless-coupling q^(4/3) scaling degeneracy p_vac === (1/3) eps_tot."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L1.1.3
+      - L1.2.1
+      - L4.3.6_SIMPLICIAL_CARTAN_REGGE_CONTINUUM_AND_BIANCHI
+      - L5.2.6_DUAL_TDEL_SODALITE_MAXWELL_AND_ZERO_BIREFRINGENCE
+      - L6.1.0_TVOR_DIRAC_DOUBLET
+      - L6.1.4_NATIVE_GAUGED_TVOR_KD_LANDAU_CONVERSION
+      - EXP.GRAV.SOLAR_TOV_TIDAL_AND_BEVEL_HORIZON_ENTROPY
+      - EXP.COSMO.THERMODYNAMIC_VORTOID_COUNT
+    retired_by:
+      - L4.3.9_OPEN_4D_CONVERGENCE
+      - L4.4.9_OPEN_BOOST_CPS
+    action_fields_used:
+      - e_A_mu
+      - B_munu
+      - A_mu
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 3+1D
+      cutoff_mode: finite_dK_analog_mesh
+      field_strength: quantum_lattice_and_premetric_4d
+      scale_window: d_K Planck cell horizons and 4D simplicial UV completion
+    narrative_role: eft_bridge
+    verification:
+      pytest_refs:
+        - tests/test_96_sodalite_dual_maxwell_ice_and_tvor_crystallography.py::test_sodalite_vortex_ice_enumeration_and_horizon_calibration
+        - tests/test_96_sodalite_dual_maxwell_ice_and_tvor_crystallography.py::test_uv_unification_strategies_and_nogo_guardrails
+      lean_ref: null
+  - id: EXP.FLAVOR_EW.PATI_SALAM_SUSY_LR_2LOOP_SPHALERON_AND_FCNC_BENCHMARK
+    wbs_path:
+      - L5_Strong_Electroweak
+      - Flavor_Electroweak
+      - Pati_Salam_SUSY_LR_2Loop_And_FCNC_Benchmark
+    title: "Exploratory 2-Loop SUSY-LR -> MSSM -> SM RG (alpha_EM^-1(0) = 136.31), SUGRA-Free REWSB (m_h = 125.84 GeV), 22-Param Flavor Ledger, & JILA/MEG II/Delta F=2 FCNC Compliance (NG-IV.105a/b/c, Lean 4 §32)"
+    statement: "Logs honestly as EXPLORATORY_FIT (replacing Round 50's overclaimed graduation of L5.2.9_OPEN_ALPHA_EM while pure-BU 12-cell homogenization, single-taste Pati-Salam projection, 3-grid KM sphaleron, and all-orders SU(4)_c gauge proton stability stay certified in L5.2.11) the phenomenological UV-matched SUSY-LR -> MSSM -> SM EFT benchmark (test_140, Lean 4 §32): (1) 64->128-step RK4 2-loop RG from L5.2.11's homogenized a0_uv = 24.6378 at mu_BZ plus 2-loop QED + KSRF/VMD vacuum polarization gives alpha_EM^-1(0) = 136.3143 (bracketing CODATA 137.036 inside [135.56, 137.07]), sin^2 hat(theta)_W(M_Z) = 0.22940, and 2-loop Sirlin-Awramik M_W = 80.3565 GeV (vs. NG-IV.105a N_taste=2 doubling & minimal SU(5) exclusion); (2) physical EW sphaleron barrier E_sph = 8997.1 GeV (log10(tau_3p/yr) = 129.3) and Planck d=6 ceiling tau_p = 4.11e47 yr >> 2.4e34 yr (vs. NG-IV.105b SU(5)); (3) C_3-enforced mu_bare === 0 two-stage REWSB (m_Hu^2/M_S^2 = -0.2695, v_EW/M_Pl = 2.0167e-17, m_h = 125.84 GeV, lambda_H = 0.1306) alongside the 22-parameter flavor/CKM/PMNS ledger (using Fritzsch-Xing / GMOR effective textures for gen-1/2 light quarks and Hurwitz-Fierz theta_0 = 2/9 for leptons); and (4) bipartite G_V Sigma_x P reality and O_h UV sfermion universality keeping |d_e| = 4.40e-37 e cm << 4.1e-30 (JILA), BR(mu -> e gamma) = 9.82e-17 << 3.1e-13 (MEG II), and Delta F = 2 shifts <= 1.52e-4 (vs. NG-IV.105c anarchic violations)."
+    local_status: EXPLORATORY_FIT
+    claim_class: ANALOG_DICTIONARY
+    depends_on:
+      - L5.2.11_AB_INITIO_CELLULAR_ALPHA_EM_CHIRAL_SINGLE_TASTE_PATI_SALAM_SPHALERON_AND_PROTON_STABILITY_CLOSURE
+      - L3.2.0_EFT
+      - L6.0.1_EFT
+      - EXP.LEPTON.HURWITZ_KOIDE_PHASE_AND_RADIATIVE_EW_HIERARCHY
+      - EXP.FLAVOR_EW.PRECISION_ELECTROWEAK_MW_OBLIQUE_AND_MAJORANA_MBB
+    retired_by:
+      - L5.2.9_OPEN_ALPHA_EM
+    action_fields_used:
+      - A_mu
+      - e_A_mu
+      - B_munu
+      - C_nurhosig
+      - N_S3
+      - Psi_D
+    validity_regime:
+      spacetime_dim: 4D_Lorentzian
+      cutoff_mode: dK_to_0_covariant_EFT
+      field_strength: perturbative_2loop_susy_lr_mssm_rg_and_flavor_eft
+      scale_window: q2_eq_0_to_mu_BZ_Pati_Salam_unification
+    narrative_role: phenomenology_fit
+    verification:
+      pytest_refs:
+        - tests/test_140_round50_alpha_em_chiral_pati_salam_sphaleron_flavor_and_fcnc_closures.py::test_round50_fast_algebraic_and_lean4_smoke
+        - tests/test_140_round50_alpha_em_chiral_pati_salam_sphaleron_flavor_and_fcnc_closures.py::test_l5211_and_l529_alpha_em_chiral_pati_salam_sphaleron_flavor_and_fcnc_closures
+      lean_ref: formal/VPFTCore.lean::ab_initio_alpha_em_chiral_pati_salam_sphaleron_and_proton_stability_identities

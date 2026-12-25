@@ -1,0 +1,144 @@
+% =============================================================================
+% VPFT Illustrated Two-Track Treatise — Master Build File
+% =============================================================================
+% Single unified PDF (~440-520 pp target at completion):
+%   latexmk -pdf -interaction=nonstopmode -halt-on-error \
+%           -jobname=VPFT_Illustrated_Treatise treatise_master.tex
+%
+% Fast single-chapter build via CLI (zero edits required):
+%   pdflatex -interaction=nonstopmode -halt-on-error -jobname=_test_slice \
+%     "\def\vpftincludeonly{chapters/ch01,appendices/appA}\input{treatise_master.tex}"
+%
+% Or uncomment below during interactive chapter authoring:
+%\includeonly{chapters/ch01,appendices/appA}
+
+\documentclass[11pt,oneside,openany]{book}
+
+\input{treatise_preamble}
+\input{generated_canonical_values}
+
+\ifdefined\vpftincludeonly
+  \expandafter\includeonly\expandafter{\vpftincludeonly}
+\fi
+
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% Title Page
+% -----------------------------------------------------------------------------
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \vspace*{1.6cm}
+  \begin{center}
+    {\sffamily\bfseries\small\textcolor{vpftSky}{Vortoid Plenum Field Theory \textperiodcentered\ First Edition \textperiodcentered\ December 2026}}\\[1.4cm]
+    {\Huge\bfseries\textcolor{vpftNavy}{Vortoid Plenum Field Theory}}\\[0.55cm]
+    {\Large\itshape\textcolor{vpftCharcoal}{From Cellular Vortex Geometry to Quantum Matter,\\Spacetime, and the Cosmos}}\\[0.9cm]
+    \begin{tikzpicture}
+      \draw[vpftNavy,line width=1.2pt] (0,0) -- (5.5,0);
+      \fill[vpftSky] (6,0) circle (2.8pt);
+      \draw[vpftNavy,line width=1.2pt] (6.5,0) -- (12,0);
+    \end{tikzpicture}\\[0.8cm]
+    {\Large\sffamily\bfseries An Illustrated Two-Track Treatise}\\[0.5cm]
+    {\normalsize\textcolor{vpftCharcoal}{Part I: Physical Principles, Geometry, \& Observational Confrontation (Chapters 1--14)\\
+    Part II: Lean Mathematical Proof Appendices \& GitHub Verification Ledger (Appendices A--O)}}\\[1.1cm]
+    {\large\textcolor{vpftNavy}{\textbf{Joshua Adelberg}}\\[0.15cm]
+    {\normalsize\textcolor{vpftCharcoal}{Mozado Labs}}\\[0.12cm]
+    \small\texttt{\href{mailto:josh@mozado.com}{josh@mozado.com}}}\\[1.1cm]
+    \begin{tcolorbox}[
+      enhanced,width=0.86\textwidth,
+      colback=vpftLightBg,colframe=vpftNavy!60,boxrule=0.6pt,arc=2.5pt,
+      left=10pt,right=10pt,top=8pt,bottom=8pt
+    ]
+      \centering\small
+      \textbf{Formal \& Computational Verification Baseline:} \valDagActiveNodes{} formally audited theorems, imported baselines, and deductive no-go exclusions across 14 chapters and 15 proof appendices (\valDagCertifiedBUNodes{} dimensionless bottom-up derivations, \valDagImportBUNodes{} hypothesis-verified external theorems, \valDagNoGoNodes{} deductive no-go exclusions, and \valDagGovEFTNodes{} governed effective-field-theory / SI-anchored statements; \valDagExploratoryNodes{} exploratory probes excluded)
+      \textperiodcentered\ \valLeanAxiomTargets{} machine-checked Core Lean~4 theorems (\S1--\S\valLeanMaxSection{}, zero \texttt{sorry})
+      \textperiodcentered\ \valPytestSuitesCount{} automated symbolic \& numerical verification suites
+      \textperiodcentered\ \valColabManifestsCount{} multi-grid GPU lattice \& cosmological simulation manifests
+    \end{tcolorbox}
+    \vfill
+    {\small\textcolor{vpftCharcoal}{Public Source \& Verification Repository:
+    \vpftRepoHomeLink{\texttt{\vpftRepoSlugBreak}}}}
+  \end{center}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+% -----------------------------------------------------------------------------
+% Front Matter
+% -----------------------------------------------------------------------------
+\frontmatter
+\include{frontmatter/preface}
+\tableofcontents
+\include{frontmatter/prologue}
+\include{frontmatter/scale_atlas}
+\include{frontmatter/particle_atlas}
+\include{frontmatter/symbol_parameter_card}
+\include{frontmatter/epistemic_key}
+
+% -----------------------------------------------------------------------------
+% Part I — Main Narrative (Chapters 1-14)
+% -----------------------------------------------------------------------------
+\mainmatter
+\part{Physical Principles, Geometry, \& Observational Confrontation}
+
+\begin{center}
+  {\large\sffamily\bfseries\textcolor{vpftNavy}{Theme A --- Foundations: The Single-Substance Plenum \& Operational Quantum Mechanics}}
+\end{center}
+\include{chapters/ch01}
+\include{chapters/ch02}
+
+\begin{center}
+  {\large\sffamily\bfseries\textcolor{vpftNavy}{Theme B --- Cellular Architecture: Crystal Nucleation, Disphenoids, \& Topological Solitons}}
+\end{center}
+\include{chapters/ch03}
+\include{chapters/ch04}
+\include{chapters/ch05}
+
+\begin{center}
+  {\large\sffamily\bfseries\textcolor{vpftNavy}{Theme C --- Emergent Spacetime, Relativistic Gravity, \& Compact Objects}}
+\end{center}
+\include{chapters/ch06}
+\include{chapters/ch07}
+\include{chapters/ch08}
+
+\begin{center}
+  {\large\sffamily\bfseries\textcolor{vpftNavy}{Theme D --- Gauge Interactions, Chiral Matter, \& Three-Generation Flavor}}
+\end{center}
+\include{chapters/ch09}
+\include{chapters/ch10}
+\include{chapters/ch11}
+
+\begin{center}
+  {\large\sffamily\bfseries\textcolor{vpftNavy}{Theme E --- Cosmology, the Dark Sector, \& Experimental Falsification}}
+\end{center}
+\include{chapters/ch12}
+\include{chapters/ch13}
+\include{chapters/ch14}
+
+% -----------------------------------------------------------------------------
+% Part II — Back Matter: Lean Proof Appendices & Auto-Generated Appendix O
+% -----------------------------------------------------------------------------
+\appendix
+\part{Lean Mathematical Proof Appendices \& GitHub Verification Ledger}
+
+\include{appendices/appA}
+\include{appendices/appB}
+\include{appendices/appC}
+\include{appendices/appD}
+\include{appendices/appE}
+\include{appendices/appF}
+\include{appendices/appG}
+\include{appendices/appH}
+\include{appendices/appI}
+\include{appendices/appJ}
+\include{appendices/appK}
+\include{appendices/appL}
+\include{appendices/appM}
+\include{appendices/appN}
+\include{appendices/appO}
+
+\backmatter
+\include{backmatter/references}
+\include{backmatter/colophon}
+
+\end{document}

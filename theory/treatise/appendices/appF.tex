@@ -1,0 +1,130 @@
+% =============================================================================
+% Appendix F — Lean Analytical Proofs & Identities for Chapter 6
+% Paired 1:1 with Chapter 6 (Microscopic Clocks, Emergent Boosts, & (3+1)D TEGR = GR)
+% =============================================================================
+\chapter{Proofs \& Analytical Identities for Chapter~6}\label{app:F}
+
+\noindent\textbf{Paired Main-Text Chapter:} \hyperref[ch:06]{Chapter~6} (\emph{Microscopic Clocks, Emergent Boosts, \& \texorpdfstring{$(3+1)$}{3+1}D Coframe Gravity (TEGR = GR)}) \hfill \textbf{Assigned DAG Nodes:} 20
+
+\medskip
+\noindent This appendix provides the lean analytical proofs, exact operator identities, and uniqueness No-Go proofs mirroring \hyperref[ch:06]{Chapter~6} 1:1. All executable Python solvers, multi-grid convergence logs, and Core Lean~4 declarations are linked via GitHub badges.
+
+% -----------------------------------------------------------------------------
+\section{Microscopic Collar Clocks, Free-Slip Interfaces, and GP Core}\label{sec:appF-clocks}
+
+\label{proof:thm-ch06-collar-clock-dilation-and-harmonic-braking}
+\appproofheader{Proof of Theorem~\ref{thm:ch06-collar-clock-dilation-and-harmonic-braking}}{L4.1.0, L4.1.1, L4.1.2}{\badgePureBU}{thm:ch06-collar-clock-dilation-and-harmonic-braking}
+
+\begin{proof}
+(1) \emph{Inviscid aperture scaling and $\nu$-invariance:} Under proper volume preservation $\hProp = \RProp + \sqrt{2}\,\rProp = \mathrm{const}$ across the $45^\circ$ bevel aperture, 3D Laplace/Euler potential flow in the inviscid small-Biot-number limit yields the thin-collar aperture conductance exponent $\nu(\BiCol \to 0^+) = \valCollarNuEuler$ ($|\nu - 1/2| = \valCollarNuErr$ at $p_u = 6$), strictly bracketed by Dirichlet--Thomson variational bounds $0 < G_{\mathrm{Reuss}} \le G_{\mathrm{Euler}} \le G_{\mathrm{Voigt}}$. Substituting $c_{\mathrm{op}}/\cstar = e^{-\alpha}(R/r)^\nu$ into the incompressible constraint and expanding to 1PN confirms exact all-orders $\nu$-invariance (0 SymPy residuals; numerical check across $\nu \in [0.25, 2.0]$ with $\rProp \ge \valCollarRMin$ yields max relative errors $\valCollarNuCopErr$ on $\cop$ and $\valCollarNuClockErr$ on $\dd\tau/\dd t$, locking $\gammaPPN = \betaPPN = 1$ identically).
+
+\smallskip
+\noindent(2) \emph{Universal clock law:} With coordinate cell step $h_{\mathrm{coord}} = e^{-\alpha} h_0$ and isotropic pullback $e^{-\alpha} = e^{-\varphi}$, $R/r \propto e^{-2\varphi}$, the operational coordinate wave speed becomes $\cop/\cstar = e^{-\alpha}\sqrt{R/r} = e^\beta = e^{-2\varphi}$, the internal vortex clock rate becomes $\dd\tau/\dd t = \sqrt{R/r} = e^{\alpha+\beta} = e^{-\varphi}$ (1PN series $1 - \varphi + \frac{1}{2}\varphi^2$), and local observers measuring both distance and time with strained rulers/clocks record $c_{\mathrm{local}} \equiv \cstar$.
+
+\smallskip
+\noindent(3) \emph{Harmonic neighbor-variance braking:} Traversing $N$ fluctuating neighboring cells with conductances $g_k = g_0(1 + \delta_k)\cos^2\thetaMis^{(k)}$ gives effective series speed $g_{\mathrm{eff}} = \bigl(\frac{1}{N}\sum_k g_k^{-1}\bigr)^{-1}$. Expanding to second order in zero-mean variance $\langle\delta^2\rangle$ and isotropic tilt $\langle\thetaMis^2\rangle$ yields exact braking factor $1 - \delta^2 - \frac{1}{3}\thetaMis^2$ (0 SymPy residuals). \qedhere
+\end{proof}
+
+\label{proof:thm-ch06-freeslip-taylor-hood-ale-collar-and-kato-scaling}
+\appproofheader{Proof of Theorem~\ref{thm:ch06-freeslip-taylor-hood-ale-collar-and-kato-scaling}}{L4.1.3, L4.1.4}{\badgePureBU}{thm:ch06-freeslip-taylor-hood-ale-collar-and-kato-scaling}
+
+\begin{proof}
+(1) \emph{Womersley--Stokes and disphenoid Taylor--Hood collars:} Solving the 1D oscillatory Stokes--Womersley boundary-layer problem~\cite{womersley1955} on 3 grids ($N_y = 64, 128, 256$) separates free-slip Kato scaling~\cite{kato1984} ($p_{\mathrm{FS}} = \valRfiveFourPFs$, $O(\ReGamma^{-1})$) from no-slip Prandtl scaling ($p_{\mathrm{NS}} = \valRfiveFourPNs$, $O(\ReGamma^{-1/4})$; \texttt{NG-IV.109a}). Arnold coercivity holds with margin $\valRfiveFourArnold$, Borda--Carnot step expansion produces head loss $\valRfiveFourBCLoss$ (\texttt{NG-IV.109b}), and the $RT_0$ disphenoid operator bank agrees to $\valRfiveFourRtzErr$ (Core Lean~4 \S36). On nested 8/64/216-element 3D $P_2/P_1$ Taylor--Hood disphenoid collars with hard free-slip projection ($\max|\mathbf{u}\cdot\mathbf{n}| = 0$, zero artificial Rayleigh drag), conductance converges at $p_h = 3.1494$ while disjoint solid-wall clamping imposes a $4.16\times$--$4.78\times$ impedance floor (\texttt{NG-IV.114a}; Core Lean~4 \S41).
+
+\smallskip
+\noindent(2) \emph{Dihedral corners and moving-wall ALE FSI:} For homogeneous-Neumann corner Laplace problems in opening angle $\omega$~\cite{grisvard1985}, the leading radial exponent is $\pi/\omega - 1$: convex $120^\circ$ Kelvin corners ($\omega = 2\pi/3$) give smooth decay (gradient exponent $0$ verified symbolically), whereas $270^\circ$ re-entrant notches ($\omega = 3\pi/2$) blow up with exponent $\valRfiveNineExpReentrant < -1.5$ (\texttt{NG-IV.114b}). On bounded 3D moving-wall triaxial domains $[0,L_x(t)]\times[0,L_y(t)]\times[0,L_z(t)]$, contravariant (DST-II, DCT-II) ALE free-slip NS FSI with exact covariant curl-curl viscosity preserves finite-$\ReGamma$ energy to $6.20\times 10^{-10}$ (inviscid $7.12\times 10^{-10}$) across $+76.9\%$ Taylor--Green vortex stretching ($p_x = 3.8952$, $p_{\mathrm{Re},u} = 0.9942$), and coupled 14-face Laguerre $T_1$ swaps conserve inviscid energy to $2.58\times 10^{-9}$ (viscous $2.53\times 10^{-9}$). \qedhere
+\end{proof}
+
+\label{proof:thm-ch06-conservative-gp-reconnection-and-collar-boundary}
+\appproofheader{Proof of Theorem~\ref{thm:ch06-conservative-gp-reconnection-and-collar-boundary}}{IMP.PDE.BGV, L4.1.5, L4.1.9}{\badgeImportBU\ \textbar\ \badgeGovEFT{M-00}}{thm:ch06-conservative-gp-reconnection-and-collar-boundary}
+
+\begin{proof}
+(1) \emph{Import discharge and spin-texture identity:} Writing $\Psi = (\psi_1, \psi_2)^T \in \mathbb{C}^2$ with $\rho = |\Psi|^2$, momentum current $J_x = \operatorname{Im}(\Psi^\dagger\partial_x\Psi)$, and Bloch spin vector $\mathbf{s} = \Psi^\dagger\boldsymbol{\sigmaPauli}\Psi/\rho$ yields the exact 8-real-variable identity $\rho|\partial_x\Psi|^2 = \frac{1}{4}(\partial_x\rho)^2 + J_x^2 + \frac{1}{4}\rho^2|\partial_x\mathbf{s}|^2$ (0 SymPy residual; 8-variable numeric witness residual $\valRsixFourPMRes$, paired Furry parity check $\valRsixFourFurryErr$; Core Lean~4 \S46). Since the cubic nonlinearity $p = 3 < 5$ is strictly $H^1$-subcritical in 3D, all three hypotheses of Bourgain / Ginibre--Velo / Kato / Cazenave~\cite{bourgain1993,ginibre_velo1979,kato1987,cazenave2003} hold (Core Lean~4 \S90): conserved mass and Hamiltonian enforce $\|\nabla\Psi(t)\|_{L^2}^2 \le 2 H(0)$ uniformly at fixed $\xiCore \sim d_K > 0$ (verified numerically on 3-grid $16^3, 24^3, 32^3$ reconnection: $422.45 \le 438.16$, smooth kinetic density $29.16\times$ regularized vs.\ $16.14\times$ polar $|\mathbf{J}|/\rho$ spike, \texttt{NG-IV.119c}).
+
+\smallskip
+\noindent(2) \emph{Dissipative Lions no-go and \texttt{M-00} boundary:} Adding hyper-viscosity $(-\Delta)^\alpha\mathbf{u}$ with Lions exponent $\alpha = 2 > 5/4$~\cite{lions1969} closes Young/Gr\"onwall estimates only by irreversibly dissipating $17.18\%$ of kinetic energy on $32^3$ Lawson--RK4 DNS (\texttt{NG-IV.119b}), incompatible with the conservative unitary microscopic plenum. Because global control relies on $\xiCore > 0$, the singular limit $\xiCore \to 0 / \ReGamma \to \infty$ and bare Clay 3D Navier--Stokes remain honestly isolated in deferred-math postulate \texttt{M-00}. \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Uniqueness Gravity Obstructions}\label{sec:appF-nogo}
+
+\label{proof:prop-ch06-scalar-cosserat-stueckelberg-nogo}
+\appproofheader{Proof of Proposition~\ref{prop:ch06-scalar-cosserat-stueckelberg-nogo}}{L4.3.0\_NOGO\_*}{\badgeNoGo{B1}}{prop:ch06-scalar-cosserat-stueckelberg-nogo}
+
+\begin{proof}
+(1) \emph{Pure-scalar trap:} A diagonal two-scalar kinetic term $I_\alpha(\nabla\alpha)^2 + I_\beta(\nabla\beta)^2$ ($I_\alpha, I_\beta > 0$) yields $\gammaPPN = -I_\beta/(I_\alpha + I_\beta) < 0$ identically. Adding general non-diagonal target-space curvature parameters $(p, q)$ gives $\betaPPN = 1 + (p - 2q)/4$ and Nordtvedt alignment condition $\propto (p - q)$, uniquely forcing $(p,q) = (0,0)$; even then, the spatial 2PN coefficient remains locked at $\mathrm{2PN}_{ij} = 2 \neq 3/2$ with zero propagating spin-2 modes.
+
+\smallskip
+\noindent(2) \emph{Cosserat Sylvester inertia:} Decomposing the quadratic torsion scalar into irreducible $(16+4+4)$ tensor, vector, and axial parts yields weights $(+\frac{1}{2}, -\frac{2}{3}, +\frac{3}{2})$. By Sylvester's law of inertia, no congruent transformation of a positive-definite quadratic form (passive spring network) can produce a negative eigenvalue; Schur-complement elimination of the active rotational/port reaction is mathematically required to recover the positive-definite TT Hamiltonian (0 SymPy residual).
+
+\smallskip
+\noindent(3) \emph{Finite-difference St\"uckelberg Leibniz failure:} For discrete symmetric difference $D_h$, $D_h(fg) - f D_h g - g D_h f = \frac{h^2}{2}(f'g'' + f''g') + O(h^4) \neq 0$, preventing exact cancellation of local Lorentz gauge transformations $\Lambda_p$ on curved coframes and generating $O(d_K^2)$ Boulware--Deser ghosts. At $k d_K = 0.1$, nearest-neighbor dispersion error reaches $\valStueckNNDispErr$, reduced $\valStueckSymGain\times$ to $\valStueckSymDispErr$ by Symanzik improvement (leading coefficient $-1/15$). \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Disphenoid Poisson Law and Unique \texorpdfstring{$(3+1)$}{3+1}D TEGR = GR}\label{sec:appF-tegr}
+
+\label{proof:thm-ch06-disphenoid-poisson-and-3d-so3-torsion-ray}
+\appproofheader{Proof of Theorem~\ref{thm:ch06-disphenoid-poisson-and-3d-so3-torsion-ray}}{L4.2.1, L4.2.2}{\badgePureBU}{thm:ch06-disphenoid-poisson-and-3d-so3-torsion-ray}
+
+\begin{proof}
+(1) \emph{Disphenoid Poisson law:} On the 4-facet Voronoi disphenoid crystal, edge dipoles cancel identically (0.0 norm) and the second moment tensor is strictly isotropic (0.0 residual), homogenizing port strain energy to effective modulus $\Kport/(4 d_K)$. Varying port strain plus clock energy $E_{\mathrm{sol}} = m_0\cstar^2 e^{-\varphi}$ gives $\nabla^2\Phi_N = 4\pi G_{\mathrm{eff}}\rho_{\mathrm{mass}}$ with $G_{\mathrm{eff}} = \cstar^4 d_K/(\pi\Kport)$ and mass-independent eikonal acceleration $\mathbf{a} = -\nabla\Phi_N$ (exact WEP). On $\valPoisNodes$ Vortoids ($\valPoisInterior$ interior), CG relaxation achieves residual $\valPoisCGRes$, radial exponent $\valPoisSlope$, directional anisotropy $\valPoisIsoPct\%$, and two-soliton $1/r^2$ force relative error $\valPoisForcePct\%$.
+
+\smallskip
+\noindent(2) \emph{3D $\mathrm{SO}(3)$ torsion ray:} Constructing the $9\times 9$ Fourier Hessian of $c_1 T_{ijk}^2 + c_2 T_{ijk}T_{jik} + c_3 v_i^2$ and imposing nullity on all $3$ antisymmetric spatial rotations $a_{[ij]}$ uniquely forces $c_2/c_1 = 2$ and $c_3/c_1 = -4$ (0 SymPy residuals), dropping rank strictly from $6$ to $3$. \qedhere
+\end{proof}
+
+\label{proof:thm-ch06-3plus1d-coframe-uniqueness-and-lovelock-weitzenbock}
+\appproofheader{Proof of Theorem~\ref{thm:ch06-3plus1d-coframe-uniqueness-and-lovelock-weitzenbock}}{L4.3.1, IMP.GR.LOVELOCK}{\badgeImportBU}{thm:ch06-3plus1d-coframe-uniqueness-and-lovelock-weitzenbock}
+
+\begin{proof}
+In the lowered-index linearized torsion basis $T_{\lambda\mu\nu} = \partial_\mu h_{\lambda\nu} - \partial_\nu h_{\lambda\mu}$ around the $(1,2,-4)$ spatial ray, add the seven parity-even temporal--spatial invariants $s_1 = T_{0ij}^2$, $s_2 = T_{i0j}^2$, $s_3 = T_{i0j}T_{j0i}$, $s_4 = T_{0ij}T_{i0j}$, $s_5 = T_{00i}^2$, $s_6 = T_{00i} T_{mm i}$, and $s_7 = (T_{mm0})^2$ with weights $(p_1,\dots,p_7)$.
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item (a) 3D $\mathrm{SO}(3)$ triad nullity $M a_{[ij]} = 0$ forces $p_2 = p_3$ and $p_4 = -p_6/2$.
+  \item (b) Non-propagating clock leg ($\partial^2\mathcal{L}/\partial\dot{h}_{0i}^2 = 2 p_5 = 0$) plus static isotropic balance ($\delta N = -\delta\Psi$) forces $p_5 = 0$, $p_6 = +8$, hence $p_4 = -4$.
+  \item (c) Operational shear-wave lightcone $\cGW = \cop$ fixes $p_3 = p_2 = -2$.
+  \item (d) Zero scalar breathing ghost ($\det M_{\mathrm{sc}}^{(3)} = 0$) fixes $p_7 = +4$.
+  \item (e) Matching the operational gravitomagnetic curl fixes $p_1 = -1$.
+\end{itemize}
+All 8 SymPy residual checks vanish identically (raising the first index $T^0{}_{ij} = -T_{0ij}$ flips odd-in-$0$ cross terms to $p_4 = +4, p_6 = -8$). Without assuming boost invariance, $M(\omega,\mathbf{k})\,a_{[0i]} \equiv 0$ holds identically (zero Ward residual), dropping Hessian rank $12 \to 6$ (off-shell) $\to 4$ (lightcone) with $\kappaG = 8\pi G/\cstar^4$. Discharging $H_1$ (\texttt{L4.2.2}) and $H_2$ (\texttt{L4.3.1}) invokes Lovelock--Weitzenb\"ock uniqueness~\cite{lovelock1971,aldrovandi_pereira2013} (Core Lean~4 \S90) to establish $\mathrm{TEGR} = \mathrm{GR}$. \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Native Curved TEGR Variation, GHY-Free Action, and pp-Waves}\label{sec:appF-native-tegr}
+
+\label{proof:thm-ch06-native-tegr-variation-bianchi-and-ghy-free-thermodynamics}
+\appproofheader{Proof of Theorem~\ref{thm:ch06-native-tegr-variation-bianchi-and-ghy-free-thermodynamics}}{L4.3.5}{\badgePureBU}{thm:ch06-native-tegr-variation-bianchi-and-ghy-free-thermodynamics}
+
+\begin{proof}
+(1) \emph{All-orders curved variation ($\kappaG = 1$ units):} On generic non-diagonal time-dependent 4D tetrads $\coframe{A}{\mu}(t,x,y,z)$ (and symbolically in $(1+1)\mathrm{D}\times\mathbb{R}^2$), direct differentiation yields exact contorsion $K_{\lambda\mu\nu} = \frac{1}{2}(T_{\lambda\mu\nu} + T_{\nu\lambda\mu} + T_{\mu\lambda\nu})$ (error $\valTegrContorsionErr$), canonical superpotential $\partial\mathcal{L}_{\mathrm{TEGR}}/\partial(\partial_\nu\coframe{A}{\mu}) = -\det(e)\,e_A{}^\rho S_\rho{}^{\nu\mu}$ ($\valTegrSuperpotErr$), nonlinear Weitzenb\"ock identity $\det(e)\,\RLC = -\det(e)\,\TTorsion_{\mathrm{TEGR}} + 2\partial_\mu(\det(e)\,v^\mu)$ ($\valTegrWeitzErr$), all 16 Euler--Lagrange equations $\delta S_{\mathrm{TEGR}}/\delta\coframe{A}{\mu} = -\det(e)\,G_A{}^\mu$ ($\valTegrEinsteinErr$ vs.\ $\valTegrPertCTwoErr$ for $\delta c_2 = 0.1$), off-shell $\mathrm{SO}^+(1,3)$ antisymmetry ($\valTegrLorentzAntisym$), and 4D covariant Bianchi identity $\nabla_\mu G^\mu{}_\nu = 0$ ($\valTegrBianchiErr$); all 6 SymPy residuals vanish.
+
+\smallskip
+\noindent(2) \emph{GHY-free boundary, ADM/Komar, and Euclidean entropy (geometric units $G = \cstar = \hbar = 1$):} Asymptotically, Einstein--Hilbert boundary term $\sqrt{|h|}\,K = 2r - 3M$ carries linear divergence coefficient $\valTegrGHYDivCoeff$~\cite{gibbons_hawking1977}, whereas $\det(e_{\mathrm{asym}})\,v^r = -M + 2r(f - f^2) = M - M^2/r + O(r^{-2})$ ($f = \sqrt{1 - 2M/r}$) cancels the $O(r)$ divergence identically (0 SymPy residual). Integrating the Obukhov--Rubilar superpotential~\cite{obukhov_rubilar2006} for Kerr ($a = 0.7$) recovers ADM mass (Richardson error $\valTegrADMRichErr$) and Komar angular momentum $J_z$ ($\valTegrKomarJzErr$). Evaluating the Euclidean cigar tip ($\det(e)\,v^r = \valTegrCigarTip$) yields $I_E^{\mathrm{TEGR}} = \beta_E(M - \Omega_H J) - A_H/4$ and $S_{\mathrm{BH}} = A_H/(4\ell_{\mathrm{Pl}}^2)$ directly from bulk TEGR (0 SymPy residual). \qedhere
+\end{proof}
+
+\label{proof:thm-ch06-nonlinear-electrovacuum-pp-waves}
+\appproofheader{Proof of Theorem~\ref{thm:ch06-nonlinear-electrovacuum-pp-waves}}{L4.3.12}{\badgePureBU}{thm:ch06-nonlinear-electrovacuum-pp-waves}
+
+\begin{proof}
+Using the null Kerr--Schild coframe in mostly-plus signature $(-,+,+,+)$ for $\dd s^2 = H(u,x,y)\,\dd u^2 - 2\,\dd u\,\dd v + \dd x^2 + \dd y^2$ with null potential $A = \Phi(u,x,y)\,\dd u$, every non-vanishing torsion component carries at least one raised null index along $\partial_v$. Consequently, all three quadratic contractions ($I_1 = I_2 = I_3 = 0$), the vector torsion norm, $\TTorsion_{\mathrm{TEGR}}$, and $F_{\mu\nu}F^{\mu\nu}$ vanish identically off shell (0 SymPy residual). Substituting into all $16$ nonlinear $(1,2,-4)$ TEGR equations and $4$ Maxwell equations reduces them exactly to $\nabla_\perp^2\Phi = 0$ and $-\frac{1}{2}\nabla_\perp^2 H = \kappaG|\nabla_\perp\Phi|^2$ (0 SymPy residuals). \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Gravitational-Wave Flux and Classical GR Non-Contamination}\label{sec:appF-gw-ppn}
+
+\label{proof:thm-ch06-native-tegr-flux-and-peters-mathews-quadrupole}
+\appproofheader{Proof of Theorem~\ref{thm:ch06-native-tegr-flux-and-peters-mathews-quadrupole}}{L4.3.7}{\badgePureBU}{thm:ch06-native-tegr-flux-and-peters-mathews-quadrupole}
+
+\begin{proof}
+Skew-symmetry $S_\rho{}^{\nu\mu} = -S_\rho{}^{\mu\nu}$ enforces exact energy-momentum conservation $\partial_\mu[\det(e)(\Theta_A{}^\mu + t_A{}^\mu)] = 0$. Expanding the $(1,2,-4)$ action to second order in TT perturbations gives $F_{\mathrm{GW}}^r = \frac{\cop^3}{32\pi G}\,\dot{h}_{ij}^{\mathrm{TT}}\dot{h}_{ij}^{\mathrm{TT}}$. Averaging the TT projector $\Lambda_{ij,kl}(\hat{\mathbf{n}})$ over $S^2$ yields $\langle\Lambda A A\rangle_{S^2} = \frac{2}{5}\,A:A$, hence $P_{\mathrm{GW}} = \frac{G}{5\cop^5}\langle\dddot{Q}_{ij}\dddot{Q}_{ij}\rangle$ with identically vanishing dipole radiation. Averaging over a Keplerian ellipse via Binet's equation yields $f(e) = (1 + \frac{73}{24}e^2 + \frac{37}{96}e^4)/(1 - e^2)^{7/2}$~\cite{peters_mathews1963} (all 8 SymPy residuals $= 0$; quadrature max error $\valQuadEccErr$). Evaluating gives $f = \valQuadFeDP$ (PSR~J0737--3039A/B, $\dot{P}_b$ relative difference $\valQuadDPRelDiff$~\cite{kramer2021doublepulsar}) and $f = \valQuadFeHT$ (PSR~B1913+16). \qedhere
+\end{proof}
+
+\label{proof:thm-ch06-classical-gr-non-contamination-and-kerr-equivalence}
+\appproofheader{Proof of Theorem~\ref{thm:ch06-classical-gr-non-contamination-and-kerr-equivalence}}{L4.3.2, L4.3.4}{\badgePureBU}{thm:ch06-classical-gr-non-contamination-and-kerr-equivalence}
+
+\begin{proof}
+(1) \emph{$E(2)$ Class $N_2$ and Kerr coframes:} Evaluating the linearized kinetic operator on the null cone $\omega = k$ leaves rank $4$ with $6$ antisymmetric Lorentz zero modes and identically vanishing scalar/longitudinal/vector polarizations ($h_b = h_L = h_x = h_y \equiv 0$), establishing Eardley--Lee--Lightman Class $N_2$~\cite{eardley_lee_lightman1973} with $\cGW/\cop = 1$. Across $a/M \in \{0, 0.5, 0.9, 0.99\}$, Kerr--Schild coframes satisfy the scalar identities $\max|\det e - 1| = \valKerrKSDetErr$ and $\max|\TTorsion_{\mathrm{TEGR}}| = \valKerrKSTScalar$ alongside the 16 nonlinear field-equation residual $\le \valKerrKSEOMErr$; locally rotated Kerr coframes satisfy the 16 equations to $\valKerrRotEOMErr$ (vs.\ $\valKerrPertCTwoErr$ for $\delta c_2 = 0.1$).
+
+\smallskip
+\noindent(2) \emph{Solar-system and binary-pulsar non-contamination:} Exact PPN parameters $\gammaPPN = \betaPPN = 1$, $\etaNord = 0$, and $\alpha_1 = \alpha_2 = \alpha_3 = 0$ satisfy Cassini Shapiro delay~\cite{bertotti2003cassini} ($\omega_{\mathrm{BD}} \ge \valCassiniBDOmega$), Gravity Probe B~\cite{everitt2011gpb} geodetic ($\valGPBGeoPred$ vs.\ $\valGPBGeoObs\,\mathrm{mas/yr}$, $\valGPBGeoSigma$ pull) and Lense--Thirring precession ($\valGPBLTPred$ vs.\ $\valGPBLTObs\,\mathrm{mas/yr}$, $\valGPBLTSigma$ pull), and Double Pulsar $\dot{P}_b$~\cite{kramer2021doublepulsar} ($\valQuadDPRelDiff < 1.3\times 10^{-4}$). All empirical numbers enter strictly as quarantined comparison benchmarks. \qedhere
+\end{proof}

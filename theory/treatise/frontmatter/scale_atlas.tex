@@ -1,0 +1,58 @@
+\chapter*{Scale Atlas: 61 Orders of Magnitude ($10^{-35}\,\mathrm{m}$ to $14\,\mathrm{Gpc}$)}
+\addcontentsline{toc}{chapter}{Scale Atlas}
+\markboth{Scale Atlas}{Scale Atlas}
+
+Every physical law in VPFT occupies a definite band along a single 61-decade logarithmic ruler connecting the cellular Planck pitch to cosmological horizons. No separate fundamental constants are dialed between regimes; cross-scale transitions follow analytically from the single frozen parameter spine summarized in Table~\ref{tab:fm-frozen-spine}.
+
+\begin{center}
+\begin{tikzpicture}[x=0.218cm,y=0.95cm]
+  % Main axis
+  \draw[vpftNavy,line width=2.2pt,->] (0,0) -- (62.5,0) node[right,font=\small\sffamily\bfseries,text=vpftNavy] {$\log_{10}(L/\mathrm{m})$};
+  \foreach \x/\lbl in {0/-35, 10/-25, 20/-15, 25/-10, 35/0, 46/+11, 51/+16, 57/+22, 61/+26} {
+    \draw[vpftNavy,line width=0.8pt] (\x,-0.25) -- (\x,0.25);
+    \node[below,font=\scriptsize\sffamily,text=vpftCharcoal] at (\x,-0.32) {\lbl};
+  }
+  \node[below,font=\scriptsize\sffamily\bfseries,text=vpftCharcoal] at (0,-0.85) {Planck};
+  \node[below,font=\scriptsize\sffamily\bfseries,text=vpftCharcoal] at (20,-0.85) {Nucleon};
+  \node[below,font=\scriptsize\sffamily\bfseries,text=vpftCharcoal] at (25,-0.85) {Atom};
+  \node[below,font=\scriptsize\sffamily\bfseries,text=vpftCharcoal] at (35,-0.85) {Lab};
+  \node[below,font=\scriptsize\sffamily\bfseries,text=vpftCharcoal] at (46,-0.85) {1\,AU};
+  \node[below,font=\scriptsize\sffamily\bfseries,text=vpftCharcoal] at (51,-0.85) {1\,pc};
+  \node[below,font=\scriptsize\sffamily\bfseries,text=vpftCharcoal] at (57,-0.85) {1\,Mpc};
+  \node[below,font=\scriptsize\sffamily\bfseries,text=vpftCharcoal] at (61,-0.85) {14\,Gpc};
+
+  % Theme bars
+  \fill[vpftTeal!25,draw=vpftTeal,line width=0.6pt,rounded corners=2pt] (0,0.8) rectangle (61,1.45);
+  \node[font=\scriptsize\sffamily\bfseries,text=vpftTeal!70!black] at (30.5,1.125) {Theme A (Ch.\,1--2): Single Plenum \& Operational Quantum Foundations (All Scales)};
+
+  \fill[vpftSky!25,draw=vpftSky,line width=0.6pt,rounded corners=2pt] (0,1.75) rectangle (22,2.40);
+  \node[font=\scriptsize\sffamily\bfseries,text=vpftSky!70!black] at (11,2.075) {Theme B (Ch.\,3--5): Crystal, Waves, \& Solitons};
+
+  \fill[vpftNavy!20,draw=vpftNavy,line width=0.6pt,rounded corners=2pt] (0,2.70) rectangle (42,3.35);
+  \node[font=\scriptsize\sffamily\bfseries,text=vpftNavy] at (21,3.025) {Theme C (Ch.\,6--8): TEGR, 4D Simplicial UV, BHs, \& NS};
+
+  \fill[vpftAmber!22,draw=vpftAmber,line width=0.6pt,rounded corners=2pt] (14,3.65) rectangle (33,4.30);
+  \node[font=\scriptsize\sffamily\bfseries,text=vpftAmber!75!black] at (23.5,3.975) {Theme D (Ch.\,9--11): DEC EM, SMG, MCHM5, Nuclei};
+
+  \fill[vpftCrimson!18,draw=vpftCrimson,line width=0.6pt,rounded corners=2pt] (45,4.60) rectangle (61,5.25);
+  \node[font=\scriptsize\sffamily\bfseries,text=vpftCrimson!80!black] at (53,4.925) {Theme E (Ch.\,12--13)};
+\end{tikzpicture}
+\end{center}
+
+\section*{Chapter Navigation Summary}
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}clp{7.8cm}@{}}
+\toprule
+\textbf{Theme} & \textbf{Chapters / Apps.} & \textbf{Physical Regime \& Representative Milestone} \\
+\midrule
+A & \hyperref[ch:01]{Ch.~1--2} / \hyperref[app:A]{A--B} & Fluid plenum, $19 \to 5 \to 0$ reduction, 5-to-3-to-1 K\"ahler dipole, \texttt{L0.0.8} boundary \\
+B & \hyperref[ch:03]{Ch.~3--5} / \hyperref[app:C]{C--E} & $\TVor$/$\TDel$ crystal, $\xeqStar = \valXeqStar$, BPS-Skyrme, quenched Cornell/\texttt{DGLAP} \\
+C & \hyperref[ch:06]{Ch.~6--8} / \hyperref[app:F]{F--H} & $(1,2,-4)$ TEGR, $2D_4^*$ isotropy, echoes, Hawking/Unruh, \texttt{QHC-CFL} neutron stars \\
+D & \hyperref[ch:09]{Ch.~9--11} / \hyperref[app:I]{I--K} & DEC Maxwell, CV optics, \texttt{DHF}, strong-field QED, SMG, \texttt{CPT}, \texttt{MCHM5}/\texttt{MSW}/RHB \\
+E & \hyperref[ch:12]{Ch.~12--14} / \hyperref[app:L]{L--N} & Curved bounce, preheating, 3D \texttt{QUMOND}, Gaia wide binaries, \texttt{WEP}, \texttt{E-01}--\texttt{E-10} \\
+--- & \hyperref[app:O]{App.~O} & Auto-generated \valDagActiveNodes{}-node concordance \& extended obstruction archive \\
+\bottomrule
+\end{tabular}
+\end{table}

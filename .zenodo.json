@@ -1,0 +1,43 @@
+{
+  "title": "Vortoid Plenum Field Theory (VPFT): An Illustrated Two-Track Treatise Across 61 Orders of Magnitude (First Edition)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Flagship Illustrated Two-Track Treatise (VPFT_Illustrated_Treatise.pdf: Plain-Language Prologue, 61-Decade Scale Atlas, Plenum Periodic Particle Atlas, 14 main chapters, and 15 proof/concordance Appendices A-O) together with the reproducible symbolic, numerical, GPU, and formal Lean 4 archive for Vortoid Plenum Field Theory (First Edition, December 2026; companion verification software package pft5 5.32.0). Anchored to a 466-node Schema v1.2 Complete-Theory Proof DAG (416 active fundamental nodes in the Treatise; 377-node pure bottom-up subgraph including 81 NOGO_MILESTONE nodes and 376 indexed NG-* obstruction tags), 154 Core Lean 4 v4.28.0 #print axioms theorems across sections 1-146 (zero sorry, zero Classical.choice), 256 deterministic pytest suites (test_00..test_255), and 13 archived GPU SHA-256 provenance manifests covering lattice gauge, nuclear, compact-object, electroweak, and cosmological campaigns. Covers: single functorial axiom, 5 primitives, k=1 Kahler dipole, and unified 77-polarization Z2-graded plenum super-connection equivalence with 4-way bottom-up rigidity; universal QFT/GR master equations and structural no-go closure (non-Abelian BRST/BV/Slavnov-Taylor and compact-Haar Gribov/Neuberger bypass, LSZ/Kallen-Lehmann/Cutkosky optical unitarity, 2-loop Callan-Symanzik RG PDE, Weinberg-Witten coframe evasion, Coleman-Mandula direct sum, and Mermin-Wagner-Hohenberg variance) plus spin-statistics, quantum information, discrete path integrals, Aharonov-Bohm/IQHE, thermodynamics, horizon entropy/GSL, BMS memory, non-spherical bounce bounds, 't Hooft/Dai-Freed anomaly matching, and Boltzmann/Onsager kinetics; sealed UV constitutive bracket a_UV in [24.007000, 25.307371] and three irreducible UV fibers; chiral 5D Shamir/SMG Pati-Salam unification, composite MCHM5 Higgs, ab initio M_W and 3-loop gauge unification, blind 2-loop seesaw neutrinos and MSW/DUNE, 45-decade alpha_{G,e} factorization, and SU(4)_c chimera baryon spectroscopy across DSE/Faddeev, quenched 16^4, and exploratory dynamical 12^4 stout-clover RHMC; spherical nuclear RHB (12 < A <= 250), DBHF/Half-Skyrmion and QHC-CFL neutron stars, quenched SU(3)_c Cornell quarkonia and 2-loop DGLAP, and Redheffer stretched-horizon GW echoes (L7.3.14, E-10); curved k=+1 NEC bounce, 256^3 Navier-Stokes-Madelung washout, and Weyl-waterfall non-Gaussianity; 6-sector AMY-LPM baryogenesis, theta_4F = pi dark energy, and 3D Kubo-gated dielectric QUMOND across triaxial 3D PM/KiDS-1000, Gaia DR3/DR4, Kubo cluster decoherence/X-COP, and SPARC (L8.1.8, L8.1.12). Explicitly fences multi-node HPC frontiers (F-13..F-15), deferred OPEN (MATH) continuum problems (M-01..M-05), and the irreducible SI unit-choice ray (M-00), paired with 10 falsifiable 2026-2035 experimental tests (E-01..E-10).",
+  "version": "1.0.0",
+  "publication_date": "2026-12-24",
+  "creators": [
+    {
+      "name": "Adelberg, Joshua",
+      "affiliation": "Mozado Labs"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "Vortoid Plenum Field Theory",
+    "Teleparallel Equivalent of General Relativity",
+    "Discrete Exterior Calculus",
+    "Topological Solitons",
+    "Photon Dispersion and Birefringence",
+    "Foundations of Matter",
+    "Lean 4 Formal Verification",
+    "Pati-Salam Unification",
+    "Composite Higgs",
+    "Neutrino Mass and Mixing",
+    "Baryogenesis",
+    "Dark Energy and Modified Gravity"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Mozado-Labs/Vortoid-Plenum-Field-Theory",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://zenodo.org/records/24484797",
+      "relation": "isNewVersionOf",
+      "scheme": "url"
+    }
+  ]
+}

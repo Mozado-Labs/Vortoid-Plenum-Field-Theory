@@ -1,0 +1,368 @@
+% =============================================================================
+% Treatise Chapter 11 -- Composite Higgs (MCHM5), 12-Fermion Flavor,
+%   Seesaw/MSW Neutrinos, & Nuclei
+% Standalone 7-beat narrative (40 active DAG nodes; paired with Appendix K)
+% =============================================================================
+\chapter{Composite Higgs (MCHM5), 12-Fermion Flavor, Seesaw/MSW Neutrinos, \& Nuclei}\label{ch:11}
+
+\scalelocator{-30}{-14}{\hyperref[ch:05]{Ch.~5}, \hyperref[ch:09]{Ch.~9}, \hyperref[ch:10]{Ch.~10}}{How does dimensional transmutation fix $\fEWStar = \valFEWStarGeV\,\mathrm{GeV}$, three-generation flavor, MSW neutrino oscillations, and bound nuclei?}
+
+\noindent\textbf{Chapter Scope.} \hyperref[ch:10]{Chapter~10} erected the chiral Standard-Model skeleton: bipartite $\GV$ parity locks $\thetaQCD = 0$, the projective double cover $\OhD$ isolates a single left-chiral generation on a 5D Shamir domain wall, and quartic symmetric mass generation gaps the mirror wall with exact $\CPT$. Yet chiral symmetry alone leaves the electroweak scale $\fEWStar$, the Higgs boson, the 12-fermion mass hierarchy, neutrino oscillations in solar and terrestrial matter, and the entire periodic chart of light and heavy nuclei unexplained. This chapter bridges the gap across \textbf{40 active nodes} (indexed in \hyperref[app:O]{Appendix~O}, with lean analytical proofs and the electroweak import-governance block paired one-to-one in \hyperref[app:K]{Appendix~K}).
+
+\section{Plain-Language Mechanism: Dimensional Transmutation, Alignment, \& Shells}
+
+Why is the electroweak scale roughly seventeen orders of magnitude below the Planck scale? Not by fine-tuning an elementary scalar mass squared, but by the exact logarithmic running of an asymptotically free $\mathrm{SU}(4)_c$ gauge coupling~\cite{agashe2005mchm}. On the 24-cell dual lattice $\twoDfour$, pure-gauge $\mathrm{SU}(4)_c \times \mathrm{SU}(2)_L \times \mathrm{SU}(2)_R$ couplings begin equal at the cellular cutoff $\mu_{\mathrm{UV}} = 1/d_K$. As energy drops, the non-Abelian beta function amplifies tiny logarithmic differences into a PeV-scale composite condensation scale $\fEWStar = \valFEWStarGeV\,\mathrm{GeV}$ and a Pati--Salam unification scale $\MPSStar = \valMPSStarGeV\,\mathrm{GeV}$ via \emph{dimensional transmutation}.
+
+In this framework the Higgs boson is not a fundamental point particle, but a pseudo-Nambu--Goldstone boson (pNGB) living on the custodial coset $\mathrm{SO}(5)/\mathrm{SO}(4)$ of the minimal composite Higgs model $\MCHM$~\cite{agashe2005mchm}. Because the coset enjoys the discrete custodial parity $\PLR$ exchanging $\mathrm{SU}(2)_L \leftrightarrow \mathrm{SU}(2)_R$, the dangerous tree-level shift in $Z \to b_L \bar{b}_L$ cancels identically, while the compositeness ratio $\xiEW = v^2/(\fEWStar)^2 = \valXiEWStar$ stays small enough to satisfy LHC Higgs couplings~\cite{atlas_cms2022higgs} and precision oblique parameters $(\DeltaS, \DeltaT)$~\cite{peskin_takeuchi1992}.
+
+The same $\mathrm{SU}(4)_c$ structure links quarks and leptons through orthogonal Pati--Salam projectors $P_q$ and $P_\ell$, suppressing dangerous flavor-changing neutral currents and electric dipole moments by nine to twelve orders of magnitude relative to anarchic composite-Higgs models. Neutrinos acquire light masses through the seesaw mechanism with trimaximal $\TMone$ mixing~\cite{albright_rodejohann2009}, undergo matter-enhanced Mikheyev--Smirnov--Wolfenstein (MSW) resonance inside the Sun and Earth~\cite{wolfenstein1978msw}, and bind with strong $\mathrm{SU}(3)_c$ residual forces into light $\alpha$-clusters and medium-to-heavy relativistic nuclear shells~\cite{mayer_jensen1949,ring1996rhb}.
+
+\begin{vpftanalogy}[Analogy vs.\ Exact Law --- Composite pNGB Higgs \& Nuclear Shells]
+Think of the pNGB Higgs as the tilt angle of a balanced gyroscope resting inside a shallow, nearly circular bowl: tiny differences in gravitational and frictional torques slowly sculpt the tilt without needing an artificially tuned spring stiffness. Similarly, think of nuclear magic numbers as concentric acoustic resonances stabilized by spin--orbit coupling. \emph{Exact law:} the Higgs potential is fixed by the 3-site bipartite Weinberg sum-rule (WSR) Coleman--Weinberg integral over $\mathrm{SO}(5)/\mathrm{SO}(4)$~\cite{weinberg1967sumrules,ksrf1966}, with custodial $\PLR$ symmetry forbidding tree-level $\delta g_{Lb}$, and nuclear magic shells arise from the large lower-component Dirac $V-S$ spin--orbit field of density-dependent relativistic Hartree--Bogoliubov (DD-RHB) theory~\cite{ring1996rhb}.
+\end{vpftanalogy}
+
+\section{Ab Initio \texorpdfstring{$\alpha_{\mathrm{EM}}$}{alphaEM}, \texorpdfstring{$\twoDfour$}{2D4*} Matching, \& 3-Site \texorpdfstring{$\MCHM$}{MCHM5}}
+
+To predict the low-energy gauge couplings from first principles on $\TVor$ and $\twoDfour$, every bare lattice coupling must be matched accurately to continuum $\overline{\mathrm{MS}}$ without introducing arbitrary supersymmetric thresholds or hidden counterterms.
+
+\begin{vpfttheorem}{Theorem 11.1 --- Ab Initio $\twoDfour$ $\overline{\mathrm{MS}}$ Matching \& Dimensional Transmutation \hfill \badgePureBU}
+\begin{theorem}[Cellular $\alpha_{\mathrm{EM}}$, $L_s=12$ Shamir Matching, \& Triaxial Split Hierarchy]\label{thm:ch11-ab-initio-alpha-em-2d4star-msbar-and-dim-transmutation}
+Across the dimensionless bottom-up ladder \texttt{L5.2.11}--\texttt{L5.2.17}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Single-Taste Matching \& Desert No-Go} (\texttt{L5.2.11}, \texttt{L5.2.12}, \texttt{L5.2.13}): Exact single-taste $\OhD$ BCC chiral projection locks $\sin^2\thetaWeinberg(\mu_{\mathrm{PS}}) = 3/8$ and $|q_p|=|q_e|$, while 4D Euclidean 1-loop lattice-to-$\overline{\mathrm{MS}}$ matching eliminates the naive non-SUSY desert and fixes the native $\TVor$ 4D Watson tadpole and $\OhD$ BCC fermion threshold factors.
+  \item \textbf{Native $\twoDfour$ Pure-Gauge \& $L_s=12$ Shamir Matching} (\texttt{L5.2.14}, \texttt{L5.2.15}): On the 12-link/32-triangle $\twoDfour$ complex, the globally reflection-positive $L_s=12$ Shamir fermion regulator unifies the gauge-matching kernel with exact 16-Weyl $1{:}1{:}1$ trace invariance and Pati--Salam branching $\mathbf{10}_{\mathrm{SO}(10)} = (\mathbf{6},\mathbf{1},\mathbf{1}) \oplus (\mathbf{1},\mathbf{2},\mathbf{2})$. The triaxial $3 = 1_{A_1} \oplus 2_{E_g}$ split yields three composite generations, exposes the uncolored Landau-pole and 60-digit Shamir Yukawa no-gos, and triggers dimensional transmutation.
+  \item \textbf{Quartic Dispersion, Symanzik Rhombus, \& Portal No-Gos} (\texttt{L5.2.16}, \texttt{L5.2.17}): Isotropic $\twoDfour$ quartic dispersion bubbles preserve $\Phi_{S_9}$ pNGB flatness while on-shell non-Abelian Symanzik rhombus matching locks $\mathrm{SU}(4)_c$ dimensional transmutation and rules out elementary scalar-portal shortcuts.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-ab-initio-alpha-em-2d4star-msbar-and-dim-transmutation}{App.~K.1} \hfill
+\ghPy{src/pft5/dag_round62_4d_lattice_msbar_matching_nonsusy_desert_nogo_cellular_flavor_and_sphaleron}\;\ghLean{2857}{\S32}\;\ghLean{4399}{\S50}\;\ghLean{4651}{\S55}
+\end{vpfttheorem}
+
+Moving from the UV threshold into the infrared composite sector requires replacing ad hoc single-site potentials with a non-perturbative 3-site bipartite Weinberg sum-rule construction~\cite{weinberg1967sumrules,ksrf1966} backed by direct $\mathrm{SU}(2)$ and $\mathrm{SU}(4)_c$ Monte Carlo measurements on $\twoDfour$.
+
+\begin{vpfttheorem}{Theorem 11.2 --- 3-Site $\MCHM$ WSR, KSRF, \& Midpoint Riccati Reconciliation \hfill \badgePureBU}
+\begin{theorem}[Dynamical EWSB, Oblique $S$, Pendleton--Ross Splitting, \& Color-Singlet $m_u$]\label{thm:ch11-3site-mchm5-wsr-ewsb-ksrf-and-riccati-midpoint}
+Across dimensionless bottom-up proofs and quarantined dimensional confrontation (\texttt{L5.2.18}--\texttt{L5.2.22}, \texttt{L5.2.25}, \texttt{L5.2.25a\_NOGO}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{2-Loop $\twoDfour$ MC \& IR-Free Riccati Boundary} (\texttt{L5.2.18}--\texttt{L5.2.20}): Compact $\mathrm{SU}(2)$ Monte Carlo rules out the optical-Landau and twin-$\Phi_{S_9}$ shortcuts, establishes the $\mathfrak{su}(4)_c$ two-Cartan-root $1/4$ quartic boundary, and realizes the 3-site bipartite $\mathrm{SO}(5)$ collective top-partner spectrum.
+  \item \textbf{Cabibbo--Marinari $\mathrm{SU}(4)_c$ MC \& 3-Site WSR EWSB} (\texttt{L5.2.21}, \texttt{L5.2.22}): Direct $\mathrm{SU}(4)_c$ $\twoDfour$ Monte Carlo verifies $O_h$ $\Delta r$ alignment and Fierz-portal RG flow; Weinberg sum rules~\cite{weinberg1967sumrules} and KSRF~\cite{ksrf1966} yield dynamical EWSB, tree-level oblique $\DeltaS_{\mathrm{tree}} = 28\pi \xiEW / g_\rho^2$, two-stage Fierz running, and Pendleton--Ross~\cite{pendleton_ross1981} $\mathrm{SO}(5)$ top-partner splitting.
+  \item \textbf{True Midpoint Riccati \& Color-Singlet Up-Quark Closure} (\texttt{L5.2.25}, \texttt{L5.2.25a\_NOGO}): Fourth-order RK4 integration ($p = \valRiccatiRKFourP{}$) corrects the fourth-power $\fEWStar$ Riccati band amplification of $\valRiccatiBandRatio{}\times$ (\texttt{L5.2.25a\_NOGO}). Normalizing the up-quark mass onto the color-singlet trace reduces the 2-loop QCD mass from the unnormalized overshoot $m_u(2\,\mathrm{GeV}) = \valUpQuarkUnnormMeV{}\,\mathrm{MeV}$ ($m_u/m_t$ overshoot $\valUpQuarkUnnormRatio{}\times$ vs.\ PDG) to $\valUpQuarkSingletMeV{}\,\mathrm{MeV}$ ($\valUpQuarkSingletErrPct{}\%$ vs.\ PDG~\cite{pdg2024}; Antusch RG order $p = \valUpQuarkAntuschP{}$).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-3site-mchm5-wsr-ewsb-ksrf-and-riccati-midpoint}{App.~K.2} \hfill
+\ghPy{src/pft5/dag_round100_ew_riccati_sensitivity_and_up_quark_color_singlet_closure}\;\ghLean{4772}{\S57}\;\ghLean{5102}{\S62}\;\ghLean{6551}{\S82}
+\end{vpfttheorem}
+
+\section{Quenched 4D \texorpdfstring{$\mathrm{SU}(4)_c$}{SU(4)c} Lattice Spectroscopy on \texorpdfstring{$\twoDfour$}{2D4*}}
+
+To confirm non-perturbatively that the composite $\mathrm{SU}(4)_c$ confining sector on $\twoDfour$ really produces the expected meson hierarchy, string tension, topological susceptibility, and bound-state dark-matter candidates, we execute a multi-volume quenched 4D lattice campaign up to $16^4$ on GPU hardware.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch11_fig01_riccati_rg_f07_su4_wilson_flow_and_mesons.pdf}
+  \caption{\textbf{Quenched 4D $\mathrm{SU}(4)_c$ Gauge Theory on $\twoDfour$ ($16^4$ GPU Campaign).} \emph{(a)}~Weak-coupling Bloch coefficients $c_1^{\mathrm{tri}}(L)$ and $c_1^\rho(L)$ converge at fourth order ($p_{\mathrm{Bloch}} = \valFSevenPBloch{}$), with finite-volume $\sigmaSUfour$ drift $\valFSevenSigFVDrift{}$ between $12^4$ and $16^4$. \emph{(b)}~Monotonic RK3 Wilson-flow descent ($p_{\mathrm{WF}} = \valFSevenPWf{}$), yielding quenched $\kappaChi(16^4) = \valFSevenKappaChi{}$ and pure-gauge Witten--Veneziano scale $\valFSevenLambdaDEMeV{}\,\mathrm{meV}$. \emph{(c)}~Quenched pseudoscalar, vector, and axial-vector meson masses versus $a m_{\mathrm{PCAC}}$ on $16^4$ with chiral-limit intercepts (open symbols), giving directly extrapolated ratio $m_A/m_V|_0 = \valFSevenRAOverV{}$ (separate-intercept ratio $\valFSevenRAOverVSep{}$), $\sqrt{\sigmaSUfour}/f_{\mathrm{PS}} = \valFSevenSqrtSigOverF{}$, and stable two-vector ($2V_{\mathrm{KSRF}}$) Coleman $Q$-hopfion dark-matter band $\Omega_c h^2 \in [\valFSevenOmegaCLo{}, \valFSevenOmegaCHi{}]$.}
+  \label{fig:ch11-f07-su4}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 11.3 --- Quenched 4D $\mathrm{SU}(4)_c$ Wilson Flow, $\chi_{\mathrm{top}}$, \& Meson Spectroscopy \hfill \badgePureBU}
+\begin{theorem}[Multi-Volume $\twoDfour$ $\mathrm{SU}(4)_c$ Confinement \& $2V$ $Q$-Hopfion Stability]\label{thm:ch11-f07-quenched-4d-su4-wilson-flow-chitop-and-mesons}
+Across dimensionless bottom-up lattice proofs and quarantined dimensional scaling for quenched 4D $\mathrm{SU}(4)_c$ on $L^4$ $\twoDfour$ lattices up to $L=16$ (\texttt{L5.2.27}, \texttt{L5.2.27a\_NOGO}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Weak-Coupling Bloch \& RK3 Wilson Flow}: The Bloch coefficients converge at $p = \valFSevenPBloch{}$. RK3 Wilson flow obeys strict monotonic action descent ($p_{\mathrm{WF}} = \valFSevenPWf{}$), smooth $Q=1$ clover charge matches the Bogomol'nyi benchmark to $\valFSevenQTopErr{}$ on $16^4$, and the finite-volume string-tension drift between $12^4$ and $16^4$ is $\valFSevenSigFVDrift{}$.
+  \item \textbf{Topological Susceptibility \& Spectroscopy}: Chiral-limit $16^4$ Wilson--Dirac spectroscopy yields $m_A/m_V|_0 = \valFSevenRAOverV{}$, $\sqrt{\sigmaSUfour}/f_{\mathrm{PS}} = \valFSevenSqrtSigOverF{}$, quenched $\kappaChi(16^4) = \valFSevenKappaChi{}$, and pure-gauge Witten--Veneziano dark-energy scale $\valFSevenLambdaDEMeV{}\,\mathrm{meV}$.
+  \item \textbf{Topological Freezing \& Single-Species No-Go} (\texttt{L5.2.27a\_NOGO}): At $\beta=16$, uncooled dislocations bias $\chi_{\mathrm{top}}$ while topological charge freezes to $\chi_{\mathrm{top}} = \valFSevenFrozenChiTop{}$ (\textsc{NG-IV.167a}). Single-species vector/axial $Q$-hopfions fail Coleman stability (minimum ratio $\valFSevenSingleVCol{} > 1$), whereas KSRF-bound two-vector ($2V_{\mathrm{KSRF}}$) hopfions stabilize ($\valFSevenTwoVCol{} < 1$, \textsc{NG-IV.167b}) inside $\Omega_c h^2 \in [\valFSevenOmegaCLo{}, \valFSevenOmegaCHi{}]$.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-f07-quenched-4d-su4-wilson-flow-chitop-and-mesons}{App.~K.3} \hfill
+\ghLean{8538}{\S97}
+\end{vpfttheorem}
+
+\section{Custodial \texorpdfstring{$\PLR$}{PLR} \texorpdfstring{$\MCHM$}{MCHM5}, FCNC/EDM Suppression, \& Electroweak Precision}
+
+Composite Higgs models live or die on precision flavor and electroweak observables. Without custodial protection, $Z\to b_L\bar{b}_L$ and $\DeltaT$ are immediately ruled out; without flavor alignment, kaon mixing and the electron electric dipole moment blow up by many orders of magnitude~\cite{roussy2023jila,afanaciev2024meg2}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch11_fig02_u01_u10_mchm5_fcnc_edm_ewpo_and_lowq2.pdf}
+  \caption{\textbf{Composite $\MCHM$ FCNC, EDM, Global EWPO, \& Low-$Q^2$ Confrontation.} \emph{(a)}~Ratio of predicted observables to experimental bounds for aligned VPFT $\MCHM$ (teal) versus anarchic partial compositeness (\textsc{NG-IV.173a}, crimson): pure-BU bottom-up numerical operator alignment suppresses $\operatorname{Im} C_4^{sd}$ by $\valUOneKaonSuppress{}\times$ and $|d_e|$ by $\valUOneEDMSuppress{}\times$ (SI-anchored empirical ratios $\valUOneKaonPFMult{}\times$ and $\valUOneEDMPFMult{}\times$). \emph{(b)}~Seven-channel Higgs coupling modifiers ($\kappaV = \valUTenKappaV{}$, $\kappaF = \valUTenKappaF{}$, $\chi^2_{H,7} = \valUTenChiSqHiggs{}$) alongside oblique $(\DeltaS,\DeltaT)$ fit $\chi^2_{S,T} = \valUTenChiSqST{}$ versus uncustodial failure $\valUTenChiSqNonCust{}$. \emph{(c)}~Standardized pulls across $M_W$, $\Gamma_Z$, $B_s\to\mu\mu$, APV Cs, $Q_{\mathrm{weak}}^p$, E158, and COHERENT CE$\nu$NS: every observable lies inside $2$ standard deviations.}
+  \label{fig:ch11-u01-u10}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 11.4 --- Custodial $\PLR$ $\MCHM$, FCNC/EDM Clearance, \& Low-$Q^2$ Mixing \hfill \badgePureBU}
+\begin{theorem}[$\PLR$ Protection, Barr--Zee EDMs, Global EWPO, \& Running $\sin^2\thetaWeinberg(Q)$]\label{thm:ch11-u01-u10-custodial-plr-mchm5-fcnc-edm-ewpo-and-lowq2}
+Across dimensionless bottom-up proofs and quarantined dimensional confrontation (\texttt{L5.2.28}, \texttt{L5.2.28a\_NOGO}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Partner Spectrum \& Flavor/EDM Suppression}: With $\fEWStar = \valFEWStarGeV\,\mathrm{GeV}$ and $\xiEW = \valXiEWStar$, the lightest vector-like top and vector partners sit at $\MTone = \valUOneMToneGeV\,\mathrm{GeV}$ and $M_{\rho^-} = \valUOneMRhoGeV\,\mathrm{GeV}$. Aligned partial compositeness achieves dimensionless pure-BU (bottom-up numerical) suppressions of $\valUOneKaonSuppress{}\times$ (kaon LR) and $\valUOneEDMSuppress{}\times$ (dipole EDM). In SI-anchored units, $\operatorname{Im} C_4^{sd} = \valUOneImCFourVPFT{}$ ($\valUOneKaonPFMult{}\times$ below anarchic) and $|d_e| = \valUOneDEVPFT{}\,e\,\mathrm{cm} \ll$ JILA~\cite{roussy2023jila} ($\valUOneEDMPFMult{}\times$ below anarchic), with $\mathrm{BR}(\mu\to e\gamma) \lesssim \valUOneBRMuEGam{}$ (numerical floor; vs.\ MEG~II~\cite{afanaciev2024meg2}) and $\mathrm{BR}(K_L\to\mu e) = \valUOneBRKL{}$.
+  \item \textbf{Custodial EWPO, Higgs Fit, \& Low-$Q^2$ Weak Charges}: $\PLR$ symmetry cancels tree-level $\delta g_{Lb}$, yielding oblique parameters $\DeltaS = \valUTenDeltaS{}$, $\DeltaT = \valUTenDeltaT{}$ ($\chi^2_{S,T} = \valUTenChiSqST{}$~\cite{peskin_takeuchi1992}), $M_W = \valUTenMWGeV\,\mathrm{GeV}$, $\Gamma_Z = \valUTenGammaZGeV\,\mathrm{GeV}$, Higgs modifiers $\kappaV = \valUTenKappaV{}$ and $\kappaF = \valUTenKappaF{}$ ($\chi^2_{H,7} = \valUTenChiSqHiggs{}$~\cite{atlas_cms2022higgs}), APV Cs $Q_W = \valUTenQWCs{}$, and proton weak charge $Q_W^p = \valUTenQWP{}$~\cite{androic2018qweak}.
+  \item \textbf{Anarchic \& Uncustodial No-Gos} (\texttt{L5.2.28a\_NOGO}): Anarchic partial compositeness breaches kaon and EDM bounds ($\operatorname{Im} C_4^{sd} = \valUOneImCFourAnarch{}$, $|d_e| = \valUOneDEAnarch{}\,e\,\mathrm{cm}$, \textsc{NG-IV.173a}). Uncustodial and fourplet embeddings fail oblique fits ($\chi^2_{S,T} = \valUTenChiSqNonCust{}$ and $\valUTenChiSqFourplet{}$), while uncustodial $\mathrm{MCHM}_4$ fails $Z\to b\bar{b}$ at $\valUTenZMCHMFour{}$ standard deviations (\textsc{NG-IV.173b}).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-u01-u10-custodial-plr-mchm5-fcnc-edm-ewpo-and-lowq2}{App.~K.4} \hfill
+\ghPy{src/pft5/dag_round121_u01_u10_mchm5_fcnc_edm_ewpo_and_low_q2_weak_closure}\;\ghLean{9856}{\S103}
+\end{vpfttheorem}
+
+\section{Electroweak Crossover, \texorpdfstring{$O(3)$}{O(3)} Bounce, \& LISA/DECIGO Gravitational Waves}
+
+At finite temperature, the same $\MCHM$ potential determines whether the electroweak transition is a smooth crossover---preserving previously generated baryon asymmetry---or a strong first-order phase transition generating stochastic gravitational waves~\cite{arnold_espinosa1993,caprini2020lisa}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch11_fig03_u05_daisy_ew_crossover_o3_bounce_and_lisa_gw.pdf}
+  \caption{\textbf{Daisy-Resummed $\MCHM$ Electroweak Crossover, $O(3)$ Bounce, \& Confining GW Spectra.} \emph{(a)}~Daisy resummation yields a smooth crossover $v_c/T_c = \valUFiveVcTcDaisy{}$ at $T_c = \valUFiveTcGeV\,\mathrm{GeV}$ (sphaleron freeze-out $T_{\mathrm{sph}} = \valUFiveTSphGeV\,\mathrm{GeV}$), versus inflated non-Daisy $\valUFiveVcTcNoDaisy{}$ (\textsc{NG-IV.174b}) and the excluded first-order EWBG threshold $v_c/T_c \ge 1$ ($\chi^2 = \valUFiveChiSqFO{}$, \textsc{NG-IV.174a}). \emph{(b)}~Frobenius+RK4 3D $O(3)$ bounce action $\hat{S}_3$ versus barrier parameter $k_{\mathrm{bar}}$ compared against the overcooled trapped-vacuum floor $\min(S_3/T) = \valUFiveTrapMinSThree{} > 155$ (exceeding both the standard $140$ and strict $155$ nucleation criteria). \emph{(c)}~Acoustic gravitational-wave templates~\cite{caprini2020lisa} over schematic LISA and DECIGO reference noise envelopes anchored at the exact peak frequencies and amplitudes of confining $\mathrm{SU}(4)_c$ branches A1 ($f_{\mathrm{pk}} = \valUFiveFPkAOneMHz{}\,\mathrm{mHz}$, DECIGO SNR $\valUFiveSNRDecAOne{}$), A2 ($f_{\mathrm{pk}} = \valUFiveFPkATwoMHz{}\,\mathrm{mHz}$, LISA SNR $\valUFiveSNRLisaATwo{}$), and A2-supercooled (LISA SNR $\valUFiveSNRLisaSuper{}$).}
+  \label{fig:ch11-u05-ewpt}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 11.5 --- Daisy-Resummed Crossover, Sphaleron Preservation, \& TeV Confining GWs \hfill \badgePureBU}
+\begin{theorem}[Smooth $\MCHM$ Crossover, $O(3)$ Bounce BVP, \& LISA/DECIGO Sensitivity]\label{thm:ch11-u05-daisy-ew-crossover-sphaleron-o3-bounce-and-lisa-gw}
+Across dimensionless bottom-up proofs and quarantined dimensional confrontation (\texttt{L5.2.29}, \texttt{L5.2.29a\_NOGO}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Daisy-Resummed Crossover \& Co-Genesis Preservation}: Thermal Daisy resummation~\cite{arnold_espinosa1993} produces a smooth electroweak crossover at $T_c = \valUFiveTcGeV\,\mathrm{GeV}$ with $v_c/T_c = \valUFiveVcTcDaisy{} \ll 1$ and sphaleron freeze-out at $T_{\mathrm{sph}} = \valUFiveTSphGeV\,\mathrm{GeV}$, preserving high-scale co-genesis while washing out any putative electroweak-scale baryogenesis.
+  \item \textbf{3D $O(3)$ Bounce \& Confining $\mathrm{SU}(4)_c$ GW Spectrum}: The TeV composite confinement transition solves the Frobenius+RK4 $O(3)$ bounce boundary-value problem cleanly, predicting acoustic stochastic gravitational-wave backgrounds~\cite{caprini2020lisa} peaking at $\valUFiveFPkAOneMHz{}\,\mathrm{mHz}$ (branch A1: DECIGO SNR $\valUFiveSNRDecAOne{}$) and $\valUFiveFPkATwoMHz{}\,\mathrm{mHz}$ (branch A2: LISA SNR $\valUFiveSNRLisaATwo{}$, DECIGO SNR $\valUFiveSNRDecATwo{}$; supercooled branch A2: LISA SNR $\valUFiveSNRLisaSuper{}$).
+  \item \textbf{Crossover, Cubic, \& Trapping No-Gos} (\texttt{L5.2.29a\_NOGO}): Forcing a strong first-order EWBG transition in minimal $\MCHM$ fails Higgs precision data at $\chi^2 = \valUFiveChiSqFO{}$ (\textsc{NG-IV.174a}). Omitting Daisy resummation inflates the cubic jump to $\valUFiveVcTcNoDaisy{}$, while overcooled confining models trap in the false vacuum with $\min(S_3/T) = \valUFiveTrapMinSThree{} > 155$ (\textsc{NG-IV.174b}).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-u05-daisy-ew-crossover-sphaleron-o3-bounce-and-lisa-gw}{App.~K.5} \hfill
+\ghPy{src/pft5/dag_round122_u05_mchm5_ewpt_sphaleron_and_lisa_gw_closure}\;\ghLean{10037}{\S104}
+\end{vpfttheorem}
+
+\section{Unified \texorpdfstring{$P_q/P_\ell$}{Pq/Pl} Flavor, Georgi--Jarlskog, \& \texorpdfstring{$\TMone$}{TM1} Seesaw}
+
+How do charged leptons, down quarks, up quarks, and neutrinos share a single Pati--Salam origin without separate ad hoc Yukawa textures? By coupling the $O_h$ triaxial geometry to orthogonal quark--lepton projectors $P_q, P_\ell$, the $T_{15}$ Georgi--Jarlskog factor~\cite{georgi_jarlskog1979}, and the composite Pati--Salam Majorana seesaw~\cite{albright_rodejohann2009}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch11_fig04_pq_pl_flavor_ckm_up_quark_and_tm1_neutrinos.pdf}
+  \caption{\textbf{Color-Singlet Up-Quark Mass, $P_q/P_\ell$ Projector Identities, \& $\TMone$ Mixing.} \emph{(a)}~2-loop QCD up-quark mass $m_u(2\,\mathrm{GeV})$: color-singlet normalization (\texttt{L5.2.25}) gives $\valUpQuarkSingletMeV{}\,\mathrm{MeV}$ ($\valUpQuarkSingletErrPct{}\%$ vs.\ PDG band~\cite{pdg2024}), resolving the unnormalized overshoot $\valUpQuarkUnnormMeV{}\,\mathrm{MeV}$ (\texttt{L5.2.25a\_NOGO}). \emph{(b)}~Exact Pati--Salam projector ratios $\cos^2\theta_R = 3/5$, $\sin^2\thetaWeinberg^{\mathrm{PS}} = 3/8$, and $y_b/y_\tau|_{\mathrm{PS}} = 3/5$ with $\mathrm{U}(3)_{Q,L,N}$ basis covariance residual $\valFlavorCovErr{}$. \emph{(c)}~Parameter-frozen $\TMone$ lepton mixing angles $(\sin^2\theta_{12}, \sin^2\theta_{13}, \sin^2\theta_{23}) = (\valUThirteenSTwelveSq{}, \valUThirteenSThirteenSq{}, \valUThirteenSTwoThreeSq{})$ normalized to NuFIT~6.0~\cite{esteban2024nufit6} central values with $3$-s.d.\ error bars.}
+  \label{fig:ch11-flavor-tm1}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 11.6 --- Unified $P_q/P_\ell$ Flavor, Georgi--Jarlskog $T_{15}$, \& $\TMone$ Seesaw \hfill \badgePureBU}
+\begin{theorem}[Bevel Octant/CP Sum Rule, $y_b/y_\tau = 3/5$, \& Sequential Seesaw RG]\label{thm:ch11-unified-pq-pl-flavor-georgi-jarlskog-and-tm1-seesaw}
+Across \texttt{L7.3.10}, \texttt{L7.3.11}, \texttt{L5.2.23}, and \texttt{L5.2.24}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{$\TMone$ Sum Rule \& Composite Decoupling} (\texttt{L7.3.10}, \texttt{L7.3.11}): The trimaximal $\TMone$ ansatz~\cite{albright_rodejohann2009} fixes $\sin^2\theta_{12} = \valUThirteenSTwelveSq{}$, $\sin^2\theta_{13} = \valUThirteenSThirteenSq{}$, and upper-octant $\sin^2\theta_{23} = \valUThirteenSTwoThreeSq{}$ with $\deltaCP$ locked by the triple-bevel Jarlskog sign ($J_{\mathrm{CKM}} = \valRfiftySevenJCKM{}$). Heavy $\MCHM$ partners decouple cleanly from $(g-2)_\mu$, while WZW--KSRF Dirac--RMF satisfies the Hugenholtz--van Hove saturation relation and $O_h$-triaxial Hurwitz--Koide seesaw hierarchy.
+  \item \textbf{Majorana Seesaw \& $T_{15}$ Georgi--Jarlskog RG} (\texttt{L5.2.23}): In the composite Pati--Salam seesaw, the strong coupling $g_{\rho,4}$ cancels identically between Dirac and Majorana bilinears; the $(\Delta_R^\dagger \Delta_R)_{15}$ $T_{15}$ spurion reproduces the Georgi--Jarlskog factor~\cite{georgi_jarlskog1979} across three-generation matrix RG evolution.
+  \item \textbf{Unified $P_q/P_\ell$ Alignment \& Bottom--Tau Ratio} (\texttt{L5.2.24}): Orthogonal Pati--Salam projectors enforce exact $\mathrm{U}(3)_{Q,L,N}$ basis covariance (residual $\valFlavorCovErr{}$), lock $\cos^2\theta_R = 3/5$, $\sin^2\thetaWeinberg^{\mathrm{PS}} = 3/8$, and $y_b/y_\tau|_{\mathrm{PS}} = 3/5$, and evolve the 5-segment sequential Antusch seesaw RG consistently to low energy.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-unified-pq-pl-flavor-georgi-jarlskog-and-tm1-seesaw}{App.~K.6} \hfill
+\ghPy{src/pft5/dag_round93_unified_ps_quark_lepton_basis_alignment_bottom_tau_and_sequential_seesaw_rg}\;\ghLean{5388}{\S66}\;\ghLean{5800}{\S72}\;\ghLean{6008}{\S75}
+\end{vpfttheorem}
+
+\section{MSW Solar/Terrestrial Resonance, PREM, DUNE, \& Composite NSI}
+
+With $\TMone$ mixing angles and normal ordering fixed from above, matter-enhanced neutrino propagation~\cite{wolfenstein1978msw} inside the Sun and the Preliminary Reference Earth Model (PREM)~\cite{dziewonski1981prem} yields parameter-free predictions for SNO~\cite{aharmim2013sno}, Super-Kamiokande-IV~\cite{abe2024sk4}, KamLAND~\cite{gando2013kamland}, JUNO~\cite{abusleme2022juno}, DUNE~\cite{abi2020dune}, and COHERENT~\cite{akimov2022coherent}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch11_fig05_u13_solar_msw_prem_day_night_dune_and_nsi.pdf}
+  \caption{\textbf{Matter-Enhanced MSW Oscillations, PREM Day--Night Effect, DUNE $A_{CP}$, \& NSI Bounds.} \emph{(a)}~Fourth-order commutator-free Magnus (CF4) solar survival probability $P_{ee}$ versus MSW parameter $\beta_{\mathrm{MSW}}$ matches adiabatic MSW while decisively excluding the vacuum-only flat foil (\textsc{NG-IV.181a}) at $\valUThirteenVacSNOSig{}$ (SNO) and $\valUThirteenVacSKSig{}$ (SK-IV) standard deviations. \emph{(b)}~DUNE appearance CP asymmetry $A_{CP}$ separates normal ordering ($\valUThirteenACPNO{}$, pure-BU) from the inverted-ordering sign flip ($\valUThirteenACPIO{}$, \textsc{NG-IV.181a}); SK-IV day--night regeneration gives $A_{\mathrm{DN}} = \valUThirteenADNSKPct{}\%$. \emph{(c)}~Composite and Pati--Salam non-standard interaction (NSI) couplings sit many orders below the excluded TeV leptoquark foil ($\valUThirteenEpsTeVFoil{}$, \textsc{NG-IV.181b}).}
+  \label{fig:ch11-u13-msw}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 11.7 --- MSW Solar/PREM Evolution, DUNE $A_{CP}$, \& NSI Bounds \hfill \badgePureBU}
+\begin{theorem}[CF4 Magnus PREM Propagation, Normal-Ordering Sign, \& Leptoquark Suppression]\label{thm:ch11-u13-msw-solar-prem-day-night-dune-and-composite-nsi}
+Across dimensionless bottom-up proofs and quarantined empirical comparison (\texttt{L5.2.30}, \texttt{L5.2.30a\_NOGO}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Solar MSW \& Terrestrial Day--Night Regeneration}: Shell-aligned CF4 Magnus propagation of the $\TMone$ Hamiltonian predicts $^8\mathrm{B}$ solar survival $P_{ee} = \valUThirteenPeeEightB{}$ (pulls: SNO $\valUThirteenSNOPull{}$~\cite{aharmim2013sno}, SK-IV $\valUThirteenSKFourPull{}$~\cite{abe2024sk4}), KamLAND reactor pull $\valUThirteenKamPull{}$~\cite{gando2013kamland}, and SK-IV PREM~\cite{dziewonski1981prem} day--night asymmetry $A_{\mathrm{DN}} = \valUThirteenADNSKPct{}\%$.
+  \item \textbf{DUNE Appearance \& Suppressed NSI}: Pure-BU long-baseline evolution yields normal-ordering $A_{CP}^{\mathrm{NO}} = \valUThirteenACPNO{}$~\cite{abi2020dune} (with JUNO mass-ordering gap~\cite{abusleme2022juno}). Pati--Salam leptoquark NSI is suppressed to $\varepsilon^{\mathrm{PS}}_{\mathrm{LQ}} = \valUThirteenEpsPSLQ{}$ and universal quark vector NSI matches COHERENT~\cite{akimov2022coherent} at pull $\valUThirteenCohPull{}$.
+  \item \textbf{Vacuum, IO-Flip, \& TeV-LQ No-Gos} (\texttt{L5.2.30a\_NOGO}): Vacuum-only flat solar survival fails SNO and SK-IV at $\valUThirteenVacSNOSig{}$ and $\valUThirteenVacSKSig{}$ standard deviations, and inverted ordering flips DUNE's asymmetry to $A_{CP}^{\mathrm{IO}} = \valUThirteenACPIO{}$ (\textsc{NG-IV.181a}). Unsuppressed TeV leptoquarks yield $\varepsilon_{\mathrm{LQ}}^{\mathrm{TeV}} = \valUThirteenEpsTeVFoil{}$, breaching LMA-Dark/CE$\nu$NS bounds (\textsc{NG-IV.181b}).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-u13-msw-solar-prem-day-night-dune-and-composite-nsi}{App.~K.7} \hfill
+\ghPy{src/pft5/dag_round129_u13_matter_enhanced_msw_neutrino_resonance_and_nsi_bounds_closure}\;\ghLean{11600}{\S111}
+\end{vpfttheorem}
+
+\section{Light \texorpdfstring{$\alpha$}{alpha}-Clusters, \texorpdfstring{$A=7$}{A=7} Nonlocal RGM/3NF, \& Heavy DD-RHB Nuclei}
+
+Descending from the electroweak scale into nuclear physics closes the baryon chart from $^4\mathrm{He}$ and $^7\mathrm{Be}/{}^7\mathrm{Li}$ cluster synthesis~\cite{saito1969ocm,fujita_miyazawa1957,adelberger2011sf2} all the way to $^{208}\mathrm{Pb}$ magic shells, neutron skins~\cite{adhikari2021prex2}, $^{78}\mathrm{Ni}$ doubly-magic stability~\cite{taniuchi2019ni78}, and $r$-process Gamow--Teller waiting points~\cite{ikeda1963}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch11_fig06_3d_a7_f09_nonlocal_rgm_3nf_s34_and_bbn.pdf}
+  \caption{\textbf{3D $A=7$ Cluster Geometry, Nonlocal Slater--RGM/3NF, $\Sthreefour(E)$, \& IRK4 BBN.} \emph{(a)}~Three-dimensional rendering of the $\alpha$ tetrahedron (navy) and ${}^3\mathrm{He}/{}^3\mathrm{H}$ triangle (amber) linked by the Fujita--Miyazawa $2\pi$ three-nucleon force (3NF) exchange triangle (teal dashed) antisymmetrized over all $\valFNineSSevenPerms{}$ permutations of $S_7$. \emph{(b)}~$^7\mathrm{Be}$ and $^7\mathrm{Li}$ spin--orbit splittings ($\Delta_{\mathrm{SO}} = \valFNineDsoBeHV{}\,\mathrm{MeV}$ Half-VMD, $\valFNineDsoBeTC{}\,\mathrm{MeV}$ Top-Core) versus the compressed 2N-only foil ($\valFNineDsoBeTwoN{}\,\mathrm{MeV}$, \textsc{NG-IV.169b}). \emph{(c)}~Astrophysical $\Sthreefour(E)$ across $0$--$500\,\mathrm{keV}$ overlapping the solar-fusion band~\cite{adelberger2011sf2} ($\Sthreefour(0)$ midpoint $\valFNineSThreeFourMid{}\,\mathrm{keV\,b}$), avoiding the local-$2s$ intruder peak ratio $\valFNineNGPeakRatio{}\times$ (\textsc{NG-IV.169a}), with fourth-order IRK4 BBN yields ($p = \valFNinePIRKFour{}$).}
+  \label{fig:ch11-f09-a7}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 11.8 --- Light Clusters, Saito-OCM, \& $A=7$ Nonlocal Slater--RGM/3NF BBN \hfill \badgePureBU}
+\begin{theorem}[Pauli-Projected $\alpha$-Clusters, 6D Fujita--Miyazawa 3NF, $\Sthreefour(0)$, \& IRK4 BBN]\label{thm:ch11-light-nuclei-clusters-saito-ocm-and-f09-a7-rgm-bbn}
+Across dimensionless bottom-up proofs and quarantined dimensional confrontation (\texttt{L3.2.4}, \texttt{L3.2.5}, \texttt{L7.3.13}, \texttt{L7.3.16}/\texttt{16a}, \texttt{L7.3.17}/\texttt{17a}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Light Magic Shells \& $\alpha$-Clusters} (\texttt{L3.2.4}, \texttt{L3.2.5}, \texttt{L7.3.13}): Framed-rotor helicity and Coulomb splitting establish light nuclear magic numbers and $^7\mathrm{Li}/{}^8\mathrm{Be}/{}^{12}\mathrm{C}$ Hoyle-state cluster rotors, while NLO OPE+$\rho$ quartet tensor folding supplies the radial $E1$ doorway into $^7\mathrm{Be}$/$^7\mathrm{Li}$ synthesis.
+  \item \textbf{Nonlocal Saito--OCM \& 5,040-Perm Slater--RGM/3NF} (\texttt{L7.3.16}, \texttt{L7.3.17}): Exact Saito orthogonality-condition Pauli projection~\cite{saito1969ocm} over all $\valFNineSSevenPerms{}$ permutations of $S_7$ matches the GCM and RGM norm operator identically (exchange energy difference $4.97\times 10^{-4}\,\mathrm{MeV}$), while 6D quadrature of the Fujita--Miyazawa $2\pi$ 3NF~\cite{fujita_miyazawa1957} (drift $\valFNineSixDDrift{}$) restores the $^7\mathrm{Be}$ spin--orbit splitting ($\valFNineDsoBeHV{}$--$\valFNineDsoBeTC{}\,\mathrm{MeV}$). Hankel-matched continuum $E1$ capture spans $\Sthreefour(0) \in [\valFNineSThreeFourHV{}, \valFNineSThreeFourTC{}]\,\mathrm{keV\,b}$ (overlapping the solar-fusion band; midpoint $\valFNineSThreeFourMid{}\,\mathrm{keV\,b}$~\cite{adelberger2011sf2}), driving IRK4 BBN ($p = \valFNinePIRKFour{}$) to $Y_p = \valFNineBBNYp{}$, $\mathrm{D/H} = \valFNineBBNDH{}$, and ${}^7\mathrm{Li/H} = \valFNineBBNLiSeven{}$.
+  \item \textbf{Local-$2s$ Intruder \& 2N-Only No-Gos} (\texttt{L7.3.16a\_NOGO}, \texttt{L7.3.17a\_NOGO}): Parity-blind local knock-on potentials generate a spurious $2s$ intruder resonance with peak ratio $\valFNineNGPeakRatio{}\times$ (\textsc{NG-IV.169a}). Omitting the 3NF compresses the $^7\mathrm{Be}$ spin--orbit split to $\valFNineDsoBeTwoN{}\,\mathrm{MeV}$ (\textsc{NG-IV.169b}), while unscreened Yukawa exchange collapses the Fock bound state.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-light-nuclei-clusters-saito-ocm-and-f09-a7-rgm-bbn}{App.~K.8} \hfill
+\ghLean{5933}{\S74}\;\ghLean{6662}{\S84}\;\ghLean{8981}{\S99}
+\end{vpfttheorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch11_fig07_3d_u11_dd_rhb_magic_shells_drip_line_and_qrpa.pdf}
+  \caption{\textbf{3D $^{208}\mathrm{Pb}$ Neutron Skin, Doubly-Magic DD-RHB, \& $1^+$ pn-QRPA Waiting Points.} \emph{(a)}~Cutaway three-dimensional rendering (not to scale) of $^{208}\mathrm{Pb}$ illustrating the inner proton core (navy), outer neutron skin $\rskin = \valUElevenPbSkin{}\,\mathrm{fm}$ (amber shell; PREX-II pull $\valUElevenPrexSig{}$~\cite{adhikari2021prex2}), and the Dirac $V-S$ spin--orbit surface ring (teal dashed). \emph{(b)}~Relative errors in charge radius $R_{\mathrm{ch}}$ (max $\valUElevenMaxRchErrPct{}\%$) and binding energy $E/A$ (max $\valUElevenMaxEAErrPct{}\%$) across seven doubly-magic nuclei including $^{78}\mathrm{Ni}$~\cite{taniuchi2019ni78}, with minimum shell gap $\valUElevenMinGapMeV{}\,\mathrm{MeV}$ and Ca neutron drip line ($^{60}\mathrm{Ca}$ $S_{2n} = \valUElevenCaSixtySTwoN{}\,\mathrm{MeV}$, $^{62}\mathrm{Ca}$ $S_{2n} = \valUElevenCaSixtyTwoSTwoN{}\,\mathrm{MeV}$). \emph{(c)}~Symplectic $1^+$ pn-QRPA $r$-process half-lives ($^{78}\mathrm{Ni}$ $\valUElevenNiTHalfCorr{}\,\mathrm{ms}$, $^{130}\mathrm{Cd}$ $\valUElevenCdTHalfCorr{}\,\mathrm{ms}$) and $^{208}\mathrm{Pb}$ GTGR centroid ($\valUElevenPbGTGRCorr{}\,\mathrm{MeV}$~\cite{ikeda1963}) versus uncorrelated foils (\textsc{NG-IV.180b}).}
+  \label{fig:ch11-u11-rhb}
+\end{figure}
+
+\begin{vpfttheorem}{Theorem 11.9 --- Spherical DD-RHB Magic Shells, Drip Line, \& $1^+$ pn-QRPA $r$-Process \hfill \badgePureBU}
+\begin{theorem}[Relativistic Magic Shells, Bogoliubov Pairing, \& Ikeda-Preserving QRPA]\label{thm:ch11-u11-spherical-dd-rhb-magic-shells-pairing-and-pn-qrpa}
+Across dimensionless bottom-up proofs and quarantined dimensional confrontation for medium and heavy nuclei ($12 < A \le 250$; \texttt{L7.3.21}, \texttt{L7.3.21a\_NOGO}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Magic Shells \& Neutron Skins}: Spherical DD-RHB~\cite{ring1996rhb} reproduces the Goeppert Mayer--Jensen magic closures~\cite{mayer_jensen1949} across $^{16}\mathrm{O}$--$^{208}\mathrm{Pb}$ (including $^{78}\mathrm{Ni}$~\cite{taniuchi2019ni78}) with min shell gap $\valUElevenMinGapMeV{}\,\mathrm{MeV}$, max $R_{\mathrm{ch}}$ error $\valUElevenMaxRchErrPct{}\%$, max $E/A$ error $\valUElevenMaxEAErrPct{}\%$, $^{208}\mathrm{Pb}$ $R_{\mathrm{ch}} = \valUElevenPbRch{}\,\mathrm{fm}$, neutron skin $\rskin = \valUElevenPbSkin{}\,\mathrm{fm}$ (PREX-II pull $\valUElevenPrexSig{}$~\cite{adhikari2021prex2}; $^{132}\mathrm{Sn}$ R3B pull $\valUElevenRThreeBSig{}$).
+  \item \textbf{Bogoliubov Pairing, Drip Line, \& pn-QRPA}: Variational pairing restores odd--even mass staggering ($^{43}\mathrm{Ca}$ $D^{(3)} = \valUElevenCaThreeGap{}\,\mathrm{MeV}$), places the Ca two-neutron drip line strictly between $^{60}\mathrm{Ca}$ ($S_{2n} = \valUElevenCaSixtySTwoN{}\,\mathrm{MeV}$) and $^{62}\mathrm{Ca}$ ($S_{2n} = \valUElevenCaSixtyTwoSTwoN{}\,\mathrm{MeV}$), and preserves the Ikeda sum rule~\cite{ikeda1963}, yielding $\GTGR$ centroid $\valUElevenPbGTGRCorr{}\,\mathrm{MeV}$ in $^{208}\mathrm{Pb}$ and waiting-point half-lives $\valUElevenNiTHalfCorr{}\,\mathrm{ms}$ ($^{78}\mathrm{Ni}$) and $\valUElevenCdTHalfCorr{}\,\mathrm{ms}$ ($^{130}\mathrm{Cd}$).
+  \item \textbf{No-Spin-Orbit, Unpaired, \& Uncorrelated No-Gos} (\texttt{L7.3.21a\_NOGO}): Suppressing the relativistic $V-S$ spin--orbit term collapses magic closures; unpaired Hartree kills $^{43}\mathrm{Ca}$ staggering to $\valUElevenCaThreeUnp{}\,\mathrm{MeV}$ (\textsc{NG-IV.180a}); disabling particle--hole correlations collapses $^{208}\mathrm{Pb}$ $\GTGR$ to $\valUElevenPbGTGRUncorr{}\,\mathrm{MeV}$ and cuts $^{78}\mathrm{Ni}$/$^{130}\mathrm{Cd}$ half-lives to $\valUElevenNiTHalfUncorr{}$/$\valUElevenCdTHalfUncorr{}\,\mathrm{ms}$ (\textsc{NG-IV.180b}).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-u11-spherical-dd-rhb-magic-shells-pairing-and-pn-qrpa}{App.~K.9} \hfill
+\ghLean{11327}{\S110}
+\end{vpfttheorem}
+
+\section{Governed \texorpdfstring{\texttt{CONDITIONAL\_EFT}}{CONDITIONAL-EFT} Bridge \& Parameter-Frozen Scorecard}
+
+All dimensionful units ($\mathrm{GeV}$, $\mathrm{MeV}$, $\mathrm{fm}$, $\mathrm{mHz}$, $e\,\mathrm{cm}$) and empirical reference benchmarks are strictly quarantined outside dimensionless bottom-up proofs via the governed factorization bridge, the continuum renormalization dictionary, and the two explicit dimensional confrontation children.
+
+\begin{vpfttheorem}{Theorem 11.10 --- Governed \texttt{CONDITIONAL\_EFT} Bridge \& PDG Dictionary \hfill \badgeGovEFT{L5.2.0b\_EFT}}
+\begin{theorem}[Non-SUSY Gauge Enclosure, Import Contract, \& Dimensional Quarantine]\label{thm:ch11-governed-eft-bridge-pdg-dictionary-and-dimensional-confrontation}
+Under derived bridge \texttt{L5.2.0b\_EFT}, import contract \texttt{IMP.\allowbreak{}EW\_\allowbreak{}FLAVOR}, and quarantine children \texttt{L5.2.24b\_EFT} and \texttt{L7.3.13b\_EFT}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Simultaneous 3-Observable Non-SUSY Enclosure} (\texttt{L5.2.9\_OPEN\_ALPHA\_EM}): Running the 2-loop non-SUSY triaxial composite UV $\mathrm{SU}(4)_c\times\mathrm{SU}(2)_L\times\mathrm{SU}(2)_R$ spectrum from $\mu_{\mathrm{UV}}$ through the $A_1/E_g$-split 7-multiplet intermediate threshold down to the SM and Fanchiotti--Kniehl--Sirlin Thomson VP map simultaneously encloses $\alpha_{\mathrm{EM}}^{-1}(0)$, $\alpha_s(M_Z)$, and $\sin^2\thetaWeinberg^{\overline{\mathrm{MS}}}(M_Z)$~\cite{pdg2024} with positive PeV-scale Higgs quartic stability, while retiring mandatory TeV supersymmetry.
+  \item \textbf{Explicit Import Contract \& Quarantine} (\texttt{IMP.EW\_FLAVOR}, \texttt{L5.2.24b\_EFT}, \texttt{L7.3.13b\_EFT}): The continuum $\overline{\mathrm{MS}}$-to-Thomson VP, 2-loop top-QCD conversion, and published empirical benchmarks enter exclusively as \badgeImportBU{} / \texttt{CONDITIONAL\_EFT} (full three-step permission block in \hyperref[proof:ch11-governed-eft-bridge-pdg-dictionary-and-dimensional-confrontation]{Appendix~K.10}), keeping dimensionless bottom-up proofs free of empirical literals.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-governed-eft-bridge-pdg-dictionary-and-dimensional-confrontation}{App.~K.10} \hfill
+\ghLean{3887}{\S44}\;\ghLean{5933}{\S74}\;\ghLean{6008}{\S75}
+\end{vpfttheorem}
+
+\section{Precision Electroweak, Neutrino, Anomaly, \& \texorpdfstring{$\mathrm{SU}(4)_c$}{SU(4)c} Chimera Closures}
+
+Seven precision closures complete Chapter~\ref{ch:11}: blind 2-loop Weinberg-operator neutrinos, harmonic top-partner bounds and 45-decade $\alpha_{G,e}$ factorization, GPU-scale 2-loop $\twoDfour$ matching plus 3-loop RG delivering ab initio $M_W$, exact multi-scale 't~Hooft and Dai--Freed $\mathbb{Z}_{16}$ anomaly matching, composite $\mathrm{SU}(4)_c$ WSR/Buras/DSE and $F_4$ spectral-zeta criticality, and all three continuum BSE--Faddeev, quenched $12^4$--$16^4$ Wilson/5D-Shamir, and exploratory $8^4$--$12^4$ dynamical stout-clover RHMC chimera-baryon spectroscopy precursors.
+
+\begin{vpfttheorem}{Theorem 11.11 --- 2-Loop Weinberg Sequential Seesaw \& Blind Neutrinos \hfill \badgePureBU}
+\begin{theorem}[2-Loop Weinberg RG, Rephasing-Invariant Majorana Phases, \& Non-Vanishing $m_{\beta\beta}$]\label{thm:ch11-dc03-twoloop-weinberg-seesaw-majorana-neutrinos}
+(\texttt{L5.2.31}, \texttt{L5.2.31a\_NOGO})
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Blind 2-Loop Sequential Seesaw Predictions:} Running the full 2-loop Weinberg operator sequentially across heavy right-handed Majorana thresholds locks strict Normal Ordering with (SI-anchored) $(m_1, m_2, m_3) = (\valDCThreeMnuOneMeV,\, \valDCThreeMnuTwoMeV,\, \valDCThreeMnuThreeMeV)\,\mathrm{meV}$, $\sum m_\nu = \valDCThreeSumMnuMeV \pm \valDCThreeSumMnuErrMeV\,\mathrm{meV}$, Dirac phase $\deltaCP = \valDCThreeDeltaCPDeg^\circ$, rephasing-invariant Majorana phases $(\alpha_{21}, \alpha_{31}) = (\valDCThreeAlphaTwoOneDeg^\circ,\, \valDCThreeAlphaThreeOneDeg^\circ)$, and non-cancelling effective Majorana mass $m_{\beta\beta} = \valDCThreeMbbMeV \pm \valDCThreeMbbErrMeV\,\mathrm{meV}$.
+  \item \textbf{IO, Lower-Octant, \& Cancellation No-Gos} (\textsc{NG-IV.189a/b})\textbf{:} Koide $\theta_0 = 2/9$ and $\TMone$ bevel phase locking enforce a universal Pythagorean floor $|m_{\beta\beta}^{\mathrm{tree}}|^2 \ge \frac{368}{6561}\sin^4\psi\,m_3^2 > 0$, excluding Inverted Ordering, lower-octant $\sin^2\theta_{23} < 1/2$, destructive $m_{\beta\beta}\to 0$ funnels, and 1-loop / single-scale seesaw truncation biases.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-dc03-twoloop-weinberg-seesaw-majorana-neutrinos}{App.~K.11} \hfill
+\ghPy{src/pft5/dag_round137_dc03_twoloop_blind_neutrino_closure}\;\ghTest{tests/test_228_round137_dc03_twoloop_blind_neutrino_closure}\;\ghLean{\valLeanLineDCThree}{\S119}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 11.12 --- Yukawa Normalization Bounds, Harmonic Ceiling, \& $\alpha_{G,e}$ \hfill \badgePureBU}
+\begin{theorem}[3-Site Top-Partner Floor, Vacuum-Stability Bracket, \& 45-Decade $\alpha_{G,e}$ Factorization]\label{thm:ch11-dc04-yukawa-normalization-harmonic-ceiling-alpha-ge}
+(\texttt{L5.2.32}, \texttt{L5.2.32a\_NOGO})
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Harmonic Top-Partner Floor \& $\alpha_{G,e}$ Factorization:} Exact $7\times 7$ composite top-mixing algebra proves a strict harmonic-mean ceiling; SI-anchored evaluation locks $M_{\mathrm{partner}}^{\min} = \valDCFourMPartnerMinGeV\,\mathrm{GeV}$ and UV Yukawa targets $(y_t, y_b, y_\tau)|_{\MPSStar} = (\valDCFourYtMPS,\, \valDCFourYbMPS,\, \valDCFourYtauMPS)$ for \texttt{F-13}, while exact 45-decade Koide+$P_\ell$ factorization predicts the electron gravitational coupling $\alpha_{G,e} = \valDCFourAlphaGePred$ ($\valDCFourAlphaGeErrPct\%$ vs.\ CODATA).
+  \item \textbf{LET Blindness \& Scale-Invariance No-Gos} (\textsc{NG-IV.190a/b})\textbf{:} Composite Higgs low-energy theorems ($\kappa_t(\theta)\equiv\cos\theta$) are identically blind to overall Yukawa normalization; in dimensionless pure-BU deductive no-go, strong-UV 2-loop Hill quasi-fixed points overshoot weak-UV $y_t$ by $1.400\times$ and single-bidoublet $y_\tau = y_t$ overshoots hierarchical pure-BU flow by $44.40\times$ (SI-anchored physical $m_t$ overshoots: $+45.79\%$ vs.\ PDG $y_t(m_t)$ and $36.66\times$ single-bidoublet), while $O_h$/Koide/$P_q/P_\ell$ ratios remain strictly $(\lambda_u,\lambda_d)$-scale-invariant.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-dc04-yukawa-normalization-harmonic-ceiling-alpha-ge}{App.~K.12} \hfill
+\ghPy{src/pft5/dag_round138_dc04_yukawa_normalization_bounds_and_alpha_ge_closure}\;\ghTest{tests/test_229_round138_dc04_yukawa_normalization_bounds_and_alpha_ge_closure}\;\ghLean{\valLeanLineDCFour}{\S120}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 11.13 --- 2-Loop $\twoDfour$ Matching, 3-Loop RG, \& Ab Initio $M_W$ \hfill \badgePureBU}
+\begin{theorem}[GPU 2-Loop $\twoDfour$ Sunsets, Weinberg--Hall Thresholds, \& Sirlin/ACFW $M_W$]\label{thm:ch11-dc05-twoloop-2d4star-matching-3loop-rg-ab-initio-mw}
+(\texttt{L5.2.33}, \texttt{L5.2.33a\_NOGO})
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{2-Loop Lattice Matching, 3-Loop RG, \& Ab Initio $M_W$:} Combining GPU-scale 2-loop $\twoDfour$ tadpole-improved sunset matching and $16^4$ $L_s=12$ Shamir matching with 3-loop SM/PGJ gauge running and exact Weinberg--Hall heavy-vector thresholds gives (SI-anchored) $\alpha_{\mathrm{EM}}^{-1}(0)\in[\valDCFiveAemInvLo,\valDCFiveAemInvHi]$, $\sin^2\thetaWeinberg\in[\valDCFiveSinSqWLo,\valDCFiveSinSqWHi]$, and $\alpha_s(M_Z)\in[\valDCFiveAlphaSLo,\valDCFiveAlphaSHi]$, predicting ab initio $M_W = \valDCFiveMWGeV\,\mathrm{GeV}$ ($\valDCFiveMWPullSig\,\mathrm{s.d.}$ vs.\ PDG), 2-loop pitch $\xeqStar{}^{(2\mathrm{L})} = \valDCFiveXeqTwoL$, and $\fEWStar{}^{(2\mathrm{L})} \in [\valDCFiveFEWTwoLLoGeV, \valDCFiveFEWTwoLHiGeV]\,\mathrm{GeV}$.
+  \item \textbf{Zero-Threshold, $\mathbb{Z}^4$ Wilson, \& Small-BZ No-Gos} (\textsc{NG-IV.191a/b})\textbf{:} Dropping 3-loop/Weinberg--Hall thresholds shifts $\max|\Delta a_i| = 0.0726$, replacing native $\twoDfour$ Symanzik matching with $\mathbb{Z}^4$ Wilson shifts $\max|\Delta a_i| = 2.416$, and truncating BZ sums to $N_k=8$ introduces measurable sunset bias alongside the irreducible cellular homogenization floor.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-dc05-twoloop-2d4star-matching-3loop-rg-ab-initio-mw}{App.~K.13} \hfill
+\ghPy{src/pft5/dag_round139_dc05_twoloop_2d4star_matching_3loop_rg_mw_and_alpha_gew_closure}\;\ghTest{tests/test_230_round139_dc05_twoloop_2d4star_matching_3loop_rg_mw_and_alpha_gew_closure}\;\ghLean{\valLeanLineDCFive}{\S121}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 11.14 --- Exact 't~Hooft, Dai--Freed $\mathbb{Z}_{16}$, \& QCD WZW Matching \hfill \badgePureBU}
+\begin{theorem}[5-Scale Anomaly Matching Across $\MPSStar \to M_{\mathrm{int}} \to \fEWStar \to \mathrm{IR}$ \& PrimEx-II $\pi^0$]\label{thm:ch11-fp09-exact-thooft-anomaly-matching-ps-mchm5-wzw}
+(\texttt{L5.2.34}, \texttt{L5.2.34a\_NOGO})
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Multi-Scale Gauge, Global 't~Hooft, \& Dai--Freed Matching:} All $6$ gauge, mixed-gravitational, and Witten $\mathrm{SU}(2)$ anomalies vanish identically across all $5$ scale snapshots ($141, 81, 78, 75, 45$ Weyl states), locking $Y = (-2/3, 1/3, -1/2, 1)$ uniquely, matching global $B, L, B\pm L$ and $\mathrm{SU}(3)_{F_{L,R}}^3$ 't~Hooft anomalies, cancelling Dai--Freed $\Omega_5^{\mathrm{Spin}^{\mathbb{Z}_4}}(\mathrm{pt}) = \mathbb{Z}_{16}$ identically, and reproducing (SI-anchored) $\Gamma(\pi^0\to\gamma\gamma) = \valFPNineGammaPiZero\,\mathrm{eV}$ (PrimEx-II pull $\valFPNinePrimExPull\,\mathrm{s.d.}$; LEP $N_\nu$ $\valFPNineLEPPull\,\mathrm{s.d.}$; PDG $R_{\mathrm{had}}$ $\valFPNineRHadPull\,\mathrm{s.d.}$).
+  \item \textbf{Missing-$\nu_R$, Chiral $5$-Plet, \& Unbroken-$N_f=3$ No-Gos} (\textsc{NG-IV.199a/b})\textbf{:} Omitting $\nu_R^c$ breaks $[U(1)_{B-L}]^3 = -3$ and Dai--Freed mod-$16$ class $= 13 \neq 0$, replacing vector-like $\MCHM$ $5_L+5_R$ with chiral $5_L$ breaks $[\mathrm{SU}(3)_c]^3 = 5$, and unbroken $N_f=3$ QCD fails 't~Hooft matching.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-fp09-exact-thooft-anomaly-matching-ps-mchm5-wzw}{App.~K.14} \hfill
+\ghPy{src/pft5/dag_round147_fp09_thooft_anomaly_matching_ps_int_mchm5_closure}\;\ghTest{tests/test_238_round147_fp09_thooft_anomaly_matching_ps_int_mchm5_closure}\;\ghLean{\valLeanLineFPNine}{\S129}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 11.15 --- Composite $\mathrm{SU}(4)_c$ WSR/Buras/DSE \& $F_4$ Spectral-Zeta Criticality \hfill \badgePureBU}
+\begin{theorem}[Buras Penguin Eigenvector, WSR Bootstrap, $F_4$ Self-Duality, \& Riccati Criticality No-Go]\label{thm:ch11-pathways-de-buras-wsr-dse-f4-zeta-riccati-criticality}
+(\texttt{L5.2.35}/\texttt{a}, \texttt{L5.2.36}/\texttt{a})
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Composite $\mathrm{SU}(4)_c$ ($\mathrm{SU}(4)_c$ Buras, WSR, DSE, \& Character MF):} First-principles $16\times 16$ Dirac/color algebra yields the exact Buras penguin eigenvector $\gamma_{(5,6)}(N_c)[1/N_c, 1]^T = -12 C_F[1/N_c, 1]^T$, Miransky critical coupling $\alpha_c(4) = 8\pi/45$, 3-site WSR integral $I_{\mathrm{WSR}} = \ln 2 - \frac{2}{\sqrt{5}}\ln\varphi$, and $\twoDfour$ character mean field, while excluding subcritical 1-gluon DSE, $a_{\mathrm{HLS}}=2$ WSR breaches, and repulsive $\mathbf{10}_s$ diquarks (\textsc{NG-IV.204a/b}).
+  \item \textbf{Spectral-Zeta Criticality ($F_4$ Unimodular Self-Duality \& Riccati Monotonicity):} Exact $\mathrm{SO}(4)$ self-duality $M_{\mathrm{sd}}\in\mathrm{SL}(4,\mathbb{Z})$ gives $\zeta_{F_4}(0)=-1$, $\zeta_{F_4}(1)=-6\sqrt{2}\ln 2$, and exact $\gamma_E$-cancellation in the discrete $\twoDfour$ spectral zeta function, while proving strictly positive 1L/2L and 3L Riccati slopes $\dd t_c^{(1\mathrm{L}/2\mathrm{L})}/\dd a_{\mathrm{UV}} = (2\pi/b_1)(K_{\mathrm{Ricc}}-1) \approx +0.3555 > 0$ and $\dd t_c^{(3\mathrm{L})}/\dd a_{\mathrm{UV}} > 0.3555 > 0$ ($\mathrm{disc} = -135 < 0$, $0/3$ Caswell--Banks--Zaks fixed points), ruling out zero-parameter RG-criticality locks on $a_{\mathrm{UV}}$ (\textsc{NG-IV.205a/b}).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-pathways-de-buras-wsr-dse-f4-zeta-riccati-criticality}{App.~K.15} \hfill
+\ghPy{src/pft5/dag_round152_su4_mchm5_wsr_penguin_dse_and_character_locks_closure}\;\ghPy{src/pft5/dag_round153_rg_criticality_exact_riccati_and_f4_zeta_closure}\;\ghLean{\valLeanLinePathD}{\S134}\;\ghLean{\valLeanLinePathE}{\S135}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 11.16 --- Continuum BSE--Faddeev \& Quenched $12^4$--$16^4$ $\mathrm{SU}(4)_c$ Chimeras \hfill \badgePureBU}
+\begin{theorem}[3$\times$3 Faddeev Chimera Baryons, Quenched Wilson/5D-Shamir Spectroscopy, \& Truncation Fence]\label{thm:ch11-f13a12-su4-bse-faddeev-and-valence-shamir-dwf-chimeras}
+(\texttt{L5.2.37}/\texttt{a}, \texttt{L5.2.38}/\texttt{a})
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Continuum $\mathrm{SU}(4)_c$ RL-DSE / BSE / $3\times 3$ Faddeev:} Exact $\mathrm{SU}(4)_c$ Casimirs ($C_2(\mathbf{4})=15/8$, $C_2(\mathbf{6})=5/2$, repulsive $\mathbf{10}_s$ $C_{D,10_s}=-3/8<0$) force mixed-representation $QQ\chi\in\mathbf{4}\times\mathbf{4}\times\mathbf{6}\to\mathbf{1}$ fermionic chimera top partners, giving contact-interaction $f_6/f_4^{\mathrm{CI}} = \valFThirteenAOneFSixFour$ (3-grid Maris--Tandy DSE $f_6/f_4^{\mathrm{MT}} = \valFThirteenAOneMTFSixFour$), $F_V^2/f^2 = \valFThirteenAOneFVsq$, local overlap $Z_B/F_4^3 = \valFThirteenAOneZBOverF$, and (SI-anchored) vector-anchored masses $(M_{5_F}, M_{10_F}, M_{3/2^+}) = (\valFThirteenAOneMFiveGeV,\, \valFThirteenAOneMTenGeV,\, \valFThirteenAOneMThreeTwoGeV)\,\mathrm{TeV}$ (\textsc{NG-IV.212a/b}).
+  \item \textbf{Quenched $12^4$--$16^4$ $\twoDfour$ Wilson \& 5D Furman--Shamir DWF:} GPU quenched valence spectroscopy on $\twoDfour$ ($12/12$ pure-BU verifier checks / $10/12$ raw GPU script gates, \texttt{PARTIAL\_INSPECT} disclosed) yields $\sigma_6/\sigmaSUfour = \valFThirteenATwoSigRatio$, $f_6/f_4 = \valFThirteenATwoFSixFour$, $M_{V6}/M_{V4} = \valFThirteenATwoMVSixFour$, $R_{A/V}^{(4)} = \valFThirteenATwoRAV$, $M_{10_F}/M_{5_F} = \valFThirteenATwoMTenOverFive$ (5D Shamir $L_s=12$: $\mres = \valFThirteenATwoMResShamir$, $M_{10_F}/M_{5_F} = \valFThirteenATwoShamirTenFive$), (SI-anchored) vector-anchored $(M_{5_F}, M_{10_F}, M_{3/2^+}) = (\valFThirteenATwoMFiveGeV,\, \valFThirteenATwoMTenGeV,\, \valFThirteenATwoMThreeTwoGeV)\,\mathrm{TeV}$, and bare overlap $Z_B/F_4^3 = \valFThirteenATwoZBBare$ (fencing unrenormalized quenched overlap inside \texttt{F-13}, \textsc{NG-IV.213a/b}).
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-f13a12-su4-bse-faddeev-and-valence-shamir-dwf-chimeras}{App.~K.16} \hfill
+\ghPy{src/pft5/dag_round160_f13a1_su4_bse_faddeev_chimera_baryon_closure}\;\ghPy{src/pft5/dag_round161_f13a2_su4_valence_spectroscopy_closure}\;\ghLean{\valLeanLineFThirteenAOne}{\S142}\;\ghLean{\valLeanLineFThirteenATwo}{\S143}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 11.17 --- Dynamical $8^4$--$12^4$ $\mathrm{SU}(4)_c/\mathrm{SO}(6)$ Stout-Clover RHMC \hfill \badgePureBU}
+\begin{theorem}[Unquenched $N_f^{(4)}=2+N_f^{(6)}=3$ Sea-Screening, Spectroscopy, \& Tier-3 \texttt{F-13} Fence]\label{thm:ch11-f13a3-dynamical-su4-so6-stout-clover-rhmc-spectroscopy}
+(\texttt{L5.2.39}, \texttt{L5.2.39a\_NOGO})
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Dynamical Stout-Clover RHMC Unquenching ($12/12$ Gates):} On exploratory $8^4$--$12^4$ $\twoDfour$ 18-plane stout-clover RHMC ensembles with $N_f^{(4)}=2$ fundamental + $N_f^{(6)}=3$ antisymmetric sextet Dirac flavors, same-$\beta$ sea screening shifts $\Delta\langle P_{\mathrm{tri}}\rangle = \valFThirteenAThreeDeltaPTri$, scale-matched $\beta_{\mathrm{dyn}} = \valFThirteenAThreeBetaDyn$ yields $\sigma_6/\sigmaSUfour = \valFThirteenAThreeSigRatio$ and $\chiTop^{\mathrm{dyn}}/\chiTop^{\mathrm{quench}} = \valFThirteenAThreeChiTopRatio$, and unitary heavy-pion spectroscopy ($m_{P4}/m_{V4} = \valFThirteenAThreeMPFourMVFour$) delivers $f_6/f_4 = \valFThirteenAThreeFSixFour$, $M_{V6}/M_{V4} = \valFThirteenAThreeMVSixFour$, $R_{A/V}^{(4)} = \valFThirteenAThreeRAV$ (light-valence $\valFThirteenAThreeRAVLight$), $M_{10_F}/M_{5_F} = \valFThirteenAThreeMTenOverFive$, $M_{3/2^+}/M_{10_F} = \valFThirteenAThreeMThreeTwoOverTen$, and (SI-anchored) vector-anchored $(M_{5_F}, M_{10_F}, M_{3/2^+}) = (\valFThirteenAThreeMFiveGeV,\, \valFThirteenAThreeMTenGeV,\, \valFThirteenAThreeMThreeTwoGeV)\,\mathrm{TeV}$.
+  \item \textbf{RHMC/Clover Foils \& Multi-Node \texttt{F-13} Continuum Fence} (\textsc{NG-IV.214a/b})\textbf{:} Coarse $P=2$ rational approximations, unimproved $c_{\mathrm{SW}}=0/-1$ clover actions, and non-symplectic Euler stepping fail exact detailed balance, while bare heavy-pion overlap $Z_B/F_4^3 = \valFThirteenAThreeZBBare$ ($\valFThirteenAThreeZBRatio\times$ the continuum BSE--Faddeev benchmark) cleanly preserves multi-node $24^4$--$32^4$ chiral-continuum \texttt{F-13} for $<1\%$ RI-MOM renormalized LECs.
+\end{enumerate}
+\end{theorem}
+\noindent\proofref{proof:ch11-f13a3-dynamical-su4-so6-stout-clover-rhmc-spectroscopy}{App.~K.17} \hfill
+\ghPy{src/pft5/dag_round162_f13a3_su4_dynamical_rhmc_closure}\;\ghTest{tests/test_253_round162_f13a3_su4_dynamical_rhmc_closure}\;\ghLean{\valLeanLineFThirteenAThree}{\S144}
+\end{vpfttheorem}
+
+\begin{vpftnogo}[B1/B2]{Curated Chapter~11 Structural Eliminations}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{\texttt{NG-IV.167a/b} (Topological Freezing \& Single-Species Hopfions):} $\beta=16$ freezes $\chi_{\mathrm{top}} = \valFSevenFrozenChiTop{}$, and single-vector $Q$-hopfions fail Coleman stability ($\valFSevenSingleVCol{}>1$); only $2V_{\mathrm{KSRF}}$ pairs stabilize ($\valFSevenTwoVCol{}<1$).
+  \item \textbf{\texttt{NG-IV.173a/b} (Anarchic Compositeness \& Uncustodial $\mathrm{MCHM}_4$):} Whereas alignment suppresses pure-BU kaon/EDM operators by $10^9$--$10^{12}\times$, anarchic couplings directly breach UTfit and JILA bounds by $\valUOneKaonBreach{}\times$ and $\valUOneEDMBreach{}\times$; uncustodial $\mathrm{MCHM}_4$ fails $\chi^2_{S,T}$ ($\valUTenChiSqNonCust{}$) and $Z\to b\bar{b}$ ($\valUTenZMCHMFour{}$ s.d.).
+  \item \textbf{\texttt{NG-IV.174a/b} (Forced EWBG \& False-Vacuum Trapping):} Strong first-order EWBG in $\MCHM$ fails Higgs fits ($\chi^2 = \valUFiveChiSqFO{}$), non-Daisy resummation overstates $v_c/T_c$ ($\valUFiveVcTcNoDaisy{}$), and overcooled models trap ($\min S_3/T = \valUFiveTrapMinSThree{}$).
+  \item \textbf{\texttt{NG-IV.181a/b} (Vacuum Solar Foil, IO Flip, \& TeV LQ):} Vacuum-only solar survival fails SNO/SK-IV at $\valUThirteenVacSNOSig{}$/$\valUThirteenVacSKSig{}$ s.d., IO flips DUNE $A_{CP}$ to $\valUThirteenACPIO{}$, and TeV LQs breach NSI bounds ($\valUThirteenEpsTeVFoil{}$).
+  \item \textbf{\texttt{NG-IV.169a/b} \& \texttt{NG-IV.180a/b} (Nuclear Foils):} Local-$2s$ intruders distort $\Sthreefour$ ($\valFNineNGPeakRatio{}\times$), 2N-only cuts $^7\mathrm{Be}$ $\Delta_{\mathrm{SO}}$ ($\valFNineDsoBeTwoN{}\,\mathrm{MeV}$), unpaired Hartree kills $^{43}\mathrm{Ca}$ staggering ($\valUElevenCaThreeUnp{}\,\mathrm{MeV}$), and uncorrelated QRPA collapses $\GTGR$ ($\valUElevenPbGTGRUncorr{}\,\mathrm{MeV}$).
+\end{itemize}
+\end{vpftnogo}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Parameter-Frozen Chapter~11 Confrontation Scorecard} (all values exported deterministically from the verification suite and GPU lattice summaries; empirical benchmarks strictly quarantined under \texttt{CONDITIONAL\_EFT}).}
+\label{tab:ch11-scorecard}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Observable / Sector} & \textbf{VPFT Value} & \textbf{Benchmark / Status} & \textbf{Primary Foil} \\
+\midrule
+$m_u(2\,\mathrm{GeV})$ (color-singlet) & $\valUpQuarkSingletMeV{}\,\mathrm{MeV}$ & $\valUpQuarkSingletErrPct{}\%$ vs.\ PDG~\cite{pdg2024} & $\valUpQuarkUnnormMeV{}\,\mathrm{MeV}$ (\texttt{L5.2.25a}) \\
+$16^4$ $\mathrm{SU}(4)_c$ $m_A/m_V|_0$ & $\valFSevenRAOverV{}$ & $\sqrt{\sigmaSUfour}/f_{\mathrm{PS}}=\valFSevenSqrtSigOverF{}$ & Freezing $\valFSevenFrozenChiTop{}$ \\
+Ab initio $M_W$ / $\xeqStar{}^{(2\mathrm{L})}$ & $\valDCFiveMWGeV{}\,\mathrm{GeV}$ / $\valDCFiveXeqTwoL{}$ & $\valDCFiveMWPullSig\,\mathrm{s.d.}$ vs.\ PDG~\cite{pdg2024} & $\mathbb{Z}^4$ Wilson (\textsc{NG-IV.191a}) \\
+2L $\sum m_\nu$ / $m_{\beta\beta}$ & $\valDCThreeSumMnuMeV{}$ / $\valDCThreeMbbMeV{}\,\mathrm{meV}$ & Strict NO, $\deltaCP=\valDCThreeDeltaCPDeg{}^\circ$ & IO / lower octant (\textsc{NG-IV.189a}) \\
+$\alpha_{G,e}$ / $M_{\mathrm{partner}}^{\min}$ & $\valDCFourAlphaGePred{}$ / $\valDCFourMPartnerMinGeV{}\,\mathrm{GeV}$ & $\valDCFourAlphaGeErrPct{}\%$ vs.\ CODATA & Hill QFP $+45.8\%$ (\textsc{NG-IV.190a}) \\
+ABJ $\Gamma(\pi^0\to\gamma\gamma)$ & $\valFPNineGammaPiZero{}\,\mathrm{eV}$ & PrimEx-II $\valFPNinePrimExPull$, LEP $\valFPNineLEPPull\,\mathrm{s.d.}$ & Missing $\nu_R$ (\textsc{NG-IV.199a}) \\
+$12^4$ $M_{5_F}/M_{10_F}/M_{3/2^+}$ & $\valFThirteenAThreeMFiveGeV{}/\valFThirteenAThreeMTenGeV{}/\valFThirteenAThreeMThreeTwoGeV{}\,\mathrm{TeV}$ & $f_6/f_4=\valFThirteenAThreeFSixFour{}$ & Bare $Z_B$ $\valFThirteenAThreeZBRatio{}\times$ (\textsc{NG-IV.214b}) \\
+$\MCHM$ $(\DeltaS, \DeltaT)$ $\chi^2$ & $\valUTenChiSqST{}$ & $\kappaV=\valUTenKappaV{}, \kappaF=\valUTenKappaF{}$ & $\valUTenChiSqNonCust{}$ (\textsc{NG-IV.173b}) \\
+Electron EDM $|d_e|$ & $\valUOneDEVPFT{}\,e\,\mathrm{cm}$ & $\ll$ JILA~\cite{roussy2023jila} & $\valUOneDEAnarch{}\,e\,\mathrm{cm}$ (\textsc{NG-IV.173a}) \\
+EW crossover $v_c/T_c$ & $\valUFiveVcTcDaisy{}$ & $T_c=\valUFiveTcGeV{}\,\mathrm{GeV}$ (smooth) & $\valUFiveChiSqFO{}$ FOEWPT $\chi^2$ \\
+A2 confining GW LISA SNR & $\valUFiveSNRLisaATwo{}$ & $f_{\mathrm{pk}}=\valUFiveFPkATwoMHz{}\,\mathrm{mHz}$ & Trapped $\valUFiveTrapMinSThree{}$ \\
+$^8\mathrm{B}$ solar $P_{ee}$ (CF4) & $\valUThirteenPeeEightB{}$ & SNO $\valUThirteenSNOPull{}$, SK-IV $\valUThirteenSKFourPull{}$ & Vac.\ $\valUThirteenVacSNOSig{}$ s.d. \\
+DUNE $A_{CP}$ (NO) & $\valUThirteenACPNO{}$ & $\varepsilon^{\mathrm{PS}}_{\mathrm{LQ}}=\valUThirteenEpsPSLQ{}$ & IO $\valUThirteenACPIO{}$ (\textsc{NG-IV.181a}) \\
+$\Sthreefour(0)$ midpoint ($A=7$) & $\valFNineSThreeFourMid{}\,\mathrm{keV\,b}$ & BBN $Y_p=\valFNineBBNYp{}$ & $2s$ peak $\valFNineNGPeakRatio{}\times$ \\
+$^{208}\mathrm{Pb}$ $\rskin$ / $R_{\mathrm{ch}}$ & $\valUElevenPbSkin{}$ / $\valUElevenPbRch{}\,\mathrm{fm}$ & PREX-II $\valUElevenPrexSig{}$~\cite{adhikari2021prex2} & Uncorr.\ $\GTGR$ $\valUElevenPbGTGRUncorr{}\,\mathrm{MeV}$ \\
+$^{78}\mathrm{Ni}$ / $^{130}\mathrm{Cd}$ $T_{1/2}$ & $\valUElevenNiTHalfCorr{}$ / $\valUElevenCdTHalfCorr{}\,\mathrm{ms}$ & Exp.\ $122.2/127.0\,\mathrm{ms}$; Ikeda~\cite{ikeda1963} & $\valUElevenNiTHalfUncorr{}$ / $\valUElevenCdTHalfUncorr{}\,\mathrm{ms}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Synthesis \& Honest Epistemic Boundary}
+
+\begin{vpftboundary}[Closed Pure-BU Theorems vs.\ Governed EFT \& HPC Precision Frontiers]
+All dimensionless operator identities, group-theoretic projections, 3-site WSR/KSRF formulas, $\PLR$ custodial cancellations, Daisy crossover thermodynamics, $P_q/P_\ell$ projector alignments, CF4 Magnus MSW evolution, $S_7$-antisymmetrized RGM/3NF kernels, spherical DD-RHB/pn-QRPA closures, blind 2-loop Weinberg neutrinos, harmonic top-partner bounds and $\alpha_{G,e}$ factorization, GPU 2-loop $\twoDfour$ matching + ab initio $M_W$, 5-scale 't~Hooft/Dai--Freed anomaly matching, composite $\mathrm{SU}(4)_c$ WSR/Buras/$F_4$-zeta criticality, and all three continuum, quenched, and exploratory $8^4$--$12^4$ dynamical stout-clover RHMC chimera-baryon precursors across \hyperref[ch:11]{Chapter~11} are proved bottom-up as \badgePureBU{} (with exact Lean~4 witnesses in \S32--\S144). By contrast, three boundaries remain explicitly fenced: (i)~all dimensionful comparisons and gauge-coupling unification enclosures depend on the derived \texttt{CONDITIONAL\_EFT} bridge \texttt{L5.2.0b\_EFT} and the continuum renormalization dictionary \texttt{IMP.EW\_FLAVOR}; (ii)~full $24^4$--$32^4$ light-pion RI-MOM renormalized unquenched $\mathrm{SU}(4)_c$ lattice spectroscopy (\texttt{F-13}) and full continuum-limit $A=7$ multi-channel ab initio nuclear scattering (\texttt{F-14}) remain queued for multi-node HPC refinement; and (iii)~the underlying constructive continuum-limit postulates (\texttt{L3.2.0b\_EFT}, \texttt{L5.3.0b\_EFT}, \texttt{L6.4.0b\_EFT}, alongside \texttt{L4.1.0b\_EFT} and \texttt{L4.3.0b\_EFT} outside this chapter's scope) remain strictly deferred as open pure-mathematics problems. \hyperref[ch:12]{Chapter~12} carries the resulting composite dark-matter, baryon, and vacuum-energy outputs into curved cosmological expansion.
+\end{vpftboundary}

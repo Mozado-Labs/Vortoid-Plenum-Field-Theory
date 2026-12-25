@@ -1,0 +1,130 @@
+% =============================================================================
+% Appendix I --- Complete Analytical Proofs & Identities for Chapter 9
+% Mirrors Chapter 9 1:1 (Thm. 9.1--Thm. 9.11; 46 active DAG nodes)
+% =============================================================================
+\chapter{Proofs \& Analytical Identities for Chapter~9}\label{app:I}
+
+\noindent\textbf{Paired Main-Text Chapter:} \hyperref[ch:09]{Chapter~9} (\emph{Zero-Flat-Band DEC Electrodynamics, K\"ahler--Dirac, \& Strong-Field QED}) \hfill \textbf{Assigned DAG Nodes:} 46
+
+\medskip
+\noindent Every proof below mirrors Chapter~\ref{ch:09} 1:1, keeping executable verification scripts, GPU provenance manifests, and Core Lean~4 formalizations indexed node-by-node on GitHub via \hyperref[app:O]{Appendix~O}. In strict compliance with the UV/IR cutoff fence, Sections~\ref{sec:appI-dec}--\ref{sec:appI-multiloop} cover Part~I ($d_K \to 0$ / scale-free closures, 45 nodes), while Section~\ref{sec:appI-finite-dk} isolates Part~II (\texttt{L6.4.12}, \texttt{finite\_dK\_physical\_UV\_cutoff}).
+
+% -----------------------------------------------------------------------------
+\section{DEC Electrodynamics, Dual \texorpdfstring{$\TDel$}{T\_Del}, and Flat-Band No-Go Proofs}\label{sec:appI-dec}
+
+\label{proof:thm-ch09-dec-maxwell-zero-flat-band-and-tdel-duality}
+\appproofheader{Proof of Theorem~\ref{thm:ch09-dec-maxwell-zero-flat-band-and-tdel-duality}}{L5.1.1, L5.2.1--L5.2.8, L5.2.10, IMP.DEC.MAXWELL}{\badgePureBU\ \textbar\ \badgeImportBU}{thm:ch09-dec-maxwell-zero-flat-band-and-tdel-duality}
+
+\begin{proof}
+(1) \emph{Charge polarity, nilpotency, Hodge isotropy, \& $\chiEuler=0$ (\texttt{L5.1.1}, \texttt{L5.2.1}--\texttt{L5.2.3}):} Anchoring $q_{\mathrm{em}}$ to the 50/50 chiral $V_{\pm}$ sublattice gives exact CPT energy equality $E(+1)=E(-1)$, Callan--Witten~\cite{callan1984} charge $Q_{\mathrm{em}} = \echarge(I_3 + B/2)$, and Reissner--Nordstr\"om metric response. On $\TVor = (2,14,24,12)$, incidence composition yields $\dd_1(\mathbf{k})\dd_0(\mathbf{k}) \equiv 0$ for all $\mathbf{k}$; $\chiEuler = 2-14+24-12 = 0$ removes all $\mathbf{k}\neq 0$ harmonic 1-forms ($b_1(\mathbf{k}\neq 0)=0$); and dual-to-primal metric ratios enforce positive-definite isotropic Hodge stars $\star_1, \star_2$ with $S_{\mathrm{port}}^{\mathrm{Horn}} = d_K^2$ and $c_{\mathrm{EM}} = \cop$.
+
+\smallskip
+\noindent(2) \emph{Homogenization, variational conversion, \& lightcone (\texttt{IMP.DEC.MAXWELL}, \texttt{L5.2.4}, \texttt{L5.2.5}):} Discharging $H_1, H_2, H_3$ invokes DEC homogenization~\cite{desbrun2005dec,braune2025} (Core Lean~4 \S90). On $N=4$ periodic $\TVor$ supercells (896 edges, 768 disphenoids), $\dd_0^\top(\dd_1^\top \star_2 \dd_1 A) \equiv 0$, curved-tetrad stress conservation and Lorentz force hold at $O(d_K^2)$, and $c_{\mathrm{EM}} = \cGW = \cop$~\cite{abbott2018gw170817}.
+
+\smallskip
+\noindent(3) \emph{Poincar\'e-dual $\TDel$, isospectrality, \& Ward photon mass (\texttt{L5.2.6}, \texttt{L5.2.7}):} Dual complex $\TDel = \TVor^* = (12,24,14,2)$ obeys $\dd_1\dd_0 = 0$ to $\valTDelNilpErr$ and harmonic Schur speed law $8 r_J / (r_J+1)$. Expanding $\omega^2(\mathbf{k})$ to $O(k^4)$ proves zero $[110]$ birefringence uniquely at $r_J = 2$ ($\max|\Delta\zetaFour| = \valTDelRTwoBiref$, $\zetaFour = 2/9$; vs.\ $r_J = 3$ giving $\valTDelRThreeBiref$). All 12 nonzero transverse modes satisfy $\operatorname{spec}_{\neq 0}(K_{\mathrm{Del}}(\mathbf{k}; r)) = 2r\,\operatorname{spec}_{\neq 0}(\Delta_1^{\mathrm{trans}}(\mathbf{k}; r))$ to $\valDualIsoErr$. Dual-Kelvin Symanzik weights $(16/11, 8/11)$ give exact rank-12 isotropy and Ward photon-mass drop $\valWardPiFour \to \valWardPiSix$.
+
+\smallskip
+\noindent(4) \emph{FEEC supertrace \& photon--gluon isospectrality (\texttt{L5.2.8}, \texttt{L5.2.10}):} The Whitney--N\'ed\'elec--Raviart--Thomas--$W_3$ complex~\cite{raviart_thomas1977} reproduces exact nilpotency, the $26 \leftrightarrow 26$ Witten supertrace~\cite{witten1982} ($\valFEECWittenErr$), Ray--Singer torsion~\cite{ray_singer1971} unity ($\valFEECRaySingerErr$), and $\Delta\zetaFour = 2/9$ ($\valFEECZetaBirefErr$). At Symanzik $r_1 = 2$~\cite{symanzik1983}, $K_{\mathrm{Kel}}(\mathbf{k})$ matches the primal $\TVor$ 12-band photon spectrum to $\valPGIsoErr$; at $r_1 = 3$, $\|[K_{\mathrm{Kel}}, \Delta_2]\| = \valPGCommRThree$. \qedhere
+\end{proof}
+
+\label{proof:prop-ch09-incomplete-gp-flat-band-and-optical-nogo}
+\appproofheader{Proof of Proposition~\ref{prop:ch09-incomplete-gp-flat-band-and-optical-nogo}}{L5.2.0\_NOGO\_GP\_FLAT, L6.3.5a\_NOGO}{\badgeNoGo{B1}}{prop:ch09-incomplete-gp-flat-band-and-optical-nogo}
+
+\begin{proof}
+(1) \emph{$\GP$ flat bands (\texttt{L5.2.0\_NOGO\_GP\_FLAT}):} Removing the 12 dual faces leaves an incomplete 2-skeleton with $\chiEuler(\GP) = -12$, so by rank--nullity $\dim(\ker\dd_1(\mathbf{k})/\operatorname{im}\dd_0(\mathbf{k})) = 12$ for all $\mathbf{k}$, trapping 12 spurious flat bands. (2) \emph{Optical \& symplectic foils (\texttt{L6.3.5a\_NOGO}, \texttt{NG-IV.177a/b}, Core Lean~4 \S107):} Positive-$P$ states satisfy $V_{\mathrm{quad}} \geq 1$ ($0$~dB) and classical distinguishable two-mode coincidence probability yields $P_{11}^{\mathrm{cl}} \geq \valUNineHOMDipCl$ ($\mathcal{V} \leq 50\%$)~\cite{hong_ou_mandel1987}. Dropping counter-rotating terms ($a^\dagger b^\dagger$) forces $N_{\mathrm{DCE}}^{\mathrm{RWA}} = \valUNineDCERWA$. Detuning $\TVor$ to $r_1=3$ gives $\Delta\zetaFour = 1/12$ ($\valTDelRThreeBiref$), yielding \texttt{LHAASO} phase shift $\valUNineLHAASORThree\;\mathrm{rad}$~\cite{cao2024lhaaso}, while explicit Euler stepping breaks $M^\top \Omega M = \Omega$ by $\valUNineEulerBreach$. \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{K\"ahler--Dirac Homogenization, Automaton, and BKSF Proofs}\label{sec:appI-kd}
+
+\label{proof:thm-ch09-kahler-dirac-doublet-gauged-landau-and-spin-gravity}
+\appproofheader{Proof of Theorem~\ref{thm:ch09-kahler-dirac-doublet-gauged-landau-and-spin-gravity}}{IMP.DEC.CATTERALL\_BRAUNE\_KD, L6.0.0, L6.1.0, L6.1.1, L6.1.1\_LEVI\_CIVITA\_SPIN, L6.1.3, L6.1.4, L6.3.1}{\badgePureBU\ \textbar\ \badgeImportBU}{thm:ch09-kahler-dirac-doublet-gauged-landau-and-spin-gravity}
+
+\begin{proof}
+(1) \emph{52$\to$8 K\"ahler--Dirac homogenization (\texttt{IMP.DEC.CATTERALL\_BRAUNE\_KD}, \texttt{L6.0.0}, \texttt{L6.1.0}, \texttt{L6.1.1}):} By K\"ahler--Dirac algebra~\cite{kahler1962,berenstein2026,braune2025}, $\DKD = \dd - \delta$ obeys $\DKD^2 = \Delta_{\mathrm{Hodge}}$ and $\operatorname{ind}(\DKD) = \chiEuler(\TVor) = 0$ (Core Lean~4 \S7, \S90). Elastic/inelastic Noether conservation locks universal $\hbar_{\mathrm{eff}}$. Schur-complement projection onto the 8 low-lying modes produces the massless 2-taste Dirac doublet $\Psi_D$ with Clifford algebra, commuting $\mathrm{SU}(2)_{\mathrm{taste}}$, optical gap $\DeltaOpt = \valKDOpGap$, and tree-level $g = 2$.
+
+\smallskip
+\noindent(2) \emph{Peierls-gauged Landau $g \to 2$ (\texttt{L6.1.4}):} Peierls phase dressing~\cite{peierls1936} preserves $\DKD^2 = \Delta_{\mathrm{Hodge}}$ ($\valGKDHodgeErr$) and $52\times 52$ minimal shift ($\valGKDPeierlsErr$), converging at $p = \valGKDConvP$. Relativistic Landau levels across $N_x \in \{8,12,16,24\}$ give $g_{\mathrm{eff}} = (\valGKDNxEight, \valGKDNxTwelve, \valGKDNxSixteen, \valGKDNxTwoFour)$ ($p = \valGKDLandauP$, 3-point Richardson $\valGKDGThreePt$; $10\;\mathrm{T}$ shift $\valGKDLabShift$).
+
+\smallskip
+\noindent(3) \emph{Spin-gravity torsion cancellation \& matter foundations (\texttt{L6.1.1\_LEVI\_CIVITA\_SPIN}, \texttt{L6.1.3}, \texttt{L6.3.1}):} With taste-diagonal spin connection $I_2 \otimes \Omega_\mu$, Hermiticity cancels vector/tensor contorsion terms identically, forcing $b_\mu^{\mathrm{tor}} = 0$. Rasetti--Regge Darboux quantization, $(4Q+2)$-dim $\mathrm{Rat}_Q$ moduli, $\dd^\nabla$ Bianchi identities, Finkelstein--Rubinstein exchange~\cite{finkelstein_rubinstein1968}, Belinfante spin $S_z = \hbar/2$~\cite{belinfante1940}, and $(4,4,4)$ triaxial confinement complete the proof. \qedhere
+\end{proof}
+
+\label{proof:thm-ch09-causal-unitary-automaton-and-3d-bksf-bosonization}
+\appproofheader{Proof of Theorem~\ref{thm:ch09-causal-unitary-automaton-and-3d-bksf-bosonization}}{L6.3.2, L6.3.3, L6.3.4}{\badgePureBU}{thm:ch09-causal-unitary-automaton-and-3d-bksf-bosonization}
+
+\begin{proof}
+(1) \emph{Szegedy \& Strang--Trotter (\texttt{L6.3.2}):} Normalizing the $26 \times 26$ Witten block $L_{\mathrm{eo}}(\mathbf{k})$ builds an exact $52\times 52$ unitary Szegedy reflection walk~\cite{szegedy2004} and a local 12-disphenoid Strang--Trotter split-step automaton with global $O(\Delta t^2)$ convergence. (2) \emph{$\OhD$ BCC single-taste automaton (\texttt{L6.3.3}, \texttt{NG-IV.40}):} Spectral radius $E_{\max} = 2$ enforces $\Delta t_{\max} = \pi/2$, unitarity error $\valOhDAutoUnitErr$, and lightcone speed error $\valOhDAutoSpeedErr$; $K_4$ link-qubit CAR closes to $\valOhDKFourAlgErr$ (bounded Pauli weight 3 vs.\ growing 3D Jordan--Wigner tails). (3) \emph{Bulk 3D BKSF (\texttt{L6.3.4}):} On non-planar periodic $\TKel(L)$, BKSF edge-qubit operators~\cite{bravyi_kitaev2002} satisfy 3-cell 2-form Bianchi syzygies across all 8 spin structures and reproduce the exact 2,048-state spectrum to $\leq 2\times 10^{-13}$. \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Continuous-Variable Quantum Optics Proofs}\label{sec:appI-u09}
+
+\label{proof:thm-ch09-u09-cv-quantum-optics-hom-and-moving-collar-dce}
+\appproofheader{Proof of Theorem~\ref{thm:ch09-u09-cv-quantum-optics-hom-and-moving-collar-dce}}{L6.3.5}{\badgePureBU}{thm:ch09-u09-cv-quantum-optics-hom-and-moving-collar-dce}
+
+\begin{proof}
+In the AST-quarantined pure-BU core (Core Lean~4 \S107): the linear Bogoliubov ODEs for a parametrically driven disphenoid collar~\cite{moore1970} integrated via Cayley transform preserve $M^\top \Omega M = \Omega$ on $\mathrm{Sp}(24,\mathbb{R})$ to $\valUNineSympErr$ (Williamson error $\valUNineWillErr$, convergence $p = \valUNineCayleyP$), producing acoustic yield $\valUNineDCEAc$ ($\valUNineDCESqDB\;\mathrm{dB}$), optical yield $\valUNineDCEOpt$, and \texttt{SQUID} benchmark $\valUNineSQUIDPeak$~\cite{wilson2011dce}. At Symanzik $r_1 = 2$, zero group-delay walk-off yields $P_{11}(0) = 0$ ($\mathcal{V}_{\mathrm{HOM}} = \valUNineHOMVisRTwo$, quadrature order $p = \valUNineHOMPConv$) and lossy Duan--Simon witness $\valUNineDuanLossy < 1$. Quarantined benchmarks yield \texttt{Vahlbruch} $\valUNineVahlDB\;\mathrm{dB}$~\cite{vahlbruch2016}, \texttt{LIGO~O4} phase $\valUNineLIGOFluxPhi\;\mathrm{rad}$, and exact zero birefringence across \texttt{IXPE}~\cite{taverna2022ixpe} and \texttt{LHAASO}~\cite{cao2024lhaaso}. \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Core-Regular Dirac--Coulomb, DHF, and No-Go Proofs}\label{sec:appI-u04}
+
+\label{proof:thm-ch09-u04-core-regular-dirac-coulomb-exotic-atoms-dhf-and-diving}
+\appproofheader{Proof of Theorem~\ref{thm:ch09-u04-core-regular-dirac-coulomb-exotic-atoms-dhf-and-diving}}{L6.0.2, L6.1.2, L6.4.13}{\badgePureBU\ \textbar\ \badgeGovEFT{L6.0.1\_EFT, L3.2.0b\_EFT}}{thm:ch09-u04-core-regular-dirac-coulomb-exotic-atoms-dhf-and-diving}
+
+\begin{proof}
+(1) \emph{Relativistic wrappers (\texttt{L6.0.2}, \texttt{L6.1.2}):} Proper-time boosted clocks yield Klein--Gordon dispersion and $\mathrm{SU}(2)$ spin-$1/2$ towers. Solving $-\nabla^2 V_{\mathrm{sol}}/(4\pi) = \Btop(r)$ gives finite $V_{\mathrm{sol}}(0) = 4/(\pi\ellD)$, regular $Z>137$ $2P$ states, Casimir $B_4 = -1/30$, and exact Kelvin cancellation. (2) \emph{Pure-BU Dirac BVP \& DHF (\texttt{L6.4.13}, Core Lean~4 \S105):} Frobenius expansion of the core-softened radial Dirac system gives real regular exponents $\ell$ for all $Z$, achieving $1S$ convergence $p = \valUFourDiracP$, Uehling order $p = \valUFourUehlP$, and critical charge $Z\alpha = \valUFourZetaCrBU$ ($\lambda = 0.02$). Kinetic-balance DHF~\cite{grant2007} eliminates variational collapse, cancels hydrogen self-interaction to $\valUFourHSIError\;\mathrm{E_h}$, and yields neon $2p$ spin--orbit splitting $\valUFourNeSOSplit\;\mathrm{E_h}$. (3) \emph{Exotic atoms \& diving:} Kamchatnov--Hopf moments~\cite{kamchatnov1982} fix $\ell_p = \valUFourEllPFm\;\mathrm{fm}$ and $\rZemach = \valUFourRZpKHFm\;\mathrm{fm}$, reproducing Table~\ref{tab:ch09-u04-scorecard} across \texttt{CREMA}~\cite{pohl2010crema,pohl2016crema_d}, \texttt{MuSEUM}~\cite{kanda2021museum}, positronium, closed-shell DHF, and supercritical diving~\cite{greiner_muller_rafelski1985} with $\pi$-rad phase jumps. \qedhere
+\end{proof}
+
+\label{proof:prop-ch09-point-coulomb-hartree-and-weak-eh-nogo}
+\appproofheader{Proof of Proposition~\ref{prop:ch09-point-coulomb-hartree-and-weak-eh-nogo}}{L6.4.13a\_NOGO, L6.4.14a\_NOGO}{\badgeNoGo{B2}}{prop:ch09-point-coulomb-hartree-and-weak-eh-nogo}
+
+\begin{proof}
+(1) \emph{\texttt{NG-IV.175a/b} (Core Lean~4 \S105):} Singular point-Coulomb Frobenius exponent $\sqrt{\kappaDirac^2 - (Z\alpha)^2}$ becomes imaginary for $Z\alpha > |\kappaDirac|$; legacy $r_p$ gives pull $\valUFourMuPLegacyPull$ against \texttt{CREMA}~\cite{pohl2010crema}; dropping Fock exchange adds $+\valUFourHHartreeBias\;\mathrm{E_h}$ self-repulsion in H; dropping $1\gamma$ annihilation removes $3/7$ of positronium HFS ($\valUFourPsNoAnnihGHz\;\mathrm{GHz}$). (2) \emph{\texttt{NG-IV.178a/b} (Core Lean~4 \S108):} Quartic Euler--Heisenberg truncation is purely real (zero Schwinger rate) and diverges quadratically in $B/\Bcrit$ (at $B/\Bcrit = 100$: $\valUTwelveWeakOvershootDn\times$ in $\Delta n$, $\valUTwelveWeakOvershootO\times$ in $n_O - 1$, and $\valUTwelveWeakOvershootX\times$ in $n_X - 1$); Born--Infeld $1\!:\!1$ symmetry enforces $\Delta n \equiv 0$ (pull $\valUTwelveIXPEBIExcl$ against \texttt{IXPE}~\cite{taverna2022ixpe}); Wilson fermions incur $O(aB)$ LLL bias $\valUTwelveWilLLLBias$. \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Strong-Field QED and ABJ Spectral Flow Proofs}\label{sec:appI-u12}
+
+\label{proof:thm-ch09-u12-nonperturbative-strong-field-qed-schwinger-and-magnetars}
+\appproofheader{Proof of Theorem~\ref{thm:ch09-u12-nonperturbative-strong-field-qed-schwinger-and-magnetars}}{L6.4.4, L6.4.5, L6.4.14}{\badgePureBU}{thm:ch09-u12-nonperturbative-strong-field-qed-schwinger-and-magnetars}
+
+\begin{proof}
+(1) \emph{Native $\TVor$ 1-loop \& ABJ (\texttt{L6.4.4}, \texttt{L6.4.5}):} Gauging the 52-band $\TVor$ complex preserves exact Witten bijection ($\valTVorOneLoopWitten$), matches Schwinger scaling ($\valTVorOneLoopSchwOne$, $\valTVorOneLoopSchwTwo$), reproduces $1/(6\pi^2)$ QED running, and yields $4n_{\mathrm{flux}}$ chiral 1D LLL branches ($v_z = \valABJvzOne$, $n=1$ gap $\valABJGapOne$). (2) \emph{Overlap LLL, instantons, \& magnetars (\texttt{L6.4.14}, Core Lean~4 \S108):} Overlap Dirac operators satisfy Ginsparg--Wilson to $\valUTwelveGWMaxErr$, locking LLL zero modes to $\valUTwelveLLLErr$ and $\TVor$ Witten supertrace to $\valUTwelveWittenStr$. Exact proper-time integration~\cite{heisenberg_euler1936,schwinger1951} yields Sauter probability $\valUTwelveSauterExact$ ($p = \valUTwelveSauterP$), Dunne--Sch\"utzhold enhancement $\valUTwelveAssistGain\times$~\cite{dunne_schutzhold2009}, Furry-allowed Adler splitting $X\to O+O$~\cite{adler1971}, and $X$-mode ceiling $\valUTwelveNXCeil$. Physical benchmarks confirm \texttt{1RXS~J1708} $\Delta n = \valUTwelveDnOneRXSExact$, \texttt{LUXE} Phase-1~\cite{abramowicz2021luxe} surge $\valUTwelveLUXESurge\times$, and \texttt{PVLAS-FE}~\cite{ejlli2020pvlas} pull $\valUTwelvePVLASPull$. \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+\section{Twisted-Mass 2-Loop QED and Multi-Loop EFT Proofs}\label{sec:appI-multiloop}
+
+\label{proof:thm-ch09-native-twisted-mass-2loop-ward-f12-and-ps-landau-shield}
+\appproofheader{Proof of Theorem~\ref{thm:ch09-native-twisted-mass-2loop-ward-f12-and-ps-landau-shield}}{L6.4.8, L6.4.9, L6.4.11}{\badgePureBU}{thm:ch09-native-twisted-mass-2loop-ward-f12-and-ps-landau-shield}
+
+\begin{proof}
+Core Lean~4 \S28 and \S37 formalize Frezzotti--Rossi twisted-mass even-$r$ parity~\cite{frezzotti_rossi2004} removing $O(a)$ magnetic contamination without continuum counterterms (\texttt{NG-IV.110a}). Across $L \in \{16,24,32\}$ (2-loop twisted-mass lattice ensemble), rainbow+tadpole Ward residuals stay $\leq \valFTwelveQEDRainWard$, VP Ward residuals $\leq \valFTwelveQEDVPWard$, Wilson/TM error ratio reaches $\valFTwelveQEDWilTMRatio\times$, and $C_2^{\mathrm{VP}}$ extrapolates to $\valFTwelveQEDCTwoExtrap$ ($\valFTwelveQEDCTwoRelErr\%$ from $\valQEDCTwoVPCont$). Coupled $3\times 3$ 2-loop Pati--Salam RG ($b_1^{(4)} = \valQEDPSbOneFour$) eliminates the Abelian Landau pole (\texttt{NG-IV.101a}, \texttt{NG-IV.110b}), and $J=3/2$ Skyrme-rotor decoupling closes \texttt{NG-IV.101b}. \qedhere
+\end{proof}
+
+\label{proof:thm-ch09-governed-multiloop-qed-tmr-hvp-hlbl-and-lamb-eft}
+\appproofheader{Proof of Theorem~\ref{thm:ch09-governed-multiloop-qed-tmr-hvp-hlbl-and-lamb-eft}}{L6.4.0, IMP.QED.1LOOP, L6.4.2, L6.4.3, L6.4.6, L6.4.7, L6.4.10, IMP.QED.SOMMERFIELD\_\allowbreak{}LAPORTA\_\allowbreak{}MULTILOOP\_\allowbreak{}AND\_\allowbreak{}EGS\_\allowbreak{}LAMB, L6.9.2}{\badgeGovEFT{L6.4.0b\_EFT, L5.3.0b\_EFT, L3.2.0b\_EFT, L6.0.1\_EFT}}{thm:ch09-governed-multiloop-qed-tmr-hvp-hlbl-and-lamb-eft}
+
+\begin{proof}
+Conditional on \texttt{L6.4.0\_EFT\_COV\_RENORM} (Lean~4 \S48) and isolated Borel postulate \texttt{L6.4.0b\_EFT} (Chapter~\ref{ch:14}): Breit-frame 1-loop QED yields $Z_1 = Z_2$, $F_2(0)=\alpha/(2\pi)$~\cite{schwinger1948}, Uehling $-\alpha/(15\pi)$, and Lamb $91/120$ with finite-core shifts $\leq 2\times 10^{-18}$ ($\aeQED$) and $\leq 2.3\times 10^{-4}\;\mathrm{Hz}$ ($2S$ Lamb). Brodsky--de~Rafael quadrature verifies $C_2^{\mathrm{uni}} = \valQEDCTwoUni$~\cite{sommerfield1957}, $C_2^{\mathrm{VP}} = \valQEDCTwoVPCont$, and muon $C_2 = \valQEDMuonCTwo$. Dispersive hadronic EFT yields $a_\mu^{\mathrm{HVP,LO}} = \valQEDHVPDispersive \times 10^{-10}$, WZW $\Gamma(\pi^0\to\gamma\gamma) = \valQEDPiZeroWidth\;\mathrm{eV}$, and Knecht--Nyffeler pion-pole HLbL $\valQEDHLbLPion \times 10^{-10}$~\cite{knecht_nyffeler2002} (\texttt{NG-IV.101c}). Bernecker--Meyer TMR~\cite{bernecker_meyer2011} stabilizes at $\valFTwelveTMRTwenty$ (drift $\valFTwelveTMRDriftPct\%$; vs.\ \texttt{NG-IV.110c} truncation loss). Combining with imported 3--5-loop coefficients~\cite{laporta2017,aoyama_kinoshita_nio2018} and bound-state Lamb theory~\cite{eides_grotch_shelyuto2001} matches \texttt{Fan--Gabrielse} (2023)~\cite{fan_gabrielse2023} and Hydrogen $2S$--$2P$ Lamb data. \qedhere
+\end{proof}
+
+% -----------------------------------------------------------------------------
+% MANDATORY SECTION-LEVEL UV/IR CUTOFF FENCE ([GATE6])
+% -----------------------------------------------------------------------------
+\begin{vpftboundary}[Section-Level UV/IR Cutoff Fence: Continuum $d_K \to 0$ vs.\ Finite Physical Spacing $d_K > 0$]
+All proofs in Sections~\ref{sec:appI-dec}--\ref{sec:appI-multiloop} pertain to Part~I ($d_K \to 0$ / scale-free homogenization). Section~\ref{sec:appI-finite-dk} below is strictly isolated inside \texttt{finite\_dK\_physical\_UV\_cutoff} (\texttt{L6.4.12}) and never feeds back into continuum Borel resummability (\texttt{L6.4.0b\_EFT}).
+\end{vpftboundary}
+
+% -----------------------------------------------------------------------------
+\section{Isolated Finite-\texorpdfstring{$d_K$}{dK} Unquenched Lattice QED Proof (Part~II)}\label{sec:appI-finite-dk}
+
+\label{proof:thm-ch09-finite-dk-unquenched-qed-entirety-and-massless-dyson-nogo}
+\appproofheader{Proof of Theorem~\ref{thm:ch09-finite-dk-unquenched-qed-entirety-and-massless-dyson-nogo}}{L6.4.12}{\badgePureBU}{thm:ch09-finite-dk-unquenched-qed-entirety-and-massless-dyson-nogo}
+
+\begin{proof}
+(Core Lean~4 \S46, \texttt{NG-IV.119a}.) (1) \emph{Series divergence:} Applying the ratio test to Dyson's continuum series~\cite{dyson1952} gives $a_n/a_{n-1} = (4n-1)(4n-3)/n \to \infty$, and to compact-$\mathrm{U}(1)$ $e^{-\beta}I_0(\beta)$ ($\beta = 1/(4\pi\alpha)$) gives $b_k/b_{k-1} = \pi(2k-1)^2/(2k) \to \infty$; hence $R_{\mathrm{conv}}(0) = 0$ even at finite spacing, isolating Osterwalder--Seiler strong-coupling analyticity~\cite{osterwalder_seiler1978} strictly near $\beta = 0$. (2) \emph{Finite-$V$ entirety:} On $2^4, 3^4, 4^4$ with $\lambda_\gamma = 0.75$, Furry charge-evenness holds to $\valRFourFurryErr$ per unit 4-volume ($2^4$); $Z_V(\alpha)$ is a finite average of finite-dimensional determinants (entire in $\alpha\in\mathbb{C}$), remains nonzero on $|\alpha|=0.020$, and satisfies 5th-order Cauchy Taylor bounds at $\alpha = 1/137$. (3) \emph{IR blowup \& Symanzik bound:} Exact 4D lattice photon $\ell^1$ susceptibility obeys $\chi_\gamma(\lambda_\gamma) = 1/\lambda_\gamma^2$, collapsing $R_{\mathrm{cluster}} \propto \lambda_\gamma^2 \to 0$ as $\lambda_\gamma \to 0$. Finite-$d_K$ 3D balls ($N=33,123,257$) yield negative total energy at $\alpha < 0$ ($E_{\mathrm{Coul}} \propto N^{5/3}$), proving \texttt{L6.4.0b\_EFT} cannot be retired by finite $d_K > 0$ alone, while Symanzik $O((am)^2\ln(1/am))$ scaling bounds the physical Planck-pitch artifact far below $10^{-13}$. \qedhere
+\end{proof}

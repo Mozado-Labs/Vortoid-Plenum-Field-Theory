@@ -1,0 +1,91 @@
+\chapter*{Master Symbol Disambiguation \& Frozen Parameter Card}
+\addcontentsline{toc}{chapter}{Master Symbol \& Parameter Card}
+\markboth{Master Symbol \& Parameter Card}{Master Symbol \& Parameter Card}
+
+\section*{1. Canonical Frozen Zero-Parameter Spine (\texttt{L6.0.4}, \texttt{L5.2.31}--\texttt{L5.2.39}, \texttt{L8.1.24}--\texttt{L8.1.32})}
+Every numerical value in Table~\ref{tab:fm-frozen-spine} is populated automatically from the canonical parameter verifiers (zero hand-typed overrides; zero free dimensionless parameters, plus one SI unit ruler \texttt{L6.0.1\_EFT}/\texttt{M-00}).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\caption{Canonical frozen-spine quantities and key closed-domain benchmarks.}
+\label{tab:fm-frozen-spine}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+\textbf{Symbol / Quantity} & \textbf{Auto-Exported Value} & \textbf{Source Node} \\
+\midrule
+Coupled equilibrium pitch $\xeqStar$ & $\valXeqStar$ & \texttt{L1.1.11} / \texttt{L6.0.4} \\
+Uncoupled bare pitch $\xeqBare$ (drift only) & $\valXeqBare$ ($+\valDriftLinBarePct\%$ lin., $+\valDriftQuadBarePct\%$ quad.) & \texttt{L6.0.4a\_NOGO} \\
+Seeley--DeWitt Goldstone $c_{\mathrm{ind}}$ ($\xiSDW=0$) & $\valCIndGoldstone$ & \texttt{L1.1.11} \\
+$SU(4)_c$ Riccati crossing time $\tCrossStar$ & $\valTCrossStar$ & \texttt{L6.0.4} \\
+Cellular UV scale $\EUVStar$ & $\valEUVStarGeV\,\mathrm{GeV}$ & \texttt{L6.0.4} \\
+Pati--Salam unification scale $\MPSStar$ & $\valMPSStarGeV\,\mathrm{GeV}$ & \texttt{L6.0.4} \\
+Composite Higgs decay constant $\fEWStar$ & $\valFEWStarGeV\,\mathrm{GeV}$ ($\xiEW=\valXiEWStar$) & \texttt{L6.0.4} / \texttt{L5.2.28} \\
+Frustrated $\thetaFourF=\pi$ dark energy $(\LambdaDEStar)^{1/4}$ & $\valLambdaDEStarMeV\,\mathrm{meV}$ & \texttt{L6.0.4} / \texttt{L8.1.22} \\
+Master dielectric scales $(\ell_1, \ell_2, R_{\mathrm{WS}})$ & $(\valLoneFourFPc\,\mathrm{pc},\, \valLtwoKZPc\,\mathrm{pc},\, \valRWSMpc\,\mathrm{Mpc})$ & \texttt{L8.1.24} \\
+Cluster dispersion / Kubo $k_B T_{\mathrm{crit}}$ & $\valSigmaZeroKms\,\mathrm{km/s}$ / $\valKTCritKeV\,\mathrm{keV}$ & \texttt{L8.1.24} \\
+EH98 $r_d$ / $S_8^*$ (unified vs.\ $128\,h^{-1}\mathrm{Mpc}$ box) & $\valRDragMpc\,\mathrm{Mpc}$ / $\valSEightUnified$ vs.\ $\valSEightNBody$ (box) & \texttt{L8.1.24} / \texttt{L8.1.25} \\
+KZ homogenized $\kappaHom$ / $\ell_{4\mathrm{F}}^{\mathrm{hom}}$ & $\valKappaHom$ / $\valEllFourFHomPc\,\mathrm{pc}$ & \texttt{L8.1.26} \\
+Preheating $(n_s, r_{0.05}, \Delta N_{\mathrm{eff}}^{\mathrm{PGW}})$ & $(\valNSPreheat,\, \valTensorRPreheat,\, \valDeltaNeffPGW)$ & \texttt{L8.1.26} \\
+Gaia DR3 Simple-QUMOND exclusion & $\valGaiaSimpleQumondExclSigma\sigma$ & \texttt{L8.1.27} \\
+\texttt{MICROSCOPE} WEP / max pull (12 checks) & $\valMicroscopePullSigma\sigma$ / $\valMaxConstancyPullSigma\sigma$ & \texttt{L8.1.28} \\
+Curved $k=+1$ NEC bounce $a_B$ / $N_{\mathrm{post}}$ & $\valABounce$ / $\valPostBounceEFolds$ & \texttt{L8.1.29} \\
+SBDF2 $c_{\rho,\mathrm{stab}}$ / washout $\xi$-drift & $\valCRhoStab$ / $\valXiWashPct\%$ & \texttt{L8.1.29} \\
+Waterfall $(n_s, r_{0.05}, f_{\mathrm{NL}}^{\mathrm{loc}}, f_{\mathrm{NL}}^{\mathrm{eq}}, f_{\mathrm{NL}}^{\mathrm{ortho}})$ & $(\valNSWaterfall,\, \valTensorRWaterfall,\, \valFNLLoc,\, \valFNLEq,\, \valFNLOrtho)$ & \texttt{L8.1.29} \\
+KR-torsion + AMY--LPM $\eta_B$ / $\Omega_b h^2$ & $[\valUVSixEtaLo,\,\valUVSixEtaHi]$ (mid $\valUVSixEtaGeoMid$) / $\valUVSixOmegaB$ & \texttt{L8.1.30} / \texttt{L8.1.32} \\
+Kination MS $(n_s, r_{0.05}, \alpha_s)$ / $L_{\mathrm{corr}}/d_K$ & $(\valDCTwoNSKin,\,\valDCTwoRKin,\,\valDCTwoAlphaSKin)$ / $\valUVSixLCorrCells$ & \texttt{L8.1.31} / \texttt{L8.1.32} \\
+2L blind neutrinos $(\sum m_\nu,\, m_{\beta\beta})$ & $(\valDCThreeSumMnuMeV \pm \valDCThreeSumMnuErrMeV,\, \valDCThreeMbbMeV \pm \valDCThreeMbbErrMeV)\,\mathrm{meV}$ & \texttt{L5.2.31} \\
+Yukawa ceiling $M_{\mathrm{partner}}^{\min}$ / $\alpha_{G,e}$ & $\valDCFourMPartnerMinGeV\,\mathrm{GeV}$ / $\valDCFourAlphaGePred$ ($\valDCFourAlphaGeErrPct\%$) & \texttt{L5.2.32} \\
+2L $\twoDfour$ + 3L RG ab initio $M_W$ / $\xeqStar{}^{(2\mathrm{L})}$ & $\valDCFiveMWGeV\,\mathrm{GeV}$ ($\valDCFiveMWPullSig\,\mathrm{s.d.}$) / $\valDCFiveXeqTwoL$ & \texttt{L5.2.33} \\
+Sealed UV $a_{\mathrm{UV}}$ bracket / Biot--Johnson & $[\valUVOneAUVLo,\,\valUVOneAUVHi]$ (BJ port $\valUVOneAUVBJ$) & \texttt{L1.1.14} / \texttt{L1.1.15} \\
+$SU(4)_c$ chimeras $(M_{5_F}, M_{10_F}, M_{3/2^+})$ & $(\valFThirteenAThreeMFiveGeV,\, \valFThirteenAThreeMTenGeV,\, \valFThirteenAThreeMThreeTwoGeV)\,\mathrm{TeV}$ ($12^4$ dyn.) & \texttt{L5.2.37}--\texttt{L5.2.39} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{2. Master Symbol Disambiguation Table (Cross-Level Collision Lock)}
+To eliminate collisions across eight specialized physics dialects (\texttt{L0}--\texttt{L8}), every Treatise chapter \emph{must} use the dedicated macro column below rather than bare overloaded Greek letters.
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{9.9cm}@{}}
+\caption{Master Symbol Disambiguation macros enforced throughout this treatise.}\label{tab:fm-symbol-disambig}\\
+\toprule
+\textbf{Family} & \textbf{Macro / Glyph} & \textbf{Exclusive Physical Meaning \& Defining Level} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{(Continued from previous page)}}\\ \toprule
+\textbf{Family} & \textbf{Macro / Glyph} & \textbf{Exclusive Physical Meaning \& Defining Level} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\xi$ family & $\xiCore$ & Fluid / Madelung core healing ratio (\texttt{L0}, \texttt{L4}, \texttt{L8.1.29}) \\
+ & $\xiSDW$ & Non-minimal Seeley--DeWitt curvature coupling ($=0$, \texttt{L1.1.11}) \\
+ & $\xiEW$ & Composite Higgs misalignment $v^2/(\fEWStar)^2$ (\texttt{L5.2}, \texttt{L6.0.4}) \\
+ & $\xiKZ$ & Kibble--Zurek correlation length / domain pitch (\texttt{L8.1.26}) \\
+ & $\xiStueck$ & Flat Weitzenb\"ock St\"uckelberg coordinates (\texttt{L8.1.21}) \\
+ & $\xiTM$ & Twisted-mass QED Wilson angle parameter (\texttt{L6.4.11}) \\
+\midrule
+$\sigma / \Sigma$ family & $\sigmaPauli$ & Pauli spin matrices (\texttt{L5.3}, \texttt{L6.1}) \\
+ & $\sigmaString$, $\sigmaSUfour$ & $SU(3)_c$ (\texttt{L3.2.11}) and $SU(4)_c$ (\texttt{L5.2.27}) confining string tensions \\
+ & $\sigmaMeson$ & Single-sigma hadronic RHF scalar meson field (\texttt{L7.3.15}) \\
+ & $\sigmaVel$, $\sigmaEight$ & Cluster velocity dispersion $\sigmaVel$ and clustering amplitude $\sigmaEight$ (\texttt{L8.1.24}) \\
+ & $\sigmaShear$, $\sigmaHeat$ & Bianchi-IX shear invariant (\texttt{L8.1.29}) and heat-kernel diffusion time (\texttt{L4.3.18}) \\
+\midrule
+$\kappa$ family & $\kappaG$ & Gravitational coupling $8\pi G/c_*^4$ (never $16\pi G$; \texttt{L4.3}) \\
+ & $\kappaV, \kappaF, \kappaLam$ & \texttt{MCHM5} Higgs-vector, -fermion, and triple-Higgs modifiers (\texttt{L5.2.28}, \texttt{L5.2.29}) \\
+ & $\kappaHom, \kappaChi$ & KZ homogenized coherence factor (\texttt{L8.1.26}) and $SU(4)_c$ susceptibility ratio (\texttt{L5.2.27}) \\
+ & $\kappaDirac, \kappaCW$ & Dirac--Coulomb spin-orbit number (\texttt{L6.4.13}) and anomaly/CW lock (\texttt{L5.1.2}) \\
+\midrule
+Pitch $x_{\mathrm{eq}}$ & $\xeqStar$ vs.\ $\xeqBare$ vs.\ $\xeqPre$ & Frozen coupled $2D_4^*$ FSI pitch (\texttt{L1.1.11}) vs.\ bare uncoupled drift benchmark (\texttt{L6.0.4a\_NOGO}) vs.\ pre-crystallization Hoppe--Osmotic equilibrium (\texttt{L8.1.29}) \\
+\midrule
+Coframe triad & $\coframe{A}{\mu}$, $\coframeAux{A}{\mu}$, $\coframeRef{A}{\mu}$ & Dynamical operational coframe, auxiliary relative-torsion QUMOND coframe (\texttt{L8.1.19}), and flat Weitzenb\"ock St\"uckelberg reference coframe (\texttt{L8.1.21}) \\
+\midrule
+$\theta$ \& $\mathcal{T}$ / $\TTorsion$ & $\thetaQCD, \thetaFourF, \thetaWeinberg, \thetaMis$ & Strong-CP angle ($=0$), 4-form angle ($=\pi$), Weinberg angle, cell axis tilt \\
+ & $\TVor, \TDel, \TKel$ vs.\ $\TTorsion$ & Voronoi disphenoid, dual sodalite, and dual-Kelvin complexes vs.\ Weitzenb\"ock torsion scalar \\
+\end{longtable}
+}
+
+\noindent\textbf{Retired / Forbidden Fields \& Aliases:} \texttt{sigma\_\allowbreak{}dilaton}, \texttt{u\_mu\_\allowbreak{}JB\_comoving}, \texttt{X\_a\_bare\_\allowbreak{}Kn\_penalty}, \texttt{psi\_duplicate\_\allowbreak{}scalar}, \texttt{G\_P\_incomplete\_\allowbreak{}2skeleton}, \texttt{eta\_em\_linear\_\allowbreak{}horn\_tilt}, and bare $R\cdot r$ without the $h$-bridge are strictly barred across all chapters and appendices.

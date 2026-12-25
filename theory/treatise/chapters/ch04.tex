@@ -1,0 +1,439 @@
+% =============================================================================
+% Chapter 4 — Constant-Volume Cell Waves, Port Impedance, & Coupled Pitch Equilibrium
+% Paired 1:1 with Appendix D (Complete Analytical Proofs)
+% =============================================================================
+\chapter{Constant-Volume Cell Waves, Port Impedance, \& Coupled Pitch Equilibrium}\label{ch:04}
+
+\scalelocator{-35}{-28}{\hyperref[ch:03]{Ch.~3}}{How do vortical cells exchange fluid across Voronoi disphenoid faces to sustain isotropic acoustic waves, avoid unpinned fluid instabilities, and pin the canonical equilibrium pitch $\xeqStar = \valXeqStar$?}
+
+% -----------------------------------------------------------------------------
+% Beat 2 — Plain-Language Physical Mechanism & Analogy vs. Exact Law
+% -----------------------------------------------------------------------------
+\section{How a Cellular Fluid Carries Sound and Locks Its Spacing}\label{sec:ch04-intuition}
+
+Chapter~\ref{ch:03} showed how isotropic spinodal turbulence crystallizes into the 12-center bipartite Vortoid lattice $\GV$ and its complete 4-facet Voronoi disphenoid complex $\TVor = (2,14,24,12)$ ($\chiEuler = 0$). A static crystal, however, is only an empty stage. To act as a relativistic vacuum carrying photons, gravity, and matter, the fluid inside and between those cells must satisfy three demanding dynamical requirements simultaneously:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Isotropic constant-volume cell waves.} Pressure perturbations passing from cell to cell across shared disphenoid faces must propagate at a direction-independent macroscopic speed matching the microscopic fluid speed ($c_{\mathrm{macro}} = c_{\mathrm{micro}}$), while gapped internal optical modes freeze out cleanly at low energies.
+  \item \textbf{Stable, confined vortex circulation.} Free periodic Beltrami flows and zero-tension vortex sheets blow up rapidly in 3D turbulence. Only geometric confinement inside the rigid disphenoid boundary, 4-form Korteweg capillary tension, and two-way moving-seam fluid--structure interaction (FSI) keep the cellular swirl stable and yield a finite, positive facet port stiffness $\cport$.
+  \item \textbf{Self-consistent equilibrium lattice pitch.} Chapter~\ref{ch:03}'s pre-FSI nucleation root $\xeqBare = \valXeqBare$ neglects moving-seam port compliance and 1-loop induced-gravity vacuum polarization~\cite{sakharov1967,dewitt1965}. Coupling both effects selects the single canonical frozen spine pitch $\xeqStar = \valXeqStar$ shared by the remainder of the treatise---while simultaneously exposing an exponential sensitivity barrier for uncalibrated forward predictions of Newton's constant $G_N$.
+\end{enumerate}
+
+\begin{vpftanalogy}[Analogy vs.\ Exact Law: Coupled Acoustic Chambers vs.\ Confined Beltrami Ports]
+\textbf{Helpful picture:} Imagine an infinite 3D honeycomb of identical, rigid-walled tetrahedral Helmholtz chambers linked by four triangular ports each. Every chamber holds a spinning whirlpool whose handedness alternates across neighboring rooms. Squeezing fluid into one chamber forces an equal pulse out through its four ports, launching isotropic sound waves through the bulk while each trapped whirlpool resists twisting like a fluid flywheel.
+
+\medskip
+\noindent\textbf{Where the analogy ends:} Unlike fixed wooden acoustic boxes, VPFT's cell walls are \emph{dynamic Voronoi seams} bounding a single continuous fluid. They can slide via $T_1$ neighbor swaps under extreme shear, transmit long-range $1/R$ primary Bjerknes pressure potentials through the percolating $\valPoreVoidHornPct\%$ interstitial pore network, and renormalize their own lattice pitch through 1-loop 4D Brillouin-zone vacuum fluctuations.
+\end{vpftanalogy}
+
+The chapter proceeds from single-cell vortex envelopes (Section~\ref{sec:ch04-horn-rt0}) to viscous/nonlinear wake saturation and confined Beltrami port stiffness (Section~\ref{sec:ch04-beltrami-fsi}), interstitial pore percolation, $T_1$ swaps, and optical freeze-out (Section~\ref{sec:ch04-pores-t1}), breathing Bjerknes range hierarchy and cosmic $J_{\mathrm{global}}$ phase locking (Section~\ref{sec:ch04-bjerknes}), and finally coupled Seeley--DeWitt Goldstone pitch equilibrium and the exponential forward-$G_N$ boundary (Section~\ref{sec:ch04-pitch}).
+
+% -----------------------------------------------------------------------------
+% Section 4.2 — Horn/Hill Vortex Envelopes & Exact RT_0 Port Impedance
+% -----------------------------------------------------------------------------
+\section{Smooth Horn Envelopes, Hodge Isotropy, and Exact \texorpdfstring{$\mathrm{RT}_0$}{RT0} Port Impedance}\label{sec:ch04-horn-rt0}
+
+Inside each disphenoid cell, a single-species Vortoid vortex continuously deforms from a thin toroidal ring to a fat spherical Hill vortex~\cite{hill1894,fraenkel1970,norbury1973}. Two exact theorems govern its shape stability and the inviscid fluid-exchange matrix across its four primary faces.
+
+\begin{vpfttheorem}{Smooth Horn Criticality, Isoenergetic Rectification, \& Hill--Norbury Branch}
+\begin{theorem}[$C^3$ Horn Stationarity ($r_H = \sqrt{10}/7$) \& Continuous Euler Envelope]\label{thm:ch04-horn-hill-envelope}
+\badgePureBU \hfill \proofref{proof:thm-ch04-horn-hill-envelope}{App.~D.1} \quad
+\ghPy{src/pft5/unified_cross_sector_closures} \ghTest{tests/test_35_unified_cross_sector_closures} \ghTest{tests/test_83_multi_q_kr_vorticity_hill_envelope_and_hessians}
+
+\medskip
+\noindent For constant-core-volume axisymmetric vortices smoothly interpolating from genus-$1$ Norbury rings~\cite{norbury1973} across the spherical Hill limit~\cite{hill1894,fraenkel1970} at normalized Kelvin scale $s_D = d_K/d_K^{\mathrm{Horn}}$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{$C^3$ Horn Stationarity \& $39/98$ Rectification:} At the canonical Horn point $r_H = \sqrt{10}/7$, the unassisted second derivative of circular energy is strictly negative (requiring confinement stiffness $K_{\mathrm{cell}} > K_{\mathrm{crit}} = \valHornKCrit$ for stability). Energy-normalized orthogonal rotation preserves $E^+ = E^-$ while shifting paired rotational energies by $+\frac{39}{98}\delta^2$ (matching direct numerical minimization to relative error $\valHornQuadErr$), corresponding to a $+\frac{96}{343}\sin^2\theta$ pair-rectification law.
+  \item \textbf{Continuous Axisymmetric Fraenkel--Norbury--Hill Branch:} Exact $C^1$ exterior dipole matching joins the Hill-sphere core ($s_D = \valHillSdThreshold$) continuously into genus-$1$ Norbury rings across $s_D = 1$, verified on a 3-grid ($24^2, 36^2, 48^2$) axisymmetric Euler Green solver converging at $L^2$ order $p = \valHillOrderLtwo$ ($48^2$ max error $\valHillMaxErr$). The inertia ratio $I_{\mathrm{tor}}/I_{\mathrm{pol}}$ rises monotonically across $s_D = 1$ from below $1$ to above $10$.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch04-3d-vortoid-morphology} shows three-dimensional $270^\circ$ cutaways along this constant-volume family ($V = 2\pi^2 R_0^3$), illustrating the topological pinch from an open-center Ring Vortoid through the critical $C^3$ Horn torus to the swollen poloidal Hill core.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch04_fig07_3d_vortoid_morphology_ring_horn_hill.pdf}
+  \caption{\textbf{Three-dimensional cutaway morphology of the equal-volume Vortoid family ($V = 2\pi^2 R_0^3$).}
+  Front-right $90^\circ$ wedges removed to expose the exact meridional cross-sections along the continuous deformation parameter $s_D = d_K/d_K^{\mathrm{Horn}}$ (Theorem~\ref{thm:ch04-horn-hill-envelope}):
+  (a)~Open-center Ring Vortoid ($R/r = 1.9$, $s_D > 1$, sky) showing major radius $R$ and minor core radius $r$.
+  (b)~Critical Horn Vortoid ($R = r = R_0$, $s_D = 1$, teal) where the inner hole pinches smoothly to the symmetry axis (crimson point).
+  (c)~Swollen poloidal Hill Vortoid ($q = 0.4 < 1$, $s_D < 1$, amber) exhibiting the axis dimples and enlarged poloidal inertia $I_{\mathrm{pol}}$ responsible for clock-strain dilation in Chapter~\ref{ch:06}.}
+  \label{fig:ch04-3d-vortoid-morphology}
+\end{figure}
+
+Moving from single-cell shape to inter-cell wave transport, the discrete Voronoi Hodge star and continuum Raviart--Thomas $\mathrm{RT}_0$ mixed finite-element basis~\cite{raviart_thomas1977} determine the exact inviscid acoustic baseline on $\TVor$.
+
+\begin{vpfttheorem}{Voronoi Hodge Isotropy, Bloch Gap, \& Exact $\mathrm{RT}_0$ $(6,12,6)$ Spectrum}
+\begin{theorem}[Exact $c_{\mathrm{macro}} = c_{\mathrm{micro}}$, $51^3$ Bloch Gap, \& $\mathrm{RT}_0$ Gram Matrix]\label{thm:ch04-voronoi-hodge-and-rt0-port}
+\badgePureBU \hfill \proofref{proof:thm-ch04-voronoi-hodge-and-rt0-port}{App.~D.1} \quad
+\ghPy{src/pft5/dag_round8_9_postulate_and_port_closures} \ghTest{tests/test_05_hyperbolicity_and_homogenization} \ghTest{tests/test_100_dag_round8_9_postulate_and_port_closures}
+
+\medskip
+\noindent Assemble the constant-volume cellular acoustic operator on the 12-disphenoid complex $\TVor$ ($V_{\mathrm{cell}} = \frac{16}{3}d_K^3$, primary facet ratio $A_{\mathrm{prim}}/d_{\mathrm{prim}} = 4d_K$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Isotropic Voronoi Hodge Tensor \& $51^3$ Bloch Gap:} The homogenized Hodge tensor satisfies $T_{ab} = \delta_{ab}$, locking $c_{\mathrm{macro}}^2 = c_{\mathrm{micro}}^2$ with directional $\langle 100\rangle$ Bloch slope $\valBlochSlopeOneZeroZero$ (exact $4/3$ in dimensionless lattice units), spherical quartic isotropy $\zeta_4 = 1/9$, and a rigorous $51^3$ Brillouin-zone optical gap lower bound $> \valBlochGapBound$.
+  \item \textbf{Exact 3D Continuum $\mathrm{RT}_0$ Port-Impedance Matrix:} Evaluating the $\mathrm{RT}_0$ kinetic Gram matrix $M_{ab}^{\mathrm{RT}_0} = \int_{\Delta_3} \mathbf{w}_a \cdot \mathbf{w}_b\,\dd^3 x$~\cite{raviart_thomas1977} on each disphenoid splits identically into twin $2\times 2$ blocks $\frac{1}{24 d_K}\begin{pmatrix}3&-1\\-1&3\end{pmatrix}$ with zero cross-pair coupling. Assembled across all $12$ cells, $\operatorname{diag}(M_{24}^{\mathrm{RT}_0}) \equiv \frac{1}{4d_K}I_{24} \equiv \star_2^{\mathrm{DEC}}$ and the uniform-flow projection equals $64 d_K^3 I_3 = V_{\mathrm{box}} I_3$. In units $d_K = 1$, the spectrum is exactly $\{1/6, 1/4, 1/3\}$ with multiplicities $(6,12,6)$, determinant $2^{-30} 3^{-12}$ (scaling as $d_K^{-24}$), minimal-polynomial residual $\valRtzMinPolyErr$, and Bloch sound-speed error $\valRtzBlochErr$, fixing the inviscid potential-flow baseline $\etaK^{\mathrm{pot}} \equiv 1$.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch04-horn-rt0} displays the continuous Fraenkel--Norbury--Hill branch across $s_D = 1$ alongside the exact $(6,12,6)$ $\mathrm{RT}_0$ port-impedance spectrum.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch04_fig01_horn_hill_branch_and_rt0_spectrum.pdf}
+  \caption{\textbf{Steady vortex-core envelope and exact inviscid $\mathrm{RT}_0$ port spectrum.}
+  (a)~Live 3-grid axisymmetric Euler Green solver tracing the continuous Fraenkel--Norbury--Hill branch~\cite{hill1894,fraenkel1970,norbury1973} of inertia ratio $I_{\mathrm{tor}}/I_{\mathrm{pol}}$ across the Hill-sphere threshold ($s_D = \valHillSdThreshold$, dashed sky) and genus transition ($s_D = 1$, dotted crimson); $L^2$ convergence order $p = \valHillOrderLtwo$ and $48^2$ max error $\valHillMaxErr$ (Theorem~\ref{thm:ch04-horn-hill-envelope}).
+  (b)~Exact $(6,12,6)$ eigenvalue multiplicities $\{1/6, 1/4, 1/3\}$ of the 24-face continuum $\mathrm{RT}_0$ Gram matrix $M_{24}^{\mathrm{RT}_0}$~\cite{raviart_thomas1977} centered on $\star_2^{\mathrm{DEC}} = 1/4$ (teal). Badge records the certified $51^3$ Bloch gap ($> \valBlochGapBound$), directional slope $\valBlochSlopeOneZeroZero$, and minimal-polynomial residual $\valRtzMinPolyErr$ (Theorem~\ref{thm:ch04-voronoi-hodge-and-rt0-port}).}
+  \label{fig:ch04-horn-rt0}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 4.3 — Viscous/Nonlinear NS Saturation & Confined Beltrami FSI
+% -----------------------------------------------------------------------------
+\section{Nonlinear 3D Wake Saturation and Confined Beltrami Port Stiffness}\label{sec:ch04-beltrami-fsi}
+
+Real cellular circulation depresses core density via Bernoulli rarefaction and sheds wakes past finite Reynolds numbers $\ReGamma$. We establish both how full nonlinear 3D Navier--Stokes (NS) dynamics tame the linear vortex-stretching breakdown and how disphenoid confinement locks a strictly positive, parameter-free port stiffness $\cport$.
+
+\begin{vpfttheorem}{Barotropic Rarefaction, Oseen Wake, \& Nonlinear 3D NS Saturation}
+\begin{theorem}[Bernoulli Port Stiffness, Skew Oseen Coercivity, \& 3D NS DNS Saturation]\label{thm:ch04-barotropic-oseen-and-nonlinear-ns}
+\badgePureBU \hfill \proofref{proof:thm-ch04-barotropic-oseen-and-nonlinear-ns}{App.~D.2} \quad
+\ghPy{src/pft5/dag_round12_clusters_dns_anomaly_and_automaton} \ghTest{tests/test_102_dag_round11_ab_quantum_chiral_and_kport} \ghTest{tests/test_104_dag_round12_clusters_dns_anomaly_and_automaton}
+
+\medskip
+\noindent Extending the inviscid $\mathrm{RT}_0$ baseline with Biot--Savart circulation, barotropic rarefaction, and viscous wakes on periodic $[0,4)^3$ yields:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Barotropic Core Rarefaction \& Oseen Coercivity:} Smooth 3D periodic 12-Vortoid Biot--Savart--Bernoulli homogenization across $N \in \{16,24,32\}$ gives cubic $O_h$ isotropy (machine precision) and Richardson-converged port stiffness $\etaK = \valBernGammaTwoRich$ ($\gamma = 2$ GP barotrope) and $\etaK = \valBernGammaThreeRich$ ($\gamma = 3$ VPFT BPS barotrope). Brinkman-pinned Oseen wakes are exactly skew-symmetric and even in $\Gamma_0$, rising monotonically to $Z_{\mathrm{wake}}/Z_{\mathrm{Stokes}} = \valOseenZReTen$ at $\ReGamma = 10$; by contrast, adding linear vortex stretching breaks coercivity at $\ReGamma = 20$ ($Z = \valLinStretchReTwenty < 0$).
+  \item \textbf{Nonlinear 3D Pseudo-Spectral NS Saturation:} Replacing linearized stretching with full $2/3$-dealiased 3D pseudo-spectral incompressible NS evolution in rotational Lamb form preserves pointwise orthogonality $\mathbf{u}\cdot(\boldsymbol{\omega}\times\mathbf{u}) \equiv 0$ to $\valNSDNSLambErr$, smoothly saturating the wake impedance at $\ReGamma = 20$ to $Z_{\mathrm{DNS}}/Z_{\mathrm{Stokes}} = \valNSDNSZReTwenty$ ($16^3 \to 24^3$ mesh drift $\valNSDNSMeshDriftPct\%$).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Before deriving the confined disphenoid Beltrami and moving-seam FSI stiffness, we consolidate the four sharp fluid-dynamical and classical-network obstructions that eliminate naive unpinned, zero-tension, and unregularized cellular models.
+
+\begin{vpftnogo}[B1]{Unpinned Beltrami, KH Blow-Up, Classical T1 Bell, \& Taylor--Woltjer Obstructions}
+\begin{proposition}[Fluid-Dynamical \& Network Obstructions (\texttt{NG-IV.49}, \texttt{NG-IV.78}, \texttt{NG-IV.79}, \texttt{NG-IV.97a/b/c})]\label{prop:ch04-unpinned-beltrami-and-kh-nogo}
+\badgeNoGo{B1} \hfill \proofref{proof:prop-ch04-unpinned-beltrami-and-kh-nogo}{App.~D.2} \quad
+\ghPy{src/pft5/dag_round42_ab_initio_kport_moving_seam_fsi_and_helicity_closures} \ghTest{tests/test_111_auto_sweep_v1_6_and_round19_closures} \ghTest{tests/test_132_round42_ab_initio_kport_moving_seam_fsi_and_helicity_closures}
+
+\medskip
+\noindent Six naive cellular fluid models fail strictly:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Unpinned Beltrami Instability (\texttt{NG-IV.49}):} On periodic $[0,4)^3$, a single-chirality $\langle 110\rangle$ Beltrami flow violates Arnold stability on the $\langle 100\rangle$ triad ($\lambda_{\min} = \valBeltArnoldNegEig < 0$, Galerkin growth rate $\operatorname{Re}\lambda = +\valBeltLinGrowth$), losing $> 95\%$ of its $\langle 110\rangle$ amplitude in 3D Euler/NS DNS.
+  \item \textbf{Zero-Tension Kelvin--Helmholtz Blow-Up (\texttt{NG-IV.78}):} Setting 4-form Korteweg tension $\sigma_{\mathrm{int}} = 0$ leaves $\operatorname{Im}\omega = |k\Delta u|/2 \to \infty$ as $k \to \infty$ (corroborated dynamically: mode $m=3$ grows $\valPoreKHRatio\times$ faster than $m=1$).
+  \item \textbf{Classical Spacelike $T_1$ Bell Bound (\texttt{NG-IV.79}):} Coupled classical $T_1$ junctions interacting via equilibrium or retarded $O(r^{-3})$ dipoles strictly obey $|S_{\mathrm{CHSH}}| \le 2.000000$ with zero entanglement negativity and zero signaling ($\le 1.11\times 10^{-16}$).
+  \item \textbf{Unregularized Taylor--Woltjer Saddle (\texttt{NG-IV.97a}):} Minimizing pure energy at fixed helicity couples the lowest curl mode to a near-degenerate neighbor ($0.95\%$ split), yielding negative constant-helicity port stiffness $\eta_{\mathrm{TW}} = \valKportTWUnreg < 0$.
+  \item \textbf{Unpinned / Zero-Tension Seam Collapse (\texttt{NG-IV.97b}):} Without wall pinning or capillary tension, cellular helicity retention collapses to $\valKportHRetUnpinnedPct\%$ while moving seams exceed the $T_1$ threshold ($s_{\max} = \valKportMaxSZeroK > u_c$).
+  \item \textbf{Uniform-Chirality 10-Loop Activation (\texttt{NG-IV.97c}):} Dropping bipartite $V_+ \sqcup V_-$ chirality activates internal chiral-shear loops, softening bulk sound speed ($\valBeltUniformSoftPct\%$ at $0.8\lamCurl$).
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+Confining each vortex inside the rigid tetragonal disphenoid $\Omega_{\mathrm{disp}}$ with generalized Woltjer--Enstrophy regularization~\cite{moffatt1969} and two-way Piola--ALE moving-seam FSI eliminates \texttt{NG-IV.49} and \texttt{NG-IV.97a/b/c} completely.
+
+\begin{vpfttheorem}{Confined Disphenoid Beltrami Gap, Moving-Seam FSI, \& Ab Initio $\Kport$}
+\begin{theorem}[Parameter-Free $\cport$, Arnold Coercivity, \& Two-Way Piola--ALE FSI]\label{thm:ch04-confined-beltrami-and-moving-seam-fsi}
+\badgePureBU \hfill \proofref{proof:thm-ch04-confined-beltrami-and-moving-seam-fsi}{App.~D.2} \quad
+\ghPy{src/pft5/dag_round42_ab_initio_kport_moving_seam_fsi_and_helicity_closures} \ghTest{tests/test_132_round42_ab_initio_kport_moving_seam_fsi_and_helicity_closures} \ghLean{2381}{L2381}
+
+\medskip
+\noindent Confining flow to the tetragonal disphenoid $\Omega_{\mathrm{disp}}$ ($V = \frac{16}{3}d_K^3$) under generalized Woltjer--Enstrophy regularization at the osmotic healing length $\ell_\omega = \sqrt{2}\,d_K/\pi$ yields (machine-checked in Core Lean~4 \S24):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Confined $H_0(\mathrm{curl})$ Gap \& $D_{2d}$ Chiral-Shear Cancellation:} The lowest curl eigenvalue opens at $\lamCurl d_K = \valBeltLamOneCurl$, giving exact Arnold coercivity $\lambda_{\min} = 1 - |\mu|/\lamCurl > 0$, smooth isotropic port inertia $\etaK^{\mathrm{iso}}(\mu) = 1 + \valBeltTaylorCoeff\,\mu^2 + \cdots$, and strictly monotone Moffatt helicity~\cite{moffatt1969} ($H(-\mu) = -H(+\mu)$). Odd $D_{2d}$ chiral-shear port terms cancel identically across bipartite $V_+ \sqcup V_-$ pairs, locking Voigt=Reuss cubic isotropy and Bloch $c_{\mathrm{macro}}^2 = 1/\etaK^{\mathrm{iso}}$ (residual $\valKportBlochErr$).
+  \item \textbf{Ab Initio Swirl Lock \& Two-Way Moving-Seam FSI:} Regularization locks the Beltrami wavenumber uniquely to $\mu_* d_K = k_* d_K = \pi/\sqrt{2} = \valKportMuNuc$ (Arnold gap $\lambda_{\min} = +\valKportArnoldGap > 0$), giving rotational inertia $\etaK^{\mathrm{rot}} = \valKportEtaRot$ and confined cellular helicity $h_{\mathrm{cell}}^{\mathrm{belt}} = \valKportHCellBelt$ with zero net 12-cell helicity. On 3-grid ($16^3, 24^3, 32^3$) two-way Piola--ALE moving-seam 3D NS DNS ($\ReGamma = 160$), wall pinning preserves $\valKportHRetPinnedPct\%$ helicity, keeps seams $T_1$-safe ($s_{\max} = \valKportMaxSPinned < u_c$), and converges dynamic port stiffness to $\etaK^{\mathrm{FSI}} = \valKportEtaFSI$.
+  \item \textbf{Homogenized 12-Cell $\Kport$ \& Dimensionless Planck Bridge:} Combining $\gamma = 3$ barotropic rarefaction with confined Beltrami inertia yields homogenized stiffness $\eta_{\mathrm{stiff}}^{\mathrm{tot}} = \valKportEtaStiffTot$ (within $10.5\%$ of $\etaK^{\mathrm{FSI}}$), fixing the dimensionless port-to-Planck lock evaluated at the bare nucleation pitch $\xeqBare = \valXeqBare$: $\Kport^{\mathrm{eff}} d_K/(\hbar\cstar) = \frac{3}{16\pi}\eta_{\mathrm{stiff}}^{\mathrm{tot}} (\xeqBare)^2 = \valKportPlanckDimless$.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch04-ns-beltrami} contrasts linear stretching breakdown against nonlinear 3D NS saturation, and compares the physical confined-Beltrami and moving-seam FSI stiffnesses against the negative Taylor--Woltjer saddle (\texttt{NG-IV.97a}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch04_fig02_nonlinear_ns_saturation_and_beltrami_gap.pdf}
+  \caption{\textbf{Nonlinear 3D NS wake saturation and confined Beltrami port stiffness.}
+  (a)~Wake impedance $Z/Z_{\mathrm{Stokes}}$ comparing monotonic Oseen wakes ($\ReGamma = 1, 10$), catastrophic negative impedance under linear stretching at $\ReGamma = 20$ ($\valLinStretchReTwenty$, crimson), and smooth nonlinear $2/3$-dealiased 3D pseudo-spectral NS saturation ($\valNSDNSZReTwenty$, teal; Theorem~\ref{thm:ch04-barotropic-oseen-and-nonlinear-ns}).
+  (b)~Effective port stiffness ($\text{stiffness} = 1/\text{inertia}$) comparing the unregularized Taylor--Woltjer saddle ($\valKportTWUnreg$, crimson; \texttt{NG-IV.97a}) against positive homogenized 12-cell ($\valKportEtaStiffTot$, sky), rotational ($1/\etaK^{\mathrm{rot}}$, amber), and $32^3$ two-way Piola--ALE FSI ($\valKportEtaFSI$, teal) stiffnesses. Badge records the Arnold gap ($+\valKportArnoldGap$), locked $\mu_* d_K = \valKportMuNuc$, and $\valKportHRetPinnedPct\%$ helicity retention (Theorem~\ref{thm:ch04-confined-beltrami-and-moving-seam-fsi}).}
+  \label{fig:ch04-ns-beltrami}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 4.4 — Pore Percolation, T1 Swaps, & Optical Freeze-Out
+% -----------------------------------------------------------------------------
+\section{Interstitial Pore Percolation, \texorpdfstring{$T_1$}{T1} Swaps, and Optical Freeze-Out}\label{sec:ch04-pores-t1}
+
+Between the 12 vortex cores sits a continuous, triply percolating interstitial fluid network whose geometry dictates cavitation resistance, shear-driven neighbor swaps, added-mass inductance, and thermal freeze-out of the 44 optical Voronoi bands.
+
+\begin{vpfttheorem}{Pore Percolation, Capillary Stabilization, \& 44-Band Optical Freeze-Out}
+\begin{theorem}[Horn Pore Fraction, Weber Stabilization, \& Causal Bulk Viscosity]\label{thm:ch04-pore-percolation-capillary-and-optical-freezeout}
+\badgePureBU \hfill \proofref{proof:thm-ch04-pore-percolation-capillary-and-optical-freezeout}{App.~D.3} \quad
+\ghPy{src/pft5/dag_round29_interstitial_hydro_t1_and_bksf_hoppe_closures} \ghTest{tests/test_119_round29_interstitial_hydro_t1_and_bksf_hoppe_closures}
+
+\medskip
+\noindent On the periodic 12-Vortoid disphenoid complex $\TVor$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Exact Pore Fraction \& Hashin--Shtrikman Tortuosity:} Horn tori occupy exactly $\phiHorn = \frac{3\pi^2(5\sqrt{2}-7)}{8} = \valPorePhiHornPct\%$ of each disphenoid, leaving $\valPoreVoidHornPct\%$ interstitial void (cusp clearance $2 - \sqrt{2}$ in units of $d_K$). On $16^3$--$32^3$ grids, the pore forms a single triply percolating component with cubic $O_h$ isotropy and Hashin--Shtrikman-bounded~\cite{hashin_shtrikman1962} tortuosity $\tau_{32} = \valPoreTauSmooth$ (smooth) and $\valPoreTauSharp$ (sharp).
+  \item \textbf{4-Form Capillary Stabilization \& Stuart Roller Bearings:} Korteweg gradient tension prevents cavitation ($q_{\min}/q_{\mathrm{spin}} = \valPoreCavMargin > 1$), resolves the KH blow-up of \texttt{NG-IV.78} across all facet modes $k \ge \pi/\ell_{\mathrm{facet}}$ for Weber number $\WePort \le 2\pi$ (verified dynamically at $\WePort = \valPoreWeStable$), and supports exact steady 2D Euler Stuart cat's-eye roller bearings~\cite{stuart1967} satisfying $\nabla^2\psi = (1 - \alpha^2)e^{-2\psi}$.
+  \item \textbf{44-Band Optical Freeze-Out \& Israel--Stewart Causality:} Evaluating the $2\leftrightarrow 2$ Bose--Einstein collision integral for VPFT's $g_{\mathrm{opt}} = 44$ gapped optical bands ($m_{\mathrm{opt}} d_K = \sqrt{2/3}$) proves absolute cosmological freeze-out ($\log_{10}(\Gamma_{\mathrm{CMB}}/H_0) = \valPoreCMBFreeze$) and finite subluminal Israel--Stewart bulk-viscous sound speed~\cite{israel_stewart1979} $\cIS^2 = \valPoreOpticalCIS < 1/3$ at $z = 5$.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Golden-Ratio $T_1$ Swap, Squeeze-Film Added Mass, \& Magnus Holonomy}
+\begin{theorem}[Sheared $T_1$ Collapse, Dipolar Kinetic Inductance, \& Berry Holonomy]\label{thm:ch04-t1-swap-squeeze-film-and-magnus-holonomy}
+\badgePureBU \hfill \proofref{proof:thm-ch04-t1-swap-squeeze-film-and-magnus-holonomy}{App.~D.3} \quad
+\ghPy{src/pft5/dag_round29_interstitial_hydro_t1_and_bksf_hoppe_closures} \ghTest{tests/test_119_round29_interstitial_hydro_t1_and_bksf_hoppe_closures}
+
+\medskip
+\noindent Under volume-preserving shear and relative bipartite ($V_+$ vs.\ $V_-$) motion across the percolating pore network:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Golden-Ratio $T_1$ Swap \& Kramers Escape:} Exact periodic Voronoi tessellation undergoes a sharp $14 \to 12 \to 14$ quad-face $T_1$ swap at $e^{2u_c} = \frac{1}{2}\big[(1-\gamma)^2 + \sqrt{(1-\gamma)^4 + 4}\big]$ (reducing to the golden ratio at $\gamma = 0$; $u_c(0.25) = \valToneSwapUc$) with barrier $\Delta A_{T_1} = \valToneSwapDeltaA$ and Kramers Arrhenius escape slope $\valToneKramersSlope$~\cite{kramers1940}. (In contrast to the classical bound of \texttt{NG-IV.79}, an explicitly quarantined \texttt{DIAGNOSTIC\_COMPARISON\_MODEL} $J_{xy}$ spin-exchange chain achieves $|S_{\mathrm{CHSH}}| = \valToneDiagJxyS$.)
+  \item \textbf{4-Grid Squeeze-Film Added Mass \& Dipolar Inductance:} Relative $V_+$ vs.\ $V_-$ motion yields Richardson-converged added mass $m_{\mathrm{add}} = \valToneMAddRich$ ($16^3$--$40^3$ order $p = \valToneMAddOrder$), traceless $R^{-3}$ dipolar kinetic inductance (3D FFT slope $\valToneDipoleSlope$, longitudinal/transverse ratio $\approx -2$), and exact corrugated-contour Magnus--Kelvin Berry holonomy $\Delta\gamma = 2\pi N_{\mathrm{enc}}$ (error $\valToneHolErr$ at $N=256$).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch04-pore-t1} plots the exact sheared $T_1$ collapse curve $u_c(\gamma)$ alongside the interstitial pore percolation, squeeze-film added mass, and causal Israel--Stewart optical sound speed.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch04_fig03_pore_percolation_t1_swap_and_optical_freezeout.pdf}
+  \caption{\textbf{Sheared $T_1$ collapse threshold, pore percolation, and causal bulk sound speed.}
+  (a)~Exact golden-ratio $T_1$ collapse boundary $u_c(\gamma)$ (solid navy, $u_c(0.25) = \valToneSwapUc$, amber dot) cleanly separating the $T_1$-safe two-way FSI excursion ($s_{\max} = \valKportMaxSPinned$, dashed teal) from zero-tension runaway ($s_{\max} = \valKportMaxSZeroK$, dotted crimson; \texttt{NG-IV.97b}).
+  (b)~Summary of Horn void fraction ($1 - \phiHorn = \valPoreVoidHornPct\%$), $32^3$ smooth/sharp pore conductances, subluminal Israel--Stewart optical sound speed $\cIS^2(z=5) = \valPoreOpticalCIS < 1/3$~\cite{israel_stewart1979}, and 4-grid Richardson squeeze-film added mass $m_{\mathrm{add}} = \valToneMAddRich$ (Theorems~\ref{thm:ch04-pore-percolation-capillary-and-optical-freezeout} and~\ref{thm:ch04-t1-swap-squeeze-film-and-magnus-holonomy}).}
+  \label{fig:ch04-pore-t1}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 4.5 — Bjerknes Range Hierarchy & 3D Peierls Cosmic J_global Lock
+% -----------------------------------------------------------------------------
+\section{Bjerknes Range Hierarchy and Cosmic \texorpdfstring{$J_{\mathrm{global}}$}{Jglobal} Phase Locking}\label{sec:ch04-bjerknes}
+
+Volumetric Vortoid breathing ($\dot{V} \neq 0$) couples adjacent and distant cells through the percolating fluid network, yielding a sharp range hierarchy and locking a single global complex-structure orientation across the observable cosmos.
+
+\begin{vpfttheorem}{Bjerknes $1/R$ Monopoles, 3D Peierls Phase Lock, \& $2\Omega_0$ Floquet Discretizer}
+\begin{theorem}[Breathing Range Hierarchy, Cosmic Chirality Order, \& $\mathbb{Z}_2$ Pitchfork]\label{thm:ch04-bjerknes-peierls-jlock-and-floquet-discretizer}
+\badgePureBU \hfill \proofref{proof:thm-ch04-bjerknes-peierls-jlock-and-floquet-discretizer}{App.~D.4} \quad
+\ghPy{src/pft5/dag_round30_breathing_interstitial_conduit_and_fisher_closures} \ghTest{tests/test_120_round30_breathing_interstitial_conduit_and_fisher_closures}
+
+\medskip
+\noindent Volumetric breathing coupled to the percolating interstitial fluid establishes three bottom-up mechanisms:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Primary Bjerknes Range Hierarchy:} On 3-grid ($32^3, 48^3, 64^3$) periodic FFT Wigner--Ewald solvers, breathing monopoles mediate $1/R$ pressure coupling (slope $\valBjerkSlopeMono$), two powers slower than translational dipoles (slope $\valBjerkSlopeDip$). Compliant neighbors screen the monopole to Yukawa $e^{-\kappa_{\mathrm{Y}} R}/R$, while an unguided compact 4D extra dimension decays as $1/R^2$ at short range (slope $\valBjerkSlopeKK$) before reverting to $1/R$ at long range. Only the global $k=0$ Pascal mode or a confined 1D conduit yields $R^0$ scaling.
+  \item \textbf{3D Peierls Cosmic $J_{\mathrm{global}}$ Phase Lock:} Grain-seam chirality tension suppresses opposite-chirality domain walls across the observable Hubble volume to $\log_{10} P_{\mathrm{flip}} = \valPeierlsLogPFlip$~\cite{peierls1936}. On a $6^3$ ($216$-grain) 3D Metropolis Ising lattice, the ordered phase achieves $\langle|M|\rangle = \valPeierlsMagTTwo$ at $T/J = 2$ (versus paramagnetic $\valPeierlsMagTTen$ at $T/J = 10$). In the quarantined \texttt{DIAGNOSTIC\_COMPARISON\_MODEL} Renou two-source network witness, ordered chirality reaches $T = \valPeierlsRenouTTwo > 7.66$ while the disordered phase drops to $T = \valPeierlsRenouTTen < 7.66$.
+  \item \textbf{$2\Omega_0$ Parametric Floquet $\mathbb{Z}_2$ Discretizer:} Two-component chiral collar envelopes satisfy exact $\mathfrak{su}(2)$ Stokes--Hopf Poisson brackets and Malus $\cos^2(\Delta\theta/2)$ projection, while global $2\Omega_0$ breathing drives smooth collar modes across an RWA pitchfork threshold (RK4 order $p = \valFloquetRKOrder$) into $\pi$-opposite $\mathbb{Z}_2$ pointer attractors (bimodal separation $\valFloquetBimodal$).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+Figure~\ref{fig:ch04-bjerknes-peierls} displays the Bjerknes monopole-versus-dipole-versus-KK range hierarchy and the 3D Peierls cosmic chirality phase transition.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch04_fig04_bjerknes_range_hierarchy_and_peierls_jlock.pdf}
+  \caption{\textbf{Breathing Bjerknes range hierarchy and 3D Peierls cosmic $J_{\mathrm{global}}$ order.}
+  (a)~Log--log comparison of normalized periodic Wigner--Ewald Green amplitudes: breathing monopoles ($R^{\valBjerkSlopeMono}$, teal) decay two powers slower than translational dipoles ($R^{\valBjerkSlopeDip}$, dashed amber) and one power slower than short-range 4D KK modes ($R^{\valBjerkSlopeKK}$, dash-dot sky), while compliant screening gives exponential Yukawa decay (dotted crimson).
+  (b)~3D Peierls Ising grain-chirality order parameter $\langle|M|\rangle$ at $T/J = 1, 2$ (ordered) versus $T/J = 10$ (disordered)~\cite{peierls1936}. Badge reports $\log_{10} P_{\mathrm{flip}} = \valPeierlsLogPFlip$ and the quarantined \texttt{DIAGNOSTIC\_COMPARISON\_MODEL} Renou network witness ($T = \valPeierlsRenouTTwo$ vs.\ $\valPeierlsRenouTTen$ against threshold $7.66$; Theorem~\ref{thm:ch04-bjerknes-peierls-jlock-and-floquet-discretizer}).}
+  \label{fig:ch04-bjerknes-peierls}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 4.6 — Coupled Seeley-DeWitt Pitch & Forward-G Sensitivity Boundary
+% -----------------------------------------------------------------------------
+\section{Coupled Seeley--DeWitt Goldstone Pitch and Forward-\texorpdfstring{$G_N$}{GN} Sensitivity}\label{sec:ch04-pitch}
+
+We now unite Chapter~\ref{ch:03}'s 7th-degree Hoppe--Osmotic--4-Form nucleation equation with the dynamic port stiffness $\cport$ derived above and 1-loop 4D Brillouin-zone induced-gravity vacuum polarization~\cite{sakharov1967,dewitt1965}. This pins the canonical frozen spine pitch $\xeqStar = \valXeqStar$ used throughout the rest of the treatise---and proves why uncalibrated forward predictions of $G_N$ hit an exponential precision wall.
+
+\begin{vpfttheorem}{Septic Drift Audit \& Coupled $2D_4^*$ Sakharov--Casimir Pitch Unification}
+\begin{theorem}[Certified Septic Root Enclosure \& Coupled $\cport$ Pitch Band]\label{thm:ch04-coupled-sakharov-casimir-pitch-unification}
+\badgePureBU \hfill \proofref{proof:thm-ch04-coupled-sakharov-casimir-pitch-unification}{App.~D.5} \quad
+\ghPy{src/pft5/dag_round98_coupled_sakharov_hoppe_pitch_and_cavendish_amplification} \ghTest{tests/test_188_round98_coupled_sakharov_hoppe_pitch_and_cavendish_amplification} \ghLean{6481}{L6481}
+
+\medskip
+\noindent Coupling the bare 7th-degree nucleation equation of Chapter~\ref{ch:03} to moving-seam port compliance $\cport$ and 1-loop 4D Brillouin-zone Sakharov renormalization~\cite{sakharov1967} yields (machine-checked in Core Lean~4 \S80):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Certified Bare Septic Root:} Exact rational interval arithmetic brackets the bare uncoupled root strictly around $\xeqBare = \valXeqBare$ (50-digit residual $< 10^{-60}$), isolating a $\valPitchDriftPpm\,\mathrm{ppm}$ transcription offset against legacy decimal truncations.
+  \item \textbf{3-Grid Coupled $2D_4^*$ / $B_4$ Sakharov--Casimir Pitch:} Across $N_k \in \{8,12,16\}$, the 1-loop 4D $2D_4^*$ Brillouin-zone integral converges at order $p_{\mathrm{BZ}} = \valBZTtwoDfourOrder$ to Richardson value $I_{2D_4^*} = \valPitchITwoDFourRich$. Coupling all $4$ crystal modes to the moving-seam FSI stiffness $\cport = \valKportEtaFSI$ shifts the equilibrium pitch downward from $\xeqBare = \valXeqBare$ to the 4-polarization FSI value $x_{\mathrm{eq}}^{(4,\mathrm{FSI})} = \valPitchFourPol$ (strictly above hard-core $\xHardcore = \valXHardcore$ and thin-Horn $d_K^{\mathrm{Horn}} = \valPitchHorn$).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Seeley--DeWitt Goldstone Selection ($c_{\mathrm{ind}} = 1/6$) \& Canonical Spine Pitch $\xeqStar$}
+\begin{theorem}[Goldstone Shift-Symmetry Lock ($\xiSDW = 0$) \& Dual Beltrami Impedance Contraction]\label{thm:ch04-seeley-dewitt-goldstone-fsi-spine-pitch}
+\badgePureBU \hfill \proofref{proof:thm-ch04-seeley-dewitt-goldstone-fsi-spine-pitch}{App.~D.5} \quad
+\ghPy{src/pft5/dag_round104_seeley_dewitt_coupled_pitch_beltrami_impedance_and_cavendish_threshold} \ghTest{tests/test_194_round104_seeley_dewitt_coupled_pitch_beltrami_impedance_and_cavendish_threshold} \ghLean{6814}{L6814}
+
+\medskip
+\noindent Applying the 4D Seeley--DeWitt heat-kernel coefficient $a_1(\xiSDW) = \frac{1}{6} - \xiSDW$~\cite{dewitt1965} to the acoustic phase mode yields (machine-checked in Core Lean~4 \S86):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Goldstone Shift-Symmetry Lock:} Exact acoustic phase-shift invariance $\phi \to \phi + c$ forbids any non-minimal curvature coupling, locking $\xiSDW \equiv 0$ identically and selecting the unique Goldstone induced coefficient $c_{\mathrm{ind}}^{(1)} = \valCIndGoldstone$ (versus $1/2$ for $3$ spatial modes and $2/3$ for all $4$ modes).
+  \item \textbf{Canonical Frozen Spine Pitch $\xeqStar$:} Coupling $c_{\mathrm{ind}}^{(1)} = \valCIndGoldstone$ with $I_{2D_4^*} = \valPitchITwoDFourRich$ and $\cport = \valKportEtaFSI$ yields the unique 3-grid Richardson pitch $\xeqStar = \valXeqStar$ (coupled convergence order $p = \valPCoupledOrder$, $3$-polarization intermediate $x_{\mathrm{eq}}^{(3,\mathrm{FSI})} = \valPitchThreePol$).
+  \item \textbf{Dual Beltrami Impedance Contraction:} Evaluating core permittivity $\Zcore = (d_K^{\mathrm{Horn}}/x_{\mathrm{eq}})^2$ shifts $\valPitchZBare \to \valPitchZGold$, contracting the bare $-\valPitchGapBarePct\%$ gap against quadratic 12-cell Beltrami permittivity ($\sigma_{u^2} = 0.7966$) by $\valPitchContractRatio\times$ down to $-\valPitchGapGoldPct\%$, while the 4-polarization branch yields $\Zcore = \valPitchZFourPol$ ($+\valPitchGapFourPolPct\%$ against linear-vorticity $\sigma_{|u|} = 0.9234$).
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{vpftnogo}[B2]{Exponential 51.5-e-Fold Forward Cavendish-$G_N$ Sensitivity Wall}
+\begin{proposition}[One-Loop Pitch \& UV Gauge-Threshold Obstruction (\texttt{NG-IV.149a}, \texttt{NG-IV.156a})]\label{prop:ch04-cavendish-exponential-amplification-nogo}
+\badgeNoGo{B2} \hfill \proofref{proof:prop-ch04-cavendish-exponential-amplification-nogo}{App.~D.5} \quad
+\ghPy{src/pft5/dag_round104_seeley_dewitt_coupled_pitch_beltrami_impedance_and_cavendish_threshold} \ghTest{tests/test_194_round104_seeley_dewitt_coupled_pitch_beltrami_impedance_and_cavendish_threshold} \ghLean{6468}{L6468} \ghLean{6814}{L6814}
+
+\medskip
+\noindent Along the Planck-to-EW ($N_e = 38.4$) and Planck-to-electron ($N_e = 51.5$) hierarchy ladders, $\alpha_{\mathrm{UV}}^{-1} \propto x_{\mathrm{eq}}$ implies exact logarithmic sensitivities $S_{\mathrm{EW}} = 2(1 + N_e) = \valCavSensEW$, $S_{\mathrm{IR}} = \valCavSensIR$, and quartic UV gauge-transmutation slope $S_{a_{\mathrm{UV}}} = 8 t_{\mathrm{cross}}/a_{\mathrm{UV}} = \valCavSensAUV$ (Core Lean~4 \S80 and \S86). Consequently:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Exponential Pitch Amplification (\texttt{NG-IV.149a}):} Even a $1\%$ pitch uncertainty inflates forward-predicted $G_N$ by $(1.01)^2 e^{2(51.5)(0.01)} - 1 = 1.01^2 e^{1.03} - 1 = \valCavOnePctShiftPct\%$ (linearized $e^{1.05} - 1 \approx 185.8\%$), and the 1-loop Goldstone-versus-4-polarization spread ($\valCavSpreadPct\%$) amplifies $\alpha_G$ by $\valCavSpreadAmp\times$.
+  \item \textbf{Joint 2-Loop Tolerance Ceiling (\texttt{NG-IV.156a}):} Achieving $< 1\%$ uncalibrated forward $G_N$ requires simultaneously $|\delta x_{\mathrm{eq}}/x_{\mathrm{eq}}| < \valCavDxOnePctPpm\,\mathrm{ppm}$ and $|\delta a_{\mathrm{UV}}| < \valCavDaOnePct$. Matching empirical CODATA 2022 precision ($\valCavCodataPpm\,\mathrm{ppm}$, quarantined comparison) would require $|\delta x_{\mathrm{eq}}/x_{\mathrm{eq}}| < \valCavDxCodataPpm\,\mathrm{ppm}$ and $|\delta a_{\mathrm{UV}}| < \valCavDaCodata$, reinforcing why a single empirical IR anchor sets SI units without circularity.
+\end{enumerate}
+\end{proposition}
+\end{vpftnogo}
+
+Figures~\ref{fig:ch04-goldstone-pitch} and~\ref{fig:ch04-cavendish-wall} show the coupled Seeley--DeWitt pitch ladder, the $\valPitchContractRatio\times$ dual Beltrami impedance contraction, the 51.5-e-fold exponential amplification curve, and the joint 2-loop tolerance rectangles.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch04_fig05_seeley_dewitt_goldstone_pitch_and_beltrami_impedance.pdf}
+  \caption{\textbf{Seeley--DeWitt Goldstone pitch ladder and dual Beltrami impedance contraction.}
+  (a)~Progression of dimensionless Kelvin pitch $x = d_K/\ell_{\mathrm{Pl}}$ from the hard-core floor $\xHardcore = \valXHardcore$ and thin-Horn $d_K^{\mathrm{Horn}} = \valPitchHorn$ through 4-polarization FSI ($\valPitchFourPol$), 3-polarization FSI ($\valPitchThreePol$), canonical Goldstone FSI $\xeqStar = \valXeqStar$ ($c_{\mathrm{ind}} = \valCIndGoldstone$), and bare uncoupled $\xeqBare = \valXeqBare$ (Theorems~\ref{thm:ch04-coupled-sakharov-casimir-pitch-unification} and~\ref{thm:ch04-seeley-dewitt-goldstone-fsi-spine-pitch}).
+  (b)~Core permittivity $\Zcore = (d_K^{\mathrm{Horn}}/x_{\mathrm{eq}})^2$ versus 12-cell quadratic Beltrami $\sigma_{u^2} = 0.7966$ (dashed navy) and linear-vorticity $\sigma_{|u|} = 0.9234$ (dotted purple): moving from $\xeqBare$ to $\xeqStar$ contracts the $\sigma_{u^2}$ gap by $\valPitchContractRatio\times$ ($-\valPitchGapBarePct\% \to -\valPitchGapGoldPct\%$).}
+  \label{fig:ch04-goldstone-pitch}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ch04_fig06_cavendish_exponential_sensitivity_and_f04_boundary.pdf}
+  \caption{\textbf{Exponential 51.5-e-fold forward-$G_N$ amplification and joint 2-loop thresholds.}
+  (a)~Exact finite-step amplification $(1+\delta)^2 e^{2 N_e \delta} - 1$ ($\delta = \delta x/x$, $N_e = 51.5$, local log-sensitivity $S_{\mathrm{IR}} = \valCavSensIR$) showing the $1\%$ pitch point ($\valCavOnePctShiftPct\%$), the $< 1\%$ target ($\valCavDxOnePctPpm\,\mathrm{ppm}$), and the quarantined CODATA 2022 precision point ($\valCavDxCodataPpm\,\mathrm{ppm}$, $\valCavCodataPpm\,\mathrm{ppm}$).
+  (b)~Joint 2D tolerance boxes in $(|\delta x_{\mathrm{eq}}/x_{\mathrm{eq}}|, |\delta a_{\mathrm{UV}}|)$ required for $< 1\%$ forward $G_N$ (sky) and quarantined CODATA precision (dashed crimson), compared with the 1-loop polarization-scheme spread ($\valCavSpreadPct\%$, amber cross; Proposition~\ref{prop:ch04-cavendish-exponential-amplification-nogo}).}
+  \label{fig:ch04-cavendish-wall}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% Section 4.7 — UV Constitutive Boundary & Kinetics
+% -----------------------------------------------------------------------------
+\section{UV Constitutive Homogenization, Casimir Boundaries, \& \texorpdfstring{$\TVor$}{TVor} Kinetics}\label{sec:ch04-uv-kinetics}
+
+Having established the coupled Goldstone spine pitch $\xeqStar = \valXeqStar$ and the exponential hierarchy sensitivity $S_{a_{\mathrm{UV}}} = \valCavSensAUV$, three deep UV-constitutive closures (Theorems~4.12--4.14) tighten the cellular force-strength bracket from first principles while isolating the irreducible non-perturbative Planck-cell boundary, and Theorem~\ref{thm:ch04-fp10-boltzmann-h-onsager-casimir-green-kubo-tvor} derives classical and quantum non-equilibrium transport directly on the $44$-band $\TVor$ complex.
+
+\begin{vpfttheorem}{Theorem 4.12 --- Exact $\twoDfour$ Schwinger--Bessel, $\TVor$ $H(\mathrm{curl})$, \& Pleba\'nski Homogenization}
+\begin{theorem}[Infinite-Volume $\twoDfour$ Sunsets, $a_1/a_2$ Split, \& $\eta_c$ Cancellation]\label{thm:ch04-pathways-abc-exact-2d4star-tvor-plebanski-homogenization}
+\badgePureBU \hfill \proofref{proof:thm-ch04-pathways-abc-exact-2d4star-tvor-plebanski-homogenization}{App.~D.5} \quad
+\ghPy{src/pft5/dag_round150_exact_2d4star_schwinger_bessel_and_tvor_hcurl_homogenization_closure} \ghPy{src/pft5/dag_round151_coupled_gauge_gravity_spectral_and_plebanski_coframe_closure} \ghLean{\valLeanLinePathAB}{\S132} \ghLean{\valLeanLinePathC}{\S133}
+
+\medskip
+\noindent Across infinite-volume $\twoDfour$ lattice sums, Bey $h$-refined $\TVor$ $H^1/H(\mathrm{curl})$ homogenization, and coupled gauge--gravity spectral actions (\texttt{L1.1.12}/\texttt{a}, \texttt{L1.1.13}/\texttt{a}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Exact Infinite-Volume $\twoDfour$ Series \& Bey $h$-Refinement:} Exact Schwinger--Bessel series and $B_4$ Weyl-orbit $2$-loop sunsets eliminate finite-$N_k$ FFT truncation drift, while upgraded Gauss--Legendre $\mathrm{GL}(8/8/8/5)$ Bey $h$-refined $H^1$/$H(\mathrm{curl})$/dual-$H^1$ variational sandwiches remove degree-$14$ aliasing and falsify the naive $\sqrt{\sigma_{\mathrm{grad}}\sigma_{\mathrm{curl}}}$ proxy (\textsc{NG-IV.202a/b}).
+  \item \textbf{Gauge--Gravity $a_1/a_2$ Split \& Exact $\eta_c$ Cancellation:} Matched proper-time, sharp-momentum, and mixed $\overline{\mathrm{MS}}$ $\twoDfour$ ratios obey $a_2/a_1 \in \{\valROneFiftyOneRatioPT,\, \valROneFiftyOneRatioMom,\, \valROneFiftyOneRatioMSbar\}$, while exact $D=4$ Weyl and $\eta_c$ cancellation locks the Horn constitutive value $a_{\mathrm{UV}}^{\mathrm{Horn}} = \valROneFiftyOneAUVHorn$.
+  \item \textbf{Spectral-Action \& Pure-Pleba\'nski No-Gos} (\textsc{NG-IV.203a/b})\textbf{:} Unprojected $104$-cochain $4\mathrm{D}$ $\TVor\times\mathbb{Z}_2$ complexes suffer exact Hodge--Witten supertrace annihilation ($\STr \equiv 0$), single-operator induced Yang--Mills carries the wrong sign or a $19.35\times$--$38.70\times$ Chamseddine--Connes shortfall, and carrier-free bianisotropic Pleba\'nski metrics overshoot unity.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 4.13 --- Converged Beltrami, Muckenhoupt $A_2$, \& Sealed $a_{\mathrm{UV}}$ Bracket}
+\begin{theorem}[$p_{\mathrm{rem}}=9$ Disphenoid Beltrami, 6-Saddle Classification, \& Symplectic Core Bracket]\label{thm:ch04-uv01-converged-beltrami-muckenhoupt-biot-johnson-bracket}
+\badgePureBU \hfill \proofref{proof:thm-ch04-uv01-converged-beltrami-muckenhoupt-biot-johnson-bracket}{App.~D.5} \quad
+\ghPy{src/pft5/_round154_tvor_constitutive_symplectic_and_muckenhoupt_boundary_closure} \ghTest{tests/test_245_round154_tvor_constitutive_symplectic_and_muckenhoupt_boundary_closure} \ghLean{\valLeanLineUVOne}{\S136}
+
+\medskip
+\noindent Converging the confined disphenoid Beltrami mode to remainder degree $p_{\mathrm{rem}} = 9$ (rank $495$, $18.15\times$ residual reduction) and auditing constitutive exponents (\texttt{L1.1.14} / \texttt{L1.1.14a\_NOGO}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{6-Saddle Muckenhoupt $A_2$ Classification \& Cellular DEC Lock:} Beltrami triple proportionality ($E_{\mathrm{kin}}, H_{\mathrm{Wolt}}, Z_{\mathrm{enst}} \propto |\mathbf{u}|^2$) and 3D Saffman bounded-impulse identities classify all $6$ disphenoid saddle singularities: $\gamma = 2$ sits inside the analytic Muckenhoupt $A_2$ class whereas singular exponents $\gamma \ge 3$ collapse (\textsc{NG-IV.206b}).
+  \item \textbf{Sealed Pure-BU Symplectic Bracket:} Auditing the legacy $p_{\mathrm{rem}}=4$ truncation coincidence ($-11.05\%$ drop in $\sigma_{\mathrm{grad}}(u^2)$ upon convergence, \textsc{NG-IV.206a}) and falsifying sub-Planck continuum inhomogeneous Maxwell media contracts the pure-BU cellular UV coupling window $4.40\times$ into the sealed symplectic core-regime bracket
+  \begin{equation}
+    a_{\mathrm{UV}} \in [\valUVOneAUVLo,\; \valUVOneAUVHi],
+    \qquad
+    a_{\mathrm{UV}}^{\mathrm{BJ\text{-}port}} = \valUVOneAUVBJ.
+    \label{eq:ch04-uv01-auv-bracket}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 4.14 --- $\TVor$ Coadjoint Casimir Nullspace \& Core-Delocalization Boundary}
+\begin{theorem}[Casimir Nullspace, Exact DEC 1-Loop $Z$-Cancellation, \& Kelvin-Wave Census]\label{thm:ch04-uv07-vortex-core-quantization-casimir-boundary}
+\badgePureBU \hfill \proofref{proof:thm-ch04-uv07-vortex-core-quantization-casimir-boundary}{App.~D.5} \quad
+\ghPy{src/pft5/dag_round159_tvor_vortex_core_quantization_and_casimir_boundary_closure} \ghTest{tests/test_250_round159_tvor_vortex_core_quantization_and_casimir_boundary_closure} \ghLean{\valLeanLineUVSeven}{\S141}
+
+\medskip
+\noindent Testing whether semiclassical or 1-loop collective vortex-core quantization on $\TVor$ selects a unique point inside Eq.~\eqref{eq:ch04-uv01-auv-bracket} (\texttt{L1.1.15} / \texttt{L1.1.15a\_NOGO}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Coadjoint Casimir Nullspace \& DEC Impedance Invariance:} Core volume $V_{\mathrm{core}} = 2\pi^2 R_c a_c^2$ lies identically in the $\SDiff$ Kirillov--Kostant--Souriau Casimir nullspace ($\{V_{\mathrm{core}}, H\}_{\mathrm{KKS}} \equiv 0$), carrying zero conjugate momentum, while the 12-band cellular DEC 1-loop Casimir energy is strictly invariant under uniform impedance scaling $Z \to \lambda Z$.
+  \item \textbf{Planck-Cell Delocalization Boundary} (\textsc{NG-IV.211a/b})\textbf{:} The parameter-free Horn Planck loop ratio evaluates to $\kappa_{\mathrm{loop}} = \sqrt{2} + 1 = \valUVSevenKappaLoop > 1$, sub-cell $H^1(\TVor)$ Casimir minimization is concave with $O(p_{\mathrm{FE}}^4)$ cutoff drift, naive solid-core impulse substitution fails, and Kelvin-wave zero-point sums diverge at the Nyquist cutoff---sealing the core-profile selection inside $[\valUVOneAUVLo, \valUVOneAUVHi]$ as a non-perturbative Planck-cell boundary.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+\begin{vpfttheorem}{Theorem 4.15 --- Boltzmann $H$-Theorem, Onsager--Casimir, \& $\TVor$ Kinetics}
+\begin{theorem}[Uehling--Uhlenbeck $H$-Theorem, Onsager Reciprocity, Green--Kubo FDT, \& Peierls--Umklapp]\label{thm:ch04-fp10-boltzmann-h-onsager-casimir-green-kubo-tvor}
+\badgePureBU \hfill \proofref{proof:thm-ch04-fp10-boltzmann-h-onsager-casimir-green-kubo-tvor}{App.~D.5} \quad
+\ghPy{src/pft5/dag_round149_fp10_boltzmann_h_theorem_onsager_reciprocity_and_green_kubo_closure} \ghTest{tests/test_240_round149_fp10_boltzmann_h_theorem_onsager_reciprocity_and_green_kubo_closure} \ghLean{\valLeanLineFPTen}{\S131}
+
+\medskip
+\noindent Evaluating kinetic transport and linear response across the 44-band optical and acoustic $\TVor$ spectrum (\texttt{L2.2.10} / \texttt{L2.2.10a\_NOGO}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{H-Theorem, Onsager--Casimir, \& Quantum FDT:} Exact Bose/Fermi detailed balance enforces $\dd H/\dd t \le 0$, Chapman--Enskog BGK shear viscosity and thermal conductivity satisfy Onsager--Casimir reciprocity ($L_{ij}(\mathbf{B}) = L_{ji}(-\mathbf{B})$) and entropy-production convexity, and Kubo--Mori linear response obeys exact Kramers--Kronig sum rules and Callen--Welton positivity $\omega\chi''(\omega) \ge 0$.
+  \item \textbf{Six Kinetic Obstructions} (\textsc{NG-IV.201a/b})\textbf{:} Breaking detailed balance drives $\dd H/\dd t > 0$, non-reversible cycle affinity breaks $B=0$ Onsager symmetry, population inversion yields anti-KMS negative dissipation, Umklapp-free ($G=0$) normal scattering leaves an undamped drift mode, classical Rayleigh--Jeans overcounts the 44 optical bands, and omitting grain-wall scattering overestimates low-$T$ conductivity.
+\end{enumerate}
+\end{theorem}
+\end{vpfttheorem}
+
+% -----------------------------------------------------------------------------
+% Beat 6 — Quantitative Verification Scorecard
+% -----------------------------------------------------------------------------
+\section{Chapter 4 Quantitative Verification Scorecard}\label{sec:ch04-scorecard}
+
+Table~\ref{tab:ch04-scorecard} separates dimensionless pure bottom-up invariants (upper block) from explicitly quarantined diagnostic comparison models and CODATA 2022 empirical thresholds (lower block).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Chapter~4 verification scorecard separating pure bottom-up cell-wave, FSI, and coupled-pitch invariants (upper block) from quarantined diagnostic models and empirical CODATA 2022 threshold benchmarks (lower block).}
+\label{tab:ch04-scorecard}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{4.95cm}p{2.95cm}p{2.45cm}p{2.85cm}@{}}
+\toprule
+\textbf{Observable / Metric} & \textbf{VPFT Value} & \textbf{Ref.\ / Foil} & \textbf{Status / Note} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Pure Bottom-Up Cell Waves, Port Impedance, \& Coupled Pitch (\badgePureBU)}} \\
+\midrule
+Horn $K_{\mathrm{crit}}$ / $39/98$ match err. & $\valHornKCrit$ / $\valHornQuadErr$ & $r_H = \sqrt{10}/7$ & Hill $s_D = \valHillSdThreshold$ \\
+$51^3$ BZ gap / $\langle 100\rangle$ slope & $> \valBlochGapBound$ / $\valBlochSlopeOneZeroZero$ & Exact $4/3$ & $\zeta_4 = 1/9$ \\
+$\mathrm{RT}_0$ min-poly / Bloch $c^2$ err. & $\valRtzMinPolyErr$ / $\valRtzBlochErr$ & $\{1/6,1/4,1/3\}$ & $(6,12,6)$ mult. \\
+Bernoulli $\gamma=2 / \gamma=3$ $\etaK$ & $\valBernGammaTwoRich$ / $\valBernGammaThreeRich$ & $\etaK^{\mathrm{pot}} = 1$ & $O_h$ isotropic \\
+3D NS DNS $Z$ ($\ReGamma=20$) / drift & $\valNSDNSZReTwenty$ / $\valNSDNSMeshDriftPct\%$ & Lin.\ $\valLinStretchReTwenty$ & Lamb $\valNSDNSLambErr$ \\
+Disphenoid $\lamCurl d_K$ / $\mu_* d_K$ & $\valBeltLamOneCurl$ / $\valKportMuNuc$ & TW $\valKportTWUnreg$ & Gap $+\valKportArnoldGap$ \\
+2-way FSI $\etaK^{\mathrm{FSI}}$ / $h_{\mathrm{ret}}$ & $\valKportEtaFSI$ / $\valKportHRetPinnedPct\%$ & Unp.\ $\valKportHRetUnpinnedPct\%$ & $s_{\max} = \valKportMaxSPinned$ \\
+Homog.\ $\eta_{\mathrm{stiff}}^{\mathrm{tot}}$ / Planck lock & $\valKportEtaStiffTot$ / $\valKportPlanckDimless$ & Bloch $\valKportBlochErr$ & $10.5\%$ vs.\ FSI \\
+Horn void / $\tau_{32}$ (sm.\ / sh.) & $\valPoreVoidHornPct\%$ / $\valPoreTauSmooth$ / $\valPoreTauSharp$ & $\phiHorn = \valPorePhiHornPct\%$ & HS-bounded~\cite{hashin_shtrikman1962} \\
+Korteweg margin / $\WePort$ / $\cIS^2$ & $\valPoreCavMargin$ / $\valPoreWeStable$ / $\valPoreOpticalCIS$ & KH $\valPoreKHRatio\times$ & $\WePort < 2\pi$ \\
+$T_1$ $u_c(0.25)$ / $\Delta A$ / $m_{\mathrm{add}}$ & $\valToneSwapUc$ / $\valToneSwapDeltaA$ / $\valToneMAddRich$ & Kramers $\valToneKramersSlope$ & Hol.\ $\valToneHolErr$ \\
+Bjerknes mono.\ / dip.\ / KK & $\valBjerkSlopeMono$ / $\valBjerkSlopeDip$ / $\valBjerkSlopeKK$ & Exact $-1,-3,-2$ & Peierls $\valPeierlsMagTTwo$ \\
+Floquet RK4 / $\mathbb{Z}_2$ sep. & $\valFloquetRKOrder$ / $\valFloquetBimodal$ & Order $4$ & $2\Omega_0$ pitchfork \\
+Coupled $\xeqStar$ / $\Zcore$ / contract. & $\valXeqStar$ / $\valPitchZGold$ / $\valPitchContractRatio\times$ & Bare $\valXeqBare$ & $-\valPitchGapGoldPct\%$ vs.\ $\sigma_{u^2}$ \\
+$S_{\mathrm{IR}}$ / $1\%$ pitch $\to G_N$ err. & $\valCavSensIR$ / $\valCavOnePctShiftPct\%$ & $S_{\mathrm{EW}} = \valCavSensEW$ & $S_{a_{\mathrm{UV}}} = \valCavSensAUV$ \\
+$< 1\%$ fwd.\ $G_N$ ceiling & $\valCavDxOnePctPpm\,\mathrm{ppm}$ / $\valCavDaOnePct$ & Spread $\valCavSpreadPct\%$ & Amp.\ $\valCavSpreadAmp\times$ \\
+Sealed UV $a_{\mathrm{UV}}$ / Horn loop $\kappa_{\mathrm{loop}}$ & $[\valUVOneAUVLo,\valUVOneAUVHi]$ / $\valUVSevenKappaLoop$ & BJ $\valUVOneAUVBJ$ & \texttt{L1.1.14}/\texttt{L1.1.15} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Quarantined Diagnostic Models \& Empirical CODATA 2022 Benchmarks}} \\
+\midrule
+$J_{xy}$ spin-exchange $|S_{\mathrm{CHSH}}|$ & $\valToneDiagJxyS$ & Class.\ $2.000$ & Diagnostic model \\
+Renou witness ($T/J=2$ / $10$) & $\valPeierlsRenouTTwo$ / $\valPeierlsRenouTTen$ & Thr.\ $7.6605$ & Diagnostic model \\
+CODATA $2022$ $G_N$ tolerance & $\valCavDxCodataPpm\,\mathrm{ppm}$ / $\valCavDaCodata$ & $\valCavCodataPpm\,\mathrm{ppm}$ $G_N$ & Quarantined P4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+% Beat 7 — Synthesis & Honest Epistemic Boundary
+% -----------------------------------------------------------------------------
+\section{Synthesis and Honest Epistemic Boundary}\label{sec:ch04-boundary}
+
+Chapter~\ref{ch:04} closes the cellular fluid-dynamics foundation of VPFT: smooth Horn--Hill vortex cores and continuum $\mathrm{RT}_0$ port matrices lock isotropic acoustic propagation ($c_{\mathrm{macro}} = c_{\mathrm{micro}}$, $51^3$ gap $> \valBlochGapBound$); confined disphenoid Beltrami regularization and two-way Piola--ALE moving-seam FSI eliminate unpinned instabilities and fix the parameter-free port stiffness $\cport = \valKportEtaFSI$; the $\valPoreVoidHornPct\%$ percolating pore network sustains capillary stability, golden-ratio $T_1$ swaps, $1/R$ Bjerknes monopoles, cosmic $J_{\mathrm{global}}$ phase locking, and complete CMB optical freeze-out; 4D Seeley--DeWitt Goldstone coupling ($c_{\mathrm{ind}} = \valCIndGoldstone$) locks the canonical frozen spine pitch $\xeqStar = \valXeqStar$; the coupled UV-constitutive analyses and \texttt{L1.1.14}/\texttt{L1.1.15} seal the pure-BU UV constitutive bracket $a_{\mathrm{UV}} \in [\valUVOneAUVLo,\valUVOneAUVHi]$ and Planck-cell loop boundary $\kappa_{\mathrm{loop}} = \valUVSevenKappaLoop$; and Theorem~\ref{thm:ch04-fp10-boltzmann-h-onsager-casimir-green-kubo-tvor} derives Boltzmann/Onsager/Green--Kubo transport on $\TVor$.
+
+\begin{vpftboundary}[Honest Scope Boundary: Sealed UV $a_{\mathrm{UV}}$ Bracket, Forward-$G_N$ Frontier, \& Diagnostic Models]
+Three scope boundaries are flagged explicitly before turning to topological solitons in Chapter~\ref{ch:05}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Sealed $a_{\mathrm{UV}}$ Core-Regime Bracket \& Forward-$G_N$ Frontier:} While Theorem~\ref{thm:ch11-dc05-twoloop-2d4star-matching-3loop-rg-ab-initio-mw} (Chapter~\ref{ch:11}) performs full 2-loop $\twoDfour$ matching + 3-loop RG to predict ab initio $M_W = \valDCFiveMWGeV\,\mathrm{GeV}$, Theorems~\ref{thm:ch04-uv01-converged-beltrami-muckenhoupt-biot-johnson-bracket} and~\ref{thm:ch04-uv07-vortex-core-quantization-casimir-boundary} prove that perturbative semiclassical/1-loop quantization cannot pin a single point inside $a_{\mathrm{UV}} \in [\valUVOneAUVLo,\valUVOneAUVHi]$ ($\kappa_{\mathrm{loop}} = \valUVSevenKappaLoop > 1$), leaving exact core-profile selection in the non-perturbative Planck-cell regime (\texttt{M-03}). Throughout the treatise, a single empirical IR anchor fixes SI units while $\xeqStar = \valXeqStar$ stays completely frozen.
+  \item \textbf{Diagnostic Status of $J_{xy}$ and Renou Witnesses:} Both the quantum $J_{xy}$ spin-exchange contrast ($\valToneDiagJxyS$) in Theorem~\ref{thm:ch04-t1-swap-squeeze-film-and-magnus-holonomy} and the Renou two-source network witness ($\valPeierlsRenouTTwo$ vs.\ $\valPeierlsRenouTTen$) in Theorem~\ref{thm:ch04-bjerknes-peierls-jlock-and-floquet-discretizer} are explicitly quarantined as \texttt{DIAGNOSTIC\_\allowbreak{}COMPARISON\_\allowbreak{}MODEL} illustrations rather than derivations of Bell violations from classical hydrodynamics.
+  \item \textbf{Single-Cell vs.\ Polycrystalline Inter-Grain $T_1$ Cascades:} The exact $u_c(\gamma)$ threshold of Theorem~\ref{thm:ch04-t1-swap-squeeze-film-and-magnus-holonomy} governs ordered periodic BCC cells; full multi-grain shear-band cascades at finite $\ReGamma$ belong to higher-order continuum fluid--structure studies.
+\end{enumerate}
+\end{vpftboundary}

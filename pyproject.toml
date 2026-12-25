@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pft5"
+version = "5.32.0"
+description = "Vortoid Plenum Field Theory 5.32 (VPFT): Schema v1.2 466-Node Complete-Theory Proof Dependency DAG (416 Active Treatise Nodes, 377 Pure-BU Subgraph), 256 Automated Pytest Suites (test_00..test_255), 154 Machine-Checked Core Lean 4 Theorems (§1-§146, zero sorry, zero Classical.choice), and 13 Colab GPU SHA-256 Provenance Manifests"
+authors = [{name = "Joshua Adelberg", email = "josh@mozado.com"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "sympy>=1.12",
+    "pytest>=8.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+# Remote Colab orchestration CLI (native on Linux/macOS/WSL2; GPU jax/cupy run inside the Colab VM)
+colab = [
+    "google-colab-cli",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"
+markers = [
+    "slow: marks numerical BVP, 3D lattice, or full-corpus audit tests taking > 2s (deselect with '-m \"not slow\"')",
+]
